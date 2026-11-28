@@ -1,0 +1,65 @@
+{
+ "repo": "gin",
+ "url": "https://github.com/gin-gonic/gin",
+ "head_sha": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8",
+ "since": "2024-03-01",
+ "boundary_shas": {
+  "before_start": "ecdbbbe9483dd12222f2085f717a2c7cb5ac55fe",
+  "ai_cutoff": "3b28645dc95d58e0df36b8aff7a6c64f7c0ca5e9",
+  "after_end": "cb2b764cc8a8613b84c44c45b8b2b1ba9da6244d"
+ },
+ "commits": 302,
+ "file_changes": 697,
+ "schema_version": 1,
+ "bugfix_share": 0.146,
+ "maintenance_mix": {
+  "before": {
+   "perfective": 0.451,
+   "adaptive": 0.207,
+   "preventive": 0.159,
+   "corrective": 0.159,
+   "other": 0.024
+  },
+  "after": {
+   "adaptive": 0.371,
+   "perfective": 0.331,
+   "preventive": 0.129,
+   "corrective": 0.118,
+   "other": 0.051
+  },
+  "recent": {
+   "perfective": 0.381,
+   "adaptive": 0.238,
+   "corrective": 0.238,
+   "preventive": 0.119,
+   "other": 0.024
+  }
+ },
+ "bug_type_mix": {
+  "before": {
+   "other": 8,
+   "crash": 2,
+   "data": 2,
+   "concurrency": 1
+  },
+  "after": {
+   "other": 18,
+   "crash": 1,
+   "ui": 1,
+   "data": 1
+  },
+  "recent": {
+   "other": 5,
+   "crash": 3,
+   "ui": 1,
+   "security": 1
+  }
+ },
+ "web_url": "https://github.com/gin-gonic/gin",
+ "files": 59,
+ "modules": 7,
+ "finding_counts": {
+  "hotspot": 20,
+  "god_file": 1
+ }
+}

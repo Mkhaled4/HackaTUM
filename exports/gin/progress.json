@@ -1,0 +1,250 @@
+{
+ "repo": "gin",
+ "schema_version": 1,
+ "history_months_per_snapshot": 12,
+ "matching": "findings are matched across snapshots by type + file names",
+ "timeline": [
+  {
+   "label": "gin@2025-03",
+   "date": "2025-03-01",
+   "sha": "3b28645dc95d58e0df36b8aff7a6c64f7c0ca5e9",
+   "findings": 19,
+   "by_type": {
+    "god_file": 1,
+    "hotspot": 18
+   },
+   "tiers": {
+    "P1": 0,
+    "P2": 7,
+    "P3": 11
+   },
+   "p1": 0,
+   "bugfix_share": 0.159,
+   "files": 54
+  },
+  {
+   "label": "gin@now",
+   "date": "2026-11-28",
+   "sha": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8",
+   "findings": 21,
+   "by_type": {
+    "god_file": 1,
+    "hotspot": 20
+   },
+   "tiers": {
+    "P1": 0,
+    "P2": 8,
+    "P3": 12
+   },
+   "p1": 0,
+   "bugfix_share": 0.162,
+   "files": 59
+  }
+ ],
+ "steps": [
+  {
+   "from": "2025-03-01",
+   "to": "2026-11-28",
+   "new": 10,
+   "resolved": 9,
+   "still_open": 10,
+   "new_items": [
+    {
+     "type": "hotspot",
+     "title": "utils.go changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "recovery.go changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "path.go changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "response_writer.go changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "logger.go changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "test_helpers.go changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "errors.go changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "render/bson.go changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "ginS/gins.go changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "render/html.go changes often and is complex"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "hotspot",
+     "title": "auth.go changes often and is complex",
+     "changed_by": []
+    },
+    {
+     "type": "hotspot",
+     "title": "binding/query.go changes often and is complex",
+     "changed_by": []
+    },
+    {
+     "type": "hotspot",
+     "title": "mode.go changes often and is complex",
+     "changed_by": [
+      {
+       "name": "maskpp",
+       "commits": 1
+      },
+      {
+       "name": "Flc\u309b",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "binding/plain.go changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Flc\u309b",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "fs.go changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Flc\u309b",
+       "commits": 1
+      },
+      {
+       "name": "sunshineplan",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "render/yaml.go changes often and is complex",
+     "changed_by": [
+      {
+       "name": "M. Ilham Surya Pratama",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "render/render.go changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Aum Patel",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "bytesconv/bytesconv.go changes often and is complex",
+     "changed_by": []
+    },
+    {
+     "type": "hotspot",
+     "title": "deprecated.go changes often and is complex",
+     "changed_by": []
+    }
+   ]
+  }
+ ],
+ "first_seen": {
+  "d7d6dc942b": "2025-03-01",
+  "74b06d3ed5": "2025-03-01",
+  "7d94cb2da7": "2025-03-01",
+  "7da9000bcb": "2025-03-01",
+  "a4810db215": "2025-03-01",
+  "4063db7cec": "2026-11-28",
+  "c73a3caa69": "2026-11-28",
+  "d2f4960324": "2025-03-01",
+  "74676a912e": "2026-11-28",
+  "a5e72fe275": "2025-03-01",
+  "14b1756efd": "2026-11-28",
+  "1e5981724e": "2026-11-28",
+  "9c6995c671": "2026-11-28",
+  "be79f904f6": "2026-11-28",
+  "4ef944e29d": "2025-03-01",
+  "a5bf942226": "2025-03-01",
+  "4faf378682": "2025-03-01",
+  "17269f038e": "2026-11-28",
+  "fdd72f30c2": "2026-11-28",
+  "117bdc5430": "2025-03-01",
+  "18c5dca965": "2025-03-01"
+ },
+ "validation": {
+  "at": "2025-03-01",
+  "window_end": "2026-03-01",
+  "flagged_files": 7,
+  "other_files": 47,
+  "flagged_share_of_files": 0.13,
+  "high_impact_per_flagged_file": 0.14,
+  "high_impact_per_other_file": 0.021,
+  "share_of_high_impact_bugs_in_flagged": 0.5,
+  "bugfixes_per_flagged_file": 1.57,
+  "bugfixes_per_other_file": 0.149,
+  "lift_high_impact": 6.7,
+  "lift_all_bugs": 10.5
+ },
+ "before_after_ai": {
+  "before": {
+   "label": "gin@2025-03",
+   "date": "2025-03-01",
+   "sha": "3b28645dc95d58e0df36b8aff7a6c64f7c0ca5e9",
+   "findings": 19,
+   "by_type": {
+    "god_file": 1,
+    "hotspot": 18
+   },
+   "tiers": {
+    "P1": 0,
+    "P2": 7,
+    "P3": 11
+   },
+   "p1": 0,
+   "bugfix_share": 0.159,
+   "files": 54
+  },
+  "after": {
+   "label": "gin@now",
+   "date": "2026-11-28",
+   "sha": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8",
+   "findings": 21,
+   "by_type": {
+    "god_file": 1,
+    "hotspot": 20
+   },
+   "tiers": {
+    "P1": 0,
+    "P2": 8,
+    "P3": 12
+   },
+   "p1": 0,
+   "bugfix_share": 0.162,
+   "files": 59
+  }
+ }
+}

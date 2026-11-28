@@ -1,6 +1,7 @@
 {
  "repos": [
   "artemis",
+  "gin",
   "irl",
   "mattermost",
   "superset"

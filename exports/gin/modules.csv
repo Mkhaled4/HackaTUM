@@ -1,0 +1,8 @@
+module,files,nloc,commits,bugfixes,ccn_total,bugfix_share,fan_in,fan_out,instability,cycle_group
+.,19,3583,140,29,914,0.207,1,4,0.8,-1
+binding,17,1066,39,8,273,0.205,1,2,0.667,-1
+codec,5,121,5,0,24,0.0,3,0,0.0,-1
+ginS,1,88,5,0,27,0.0,0,1,1.0,-1
+internal,2,25,3,0,4,0.0,3,0,0.0,-1
+render,14,481,16,2,80,0.125,1,2,0.667,-1
+testdata,1,246,0,0,53,0.0,0,0,0.0,-1

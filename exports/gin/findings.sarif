@@ -1,0 +1,1000 @@
+{
+ "version": "2.1.0",
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "repo-judge",
+     "informationUri": "https://github.com/Mkhaled4",
+     "rules": [
+      {
+       "id": "hotspot",
+       "shortDescription": {
+        "text": "Changes often and is complex"
+       }
+      },
+      {
+       "id": "cycle",
+       "shortDescription": {
+        "text": "Modules depend on each other"
+       }
+      },
+      {
+       "id": "hub",
+       "shortDescription": {
+        "text": "Many incoming and outgoing dependencies"
+       }
+      },
+      {
+       "id": "god_file",
+       "shortDescription": {
+        "text": "Very large file with many functions"
+       }
+      },
+      {
+       "id": "unstable_dependency",
+       "shortDescription": {
+        "text": "Stable module depends on less stable modules"
+       }
+      },
+      {
+       "id": "hidden_coupling",
+       "shortDescription": {
+        "text": "Files change together without an import"
+       }
+      },
+      {
+       "id": "knowledge_risk",
+       "shortDescription": {
+        "text": "Mostly changed by one person"
+       }
+      },
+      {
+       "id": "untested_churn",
+       "shortDescription": {
+        "text": "Changes often without its tests"
+       }
+      },
+      {
+       "id": "violation",
+       "shortDescription": {
+        "text": "Breaks an architecture rule"
+       }
+      }
+     ]
+    }
+   },
+   "versionControlProvenance": [
+    {
+     "repositoryUri": "https://github.com/gin-gonic/gin",
+     "revisionId": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8"
+    }
+   ],
+   "results": [
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "context.go is very large (952 lines). context.go: god file, hotspot: flagged as god file, hotspot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "context.go"
+        },
+        "region": {
+         "startLine": 997,
+         "endLine": 1046
+        }
+       },
+       "message": {
+        "text": "largest complexity in ClientIP"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "d7d6dc942b"
+     },
+     "properties": {
+      "severity": 0.396,
+      "evidence": {
+       "nloc": 952,
+       "functions": 149,
+       "long_functions": 0,
+       "threshold": 801
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "context.go changes often and is complex. context.go: god file, hotspot: flagged as god file, hotspot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "context.go"
+        },
+        "region": {
+         "startLine": 997,
+         "endLine": 1046
+        }
+       },
+       "message": {
+        "text": "most complex function ClientIP (complexity 14)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "74b06d3ed5"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "commits": 50,
+       "bugfixes": 11,
+       "bugfix_share": 0.22,
+       "high_impact_bugs": 0,
+       "churn": 882,
+       "authors": 41,
+       "ccn_total": 261,
+       "ccn_max": 14,
+       "nloc": 952,
+       "functions": 149,
+       "bug_types": {
+        "ui": 1,
+        "other": 10
+       }
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "gin.go changes often and is complex. gin.go: hotspot: flagged as hotspot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "gin.go"
+        },
+        "region": {
+         "startLine": 719,
+         "endLine": 789
+        }
+       },
+       "message": {
+        "text": "most complex function handleHTTPRequest (complexity 21)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7d94cb2da7"
+     },
+     "properties": {
+      "severity": 0.92,
+      "evidence": {
+       "commits": 17,
+       "bugfixes": 5,
+       "bugfix_share": 0.294,
+       "high_impact_bugs": 1,
+       "churn": 253,
+       "authors": 14,
+       "ccn_total": 132,
+       "ccn_max": 21,
+       "nloc": 587,
+       "functions": 54,
+       "bug_types": {
+        "crash": 1,
+        "other": 4
+       }
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "binding/form_mapping.go changes often and is complex. binding/form_mapping.go: hotspot: flagged as hotspot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "binding/form_mapping.go"
+        },
+        "region": {
+         "startLine": 245,
+         "endLine": 321
+        }
+       },
+       "message": {
+        "text": "most complex function setByForm (complexity 27)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7da9000bcb"
+     },
+     "properties": {
+      "severity": 0.92,
+      "evidence": {
+       "commits": 16,
+       "bugfixes": 5,
+       "bugfix_share": 0.312,
+       "high_impact_bugs": 0,
+       "churn": 253,
+       "authors": 14,
+       "ccn_total": 142,
+       "ccn_max": 27,
+       "nloc": 453,
+       "functions": 23,
+       "bug_types": {
+        "other": 5
+       }
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "tree.go changes often and is complex. tree.go: hotspot: flagged as hotspot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tree.go"
+        },
+        "region": {
+         "startLine": 710,
+         "endLine": 957
+        }
+       },
+       "message": {
+        "text": "most complex function findCaseInsensitivePathRec (complexity 61)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "a4810db215"
+     },
+     "properties": {
+      "severity": 0.92,
+      "evidence": {
+       "commits": 13,
+       "bugfixes": 4,
+       "bugfix_share": 0.308,
+       "high_impact_bugs": 3,
+       "churn": 178,
+       "authors": 11,
+       "ccn_total": 192,
+       "ccn_max": 61,
+       "nloc": 693,
+       "functions": 15,
+       "bug_types": {
+        "crash": 3,
+        "other": 1
+       }
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "recovery.go changes often and is complex. recovery.go: hotspot: flagged as hotspot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "recovery.go"
+        },
+        "region": {
+         "startLine": 59,
+         "endLine": 89
+        }
+       },
+       "message": {
+        "text": "most complex function anonymous__1 (complexity 9)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "4063db7cec"
+     },
+     "properties": {
+      "severity": 0.761,
+      "evidence": {
+       "commits": 8,
+       "bugfixes": 2,
+       "bugfix_share": 0.25,
+       "high_impact_bugs": 1,
+       "churn": 184,
+       "authors": 4,
+       "ccn_total": 37,
+       "ccn_max": 9,
+       "nloc": 152,
+       "functions": 12,
+       "bug_types": {
+        "crash": 1,
+        "other": 1
+       }
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "utils.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "utils.go"
+        },
+        "region": {
+         "startLine": 65,
+         "endLine": 84
+        }
+       },
+       "message": {
+        "text": "most complex function MarshalXML (complexity 4)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "c73a3caa69"
+     },
+     "properties": {
+      "severity": 0.761,
+      "evidence": {
+       "commits": 5,
+       "bugfixes": 0,
+       "bugfix_share": 0.0,
+       "high_impact_bugs": 0,
+       "churn": 29,
+       "authors": 5,
+       "ccn_total": 43,
+       "ccn_max": 4,
+       "nloc": 149,
+       "functions": 18,
+       "bug_types": {}
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "routergroup.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "routergroup.go"
+        },
+        "region": {
+         "startLine": 216,
+         "endLine": 223
+        }
+       },
+       "message": {
+        "text": "most complex function staticFileHandler (complexity 3)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "d2f4960324"
+     },
+     "properties": {
+      "severity": 0.743,
+      "evidence": {
+       "commits": 6,
+       "bugfixes": 0,
+       "bugfix_share": 0.0,
+       "high_impact_bugs": 0,
+       "churn": 60,
+       "authors": 6,
+       "ccn_total": 37,
+       "ccn_max": 3,
+       "nloc": 179,
+       "functions": 27,
+       "bug_types": {}
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "logger.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "logger.go"
+        },
+        "region": {
+         "startLine": 94,
+         "endLine": 109
+        }
+       },
+       "message": {
+        "text": "most complex function StatusCodeColor (complexity 9)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "74676a912e"
+     },
+     "properties": {
+      "severity": 0.731,
+      "evidence": {
+       "commits": 4,
+       "bugfixes": 0,
+       "bugfix_share": 0.0,
+       "high_impact_bugs": 0,
+       "churn": 49,
+       "authors": 4,
+       "ccn_total": 57,
+       "ccn_max": 9,
+       "nloc": 216,
+       "functions": 16,
+       "bug_types": {}
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "note",
+     "message": {
+      "text": "debug.go changes often and is complex. debug.go: hotspot: flagged as hotspot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "debug.go"
+        },
+        "region": {
+         "startLine": 56,
+         "endLine": 70
+        }
+       },
+       "message": {
+        "text": "most complex function debugPrint (complexity 4)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "a5e72fe275"
+     },
+     "properties": {
+      "severity": 0.675,
+      "evidence": {
+       "commits": 12,
+       "bugfixes": 3,
+       "bugfix_share": 0.25,
+       "high_impact_bugs": 1,
+       "churn": 49,
+       "authors": 6,
+       "ccn_total": 21,
+       "ccn_max": 4,
+       "nloc": 90,
+       "functions": 9,
+       "bug_types": {
+        "concurrency": 1,
+        "other": 2
+       }
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "note",
+     "message": {
+      "text": "ginS/gins.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "ginS/gins.go"
+        },
+        "region": {
+         "startLine": 15,
+         "endLine": 17
+        }
+       },
+       "message": {
+        "text": "most complex function anonymous__0 (complexity 1)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "14b1756efd"
+     },
+     "properties": {
+      "severity": 0.657,
+      "evidence": {
+       "commits": 5,
+       "bugfixes": 0,
+       "bugfix_share": 0.0,
+       "high_impact_bugs": 0,
+       "churn": 32,
+       "authors": 5,
+       "ccn_total": 27,
+       "ccn_max": 1,
+       "nloc": 88,
+       "functions": 27,
+       "bug_types": {}
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "note",
+     "message": {
+      "text": "response_writer.go changes often and is complex. response_writer.go: hotspot: flagged as hotspot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "response_writer.go"
+        },
+        "region": {
+         "startLine": 67,
+         "endLine": 75
+        }
+       },
+       "message": {
+        "text": "most complex function WriteHeader (complexity 4)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "1e5981724e"
+     },
+     "properties": {
+      "severity": 0.601,
+      "evidence": {
+       "commits": 4,
+       "bugfixes": 2,
+       "bugfix_share": 0.5,
+       "high_impact_bugs": 1,
+       "churn": 27,
+       "authors": 4,
+       "ccn_total": 23,
+       "ccn_max": 4,
+       "nloc": 106,
+       "functions": 13,
+       "bug_types": {
+        "crash": 1,
+        "other": 1
+       }
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "note",
+     "message": {
+      "text": "errors.go changes often and is complex. errors.go: hotspot: flagged as hotspot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "errors.go"
+        },
+        "region": {
+         "startLine": 55,
+         "endLine": 74
+        }
+       },
+       "message": {
+        "text": "most complex function JSON (complexity 6)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "9c6995c671"
+     },
+     "properties": {
+      "severity": 0.55,
+      "evidence": {
+       "commits": 3,
+       "bugfixes": 1,
+       "bugfix_share": 0.333,
+       "high_impact_bugs": 0,
+       "churn": 10,
+       "authors": 3,
+       "ccn_total": 31,
+       "ccn_max": 6,
+       "nloc": 123,
+       "functions": 13,
+       "bug_types": {
+        "other": 1
+       }
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "note",
+     "message": {
+      "text": "render/json.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "render/json.go"
+        },
+        "region": {
+         "startLine": 117,
+         "endLine": 147
+        }
+       },
+       "message": {
+        "text": "most complex function Render (complexity 7)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "be79f904f6"
+     },
+     "properties": {
+      "severity": 0.536,
+      "evidence": {
+       "commits": 3,
+       "bugfixes": 0,
+       "bugfix_share": 0.0,
+       "high_impact_bugs": 0,
+       "churn": 28,
+       "authors": 2,
+       "ccn_total": 28,
+       "ccn_max": 7,
+       "nloc": 139,
+       "functions": 13,
+       "bug_types": {}
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "note",
+     "message": {
+      "text": "binding/binding.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "binding/binding.go"
+        },
+        "region": {
+         "startLine": 95,
+         "endLine": 120
+        }
+       },
+       "message": {
+        "text": "most complex function Default (complexity 10)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "4ef944e29d"
+     },
+     "properties": {
+      "severity": 0.512,
+      "evidence": {
+       "commits": 4,
+       "bugfixes": 0,
+       "bugfix_share": 0.0,
+       "high_impact_bugs": 0,
+       "churn": 32,
+       "authors": 4,
+       "ccn_total": 12,
+       "ccn_max": 10,
+       "nloc": 82,
+       "functions": 2,
+       "bug_types": {}
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "note",
+     "message": {
+      "text": "binding/default_validator.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "binding/default_validator.go"
+        },
+        "region": {
+         "startLine": 47,
+         "endLine": 76
+        }
+       },
+       "message": {
+        "text": "most complex function ValidateStruct (complexity 9)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "a5bf942226"
+     },
+     "properties": {
+      "severity": 0.481,
+      "evidence": {
+       "commits": 3,
+       "bugfixes": 0,
+       "bugfix_share": 0.0,
+       "high_impact_bugs": 0,
+       "churn": 36,
+       "authors": 2,
+       "ccn_total": 18,
+       "ccn_max": 9,
+       "nloc": 75,
+       "functions": 6,
+       "bug_types": {}
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "note",
+     "message": {
+      "text": "auth.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "auth.go"
+        },
+        "region": {
+         "startLine": 32,
+         "endLine": 42
+        }
+       },
+       "message": {
+        "text": "most complex function searchCredential (complexity 4)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "4faf378682"
+     },
+     "properties": {
+      "severity": 0.467,
+      "evidence": {
+       "commits": 3,
+       "bugfixes": 0,
+       "bugfix_share": 0.0,
+       "high_impact_bugs": 0,
+       "churn": 25,
+       "authors": 1,
+       "ccn_total": 16,
+       "ccn_max": 4,
+       "nloc": 80,
+       "functions": 8,
+       "bug_types": {}
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "note",
+     "message": {
+      "text": "render/html.go changes often and is complex. render/html.go: hotspot: flagged as hotspot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "render/html.go"
+        },
+        "region": {
+         "startLine": 74,
+         "endLine": 89
+        }
+       },
+       "message": {
+        "text": "most complex function loadTemplate (complexity 6)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "17269f038e"
+     },
+     "properties": {
+      "severity": 0.433,
+      "evidence": {
+       "commits": 3,
+       "bugfixes": 1,
+       "bugfix_share": 0.333,
+       "high_impact_bugs": 0,
+       "churn": 25,
+       "authors": 3,
+       "ccn_total": 12,
+       "ccn_max": 6,
+       "nloc": 76,
+       "functions": 5,
+       "bug_types": {
+        "ui": 1
+       }
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "note",
+     "message": {
+      "text": "path.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "path.go"
+        },
+        "region": {
+         "startLine": 23,
+         "endLine": 124
+        }
+       },
+       "message": {
+        "text": "most complex function cleanPath (complexity 27)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "fdd72f30c2"
+     },
+     "properties": {
+      "severity": 0.43,
+      "evidence": {
+       "commits": 2,
+       "bugfixes": 0,
+       "bugfix_share": 0.0,
+       "high_impact_bugs": 0,
+       "churn": 57,
+       "authors": 2,
+       "ccn_total": 41,
+       "ccn_max": 27,
+       "nloc": 114,
+       "functions": 3,
+       "bug_types": {}
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "note",
+     "message": {
+      "text": "mode.go changes often and is complex. mode.go: hotspot: flagged as hotspot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "mode.go"
+        },
+        "region": {
+         "startLine": 58,
+         "endLine": 78
+        }
+       },
+       "message": {
+        "text": "most complex function SetMode (complexity 6)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "117bdc5430"
+     },
+     "properties": {
+      "severity": 0.405,
+      "evidence": {
+       "commits": 3,
+       "bugfixes": 1,
+       "bugfix_share": 0.333,
+       "high_impact_bugs": 1,
+       "churn": 28,
+       "authors": 3,
+       "ccn_total": 11,
+       "ccn_max": 6,
+       "nloc": 61,
+       "functions": 6,
+       "bug_types": {
+        "concurrency": 1
+       }
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "note",
+     "message": {
+      "text": "binding/binding_nomsgpack.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "binding/binding_nomsgpack.go"
+        },
+        "region": {
+         "startLine": 91,
+         "endLine": 114
+        }
+       },
+       "message": {
+        "text": "most complex function Default (complexity 9)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "18c5dca965"
+     },
+     "properties": {
+      "severity": 0.405,
+      "evidence": {
+       "commits": 3,
+       "bugfixes": 0,
+       "bugfix_share": 0.0,
+       "high_impact_bugs": 0,
+       "churn": 8,
+       "authors": 3,
+       "ccn_total": 11,
+       "ccn_max": 9,
+       "nloc": 77,
+       "functions": 2,
+       "bug_types": {}
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2102 @@
+{
+ "repo": "gin",
+ "head_sha": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8",
+ "schema_version": 1,
+ "fix_now": [
+  {
+   "key": "tree.go",
+   "title": "tree.go: hotspot",
+   "findings": [
+    {
+     "id": "a4810db215",
+     "type": "hotspot",
+     "title": "tree.go changes often and is complex",
+     "severity": 0.92,
+     "files": [
+      "tree.go"
+     ],
+     "modules": [
+      "."
+     ],
+     "evidence": {
+      "commits": 13,
+      "bugfixes": 4,
+      "bugfix_share": 0.308,
+      "high_impact_bugs": 3,
+      "churn": 178,
+      "authors": 11,
+      "ccn_total": 192,
+      "ccn_max": 61,
+      "nloc": 693,
+      "functions": 15,
+      "bug_types": {
+       "crash": 3,
+       "other": 1
+      }
+     },
+     "locations": [
+      {
+       "path": "tree.go",
+       "start": 710,
+       "end": 957,
+       "why": "most complex function findCaseInsensitivePathRec (complexity 61)",
+       "action": "Split findCaseInsensitivePathRec into smaller functions and add tests before the next change",
+       "code": "func (n *node) findCaseInsensitivePathRec(path string, ciPath []byte, rb [4]byte, fixTrailingSlash bool) []byte {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "tree.go"
+   ],
+   "modules": [
+    "."
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.92,
+   "bugfixes": 4,
+   "locations": [
+    {
+     "path": "tree.go",
+     "start": 710,
+     "end": 957,
+     "why": "most complex function findCaseInsensitivePathRec (complexity 61)",
+     "action": "Split findCaseInsensitivePathRec into smaller functions and add tests before the next change",
+     "code": "func (n *node) findCaseInsensitivePathRec(path string, ciPath []byte, rb [4]byte, fixTrailingSlash bool) []byte {"
+    }
+   ],
+   "finding_ids": [
+    "a4810db215"
+   ],
+   "bug_types": {
+    "crash": 3,
+    "other": 1
+   },
+   "high_impact_bugs": 3,
+   "high_impact_total": 3,
+   "worst_file": "tree.go",
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P2",
+   "p1_bar": 3,
+   "rank": 1,
+   "bug_commits": [
+    {
+     "sha": "ea9fab99e01d55a5e4f8daacc0d11ccffaee0a15",
+     "date": "2026-10-10",
+     "subject": "fix(tree): grow skippedNodes when pooled capacity is stale (#4852)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "3b08cd7235bd5ad2f055aa9e38135f111f6c5926",
+     "date": "2026-09-19",
+     "subject": "fix: reset skipped-nodes stack on getValue entry to prevent slice overflow panic [#4818] (#4819)",
+     "type": "crash",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "472d086af2acd924cb4b9d7be0525f7d790f69bc",
+     "date": "2026-02-27",
+     "subject": "fix(tree): panic in findCaseInsensitivePathRec with RedirectFixedPath (#4535)",
+     "type": "crash",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "ea53388e6ee4a6a0a1647b390c56eeed780e7e56",
+     "date": "2024-10-26",
+     "subject": "fix(tree): Keep panic infos consistent when wildcard type build faild (#4077)",
+     "type": "crash",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    }
+   ],
+   "explanation": {
+    "judgement": "tree.go: hotspot: flagged as hotspot.",
+    "why_it_matters": "Several independent signals point at the same code.",
+    "suggested_action": "Review the cited lines first.",
+    "source": "template"
+   }
+  },
+  {
+   "key": "gin.go",
+   "title": "gin.go: hotspot",
+   "findings": [
+    {
+     "id": "7d94cb2da7",
+     "type": "hotspot",
+     "title": "gin.go changes often and is complex",
+     "severity": 0.92,
+     "files": [
+      "gin.go"
+     ],
+     "modules": [
+      "."
+     ],
+     "evidence": {
+      "commits": 17,
+      "bugfixes": 5,
+      "bugfix_share": 0.294,
+      "high_impact_bugs": 1,
+      "churn": 253,
+      "authors": 14,
+      "ccn_total": 132,
+      "ccn_max": 21,
+      "nloc": 587,
+      "functions": 54,
+      "bug_types": {
+       "crash": 1,
+       "other": 4
+      }
+     },
+     "locations": [
+      {
+       "path": "gin.go",
+       "start": 719,
+       "end": 789,
+       "why": "most complex function handleHTTPRequest (complexity 21)",
+       "action": "Split handleHTTPRequest into smaller functions and add tests before the next change",
+       "code": "func (engine *Engine) handleHTTPRequest(c *Context) {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "gin.go"
+   ],
+   "modules": [
+    "."
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.92,
+   "bugfixes": 5,
+   "locations": [
+    {
+     "path": "gin.go",
+     "start": 719,
+     "end": 789,
+     "why": "most complex function handleHTTPRequest (complexity 21)",
+     "action": "Split handleHTTPRequest into smaller functions and add tests before the next change",
+     "code": "func (engine *Engine) handleHTTPRequest(c *Context) {"
+    }
+   ],
+   "finding_ids": [
+    "7d94cb2da7"
+   ],
+   "bug_types": {
+    "crash": 1,
+    "other": 4
+   },
+   "high_impact_bugs": 1,
+   "high_impact_total": 1,
+   "worst_file": "gin.go",
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P2",
+   "p1_bar": 3,
+   "rank": 2,
+   "bug_commits": [
+    {
+     "sha": "d8f2d588d7573b3438cfc95b7a47f9ec8966273c",
+     "date": "2026-09-19",
+     "subject": "fix(engine): add default ReadHeaderTimeout to http.Server in Run methods (#4800)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "5fad976b372e381312f8de69f0969f1284d229d3",
+     "date": "2025-11-16",
+     "subject": "fix(gin): literal colon routes not working with engine.Handler() (#4415)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "c3d5a28ed6d3849da820195b6774d212bcc038a9",
+     "date": "2025-11-07",
+     "subject": "fix(gin): close os.File in RunFd to prevent resource leak (#4422)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "8763f33c65f7df8be5b9fe7504ab7fcf20abb41d",
+     "date": "2025-03-20",
+     "subject": "fix: prevent middleware re-entry issue in HandleContext (#3987)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "626d55b0c02937645c21774cacc021713de88604",
+     "date": "2024-06-22",
+     "subject": "fix(gin): Do not panic when handling method not allowed on empty tree (#4003)",
+     "type": "crash",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    }
+   ],
+   "explanation": {
+    "judgement": "gin.go: hotspot: flagged as hotspot.",
+    "why_it_matters": "Several independent signals point at the same code.",
+    "suggested_action": "Review the cited lines first.",
+    "source": "template"
+   }
+  },
+  {
+   "key": "debug.go",
+   "title": "debug.go: hotspot",
+   "findings": [
+    {
+     "id": "a5e72fe275",
+     "type": "hotspot",
+     "title": "debug.go changes often and is complex",
+     "severity": 0.675,
+     "files": [
+      "debug.go"
+     ],
+     "modules": [
+      "."
+     ],
+     "evidence": {
+      "commits": 12,
+      "bugfixes": 3,
+      "bugfix_share": 0.25,
+      "high_impact_bugs": 1,
+      "churn": 49,
+      "authors": 6,
+      "ccn_total": 21,
+      "ccn_max": 4,
+      "nloc": 90,
+      "functions": 9,
+      "bug_types": {
+       "concurrency": 1,
+       "other": 2
+      }
+     },
+     "locations": [
+      {
+       "path": "debug.go",
+       "start": 56,
+       "end": 70,
+       "why": "most complex function debugPrint (complexity 4)",
+       "action": "Split debugPrint into smaller functions and add tests before the next change",
+       "code": "func debugPrint(format string, values ...any) {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "debug.go"
+   ],
+   "modules": [
+    "."
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.675,
+   "bugfixes": 3,
+   "locations": [
+    {
+     "path": "debug.go",
+     "start": 56,
+     "end": 70,
+     "why": "most complex function debugPrint (complexity 4)",
+     "action": "Split debugPrint into smaller functions and add tests before the next change",
+     "code": "func debugPrint(format string, values ...any) {"
+    }
+   ],
+   "finding_ids": [
+    "a5e72fe275"
+   ],
+   "bug_types": {
+    "concurrency": 1,
+    "other": 2
+   },
+   "high_impact_bugs": 1,
+   "high_impact_total": 1,
+   "worst_file": "debug.go",
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P2",
+   "p1_bar": 3,
+   "rank": 3,
+   "bug_commits": [
+    {
+     "sha": "2a794cd0b0faa7d829291375b27a3467ea972b0d",
+     "date": "2025-12-04",
+     "subject": "fix(debug): version mismatch (#4403)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "5826722a87cf5855fcc4b794cbef11612352771d",
+     "date": "2025-07-17",
+     "subject": "fix: version number discrepancy (#4299)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "7d147928ee232fce156ea7ce8ae6329e148aeb41",
+     "date": "2024-05-08",
+     "subject": "fix(gin): data race warning for gin mode (#1580)",
+     "type": "concurrency",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    }
+   ],
+   "explanation": {
+    "judgement": "debug.go: hotspot: flagged as hotspot.",
+    "why_it_matters": "Several independent signals point at the same code.",
+    "suggested_action": "Review the cited lines first.",
+    "source": "template"
+   }
+  },
+  {
+   "key": "recovery.go",
+   "title": "recovery.go: hotspot",
+   "findings": [
+    {
+     "id": "4063db7cec",
+     "type": "hotspot",
+     "title": "recovery.go changes often and is complex",
+     "severity": 0.761,
+     "files": [
+      "recovery.go"
+     ],
+     "modules": [
+      "."
+     ],
+     "evidence": {
+      "commits": 8,
+      "bugfixes": 2,
+      "bugfix_share": 0.25,
+      "high_impact_bugs": 1,
+      "churn": 184,
+      "authors": 4,
+      "ccn_total": 37,
+      "ccn_max": 9,
+      "nloc": 152,
+      "functions": 12,
+      "bug_types": {
+       "crash": 1,
+       "other": 1
+      }
+     },
+     "locations": [
+      {
+       "path": "recovery.go",
+       "start": 59,
+       "end": 89,
+       "why": "most complex function anonymous__1 (complexity 9)",
+       "action": "Split anonymous__1 into smaller functions and add tests before the next change",
+       "code": "defer func() {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "recovery.go"
+   ],
+   "modules": [
+    "."
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.761,
+   "bugfixes": 2,
+   "locations": [
+    {
+     "path": "recovery.go",
+     "start": 59,
+     "end": 89,
+     "why": "most complex function anonymous__1 (complexity 9)",
+     "action": "Split anonymous__1 into smaller functions and add tests before the next change",
+     "code": "defer func() {"
+    }
+   ],
+   "finding_ids": [
+    "4063db7cec"
+   ],
+   "bug_types": {
+    "crash": 1,
+    "other": 1
+   },
+   "high_impact_bugs": 1,
+   "high_impact_total": 1,
+   "worst_file": "recovery.go",
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P2",
+   "p1_bar": 3,
+   "rank": 4,
+   "bug_commits": [
+    {
+     "sha": "4a3eb31fb15b2a2d78b4bdbe0c31a2c564b1977a",
+     "date": "2026-06-22",
+     "subject": "fix(recovery): record recovered panics in c.Errors (#4698)",
+     "type": "crash",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "63dd3e60cab89c27fb66bce1423bd268d52abad1",
+     "date": "2025-11-27",
+     "subject": "fix(recover): suppress http.ErrAbortHandler in recover (#4336)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    }
+   ],
+   "explanation": {
+    "judgement": "recovery.go: hotspot: flagged as hotspot.",
+    "why_it_matters": "Several independent signals point at the same code.",
+    "suggested_action": "Review the cited lines first.",
+    "source": "template"
+   }
+  },
+  {
+   "key": "response_writer.go",
+   "title": "response_writer.go: hotspot",
+   "findings": [
+    {
+     "id": "1e5981724e",
+     "type": "hotspot",
+     "title": "response_writer.go changes often and is complex",
+     "severity": 0.601,
+     "files": [
+      "response_writer.go"
+     ],
+     "modules": [
+      "."
+     ],
+     "evidence": {
+      "commits": 4,
+      "bugfixes": 2,
+      "bugfix_share": 0.5,
+      "high_impact_bugs": 1,
+      "churn": 27,
+      "authors": 4,
+      "ccn_total": 23,
+      "ccn_max": 4,
+      "nloc": 106,
+      "functions": 13,
+      "bug_types": {
+       "crash": 1,
+       "other": 1
+      }
+     },
+     "locations": [
+      {
+       "path": "response_writer.go",
+       "start": 67,
+       "end": 75,
+       "why": "most complex function WriteHeader (complexity 4)",
+       "action": "Split WriteHeader into smaller functions and add tests before the next change",
+       "code": "func (w *responseWriter) WriteHeader(code int) {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "response_writer.go"
+   ],
+   "modules": [
+    "."
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.601,
+   "bugfixes": 2,
+   "locations": [
+    {
+     "path": "response_writer.go",
+     "start": 67,
+     "end": 75,
+     "why": "most complex function WriteHeader (complexity 4)",
+     "action": "Split WriteHeader into smaller functions and add tests before the next change",
+     "code": "func (w *responseWriter) WriteHeader(code int) {"
+    }
+   ],
+   "finding_ids": [
+    "1e5981724e"
+   ],
+   "bug_types": {
+    "crash": 1,
+    "other": 1
+   },
+   "high_impact_bugs": 1,
+   "high_impact_total": 1,
+   "worst_file": "response_writer.go",
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P2",
+   "p1_bar": 3,
+   "rank": 5,
+   "bug_commits": [
+    {
+     "sha": "d75fcd4c9ab260e5225de590f1f0f8c0e0e12d11",
+     "date": "2026-06-02",
+     "subject": "fix(response): panic on Hijack/CloseNotify when wrapper unsupported (#4645)",
+     "type": "crash",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "234a6d4c00cb77af9852aca0b8289745d5529b4b",
+     "date": "2025-09-26",
+     "subject": "fix(response): refine hijack behavior for response lifecycle (#4373)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    }
+   ],
+   "explanation": {
+    "judgement": "response_writer.go: hotspot: flagged as hotspot.",
+    "why_it_matters": "Several independent signals point at the same code.",
+    "suggested_action": "Review the cited lines first.",
+    "source": "template"
+   }
+  },
+  {
+   "key": "mode.go",
+   "title": "mode.go: hotspot",
+   "findings": [
+    {
+     "id": "117bdc5430",
+     "type": "hotspot",
+     "title": "mode.go changes often and is complex",
+     "severity": 0.405,
+     "files": [
+      "mode.go"
+     ],
+     "modules": [
+      "."
+     ],
+     "evidence": {
+      "commits": 3,
+      "bugfixes": 1,
+      "bugfix_share": 0.333,
+      "high_impact_bugs": 1,
+      "churn": 28,
+      "authors": 3,
+      "ccn_total": 11,
+      "ccn_max": 6,
+      "nloc": 61,
+      "functions": 6,
+      "bug_types": {
+       "concurrency": 1
+      }
+     },
+     "locations": [
+      {
+       "path": "mode.go",
+       "start": 58,
+       "end": 78,
+       "why": "most complex function SetMode (complexity 6)",
+       "action": "Split SetMode into smaller functions and add tests before the next change",
+       "code": "func SetMode(value string) {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "mode.go"
+   ],
+   "modules": [
+    "."
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.405,
+   "bugfixes": 1,
+   "locations": [
+    {
+     "path": "mode.go",
+     "start": 58,
+     "end": 78,
+     "why": "most complex function SetMode (complexity 6)",
+     "action": "Split SetMode into smaller functions and add tests before the next change",
+     "code": "func SetMode(value string) {"
+    }
+   ],
+   "finding_ids": [
+    "117bdc5430"
+   ],
+   "bug_types": {
+    "concurrency": 1
+   },
+   "high_impact_bugs": 1,
+   "high_impact_total": 1,
+   "worst_file": "mode.go",
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P2",
+   "p1_bar": 3,
+   "rank": 6,
+   "bug_commits": [
+    {
+     "sha": "7d147928ee232fce156ea7ce8ae6329e148aeb41",
+     "date": "2024-05-08",
+     "subject": "fix(gin): data race warning for gin mode (#1580)",
+     "type": "concurrency",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    }
+   ],
+   "explanation": {
+    "judgement": "mode.go: hotspot: flagged as hotspot.",
+    "why_it_matters": "Several independent signals point at the same code.",
+    "suggested_action": "Review the cited lines first.",
+    "source": "template"
+   }
+  },
+  {
+   "key": "context.go",
+   "title": "context.go: god file, hotspot",
+   "findings": [
+    {
+     "id": "d7d6dc942b",
+     "type": "god_file",
+     "title": "context.go is very large (952 lines)",
+     "severity": 0.396,
+     "files": [
+      "context.go"
+     ],
+     "modules": [
+      "."
+     ],
+     "evidence": {
+      "nloc": 952,
+      "functions": 149,
+      "long_functions": 0,
+      "threshold": 801
+     },
+     "locations": [
+      {
+       "path": "context.go",
+       "start": 997,
+       "end": 1046,
+       "why": "largest complexity in ClientIP",
+       "action": "Split the file by responsibility; start by moving ClientIP into its own class or module",
+       "code": "func (c *Context) ClientIP() string {"
+      }
+     ]
+    },
+    {
+     "id": "74b06d3ed5",
+     "type": "hotspot",
+     "title": "context.go changes often and is complex",
+     "severity": 1.0,
+     "files": [
+      "context.go"
+     ],
+     "modules": [
+      "."
+     ],
+     "evidence": {
+      "commits": 50,
+      "bugfixes": 11,
+      "bugfix_share": 0.22,
+      "high_impact_bugs": 0,
+      "churn": 882,
+      "authors": 41,
+      "ccn_total": 261,
+      "ccn_max": 14,
+      "nloc": 952,
+      "functions": 149,
+      "bug_types": {
+       "ui": 1,
+       "other": 10
+      }
+     },
+     "locations": [
+      {
+       "path": "context.go",
+       "start": 997,
+       "end": 1046,
+       "why": "most complex function ClientIP (complexity 14)",
+       "action": "Split ClientIP into smaller functions and add tests before the next change",
+       "code": "func (c *Context) ClientIP() string {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "context.go"
+   ],
+   "modules": [
+    "."
+   ],
+   "types": [
+    "god_file",
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk",
+    "structure"
+   ],
+   "max_severity": 1.0,
+   "bugfixes": 11,
+   "locations": [
+    {
+     "path": "context.go",
+     "start": 997,
+     "end": 1046,
+     "why": "largest complexity in ClientIP",
+     "action": "Split the file by responsibility; start by moving ClientIP into its own class or module",
+     "code": "func (c *Context) ClientIP() string {"
+    }
+   ],
+   "finding_ids": [
+    "d7d6dc942b",
+    "74b06d3ed5"
+   ],
+   "bug_types": {
+    "ui": 1,
+    "other": 10
+   },
+   "high_impact_bugs": 0,
+   "high_impact_total": 0,
+   "worst_file": null,
+   "structural": true,
+   "hard_to_fix": false,
+   "tier": "P2",
+   "p1_bar": 3,
+   "rank": 7,
+   "bug_commits": [
+    {
+     "sha": "1bd0ecf2d3e08da37efa270bb7be20c1eddb0d68",
+     "date": "2026-09-25",
+     "subject": "fix(context): load Keys under the mutex in Copy (#4854)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "5c6a15f8f9566612076bd209e623861bf92a6283",
+     "date": "2026-09-16",
+     "subject": "fix(context): handle missing HTML renderer (#4805)",
+     "type": "ui",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "d9307dbcbbe796a64d9e0ef23452da888dd7f904",
+     "date": "2026-06-22",
+     "subject": "fix(context): skip chmod on pre-existing dirs in SaveUploadedFile (#4702)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "293ad7edebb3ae30369288bd6416ca0d78474727",
+     "date": "2026-06-22",
+     "subject": "fix(context): Copy() copies Errors and Accepted fields (#4695)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "9914178584e42458ff7d23891463a880f58c9d86",
+     "date": "2026-01-02",
+     "subject": "fix(context): ClientIP handling for multiple X-Forwarded-For header values (#4472)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "e0d46ded6cb6974d55a255ab122d1aa6ca0cd60e",
+     "date": "2024-05-18",
+     "subject": "fix(context): verify URL is Non-nil in initQueryCache() (#3969)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "4f339e6a35b163d31b30916b37f4176d385f41bd",
+     "date": "2024-05-14",
+     "subject": "fix(context): YAML judgment logic in Negotiate (#3966)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "36b0dede4b8c4a67d92c4107cebc5a068364321d",
+     "date": "2024-05-13",
+     "subject": "fix(context): check handler is nil (#3413)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "2b1da2b0b38dfc5d5841266037c0c8b249eca1dd",
+     "date": "2024-03-21",
+     "subject": "fix(context): make context Value method adhere to Go standards (#3897)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "646312aef6a34095476ac846b0920db5fb24b2ea",
+     "date": "2024-03-11",
+     "subject": "fix: protect Context.Keys map when call Copy method (#3873)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "09f8224593e31edf3c58ab3f13bc31ef53473733",
+     "date": "2024-03-06",
+     "subject": "fix(route): Add fullPath in context copy (#3784)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    }
+   ],
+   "explanation": {
+    "judgement": "context.go: god file, hotspot: flagged as god file, hotspot.",
+    "why_it_matters": "Several independent signals point at the same code.",
+    "suggested_action": "Review the cited lines first.",
+    "source": "template"
+   }
+  },
+  {
+   "key": "binding/form_mapping.go",
+   "title": "binding/form_mapping.go: hotspot",
+   "findings": [
+    {
+     "id": "7da9000bcb",
+     "type": "hotspot",
+     "title": "binding/form_mapping.go changes often and is complex",
+     "severity": 0.92,
+     "files": [
+      "binding/form_mapping.go"
+     ],
+     "modules": [
+      "binding"
+     ],
+     "evidence": {
+      "commits": 16,
+      "bugfixes": 5,
+      "bugfix_share": 0.312,
+      "high_impact_bugs": 0,
+      "churn": 253,
+      "authors": 14,
+      "ccn_total": 142,
+      "ccn_max": 27,
+      "nloc": 453,
+      "functions": 23,
+      "bug_types": {
+       "other": 5
+      }
+     },
+     "locations": [
+      {
+       "path": "binding/form_mapping.go",
+       "start": 245,
+       "end": 321,
+       "why": "most complex function setByForm (complexity 27)",
+       "action": "Split setByForm into smaller functions and add tests before the next change",
+       "code": "func setByForm(value reflect.Value, field reflect.StructField, form map[string][]string, tagValue string, opt setOptions) (isSet bool, err error) {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "binding/form_mapping.go"
+   ],
+   "modules": [
+    "binding"
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.92,
+   "bugfixes": 5,
+   "locations": [
+    {
+     "path": "binding/form_mapping.go",
+     "start": 245,
+     "end": 321,
+     "why": "most complex function setByForm (complexity 27)",
+     "action": "Split setByForm into smaller functions and add tests before the next change",
+     "code": "func setByForm(value reflect.Value, field reflect.StructField, form map[string][]string, tagValue string, opt setOptions) (isSet bool, err error) {"
+    }
+   ],
+   "finding_ids": [
+    "7da9000bcb"
+   ],
+   "bug_types": {
+    "other": 5
+   },
+   "high_impact_bugs": 0,
+   "high_impact_total": 0,
+   "worst_file": null,
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P2",
+   "p1_bar": 3,
+   "rank": 8,
+   "bug_commits": [
+    {
+     "sha": "b917b14ff9d189f16a7492be79d123a47806ee19",
+     "date": "2025-12-03",
+     "subject": "fix(binding): empty value error (#2169)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "c3d1092b3b48addf6f9cd00fe274ec3bd14650eb",
+     "date": "2025-10-11",
+     "subject": "fix(binding): improve empty slice/array handling in form binding (#4380)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "8fb3136664254d7c592127f00d52849caba18a67",
+     "date": "2025-05-22",
+     "subject": "Revert \"fix(time): binding time with empty value (#4103)\" (#4245)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "674522db91d637d179c16c372d87756ea26fa089",
+     "date": "2025-05-21",
+     "subject": "fix(time): binding time with empty value (#4103)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    },
+    {
+     "sha": "28e57f58b184b2305ace192e02496bb89f6fd8cb",
+     "date": "2024-09-06",
+     "subject": "fix(form): Set default value for form fields (#4047)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    }
+   ],
+   "explanation": {
+    "judgement": "binding/form_mapping.go: hotspot: flagged as hotspot.",
+    "why_it_matters": "Several independent signals point at the same code.",
+    "suggested_action": "Review the cited lines first.",
+    "source": "template"
+   }
+  },
+  {
+   "key": "errors.go",
+   "title": "errors.go: hotspot",
+   "findings": [
+    {
+     "id": "9c6995c671",
+     "type": "hotspot",
+     "title": "errors.go changes often and is complex",
+     "severity": 0.55,
+     "files": [
+      "errors.go"
+     ],
+     "modules": [
+      "."
+     ],
+     "evidence": {
+      "commits": 3,
+      "bugfixes": 1,
+      "bugfix_share": 0.333,
+      "high_impact_bugs": 0,
+      "churn": 10,
+      "authors": 3,
+      "ccn_total": 31,
+      "ccn_max": 6,
+      "nloc": 123,
+      "functions": 13,
+      "bug_types": {
+       "other": 1
+      }
+     },
+     "locations": [
+      {
+       "path": "errors.go",
+       "start": 55,
+       "end": 74,
+       "why": "most complex function JSON (complexity 6)",
+       "action": "Split JSON into smaller functions and add tests before the next change",
+       "code": "func (msg *Error) JSON() any {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "errors.go"
+   ],
+   "modules": [
+    "."
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.55,
+   "bugfixes": 1,
+   "locations": [
+    {
+     "path": "errors.go",
+     "start": 55,
+     "end": 74,
+     "why": "most complex function JSON (complexity 6)",
+     "action": "Split JSON into smaller functions and add tests before the next change",
+     "code": "func (msg *Error) JSON() any {"
+    }
+   ],
+   "finding_ids": [
+    "9c6995c671"
+   ],
+   "bug_types": {
+    "other": 1
+   },
+   "high_impact_bugs": 0,
+   "high_impact_total": 0,
+   "worst_file": null,
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P2",
+   "p1_bar": 3,
+   "rank": 9,
+   "bug_commits": [
+    {
+     "sha": "b38c59de7fef67400a1c98efeae700a689c45783",
+     "date": "2025-05-11",
+     "subject": "fix(errors): change Unwrap method receiver to value type (#4232)",
+     "type": "other",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    }
+   ],
+   "explanation": {
+    "judgement": "errors.go: hotspot: flagged as hotspot.",
+    "why_it_matters": "Several independent signals point at the same code.",
+    "suggested_action": "Review the cited lines first.",
+    "source": "template"
+   }
+  },
+  {
+   "key": "render/html.go",
+   "title": "render/html.go: hotspot",
+   "findings": [
+    {
+     "id": "17269f038e",
+     "type": "hotspot",
+     "title": "render/html.go changes often and is complex",
+     "severity": 0.433,
+     "files": [
+      "render/html.go"
+     ],
+     "modules": [
+      "render"
+     ],
+     "evidence": {
+      "commits": 3,
+      "bugfixes": 1,
+      "bugfix_share": 0.333,
+      "high_impact_bugs": 0,
+      "churn": 25,
+      "authors": 3,
+      "ccn_total": 12,
+      "ccn_max": 6,
+      "nloc": 76,
+      "functions": 5,
+      "bug_types": {
+       "ui": 1
+      }
+     },
+     "locations": [
+      {
+       "path": "render/html.go",
+       "start": 74,
+       "end": 89,
+       "why": "most complex function loadTemplate (complexity 6)",
+       "action": "Split loadTemplate into smaller functions and add tests before the next change",
+       "code": "func (r HTMLDebug) loadTemplate() *template.Template {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "render/html.go"
+   ],
+   "modules": [
+    "render"
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.433,
+   "bugfixes": 1,
+   "locations": [
+    {
+     "path": "render/html.go",
+     "start": 74,
+     "end": 89,
+     "why": "most complex function loadTemplate (complexity 6)",
+     "action": "Split loadTemplate into smaller functions and add tests before the next change",
+     "code": "func (r HTMLDebug) loadTemplate() *template.Template {"
+    }
+   ],
+   "finding_ids": [
+    "17269f038e"
+   ],
+   "bug_types": {
+    "ui": 1
+   },
+   "high_impact_bugs": 0,
+   "high_impact_total": 0,
+   "worst_file": null,
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P2",
+   "p1_bar": 3,
+   "rank": 10,
+   "bug_commits": [
+    {
+     "sha": "5c6a15f8f9566612076bd209e623861bf92a6283",
+     "date": "2026-09-16",
+     "subject": "fix(context): handle missing HTML renderer (#4805)",
+     "type": "ui",
+     "source": "rules",
+     "reason": "",
+     "confidence": null
+    }
+   ],
+   "explanation": {
+    "judgement": "render/html.go: hotspot: flagged as hotspot.",
+    "why_it_matters": "Several independent signals point at the same code.",
+    "suggested_action": "Review the cited lines first.",
+    "source": "template"
+   }
+  }
+ ],
+ "quick_wins": [],
+ "all_items": [
+  {
+   "key": "utils.go",
+   "title": "utils.go: hotspot",
+   "findings": [
+    {
+     "id": "c73a3caa69",
+     "type": "hotspot",
+     "title": "utils.go changes often and is complex",
+     "severity": 0.761,
+     "files": [
+      "utils.go"
+     ],
+     "modules": [
+      "."
+     ],
+     "evidence": {
+      "commits": 5,
+      "bugfixes": 0,
+      "bugfix_share": 0.0,
+      "high_impact_bugs": 0,
+      "churn": 29,
+      "authors": 5,
+      "ccn_total": 43,
+      "ccn_max": 4,
+      "nloc": 149,
+      "functions": 18,
+      "bug_types": {}
+     },
+     "locations": [
+      {
+       "path": "utils.go",
+       "start": 65,
+       "end": 84,
+       "why": "most complex function MarshalXML (complexity 4)",
+       "action": "Split MarshalXML into smaller functions and add tests before the next change",
+       "code": "func (h H) MarshalXML(e *xml.Encoder, start xml.StartElement) error {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "utils.go"
+   ],
+   "modules": [
+    "."
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.761,
+   "bugfixes": 0,
+   "finding_ids": [
+    "c73a3caa69"
+   ],
+   "bug_types": {},
+   "high_impact_bugs": 0,
+   "high_impact_total": 0,
+   "worst_file": null,
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P3",
+   "p1_bar": 3,
+   "rank": 11
+  },
+  {
+   "key": "routergroup.go",
+   "title": "routergroup.go: hotspot",
+   "findings": [
+    {
+     "id": "d2f4960324",
+     "type": "hotspot",
+     "title": "routergroup.go changes often and is complex",
+     "severity": 0.743,
+     "files": [
+      "routergroup.go"
+     ],
+     "modules": [
+      "."
+     ],
+     "evidence": {
+      "commits": 6,
+      "bugfixes": 0,
+      "bugfix_share": 0.0,
+      "high_impact_bugs": 0,
+      "churn": 60,
+      "authors": 6,
+      "ccn_total": 37,
+      "ccn_max": 3,
+      "nloc": 179,
+      "functions": 27,
+      "bug_types": {}
+     },
+     "locations": [
+      {
+       "path": "routergroup.go",
+       "start": 216,
+       "end": 223,
+       "why": "most complex function staticFileHandler (complexity 3)",
+       "action": "Split staticFileHandler into smaller functions and add tests before the next change",
+       "code": "func (group *RouterGroup) staticFileHandler(relativePath string, handler HandlerFunc) IRoutes {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "routergroup.go"
+   ],
+   "modules": [
+    "."
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.743,
+   "bugfixes": 0,
+   "finding_ids": [
+    "d2f4960324"
+   ],
+   "bug_types": {},
+   "high_impact_bugs": 0,
+   "high_impact_total": 0,
+   "worst_file": null,
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P3",
+   "p1_bar": 3,
+   "rank": 12
+  },
+  {
+   "key": "logger.go",
+   "title": "logger.go: hotspot",
+   "findings": [
+    {
+     "id": "74676a912e",
+     "type": "hotspot",
+     "title": "logger.go changes often and is complex",
+     "severity": 0.731,
+     "files": [
+      "logger.go"
+     ],
+     "modules": [
+      "."
+     ],
+     "evidence": {
+      "commits": 4,
+      "bugfixes": 0,
+      "bugfix_share": 0.0,
+      "high_impact_bugs": 0,
+      "churn": 49,
+      "authors": 4,
+      "ccn_total": 57,
+      "ccn_max": 9,
+      "nloc": 216,
+      "functions": 16,
+      "bug_types": {}
+     },
+     "locations": [
+      {
+       "path": "logger.go",
+       "start": 94,
+       "end": 109,
+       "why": "most complex function StatusCodeColor (complexity 9)",
+       "action": "Split StatusCodeColor into smaller functions and add tests before the next change",
+       "code": "func (p *LogFormatterParams) StatusCodeColor() string {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "logger.go"
+   ],
+   "modules": [
+    "."
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.731,
+   "bugfixes": 0,
+   "finding_ids": [
+    "74676a912e"
+   ],
+   "bug_types": {},
+   "high_impact_bugs": 0,
+   "high_impact_total": 0,
+   "worst_file": null,
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P3",
+   "p1_bar": 3,
+   "rank": 13
+  },
+  {
+   "key": "ginS/gins.go",
+   "title": "ginS/gins.go: hotspot",
+   "findings": [
+    {
+     "id": "14b1756efd",
+     "type": "hotspot",
+     "title": "ginS/gins.go changes often and is complex",
+     "severity": 0.657,
+     "files": [
+      "ginS/gins.go"
+     ],
+     "modules": [
+      "ginS"
+     ],
+     "evidence": {
+      "commits": 5,
+      "bugfixes": 0,
+      "bugfix_share": 0.0,
+      "high_impact_bugs": 0,
+      "churn": 32,
+      "authors": 5,
+      "ccn_total": 27,
+      "ccn_max": 1,
+      "nloc": 88,
+      "functions": 27,
+      "bug_types": {}
+     },
+     "locations": [
+      {
+       "path": "ginS/gins.go",
+       "start": 15,
+       "end": 17,
+       "why": "most complex function anonymous__0 (complexity 1)",
+       "action": "Split anonymous__0 into smaller functions and add tests before the next change",
+       "code": "var engine = sync.OnceValue(func() *gin.Engine {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "ginS/gins.go"
+   ],
+   "modules": [
+    "ginS"
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.657,
+   "bugfixes": 0,
+   "finding_ids": [
+    "14b1756efd"
+   ],
+   "bug_types": {},
+   "high_impact_bugs": 0,
+   "high_impact_total": 0,
+   "worst_file": null,
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P3",
+   "p1_bar": 3,
+   "rank": 14
+  },
+  {
+   "key": "render/json.go",
+   "title": "render/json.go: hotspot",
+   "findings": [
+    {
+     "id": "be79f904f6",
+     "type": "hotspot",
+     "title": "render/json.go changes often and is complex",
+     "severity": 0.536,
+     "files": [
+      "render/json.go"
+     ],
+     "modules": [
+      "render"
+     ],
+     "evidence": {
+      "commits": 3,
+      "bugfixes": 0,
+      "bugfix_share": 0.0,
+      "high_impact_bugs": 0,
+      "churn": 28,
+      "authors": 2,
+      "ccn_total": 28,
+      "ccn_max": 7,
+      "nloc": 139,
+      "functions": 13,
+      "bug_types": {}
+     },
+     "locations": [
+      {
+       "path": "render/json.go",
+       "start": 117,
+       "end": 147,
+       "why": "most complex function Render (complexity 7)",
+       "action": "Split Render into smaller functions and add tests before the next change",
+       "code": "func (r JsonpJSON) Render(w http.ResponseWriter) (err error) {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "render/json.go"
+   ],
+   "modules": [
+    "render"
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.536,
+   "bugfixes": 0,
+   "finding_ids": [
+    "be79f904f6"
+   ],
+   "bug_types": {},
+   "high_impact_bugs": 0,
+   "high_impact_total": 0,
+   "worst_file": null,
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P3",
+   "p1_bar": 3,
+   "rank": 15
+  },
+  {
+   "key": "binding/binding.go",
+   "title": "binding/binding.go: hotspot",
+   "findings": [
+    {
+     "id": "4ef944e29d",
+     "type": "hotspot",
+     "title": "binding/binding.go changes often and is complex",
+     "severity": 0.512,
+     "files": [
+      "binding/binding.go"
+     ],
+     "modules": [
+      "binding"
+     ],
+     "evidence": {
+      "commits": 4,
+      "bugfixes": 0,
+      "bugfix_share": 0.0,
+      "high_impact_bugs": 0,
+      "churn": 32,
+      "authors": 4,
+      "ccn_total": 12,
+      "ccn_max": 10,
+      "nloc": 82,
+      "functions": 2,
+      "bug_types": {}
+     },
+     "locations": [
+      {
+       "path": "binding/binding.go",
+       "start": 95,
+       "end": 120,
+       "why": "most complex function Default (complexity 10)",
+       "action": "Split Default into smaller functions and add tests before the next change",
+       "code": "func Default(method, contentType string) Binding {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "binding/binding.go"
+   ],
+   "modules": [
+    "binding"
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.512,
+   "bugfixes": 0,
+   "finding_ids": [
+    "4ef944e29d"
+   ],
+   "bug_types": {},
+   "high_impact_bugs": 0,
+   "high_impact_total": 0,
+   "worst_file": null,
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P3",
+   "p1_bar": 3,
+   "rank": 16
+  },
+  {
+   "key": "binding/default_validator.go",
+   "title": "binding/default_validator.go: hotspot",
+   "findings": [
+    {
+     "id": "a5bf942226",
+     "type": "hotspot",
+     "title": "binding/default_validator.go changes often and is complex",
+     "severity": 0.481,
+     "files": [
+      "binding/default_validator.go"
+     ],
+     "modules": [
+      "binding"
+     ],
+     "evidence": {
+      "commits": 3,
+      "bugfixes": 0,
+      "bugfix_share": 0.0,
+      "high_impact_bugs": 0,
+      "churn": 36,
+      "authors": 2,
+      "ccn_total": 18,
+      "ccn_max": 9,
+      "nloc": 75,
+      "functions": 6,
+      "bug_types": {}
+     },
+     "locations": [
+      {
+       "path": "binding/default_validator.go",
+       "start": 47,
+       "end": 76,
+       "why": "most complex function ValidateStruct (complexity 9)",
+       "action": "Split ValidateStruct into smaller functions and add tests before the next change",
+       "code": "func (v *defaultValidator) ValidateStruct(obj any) error {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "binding/default_validator.go"
+   ],
+   "modules": [
+    "binding"
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.481,
+   "bugfixes": 0,
+   "finding_ids": [
+    "a5bf942226"
+   ],
+   "bug_types": {},
+   "high_impact_bugs": 0,
+   "high_impact_total": 0,
+   "worst_file": null,
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P3",
+   "p1_bar": 3,
+   "rank": 17
+  },
+  {
+   "key": "auth.go",
+   "title": "auth.go: hotspot",
+   "findings": [
+    {
+     "id": "4faf378682",
+     "type": "hotspot",
+     "title": "auth.go changes often and is complex",
+     "severity": 0.467,
+     "files": [
+      "auth.go"
+     ],
+     "modules": [
+      "."
+     ],
+     "evidence": {
+      "commits": 3,
+      "bugfixes": 0,
+      "bugfix_share": 0.0,
+      "high_impact_bugs": 0,
+      "churn": 25,
+      "authors": 1,
+      "ccn_total": 16,
+      "ccn_max": 4,
+      "nloc": 80,
+      "functions": 8,
+      "bug_types": {}
+     },
+     "locations": [
+      {
+       "path": "auth.go",
+       "start": 32,
+       "end": 42,
+       "why": "most complex function searchCredential (complexity 4)",
+       "action": "Split searchCredential into smaller functions and add tests before the next change",
+       "code": "func (a authPairs) searchCredential(authValue string) (string, bool) {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "auth.go"
+   ],
+   "modules": [
+    "."
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.467,
+   "bugfixes": 0,
+   "finding_ids": [
+    "4faf378682"
+   ],
+   "bug_types": {},
+   "high_impact_bugs": 0,
+   "high_impact_total": 0,
+   "worst_file": null,
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P3",
+   "p1_bar": 3,
+   "rank": 18
+  },
+  {
+   "key": "path.go",
+   "title": "path.go: hotspot",
+   "findings": [
+    {
+     "id": "fdd72f30c2",
+     "type": "hotspot",
+     "title": "path.go changes often and is complex",
+     "severity": 0.43,
+     "files": [
+      "path.go"
+     ],
+     "modules": [
+      "."
+     ],
+     "evidence": {
+      "commits": 2,
+      "bugfixes": 0,
+      "bugfix_share": 0.0,
+      "high_impact_bugs": 0,
+      "churn": 57,
+      "authors": 2,
+      "ccn_total": 41,
+      "ccn_max": 27,
+      "nloc": 114,
+      "functions": 3,
+      "bug_types": {}
+     },
+     "locations": [
+      {
+       "path": "path.go",
+       "start": 23,
+       "end": 124,
+       "why": "most complex function cleanPath (complexity 27)",
+       "action": "Split cleanPath into smaller functions and add tests before the next change",
+       "code": "func cleanPath(p string) string {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "path.go"
+   ],
+   "modules": [
+    "."
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.43,
+   "bugfixes": 0,
+   "finding_ids": [
+    "fdd72f30c2"
+   ],
+   "bug_types": {},
+   "high_impact_bugs": 0,
+   "high_impact_total": 0,
+   "worst_file": null,
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P3",
+   "p1_bar": 3,
+   "rank": 19
+  },
+  {
+   "key": "binding/binding_nomsgpack.go",
+   "title": "binding/binding_nomsgpack.go: hotspot",
+   "findings": [
+    {
+     "id": "18c5dca965",
+     "type": "hotspot",
+     "title": "binding/binding_nomsgpack.go changes often and is complex",
+     "severity": 0.405,
+     "files": [
+      "binding/binding_nomsgpack.go"
+     ],
+     "modules": [
+      "binding"
+     ],
+     "evidence": {
+      "commits": 3,
+      "bugfixes": 0,
+      "bugfix_share": 0.0,
+      "high_impact_bugs": 0,
+      "churn": 8,
+      "authors": 3,
+      "ccn_total": 11,
+      "ccn_max": 9,
+      "nloc": 77,
+      "functions": 2,
+      "bug_types": {}
+     },
+     "locations": [
+      {
+       "path": "binding/binding_nomsgpack.go",
+       "start": 91,
+       "end": 114,
+       "why": "most complex function Default (complexity 9)",
+       "action": "Split Default into smaller functions and add tests before the next change",
+       "code": "func Default(method, contentType string) Binding {"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "binding/binding_nomsgpack.go"
+   ],
+   "modules": [
+    "binding"
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.405,
+   "bugfixes": 0,
+   "finding_ids": [
+    "18c5dca965"
+   ],
+   "bug_types": {},
+   "high_impact_bugs": 0,
+   "high_impact_total": 0,
+   "worst_file": null,
+   "structural": false,
+   "hard_to_fix": false,
+   "tier": "P3",
+   "p1_bar": 3,
+   "rank": 20
+  }
+ ],
+ "sections": [
+  {
+   "module": ".",
+   "files": 19,
+   "nloc": 3583,
+   "commits": 140,
+   "bugfixes": 29,
+   "instability": 0.8,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [
+     "d7d6dc942b"
+    ],
+    "change_risk": [
+     "74b06d3ed5",
+     "7d94cb2da7",
+     "a4810db215",
+     "4063db7cec",
+     "c73a3caa69",
+     "d2f4960324",
+     "74676a912e",
+     "a5e72fe275",
+     "1e5981724e",
+     "9c6995c671",
+     "4faf378682",
+     "fdd72f30c2",
+     "117bdc5430"
+    ],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 40,
+   "activity_after": 78,
+   "flagged": 14
+  },
+  {
+   "module": "binding",
+   "files": 17,
+   "nloc": 1066,
+   "commits": 39,
+   "bugfixes": 8,
+   "instability": 0.667,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [
+     "7da9000bcb",
+     "4ef944e29d",
+     "a5bf942226",
+     "18c5dca965"
+    ],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 15,
+   "activity_after": 23,
+   "flagged": 4
+  },
+  {
+   "module": "render",
+   "files": 14,
+   "nloc": 481,
+   "commits": 16,
+   "bugfixes": 2,
+   "instability": 0.667,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [
+     "be79f904f6",
+     "17269f038e"
+    ],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 2,
+   "activity_after": 13,
+   "flagged": 2
+  },
+  {
+   "module": "ginS",
+   "files": 1,
+   "nloc": 88,
+   "commits": 5,
+   "bugfixes": 0,
+   "instability": 1.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [
+     "14b1756efd"
+    ],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 0,
+   "activity_after": 4,
+   "flagged": 1
+  },
+  {
+   "module": "codec",
+   "files": 5,
+   "nloc": 121,
+   "commits": 5,
+   "bugfixes": 0,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 0,
+   "activity_after": 5,
+   "flagged": 0
+  },
+  {
+   "module": "internal",
+   "files": 2,
+   "nloc": 25,
+   "commits": 3,
+   "bugfixes": 0,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 1,
+   "activity_after": 2,
+   "flagged": 0
+  },
+  {
+   "module": "testdata",
+   "files": 1,
+   "nloc": 246,
+   "commits": 0,
+   "bugfixes": 0,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 0,
+   "activity_after": 0,
+   "flagged": 0
+  }
+ ],
+ "counts": {
+  "hotspot": 20,
+  "god_file": 1
+ },
+ "tiers": {
+  "P1": 0,
+  "P2": 10,
+  "P3": 10
+ },
+ "tier_rules": {
+  "p1_min_high_impact_bugs": 3,
+  "p1": "structural cause and high-impact bug fixes in the repo's top 10%",
+  "p2": "bug-fix history and a structural cause or hotspot",
+  "p3": "structural smell without bug evidence yet"
+ },
+ "bug_classification": {
+  "classified_commits": 0,
+  "by_llm": 0,
+  "rejected_as_not_bug": 0
+ }
+}

@@ -8,6 +8,7 @@
    following 12 months than the files that were not flagged?
 Output: data/<repo>/progress.json"""
 import json, os, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
 from pathlib import Path
 import pandas as pd
@@ -15,8 +16,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DATES = ["2024-03-01", "2024-09-01", "2025-03-01", "2025-09-01", "2026-03-01"]
+QUICK_DATES = ["2025-03-01", "2026-03-01"]      # --quick: just what validation + before/after need
+WORKERS = int(os.environ.get("SNAP_WORKERS", "3"))   # snapshots analysed at the same time
 VALIDATE_AT = "2025-03-01"
-HISTORY_MONTHS = 12
+HISTORY_MONTHS = 12                    # history window each snapshot looks back on
 HIGH_IMPACT = {"security", "crash", "data", "concurrency"}
 PY = sys.executable
 
@@ -38,27 +41,33 @@ def run(cmd, env):
     return True
 
 
-def snapshot(name, d, analyses, now=False):
+# ------------------------------------------------------------------ snapshots
+def prepare(name, d, analyses, now=False):
+    """Git part (one at a time: git locks its worktree list): check out the snapshot. Returns (label, sha, done)."""
     label = f"{name}@{'now' if now else d[:7]}"
     repo, data = ROOT / "repos" / name, ROOT / "data" / label
     sha = git(repo, "rev-parse", "HEAD") if now else git(repo, "rev-list", "-1", f"--before={d}", "HEAD")
     if not sha:
         return None
     if (data / "report.json").exists():
-        return label, sha
+        return label, sha, True
     tree = ROOT / "data" / name / "snapshots" / ("now" if now else d[:7])
     if not tree.exists():
         tree.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["git", "-C", str(repo), "worktree", "add", "--no-checkout", "--detach", str(tree), sha],
                        capture_output=True, check=True)
         srcs = sorted({os.path.normpath(c["source"]) for c in analyses.values()})
-        if "." not in srcs:
+        if "." not in srcs:                                  # only check out the analysed source folders
             subprocess.run(["git", "-C", str(tree), "sparse-checkout", "set", *srcs], capture_output=True, check=True)
         subprocess.run(["git", "-C", str(tree), "checkout", "--quiet", "--detach", sha], capture_output=True, check=True)
     link = ROOT / "repos" / label
     if not link.exists():
         link.symlink_to(tree)
-    env = {**os.environ, "LLM_API_KEY": "", "PYTHONWARNINGS": "ignore"}
+    return label, sha, False
+
+def analyse(label, d, sha):
+    """Pipeline part (parallel-safe: every snapshot has its own folders)."""
+    env = {**os.environ, "LLM_API_KEY": "", "PYTHONWARNINGS": "ignore"}   # snapshots: deterministic, no LLM
     src = ROOT / "src"
     print(f"  snapshot {label} at {sha[:10]} ...", flush=True)
     steps = [[PY, src / "part1_repo.py", label, f"--since={months_before(d, HISTORY_MONTHS)}"],
@@ -66,11 +75,15 @@ def snapshot(name, d, analyses, now=False):
              [PY, src / "part3_analyse.py", label], [PY, src / "part4_report.py", label]]
     for cmd in steps:
         if not run([str(c) for c in cmd], env):
-            return None
-    return label, sha
+            print(f"  snapshot {label} FAILED", flush=True)
+            return False
+    print(f"  snapshot {label} done", flush=True)
+    return True
 
 
+# ------------------------------------------------------------------ comparison
 def match_key(f):
+    """Identity across snapshots: type + file names (survives moves) or module names for module-level findings."""
     names = sorted({Path(p).name for p in f["files"]}) or sorted({"/".join(Path(m).parts[-2:]) for m in f["modules"]})
     return f["type"] + "|" + "|".join(names[:6])
 
@@ -81,6 +94,7 @@ def load(label):
             "metrics": pd.read_csv(d / "metrics.csv", index_col="path")}
 
 def tier_of(report):
+    """finding id -> tier, from all report items"""
     out = {}
     for it in report["fix_now"] + report["quick_wins"] + report.get("all_items", []):
         for fid in it.get("finding_ids", []):
@@ -88,6 +102,7 @@ def tier_of(report):
     return out
 
 def resolvers(commits, f, start, end):
+    """Who changed the finding's files between two snapshots (most active first)."""
     names = {Path(p).name for p in f["files"]}
     c = commits[(commits["date"] >= start) & (commits["date"] < end) & commits["path"].map(lambda p: Path(p).name in names)]
     who = c.drop_duplicates("sha")["author_name"].value_counts().head(3)
@@ -100,13 +115,16 @@ def summary(label, d, sha, snap):
             "bugfix_share": m.get("bugfix_share"), "files": int(len(snap["metrics"]))}
 
 
+# ------------------------------------------------------------------ validation
 def validate(snap, commits, start, end):
+    """Flagged (P1/P2) files at `start` vs the rest: high-impact bug fixes in [start, end)."""
     tiers = tier_of(snap["report"])
     flagged = {p for f in snap["findings"] if tiers.get(f["id"]) in ("P1", "P2") for p in f["files"]}
     files = list(snap["metrics"].index)
     future = commits[(commits["date"] >= start) & (commits["date"] < end) & commits["is_bugfix"].astype(bool)]
     future = future[~future["author"].str.lower().str.contains("bot", na=False)].drop_duplicates(["sha", "path"])
     hi = future[future["bug_type"].isin(HIGH_IMPACT)]
+    # match by path, or by file name when the name is unique (files can move between snapshots)
     name_count = Counter(Path(p).name for p in files)
     def per_file(df):
         by_path, by_name = Counter(df["path"]), Counter(Path(p).name for p in df["path"])
@@ -130,17 +148,22 @@ def validate(snap, commits, start, end):
     return res
 
 
-def main(name):
+# ------------------------------------------------------------------ main
+def main(name, quick=False, dates=None):
     analyses = yaml.safe_load(open(ROOT / "configs" / "analyses.yaml"))[name]
     head_date = git(ROOT / "repos" / name, "log", "-1", "--format=%cs")
-    snaps = []
-    for d in [d for d in DATES if d < head_date]:
-        s = snapshot(name, d, analyses)
-        if s:
-            snaps.append((s[0], d, s[1]))
-    s = snapshot(name, head_date, analyses, now=True)
-    if s:
-        snaps.append((s[0], head_date, s[1]))
+    dates = dates or (QUICK_DATES if quick else DATES)
+    plan = [(d, False) for d in dates if d < head_date] + [(head_date, True)]
+    prepared = []
+    for d, now in plan:                                                   # 1) git checkouts, one by one
+        p = prepare(name, d, analyses, now)
+        if p:
+            prepared.append((p[0], d, p[1], p[2]))
+    todo = [(lbl, d, sha) for lbl, d, sha, done in prepared if not done]
+    print(f"{name}: {len(prepared) - len(todo)} snapshots cached, analysing {len(todo)} with {WORKERS} in parallel", flush=True)
+    with ThreadPoolExecutor(max_workers=WORKERS) as ex:                   # 2) analyses, in parallel
+        ok = dict(zip([t[0] for t in todo], ex.map(lambda t: analyse(*t), todo)))
+    snaps = [(lbl, d, sha) for lbl, d, sha, done in prepared if done or ok.get(lbl)]
     loaded = {lbl: load(lbl) for lbl, _, _ in snaps}
     main_findings = json.load(open(ROOT / "data" / name / "findings.json"))["findings"]
     commits = pd.read_csv(ROOT / "data" / name / "commits.csv")
@@ -159,8 +182,9 @@ def main(name):
                       "resolved_items": [{"type": f["type"], "title": f["title"],
                                           "changed_by": resolvers(commits, f, da, db)} for f in resolved[:25]]})
 
+    # first snapshot each current finding appears in
     first_seen = {}
-    for f in main_findings:
+    for f in main_findings:                                               # ids of the main analysis (what the UI shows)
         k = match_key(f)
         first_seen[f["id"]] = next((d for lbl, d, _ in snaps if any(match_key(x) == k for x in loaded[lbl]["findings"])), head_date)
 
@@ -171,7 +195,7 @@ def main(name):
            "matching": "findings are matched across snapshots by type + file names",
            "timeline": timeline, "steps": steps, "first_seen": first_seen, "validation": validation,
            "before_after_ai": {"before": next((t for t in timeline if t["date"] == "2025-03-01"), None),
-                               "after": next((t for t in timeline if t["date"] == "2026-03-01"), None)}}
+                               "after": next((t for t in timeline if t["date"] == "2026-03-01"), timeline[-1] if timeline else None)}}
     json.dump(out, open(ROOT / "data" / name / "progress.json", "w"), indent=1)
 
     print(f"{name}: {len(snaps)} snapshots")
@@ -186,4 +210,5 @@ def main(name):
               f"({v['lift_high_impact']}x per file)")
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    dates = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--dates=")), None)
+    main(sys.argv[1], quick="--quick" in sys.argv, dates=dates)

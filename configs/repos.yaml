@@ -19,3 +19,7 @@ repos:
     generated: [ "server/channels/store/retrylayer/*", "server/channels/store/timerlayer/*", "server/channels/store/opentracinglayer/*", "*/mocks/*" ]
     frontend: [ "webapp/*" ]
     backend: [ "server/*" ]
+  # auto-detected
+  gin:
+    backend:
+    - '*'

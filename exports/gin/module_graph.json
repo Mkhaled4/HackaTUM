@@ -1,0 +1,1 @@
+{"edges": [{"source": "binding", "target": "codec", "weight": 1}, {"source": "binding", "target": "internal", "weight": 1}, {"source": "render", "target": "codec", "weight": 1}, {"source": "render", "target": "internal", "weight": 2}]}

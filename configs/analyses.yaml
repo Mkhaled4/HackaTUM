@@ -40,3 +40,11 @@ mattermost:
       "@mattermost/types": webapp/platform/types/src
       "@mattermost/client": webapp/platform/client/src
       "@mattermost/components": webapp/platform/components/src
+# auto-detected by src/autoconfig.py
+gin:
+  backend:
+    source: .
+    lang: go
+    module_depth: 1
+    aliases:
+      github.com/gin-gonic/gin: .
