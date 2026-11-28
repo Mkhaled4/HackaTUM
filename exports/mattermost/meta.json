@@ -1,0 +1,27 @@
+{
+ "repo": "mattermost",
+ "url": "https://github.com/mattermost/mattermost.git",
+ "head_sha": "bb899772282ba447d6c96b6c49045ca0f7ffba21",
+ "since": "2024-03-01",
+ "boundary_shas": {
+  "before_start": "02379b17ca4ca7eb990c5b263bd0e90bf8f1344a",
+  "ai_cutoff": "7ab585e1324cf5e174e76a432e6099f41c58e9fc",
+  "after_end": "e6cd18c90be8638efb7f3b28268b50d0eb4f7a1e"
+ },
+ "commits": 5911,
+ "file_changes": 60083,
+ "schema_version": 1,
+ "web_url": "https://github.com/mattermost/mattermost",
+ "files": 4514,
+ "modules": 362,
+ "finding_counts": {
+  "hotspot": 20,
+  "cycle": 23,
+  "hub": 20,
+  "god_file": 20,
+  "unstable_dependency": 4,
+  "hidden_coupling": 20,
+  "knowledge_risk": 5,
+  "violation": 1
+ }
+}

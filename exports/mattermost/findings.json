@@ -1,0 +1,3954 @@
+{
+ "repo": "mattermost",
+ "head_sha": "bb899772282ba447d6c96b6c49045ca0f7ffba21",
+ "schema_version": 1,
+ "counts": {
+  "hotspot": 20,
+  "cycle": 23,
+  "hub": 20,
+  "god_file": 20,
+  "unstable_dependency": 4,
+  "hidden_coupling": 20,
+  "knowledge_risk": 5,
+  "violation": 1
+ },
+ "findings": [
+  {
+   "id": "97ccf9f003",
+   "type": "cycle",
+   "title": "src/utils and components/admin_console depend on each other",
+   "severity": 1.0,
+   "files": [
+    "webapp/channels/src/components/admin_console/admin_definition.tsx",
+    "webapp/channels/src/components/admin_console/custom_plugin_settings/enable_plugin_setting.ts",
+    "webapp/channels/src/components/admin_console/types.ts",
+    "webapp/channels/src/utils/admin_console_index.tsx",
+    "webapp/channels/src/utils/admin_console_plugin_index.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/components/admin_console",
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "imports_main_direction": 257,
+    "imports_back_direction": 4,
+    "cut_these": [
+     "webapp/channels/src/utils/admin_console_index.tsx -> webapp/channels/src/components/admin_console/admin_definition.tsx",
+     "webapp/channels/src/utils/admin_console_index.tsx -> webapp/channels/src/components/admin_console/types.ts",
+     "webapp/channels/src/utils/admin_console_plugin_index.ts -> webapp/channels/src/components/admin_console/custom_plugin_settings/enable_plugin_setting.ts",
+     "webapp/channels/src/utils/admin_console_plugin_index.ts -> webapp/channels/src/components/admin_console/types.ts"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/utils/admin_console_index.tsx",
+     "start": 10,
+     "end": 10,
+     "why": "imports admin_definition.tsx, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/utils/admin_console_index.tsx",
+     "start": 8,
+     "end": 8,
+     "why": "imports types.ts, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/utils/admin_console_plugin_index.ts",
+     "start": 8,
+     "end": 8,
+     "why": "imports enable_plugin_setting.ts, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/utils/admin_console_plugin_index.ts",
+     "start": 6,
+     "end": 6,
+     "why": "imports types.ts, closing the cycle"
+    }
+   ]
+  },
+  {
+   "id": "bf65e552b7",
+   "type": "cycle",
+   "title": "199 modules form one dependency tangle",
+   "severity": 1.0,
+   "files": [],
+   "modules": [
+    "webapp/channels/src",
+    "webapp/channels/src/actions",
+    "webapp/channels/src/actions/views",
+    "webapp/channels/src/components",
+    "webapp/channels/src/components/about_build_modal",
+    "webapp/channels/src/components/actions_menu",
+    "webapp/channels/src/components/add_groups_to_channel_modal",
+    "webapp/channels/src/components/add_groups_to_team_modal",
+    "webapp/channels/src/components/add_user_to_channel_modal",
+    "webapp/channels/src/components/add_user_to_group_multiselect",
+    "webapp/channels/src/components/add_users_to_group_modal",
+    "webapp/channels/src/components/add_users_to_team_modal",
+    "webapp/channels/src/components/admin_console",
+    "webapp/channels/src/components/advanced_create_post",
+    "webapp/channels/src/components/advanced_text_editor",
+    "webapp/channels/src/components/announcement_bar",
+    "webapp/channels/src/components/app_bar",
+    "webapp/channels/src/components/apps_form",
+    "webapp/channels/src/components/at_mention",
+    "webapp/channels/src/components/audio_video_preview",
+    "webapp/channels/src/components/audit_table",
+    "webapp/channels/src/components/backstage",
+    "webapp/channels/src/components/block_renderer",
+    "webapp/channels/src/components/browse_channels",
+    "webapp/channels/src/components/burn_on_read",
+    "webapp/channels/src/components/burn_on_read_confirmation_modal",
+    "webapp/channels/src/components/call_options_menu",
+    "webapp/channels/src/components/center_message_lock",
+    "webapp/channels/src/components/channel_attributes",
+    "webapp/channels/src/components/channel_banner",
+    "webapp/channels/src/components/channel_bookmarks",
+    "webapp/channels/src/components/channel_groups_manage_modal",
+    "webapp/channels/src/components/channel_header",
+    "webapp/channels/src/components/channel_header_menu",
+    "webapp/channels/src/components/channel_intro_renderer",
+    "webapp/channels/src/components/channel_invite_modal",
+    "webapp/channels/src/components/channel_move_to_sub_menu",
+    "webapp/channels/src/components/channel_name_form_field",
+    "webapp/channels/src/components/channel_notifications_modal",
+    "webapp/channels/src/components/channel_select",
+    "webapp/channels/src/components/channel_selector_modal",
+    "webapp/channels/src/components/channel_settings_modal",
+    "webapp/channels/src/components/channel_type_icon",
+    "webapp/channels/src/components/channel_view",
+    "webapp/channels/src/components/cloud_fetch_error",
+    "webapp/channels/src/components/code_block",
+    "webapp/channels/src/components/commercial_support_modal",
+    "webapp/channels/src/components/common",
+    "webapp/channels/src/components/confirm_modal_redux",
+    "webapp/channels/src/components/convert_gm_to_channel_modal",
+    "webapp/channels/src/components/create_user_groups_modal",
+    "webapp/channels/src/components/custom_status",
+    "webapp/channels/src/components/data_prefetch",
+    "webapp/channels/src/components/date_picker",
+    "webapp/channels/src/components/date_time_picker_modal",
+    "webapp/channels/src/components/datetime_input",
+    "webapp/channels/src/components/delete_channel_modal",
+    "webapp/channels/src/components/delete_post_modal",
+    "webapp/channels/src/components/dialog_router",
+    "webapp/channels/src/components/dnd_custom_time_picker_modal",
+    "webapp/channels/src/components/dot_menu",
+    "webapp/channels/src/components/drafts",
+    "webapp/channels/src/components/edit_category_modal",
+    "webapp/channels/src/components/edit_channel_header_modal",
+    "webapp/channels/src/components/edit_channel_purpose_modal",
+    "webapp/channels/src/components/edit_post",
+    "webapp/channels/src/components/edit_scheduled_post",
+    "webapp/channels/src/components/emoji",
+    "webapp/channels/src/components/emoji_picker",
+    "webapp/channels/src/components/entity_mention",
+    "webapp/channels/src/components/external_image",
+    "webapp/channels/src/components/feature_restricted_modal",
+    "webapp/channels/src/components/file_attachment",
+    "webapp/channels/src/components/file_attachment_list",
+    "webapp/channels/src/components/file_info_preview",
+    "webapp/channels/src/components/file_preview",
+    "webapp/channels/src/components/file_preview_modal",
+    "webapp/channels/src/components/file_search_results",
+    "webapp/channels/src/components/file_upload",
+    "webapp/channels/src/components/flag_message_modal",
+    "webapp/channels/src/components/forward_post_modal",
+    "webapp/channels/src/components/get_public_link_modal",
+    "webapp/channels/src/components/global_classification_banner",
+    "webapp/channels/src/components/global_header",
+    "webapp/channels/src/components/hint-toast",
+    "webapp/channels/src/components/inline_action_button",
+    "webapp/channels/src/components/inline_entity_link",
+    "webapp/channels/src/components/integrations",
+    "webapp/channels/src/components/invitation_modal",
+    "webapp/channels/src/components/keyboard_shortcuts",
+    "webapp/channels/src/components/latex_block",
+    "webapp/channels/src/components/learn_more_trial_modal",
+    "webapp/channels/src/components/leave_channel_modal",
+    "webapp/channels/src/components/leave_team_modal",
+    "webapp/channels/src/components/markdown",
+    "webapp/channels/src/components/markdown_image",
+    "webapp/channels/src/components/markdown_image_expand",
+    "webapp/channels/src/components/markdown_phone_link",
+    "webapp/channels/src/components/markdown_view_toggle",
+    "webapp/channels/src/components/member_list_team",
+    "webapp/channels/src/components/menu",
+    "webapp/channels/src/components/modal_controller",
+    "webapp/channels/src/components/more_direct_channels",
+    "webapp/channels/src/components/move_thread_modal",
+    "webapp/channels/src/components/msg_typing",
+    "webapp/channels/src/components/multiselect",
+    "webapp/channels/src/components/new_channel_modal",
+    "webapp/channels/src/components/new_replies_banner",
+    "webapp/channels/src/components/new_search",
+    "webapp/channels/src/components/no_results_indicator",
+    "webapp/channels/src/components/notify_admin_cta",
+    "webapp/channels/src/components/onboarding_tasks",
+    "webapp/channels/src/components/payment_form",
+    "webapp/channels/src/components/permalink_view",
+    "webapp/channels/src/components/permissions_gates",
+    "webapp/channels/src/components/plugin_link_tooltip",
+    "webapp/channels/src/components/plugin_marketplace",
+    "webapp/channels/src/components/post",
+    "webapp/channels/src/components/post_attributes",
+    "webapp/channels/src/components/post_emoji",
+    "webapp/channels/src/components/post_markdown",
+    "webapp/channels/src/components/post_priority",
+    "webapp/channels/src/components/post_profile_picture",
+    "webapp/channels/src/components/post_reminder_custom_time_picker_modal",
+    "webapp/channels/src/components/post_view",
+    "webapp/channels/src/components/product_rail",
+    "webapp/channels/src/components/profile_picture",
+    "webapp/channels/src/components/profile_popover",
+    "webapp/channels/src/components/properties_card_view",
+    "webapp/channels/src/components/property_fields",
+    "webapp/channels/src/components/quick_switch_modal",
+    "webapp/channels/src/components/remove_flagged_message_confirmation_modal",
+    "webapp/channels/src/components/request_join_channel_modal",
+    "webapp/channels/src/components/reset_status_modal",
+    "webapp/channels/src/components/resizable_sidebar",
+    "webapp/channels/src/components/rhs_search_popout",
+    "webapp/channels/src/components/root_post_divider",
+    "webapp/channels/src/components/scroll_to_bottom_toast",
+    "webapp/channels/src/components/search",
+    "webapp/channels/src/components/search_bar",
+    "webapp/channels/src/components/search_hint",
+    "webapp/channels/src/components/search_results",
+    "webapp/channels/src/components/search_results_header",
+    "webapp/channels/src/components/searchable_user_list",
+    "webapp/channels/src/components/settings_sidebar",
+    "webapp/channels/src/components/shortcut_sequence",
+    "webapp/channels/src/components/sidebar",
+    "webapp/channels/src/components/single_image_view",
+    "webapp/channels/src/components/start_trial_form_modal",
+    "webapp/channels/src/components/suggestion",
+    "webapp/channels/src/components/system_notice",
+    "webapp/channels/src/components/team_groups_manage_modal",
+    "webapp/channels/src/components/team_members_dropdown",
+    "webapp/channels/src/components/team_members_modal",
+    "webapp/channels/src/components/team_selector_modal",
+    "webapp/channels/src/components/team_settings",
+    "webapp/channels/src/components/team_settings_modal",
+    "webapp/channels/src/components/team_sidebar",
+    "webapp/channels/src/components/textbox",
+    "webapp/channels/src/components/thread_popout",
+    "webapp/channels/src/components/threading",
+    "webapp/channels/src/components/three_days_left_trial_modal",
+    "webapp/channels/src/components/timestamp",
+    "webapp/channels/src/components/toast",
+    "webapp/channels/src/components/toast_wrapper",
+    "webapp/channels/src/components/tours",
+    "webapp/channels/src/components/trial_benefits_modal",
+    "webapp/channels/src/components/unarchive_channel_modal",
+    "webapp/channels/src/components/unreads_status_handler",
+    "webapp/channels/src/components/update_user_group_modal",
+    "webapp/channels/src/components/user_account_menu",
+    "webapp/channels/src/components/user_group_popover",
+    "webapp/channels/src/components/user_groups_modal",
+    "webapp/channels/src/components/user_list_row",
+    "webapp/channels/src/components/user_profile",
+    "webapp/channels/src/components/user_settings",
+    "webapp/channels/src/components/view_user_group_modal",
+    "webapp/channels/src/components/widgets",
+    "webapp/channels/src/components/youtube_video",
+    "webapp/channels/src/hooks",
+    "webapp/channels/src/plugins",
+    "webapp/channels/src/plugins/call_button",
+    "webapp/channels/src/plugins/channel_header_plug",
+    "webapp/channels/src/plugins/pluggable",
+    "webapp/channels/src/plugins/settings_schema",
+    "webapp/channels/src/reducers",
+    "webapp/channels/src/reducers/plugins",
+    "webapp/channels/src/reducers/views",
+    "webapp/channels/src/selectors",
+    "webapp/channels/src/selectors/views",
+    "webapp/channels/src/store",
+    "webapp/channels/src/stores",
+    "webapp/channels/src/types/plugins",
+    "webapp/channels/src/types/store",
+    "webapp/channels/src/utils",
+    "webapp/channels/src/utils/markdown",
+    "webapp/channels/src/utils/performance_telemetry",
+    "webapp/channels/src/utils/plugins",
+    "webapp/channels/src/utils/popouts"
+   ],
+   "evidence": {
+    "modules": 199,
+    "imports_inside": 5135
+   },
+   "locations": []
+  },
+  {
+   "id": "4ff70f17ab",
+   "type": "cycle",
+   "title": "src/utils and components/post_view depend on each other",
+   "severity": 0.826,
+   "files": [
+    "webapp/channels/src/components/post_view/post_edited_indicator/index.ts",
+    "webapp/channels/src/utils/message_html_to_component.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/post_view",
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "imports_main_direction": 79,
+    "imports_back_direction": 1,
+    "cut_these": [
+     "webapp/channels/src/utils/message_html_to_component.tsx -> webapp/channels/src/components/post_view/post_edited_indicator/index.ts"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/utils/message_html_to_component.tsx",
+     "start": 22,
+     "end": 22,
+     "why": "imports index.ts, closing the cycle"
+    }
+   ],
+   "explanation": {
+    "judgement": "`src/utils` and `components/post_view` depend on each other, with 79 imports in the main direction and one in the reverse direction. The reverse dependency is closed by the import of `PostEditedIndicator` in `webapp/channels/src/utils/message_html_to_component.tsx:22`.",
+    "why_it_matters": "This cycle makes the dependency between the two areas bidirectional.",
+    "suggested_action": "Decouple `message_html_to_component.tsx` from `PostEditedIndicator` to break the cycle.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "ccbc64a6d1",
+   "type": "cycle",
+   "title": "components/common and components/admin_console depend on each other",
+   "severity": 0.775,
+   "files": [
+    "webapp/channels/src/components/admin_console/classification_markings/utils/index.ts",
+    "webapp/channels/src/components/admin_console/classification_markings/utils/presets.ts",
+    "webapp/channels/src/components/common/hooks/useChannelClassificationBanner.ts",
+    "webapp/channels/src/components/common/hooks/useClassificationMarkings.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/components/admin_console",
+    "webapp/channels/src/components/common"
+   ],
+   "evidence": {
+    "imports_main_direction": 60,
+    "imports_back_direction": 3,
+    "cut_these": [
+     "webapp/channels/src/components/common/hooks/useChannelClassificationBanner.ts -> webapp/channels/src/components/admin_console/classification_markings/utils/index.ts",
+     "webapp/channels/src/components/common/hooks/useClassificationMarkings.ts -> webapp/channels/src/components/admin_console/classification_markings/utils/index.ts",
+     "webapp/channels/src/components/common/hooks/useClassificationMarkings.ts -> webapp/channels/src/components/admin_console/classification_markings/utils/presets.ts"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/common/hooks/useChannelClassificationBanner.ts",
+     "start": 27,
+     "end": 27,
+     "why": "imports index.ts, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/components/common/hooks/useClassificationMarkings.ts",
+     "start": 21,
+     "end": 21,
+     "why": "imports index.ts, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/components/common/hooks/useClassificationMarkings.ts",
+     "start": 22,
+     "end": 22,
+     "why": "imports presets.ts, closing the cycle"
+    }
+   ]
+  },
+  {
+   "id": "57333caeec",
+   "type": "cycle",
+   "title": "src/utils and src/actions depend on each other",
+   "severity": 0.718,
+   "files": [
+    "webapp/channels/src/actions/burn_on_read_deletion.ts",
+    "webapp/channels/src/actions/post_actions.ts",
+    "webapp/channels/src/actions/team_actions.ts",
+    "webapp/channels/src/utils/burn_on_read_expiration_scheduler.ts",
+    "webapp/channels/src/utils/utils.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/actions",
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "imports_main_direction": 44,
+    "imports_back_direction": 3,
+    "cut_these": [
+     "webapp/channels/src/utils/burn_on_read_expiration_scheduler.ts -> webapp/channels/src/actions/burn_on_read_deletion.ts",
+     "webapp/channels/src/utils/utils.tsx -> webapp/channels/src/actions/post_actions.ts",
+     "webapp/channels/src/utils/utils.tsx -> webapp/channels/src/actions/team_actions.ts"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/utils/burn_on_read_expiration_scheduler.ts",
+     "start": 4,
+     "end": 4,
+     "why": "imports burn_on_read_deletion.ts, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/utils/utils.tsx",
+     "start": 50,
+     "end": 50,
+     "why": "imports post_actions.ts, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/utils/utils.tsx",
+     "start": 51,
+     "end": 51,
+     "why": "imports team_actions.ts, closing the cycle"
+    }
+   ]
+  },
+  {
+   "id": "0e55bf7346",
+   "type": "cycle",
+   "title": "src/utils and actions/views depend on each other",
+   "severity": 0.654,
+   "files": [
+    "webapp/channels/src/actions/views/modals.ts",
+    "webapp/channels/src/utils/channel_utils.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/actions/views",
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "imports_main_direction": 31,
+    "imports_back_direction": 1,
+    "cut_these": [
+     "webapp/channels/src/utils/channel_utils.tsx -> webapp/channels/src/actions/views/modals.ts"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/utils/channel_utils.tsx",
+     "start": 15,
+     "end": 15,
+     "why": "imports modals.ts, closing the cycle"
+    }
+   ],
+   "explanation": {
+    "judgement": "The dependency cycle is asymmetric: 31 imports run in one direction and one returns. The return edge is `webapp/channels/src/utils/channel_utils.tsx:15`, which imports `openModal` from `actions/views/modals` and is identified as the edge to cut.",
+    "why_it_matters": "This cycle makes the dependency between `src/utils` and `actions/views` bidirectional.",
+    "suggested_action": "Remove or relocate the `openModal` dependency at `webapp/channels/src/utils/channel_utils.tsx:15` to break the cycle.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "325ab05544",
+   "type": "cycle",
+   "title": "channels/jobs and channels/app depend on each other",
+   "severity": 0.641,
+   "files": [
+    "server/channels/app/imports",
+    "server/channels/jobs/import_process"
+   ],
+   "modules": [
+    "server/channels/app",
+    "server/channels/jobs"
+   ],
+   "evidence": {
+    "imports_main_direction": 29,
+    "imports_back_direction": 1,
+    "cut_these": [
+     "server/channels/jobs/import_process -> server/channels/app/imports"
+    ]
+   },
+   "locations": [
+    {
+     "path": "server/channels/jobs/import_process",
+     "start": 1,
+     "end": 1,
+     "why": "imports imports, closing the cycle"
+    }
+   ],
+   "explanation": {
+    "judgement": "A dependency cycle exists between `server/channels/jobs` and `server/channels/app`. `server/channels/jobs/import_process` imports `server/channels/app/imports` at line 1; the analysis reports 29 imports in the main direction and one in the reverse direction.",
+    "why_it_matters": "The cycle means these package dependencies are not one-way.",
+    "suggested_action": "Remove or redirect the import from `server/channels/jobs/import_process` to `server/channels/app/imports` at line 1.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "485d51fec5",
+   "type": "cycle",
+   "title": "types/store and src/actions depend on each other",
+   "severity": 0.635,
+   "files": [
+    "webapp/channels/src/actions/new_post.ts",
+    "webapp/channels/src/types/store/plugins.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/actions",
+    "webapp/channels/src/types/store"
+   ],
+   "evidence": {
+    "imports_main_direction": 28,
+    "imports_back_direction": 1,
+    "cut_these": [
+     "webapp/channels/src/types/store/plugins.ts -> webapp/channels/src/actions/new_post.ts"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/types/store/plugins.ts",
+     "start": 23,
+     "end": 23,
+     "why": "imports new_post.ts, closing the cycle"
+    }
+   ],
+   "explanation": {
+    "judgement": "The dependency graph has a cycle between `webapp/channels/src/types/store` and `webapp/channels/src/actions`, with 28 imports in the main direction and one in the reverse direction. The identified edge closing the cycle is the type-only import in `webapp/channels/src/types/store/plugins.ts:23`.",
+    "why_it_matters": "That import is the specific edge identified as closing the reported cycle.",
+    "suggested_action": "Remove or replace the import of `NewPostMessageProps` from `actions/new_post` in `webapp/channels/src/types/store/plugins.ts:23`.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "93f0b68b58",
+   "type": "cycle",
+   "title": "src/utils and src/components depend on each other",
+   "severity": 0.614,
+   "files": [
+    "webapp/channels/src/components/join_private_channel_modal.tsx",
+    "webapp/channels/src/components/markdown_list_ordered.tsx",
+    "webapp/channels/src/utils/channel_utils.tsx",
+    "webapp/channels/src/utils/message_html_to_component.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components",
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "imports_main_direction": 25,
+    "imports_back_direction": 2,
+    "cut_these": [
+     "webapp/channels/src/utils/channel_utils.tsx -> webapp/channels/src/components/join_private_channel_modal.tsx",
+     "webapp/channels/src/utils/message_html_to_component.tsx -> webapp/channels/src/components/markdown_list_ordered.tsx"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/utils/channel_utils.tsx",
+     "start": 18,
+     "end": 18,
+     "why": "imports join_private_channel_modal.tsx, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/utils/message_html_to_component.tsx",
+     "start": 18,
+     "end": 18,
+     "why": "imports markdown_list_ordered.tsx, closing the cycle"
+    }
+   ]
+  },
+  {
+   "id": "65b6dfb320",
+   "type": "cycle",
+   "title": "src/utils and src/selectors depend on each other",
+   "severity": 0.591,
+   "files": [
+    "webapp/channels/src/selectors/emojis.ts",
+    "webapp/channels/src/selectors/i18n.ts",
+    "webapp/channels/src/selectors/products.ts",
+    "webapp/channels/src/utils/i18n.tsx",
+    "webapp/channels/src/utils/post_utils.ts",
+    "webapp/channels/src/utils/products.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/selectors",
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "imports_main_direction": 22,
+    "imports_back_direction": 3,
+    "cut_these": [
+     "webapp/channels/src/utils/i18n.tsx -> webapp/channels/src/selectors/i18n.ts",
+     "webapp/channels/src/utils/post_utils.ts -> webapp/channels/src/selectors/emojis.ts",
+     "webapp/channels/src/utils/products.ts -> webapp/channels/src/selectors/products.ts"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/utils/i18n.tsx",
+     "start": 7,
+     "end": 7,
+     "why": "imports i18n.ts, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/utils/post_utils.ts",
+     "start": 38,
+     "end": 38,
+     "why": "imports emojis.ts, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/utils/products.ts",
+     "start": 8,
+     "end": 8,
+     "why": "imports products.ts, closing the cycle"
+    }
+   ]
+  },
+  {
+   "id": "065d355672",
+   "type": "cycle",
+   "title": "src/utils and components/widgets depend on each other",
+   "severity": 0.583,
+   "files": [
+    "webapp/channels/src/components/widgets/modals/components/react_select_item.tsx",
+    "webapp/channels/src/utils/notification_sounds.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/widgets",
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "imports_main_direction": 21,
+    "imports_back_direction": 1,
+    "cut_these": [
+     "webapp/channels/src/utils/notification_sounds.tsx -> webapp/channels/src/components/widgets/modals/components/react_select_item.tsx"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/utils/notification_sounds.tsx",
+     "start": 9,
+     "end": 9,
+     "why": "imports react_select_item.tsx, closing the cycle"
+    }
+   ],
+   "explanation": {
+    "judgement": "There is a dependency cycle between `src/utils` and `components/widgets`, with 21 imports in the main direction and one in the reverse direction. The identified back-edge is the type-only import at `webapp/channels/src/utils/notification_sounds.tsx:9` from `react_select_item.tsx`.",
+    "why_it_matters": "The back-edge keeps the two areas coupled despite the imbalance in import counts.",
+    "suggested_action": "Move `SelectOption` to a shared module outside these areas and update the import at `webapp/channels/src/utils/notification_sounds.tsx:9`.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "cd217a8649",
+   "type": "cycle",
+   "title": "src/selectors and components/admin_console depend on each other",
+   "severity": 0.565,
+   "files": [
+    "webapp/channels/src/components/admin_console/admin_definition.tsx",
+    "webapp/channels/src/selectors/admin_console.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/admin_console",
+    "webapp/channels/src/selectors"
+   ],
+   "evidence": {
+    "imports_main_direction": 19,
+    "imports_back_direction": 1,
+    "cut_these": [
+     "webapp/channels/src/selectors/admin_console.tsx -> webapp/channels/src/components/admin_console/admin_definition.tsx"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/selectors/admin_console.tsx",
+     "start": 12,
+     "end": 12,
+     "why": "imports admin_definition.tsx, closing the cycle"
+    }
+   ]
+  },
+  {
+   "id": "f449f9af05",
+   "type": "cycle",
+   "title": "components/post_view and components/post depend on each other",
+   "severity": 0.565,
+   "files": [
+    "webapp/channels/src/components/post/index.tsx",
+    "webapp/channels/src/components/post/post_header_translate_icon.tsx",
+    "webapp/channels/src/components/post_view/combined_user_activity_post/index.ts",
+    "webapp/channels/src/components/post_view/post_list_row/post_list_row.tsx",
+    "webapp/channels/src/components/post_view/post_message_preview/post_message_preview.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/post",
+    "webapp/channels/src/components/post_view"
+   ],
+   "evidence": {
+    "imports_main_direction": 19,
+    "imports_back_direction": 3,
+    "cut_these": [
+     "webapp/channels/src/components/post_view/combined_user_activity_post/index.ts -> webapp/channels/src/components/post/index.tsx",
+     "webapp/channels/src/components/post_view/post_list_row/post_list_row.tsx -> webapp/channels/src/components/post/index.tsx",
+     "webapp/channels/src/components/post_view/post_message_preview/post_message_preview.tsx -> webapp/channels/src/components/post/post_header_translate_icon.tsx"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/post_view/combined_user_activity_post/index.ts",
+     "start": 6,
+     "end": 6,
+     "why": "imports index.tsx, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/components/post_view/post_list_row/post_list_row.tsx",
+     "start": 8,
+     "end": 8,
+     "why": "imports index.tsx, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/components/post_view/post_message_preview/post_message_preview.tsx",
+     "start": 16,
+     "end": 16,
+     "why": "imports post_header_translate_icon.tsx, closing the cycle"
+    }
+   ]
+  },
+  {
+   "id": "3e7752d1a7",
+   "type": "cycle",
+   "title": "types/store and src/utils depend on each other",
+   "severity": 0.534,
+   "files": [
+    "webapp/channels/src/types/store/draft.ts",
+    "webapp/channels/src/types/store/rhs.ts",
+    "webapp/channels/src/utils/constants.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/types/store",
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "imports_main_direction": 16,
+    "imports_back_direction": 2,
+    "cut_these": [
+     "webapp/channels/src/types/store/draft.ts -> webapp/channels/src/utils/constants.tsx",
+     "webapp/channels/src/types/store/rhs.ts -> webapp/channels/src/utils/constants.tsx"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/types/store/draft.ts",
+     "start": 8,
+     "end": 8,
+     "why": "imports constants.tsx, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/types/store/rhs.ts",
+     "start": 9,
+     "end": 9,
+     "why": "imports constants.tsx, closing the cycle"
+    }
+   ]
+  },
+  {
+   "id": "d93a4cadfc",
+   "type": "cycle",
+   "title": "src/hooks and components/admin_console depend on each other",
+   "severity": 0.534,
+   "files": [
+    "webapp/channels/src/components/admin_console/session_attributes/utils.ts",
+    "webapp/channels/src/hooks/useEnabledSessionAttributeFields.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/components/admin_console",
+    "webapp/channels/src/hooks"
+   ],
+   "evidence": {
+    "imports_main_direction": 16,
+    "imports_back_direction": 1,
+    "cut_these": [
+     "webapp/channels/src/hooks/useEnabledSessionAttributeFields.ts -> webapp/channels/src/components/admin_console/session_attributes/utils.ts"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/hooks/useEnabledSessionAttributeFields.ts",
+     "start": 13,
+     "end": 13,
+     "why": "imports utils.ts, closing the cycle"
+    }
+   ]
+  },
+  {
+   "id": "c064490073",
+   "type": "cycle",
+   "title": "channels/store and channels/app depend on each other",
+   "severity": 0.523,
+   "files": [
+    "server/channels/app/password/hashers",
+    "server/channels/store/sqlstore",
+    "server/channels/store/storetest"
+   ],
+   "modules": [
+    "server/channels/app",
+    "server/channels/store"
+   ],
+   "evidence": {
+    "imports_main_direction": 15,
+    "imports_back_direction": 2,
+    "cut_these": [
+     "server/channels/store/sqlstore -> server/channels/app/password/hashers",
+     "server/channels/store/storetest -> server/channels/app/password/hashers"
+    ]
+   },
+   "locations": [
+    {
+     "path": "server/channels/store/sqlstore",
+     "start": 1,
+     "end": 1,
+     "why": "imports hashers, closing the cycle"
+    },
+    {
+     "path": "server/channels/store/storetest",
+     "start": 1,
+     "end": 1,
+     "why": "imports hashers, closing the cycle"
+    }
+   ]
+  },
+  {
+   "id": "d028250a40",
+   "type": "cycle",
+   "title": "components/widgets and src/components depend on each other",
+   "severity": 0.484,
+   "files": [
+    "webapp/channels/src/components/formatted_markdown_message.tsx",
+    "webapp/channels/src/components/toggle_modal_button.tsx",
+    "webapp/channels/src/components/widgets/inputs/channels_input.tsx",
+    "webapp/channels/src/components/widgets/inputs/users_emails_input.tsx",
+    "webapp/channels/src/components/widgets/menu/menu_items/menu_item_toggle_modal_redux.tsx",
+    "webapp/channels/src/components/widgets/menu/menu_items/restricted_indicator.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components",
+    "webapp/channels/src/components/widgets"
+   ],
+   "evidence": {
+    "imports_main_direction": 12,
+    "imports_back_direction": 4,
+    "cut_these": [
+     "webapp/channels/src/components/widgets/inputs/channels_input.tsx -> webapp/channels/src/components/formatted_markdown_message.tsx",
+     "webapp/channels/src/components/widgets/inputs/users_emails_input.tsx -> webapp/channels/src/components/formatted_markdown_message.tsx",
+     "webapp/channels/src/components/widgets/menu/menu_items/menu_item_toggle_modal_redux.tsx -> webapp/channels/src/components/toggle_modal_button.tsx",
+     "webapp/channels/src/components/widgets/menu/menu_items/restricted_indicator.tsx -> webapp/channels/src/components/toggle_modal_button.tsx"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/widgets/inputs/channels_input.tsx",
+     "start": 22,
+     "end": 22,
+     "why": "imports formatted_markdown_message.tsx, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/components/widgets/inputs/users_emails_input.tsx",
+     "start": 19,
+     "end": 19,
+     "why": "imports formatted_markdown_message.tsx, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/components/widgets/menu/menu_items/menu_item_toggle_modal_redux.tsx",
+     "start": 7,
+     "end": 7,
+     "why": "imports toggle_modal_button.tsx, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/components/widgets/menu/menu_items/restricted_indicator.tsx",
+     "start": 12,
+     "end": 12,
+     "why": "imports toggle_modal_button.tsx, closing the cycle"
+    }
+   ]
+  },
+  {
+   "id": "e134477a74",
+   "type": "cycle",
+   "title": "components/property_fields and components/admin_console depend on each other",
+   "severity": 0.469,
+   "files": [
+    "webapp/channels/src/components/admin_console/system_properties/rank_badge.tsx",
+    "webapp/channels/src/components/property_fields/attribute_combobox/attribute_combobox.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/admin_console",
+    "webapp/channels/src/components/property_fields"
+   ],
+   "evidence": {
+    "imports_main_direction": 11,
+    "imports_back_direction": 1,
+    "cut_these": [
+     "webapp/channels/src/components/property_fields/attribute_combobox/attribute_combobox.tsx -> webapp/channels/src/components/admin_console/system_properties/rank_badge.tsx"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/property_fields/attribute_combobox/attribute_combobox.tsx",
+     "start": 16,
+     "end": 16,
+     "why": "imports rank_badge.tsx, closing the cycle"
+    }
+   ]
+  },
+  {
+   "id": "99d8c55d4e",
+   "type": "cycle",
+   "title": "components/admin_console and components/channel_settings_modal depend on each other",
+   "severity": 0.452,
+   "files": [
+    "webapp/channels/src/components/admin_console/team_channel_settings/channel/details/channel_details.tsx",
+    "webapp/channels/src/components/channel_settings_modal/channel_access_rules_confirm_modal.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/admin_console",
+    "webapp/channels/src/components/channel_settings_modal"
+   ],
+   "evidence": {
+    "imports_main_direction": 10,
+    "imports_back_direction": 1,
+    "cut_these": [
+     "webapp/channels/src/components/admin_console/team_channel_settings/channel/details/channel_details.tsx -> webapp/channels/src/components/channel_settings_modal/channel_access_rules_confirm_modal.tsx"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/admin_console/team_channel_settings/channel/details/channel_details.tsx",
+     "start": 24,
+     "end": 24,
+     "why": "imports channel_access_rules_confirm_modal.tsx, closing the cycle"
+    }
+   ]
+  },
+  {
+   "id": "d8a6f0ab0f",
+   "type": "cycle",
+   "title": "components/integrations and components/backstage depend on each other",
+   "severity": 0.436,
+   "files": [
+    "webapp/channels/src/components/backstage/components/backstage_header.tsx",
+    "webapp/channels/src/components/backstage/components/backstage_list.tsx",
+    "webapp/channels/src/components/integrations/abstract_command.tsx",
+    "webapp/channels/src/components/integrations/abstract_incoming_webhook.tsx",
+    "webapp/channels/src/components/integrations/abstract_oauth_app.tsx",
+    "webapp/channels/src/components/integrations/abstract_outgoing_webhook.tsx",
+    "webapp/channels/src/components/integrations/bots/add_bot/add_bot.tsx",
+    "webapp/channels/src/components/integrations/bots/bots.tsx",
+    "webapp/channels/src/components/integrations/confirm_integration/confirm_integration.tsx",
+    "webapp/channels/src/components/integrations/installed_commands/installed_commands.tsx",
+    "webapp/channels/src/components/integrations/installed_incoming_webhooks/installed_incoming_webhooks.tsx",
+    "webapp/channels/src/components/integrations/installed_oauth_apps/installed_oauth_apps.tsx",
+    "webapp/channels/src/components/integrations/installed_outgoing_webhooks/installed_outgoing_webhooks.tsx",
+    "webapp/channels/src/components/integrations/outgoing_oauth_connections/abstract_outgoing_oauth_connection.tsx",
+    "webapp/channels/src/components/integrations/outgoing_oauth_connections/installed_outgoing_oauth_connections.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/backstage",
+    "webapp/channels/src/components/integrations"
+   ],
+   "evidence": {
+    "imports_main_direction": 17,
+    "imports_back_direction": 13,
+    "cut_these": [
+     "webapp/channels/src/components/integrations/abstract_command.tsx -> webapp/channels/src/components/backstage/components/backstage_header.tsx",
+     "webapp/channels/src/components/integrations/abstract_incoming_webhook.tsx -> webapp/channels/src/components/backstage/components/backstage_header.tsx",
+     "webapp/channels/src/components/integrations/abstract_oauth_app.tsx -> webapp/channels/src/components/backstage/components/backstage_header.tsx",
+     "webapp/channels/src/components/integrations/abstract_outgoing_webhook.tsx -> webapp/channels/src/components/backstage/components/backstage_header.tsx",
+     "webapp/channels/src/components/integrations/bots/add_bot/add_bot.tsx -> webapp/channels/src/components/backstage/components/backstage_header.tsx",
+     "webapp/channels/src/components/integrations/bots/bots.tsx -> webapp/channels/src/components/backstage/components/backstage_list.tsx",
+     "webapp/channels/src/components/integrations/confirm_integration/confirm_integration.tsx -> webapp/channels/src/components/backstage/components/backstage_header.tsx",
+     "webapp/channels/src/components/integrations/installed_commands/installed_commands.tsx -> webapp/channels/src/components/backstage/components/backstage_list.tsx",
+     "webapp/channels/src/components/integrations/installed_incoming_webhooks/installed_incoming_webhooks.tsx -> webapp/channels/src/components/backstage/components/backstage_list.tsx",
+     "webapp/channels/src/components/integrations/installed_oauth_apps/installed_oauth_apps.tsx -> webapp/channels/src/components/backstage/components/backstage_list.tsx"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/integrations/abstract_command.tsx",
+     "start": 14,
+     "end": 14,
+     "why": "imports backstage_header.tsx, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/components/integrations/abstract_incoming_webhook.tsx",
+     "start": 15,
+     "end": 15,
+     "why": "imports backstage_header.tsx, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/components/integrations/abstract_oauth_app.tsx",
+     "start": 17,
+     "end": 17,
+     "why": "imports backstage_header.tsx, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/components/integrations/abstract_outgoing_webhook.tsx",
+     "start": 14,
+     "end": 14,
+     "why": "imports backstage_header.tsx, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/components/integrations/bots/add_bot/add_bot.tsx",
+     "start": 20,
+     "end": 20,
+     "why": "imports backstage_header.tsx, closing the cycle"
+    }
+   ]
+  },
+  {
+   "id": "62bcb5182f",
+   "type": "cycle",
+   "title": "actions/views and src/actions depend on each other",
+   "severity": 0.409,
+   "files": [
+    "webapp/channels/src/actions/channel_actions.ts",
+    "webapp/channels/src/actions/command.ts",
+    "webapp/channels/src/actions/emoji_actions.ts",
+    "webapp/channels/src/actions/global_actions.tsx",
+    "webapp/channels/src/actions/hooks.ts",
+    "webapp/channels/src/actions/post_actions.ts",
+    "webapp/channels/src/actions/storage.ts",
+    "webapp/channels/src/actions/views/channel.ts",
+    "webapp/channels/src/actions/views/create_comment.tsx",
+    "webapp/channels/src/actions/views/drafts.ts",
+    "webapp/channels/src/actions/views/onboarding_tasks.ts",
+    "webapp/channels/src/actions/views/posts.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/actions",
+    "webapp/channels/src/actions/views"
+   ],
+   "evidence": {
+    "imports_main_direction": 14,
+    "imports_back_direction": 8,
+    "cut_these": [
+     "webapp/channels/src/actions/views/channel.ts -> webapp/channels/src/actions/channel_actions.ts",
+     "webapp/channels/src/actions/views/channel.ts -> webapp/channels/src/actions/emoji_actions.ts",
+     "webapp/channels/src/actions/views/create_comment.tsx -> webapp/channels/src/actions/command.ts",
+     "webapp/channels/src/actions/views/create_comment.tsx -> webapp/channels/src/actions/hooks.ts",
+     "webapp/channels/src/actions/views/create_comment.tsx -> webapp/channels/src/actions/post_actions.ts",
+     "webapp/channels/src/actions/views/drafts.ts -> webapp/channels/src/actions/storage.ts",
+     "webapp/channels/src/actions/views/onboarding_tasks.ts -> webapp/channels/src/actions/global_actions.tsx",
+     "webapp/channels/src/actions/views/posts.ts -> webapp/channels/src/actions/hooks.ts"
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/actions/views/channel.ts",
+     "start": 48,
+     "end": 48,
+     "why": "imports channel_actions.ts, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/actions/views/channel.ts",
+     "start": 49,
+     "end": 49,
+     "why": "imports emoji_actions.ts, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/actions/views/create_comment.tsx",
+     "start": 26,
+     "end": 26,
+     "why": "imports command.ts, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/actions/views/create_comment.tsx",
+     "start": 28,
+     "end": 28,
+     "why": "imports hooks.ts, closing the cycle"
+    },
+    {
+     "path": "webapp/channels/src/actions/views/create_comment.tsx",
+     "start": 29,
+     "end": 29,
+     "why": "imports post_actions.ts, closing the cycle"
+    }
+   ]
+  },
+  {
+   "id": "7543f65f9f",
+   "type": "cycle",
+   "title": "5 modules form one dependency tangle",
+   "severity": 0.25,
+   "files": [],
+   "modules": [
+    "server/channels/app",
+    "server/channels/jobs",
+    "server/channels/store",
+    "server/channels/testlib",
+    "server/platform/services"
+   ],
+   "evidence": {
+    "modules": 5,
+    "imports_inside": 88
+   },
+   "locations": []
+  },
+  {
+   "id": "5471db1f3e",
+   "type": "cycle",
+   "title": "4 modules form one dependency tangle",
+   "severity": 0.2,
+   "files": [],
+   "modules": [
+    "server/public/model",
+    "server/public/plugin",
+    "server/public/shared",
+    "server/public/utils"
+   ],
+   "evidence": {
+    "modules": 4,
+    "imports_inside": 18
+   },
+   "locations": []
+  },
+  {
+   "id": "7d6061c91e",
+   "type": "god_file",
+   "title": "model/config.go is very large (4864 lines)",
+   "severity": 1.0,
+   "files": [
+    "server/public/model/config.go"
+   ],
+   "modules": [
+    "server/public/model"
+   ],
+   "evidence": {
+    "nloc": 4864,
+    "functions": 127,
+    "long_functions": 16,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/public/model/config.go",
+     "start": 549,
+     "end": 1127,
+     "why": "largest complexity in SetDefaults"
+    }
+   ],
+   "explanation": {
+    "judgement": "`server/public/model/config.go` is a substantial hotspot: it has 4,864 lines and 127 functions, and its history records 176 commits, including 9 bug fixes, by 38 authors. `ServiceSettings.SetDefaults` (lines 549\u20131127) is identified as the largest-complexity area and contains many sequential defaulting branches.",
+    "why_it_matters": "The file\u2019s size, complexity, and change history make it a high-value target for reducing the scope of future changes.",
+    "suggested_action": "Split `SetDefaults` into focused helper functions for groups of related settings, preserving the existing defaults.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "875c846caa",
+   "type": "god_file",
+   "title": "model/client4.go is very large (7068 lines)",
+   "severity": 1.0,
+   "files": [
+    "server/public/model/client4.go"
+   ],
+   "modules": [
+    "server/public/model"
+   ],
+   "evidence": {
+    "nloc": 7068,
+    "functions": 812,
+    "long_functions": 0,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/public/model/client4.go",
+     "start": 2088,
+     "end": 2139,
+     "why": "largest complexity in GetUsersForReporting"
+    }
+   ],
+   "explanation": {
+    "judgement": "Static and history analysis flags `server/public/model/client4.go` as a large, frequently changed hotspot (7,068 lines, 812 functions, 123 commits). `GetUsersForReporting` builds many optional query parameters in one function (`server/public/model/client4.go:2088-2139`), illustrating one area to consider when addressing maintainability.",
+    "why_it_matters": "The file\u2019s size and change history make it a reasonable refactoring priority, while the shown function offers a bounded place to start.",
+    "suggested_action": "Extract the optional query-parameter construction in `GetUsersForReporting` into a helper and preserve its current request behavior.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "a8ce934c8b",
+   "type": "god_file",
+   "title": "src/client4.ts is very large (4751 lines)",
+   "severity": 1.0,
+   "files": [
+    "webapp/platform/client/src/client4.ts"
+   ],
+   "modules": [
+    "webapp/platform/client/src"
+   ],
+   "evidence": {
+    "nloc": 4751,
+    "functions": 692,
+    "long_functions": 0,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "webapp/platform/client/src/client4.ts",
+     "start": 4996,
+     "end": 5060,
+     "why": "largest complexity in async"
+    }
+   ],
+   "explanation": {
+    "judgement": "`src/client4.ts` is 4,751 lines\u2014well above the 1,326-line threshold\u2014with 692 functions; its history shows 139 commits and 3,063 lines of churn. In `doFetchWithResponse` (`src/client4.ts:4996-5055`), fetching, response parsing, version and cluster updates, and error handling are handled in one function.",
+    "why_it_matters": "The file combines high change activity with substantial complexity, making it a priority for targeted maintenance.",
+    "suggested_action": "Extract response-body parsing from `doFetchWithResponse` (`src/client4.ts:5000-5022`) into a separate helper.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "c478c677ac",
+   "type": "god_file",
+   "title": "sqlstore/channel_store.go is very large (3996 lines)",
+   "severity": 1.0,
+   "files": [
+    "server/channels/store/sqlstore/channel_store.go"
+   ],
+   "modules": [
+    "server/channels/store"
+   ],
+   "evidence": {
+    "nloc": 3996,
+    "functions": 166,
+    "long_functions": 7,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/channels/store/sqlstore/channel_store.go",
+     "start": 3778,
+     "end": 3910,
+     "why": "largest complexity in channelSearchQuery"
+    }
+   ],
+   "explanation": {
+    "judgement": "`server/channels/store/sqlstore/channel_store.go` is a 3,996-line file with 166 functions, and its history shows 64 commits and 3,023 lines of churn. The `channelSearchQuery` function combines count selection, deletion filters, pagination, and policy joins (lines 3787\u20133835), illustrating the complexity concentrated in this file.",
+    "why_it_matters": "The file\u2019s size, complexity, and frequent changes make it a concentrated maintenance hotspot.",
+    "suggested_action": "Move `channelSearchQuery` into a focused source file, keeping its behavior unchanged.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "c9a49d90b7",
+   "type": "god_file",
+   "title": "plugin/client_rpc_generated.go is very large (8723 lines)",
+   "severity": 1.0,
+   "files": [
+    "server/public/plugin/client_rpc_generated.go"
+   ],
+   "modules": [
+    "server/public/plugin"
+   ],
+   "evidence": {
+    "nloc": 8723,
+    "functions": 706,
+    "long_functions": 0,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/public/plugin/client_rpc_generated.go",
+     "start": 29,
+     "end": 38,
+     "why": "largest complexity in OnDeactivate"
+    }
+   ]
+  },
+  {
+   "id": "cb6143d364",
+   "type": "god_file",
+   "title": "admin_console/admin_definition.tsx is very large (6582 lines)",
+   "severity": 1.0,
+   "files": [
+    "webapp/channels/src/components/admin_console/admin_definition.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/admin_console"
+   ],
+   "evidence": {
+    "nloc": 6582,
+    "functions": 112,
+    "long_functions": 0,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/admin_console/admin_definition.tsx",
+     "start": 5583,
+     "end": 5616,
+     "why": "largest complexity in onConfigSave"
+    }
+   ]
+  },
+  {
+   "id": "cc9d5064b8",
+   "type": "god_file",
+   "title": "app/channel.go is very large (4083 lines)",
+   "severity": 1.0,
+   "files": [
+    "server/channels/app/channel.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "nloc": 4083,
+    "functions": 173,
+    "long_functions": 14,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/channel.go",
+     "start": 4992,
+     "end": 5191,
+     "why": "largest complexity in SetChannelMembers"
+    }
+   ],
+   "explanation": {
+    "judgement": "`server/channels/app/channel.go` is a 4,083-line file with 173 functions, including 14 long functions (god-file finding). It is also a hotspot with 97 commits, 9 bug-fix commits, and total cyclomatic complexity of 1,035; `SetChannelMembers` contains member diffing, validation, and batched removal logic at lines 4992\u20135051.",
+    "why_it_matters": "The file\u2019s size and change history, together with the complexity concentrated in `SetChannelMembers`, make it a clear maintenance hotspot.",
+    "suggested_action": "Extract the member-diffing and batch-processing logic from `SetChannelMembers` into focused helper functions in `server/channels/app/channel.go`.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "9adb9e7ad4",
+   "type": "god_file",
+   "title": "app/post.go is very large (3629 lines)",
+   "severity": 0.912,
+   "files": [
+    "server/channels/app/post.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "nloc": 3629,
+    "functions": 156,
+    "long_functions": 7,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/post.go",
+     "start": 174,
+     "end": 622,
+     "why": "largest complexity in CreatePost"
+    }
+   ],
+   "explanation": {
+    "judgement": "`server/channels/app/post.go` is a substantial maintenance hotspot: the findings report 3,629 lines, 156 functions, 109 commits, and 13 bugfixes. `CreatePost` is identified as its most complex function; lines 174\u2013233 already show several distinct checks and deduplication/cache handling.",
+    "why_it_matters": "The file\u2019s size, complexity, and change history make it a priority for focused maintenance, though the supplied evidence does not establish a specific defect.",
+    "suggested_action": "Extract one cohesive responsibility from `CreatePost` (lines 174\u2013233) into a separately named helper and add or retain tests for that behavior.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "c017a6c834",
+   "type": "god_file",
+   "title": "api4/user.go is very large (3551 lines)",
+   "severity": 0.892,
+   "files": [
+    "server/channels/api4/user.go"
+   ],
+   "modules": [
+    "server/channels/api4"
+   ],
+   "evidence": {
+    "nloc": 3551,
+    "functions": 87,
+    "long_functions": 16,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/channels/api4/user.go",
+     "start": 852,
+     "end": 1184,
+     "why": "largest complexity in getUsers"
+    }
+   ]
+  },
+  {
+   "id": "956d532e52",
+   "type": "god_file",
+   "title": "sqlstore/post_store.go is very large (3006 lines)",
+   "severity": 0.755,
+   "files": [
+    "server/channels/store/sqlstore/post_store.go"
+   ],
+   "modules": [
+    "server/channels/store"
+   ],
+   "evidence": {
+    "nloc": 3006,
+    "functions": 122,
+    "long_functions": 8,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/channels/store/sqlstore/post_store.go",
+     "start": 188,
+     "end": 368,
+     "why": "largest complexity in SaveMultiple"
+    }
+   ],
+   "explanation": {
+    "judgement": "`server/channels/store/sqlstore/post_store.go` is a 3,006-line file with 122 functions and a history of 50 commits, including 9 bug-fix commits. In `SaveMultiple` (lines 188\u2013247), validation, burn-on-read handling, and per-channel bookkeeping are interleaved; the file has aggregate cyclomatic complexity 592, with a maximum of 41.",
+    "why_it_matters": "The file\u2019s size, complexity, and history of frequent changes make it a concentrated maintenance hotspot.",
+    "suggested_action": "Extract post validation and burn-on-read handling from `SaveMultiple` (`server/channels/store/sqlstore/post_store.go`, lines 196\u2013229) into focused helper functions.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "ea546c400b",
+   "type": "god_file",
+   "title": "api4/channel.go is very large (2910 lines)",
+   "severity": 0.731,
+   "files": [
+    "server/channels/api4/channel.go"
+   ],
+   "modules": [
+    "server/channels/api4"
+   ],
+   "evidence": {
+    "nloc": 2910,
+    "functions": 73,
+    "long_functions": 12,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/channels/api4/channel.go",
+     "start": 550,
+     "end": 750,
+     "why": "largest complexity in patchChannel"
+    }
+   ]
+  },
+  {
+   "id": "4f9b2c047b",
+   "type": "god_file",
+   "title": "app/user.go is very large (2781 lines)",
+   "severity": 0.699,
+   "files": [
+    "server/channels/app/user.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "nloc": 2781,
+    "functions": 170,
+    "long_functions": 6,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/user.go",
+     "start": 1566,
+     "end": 1707,
+     "why": "largest complexity in UpdateUser"
+    }
+   ],
+   "explanation": {
+    "judgement": "`server/channels/app/user.go` is 2,781 lines with 170 functions; its history records 77 commits, 1,580 churn, 30 authors, and six bugfixes. `UpdateUser` at lines 1566\u20131625 handles user retrieval and error mapping, username checks, domain restrictions, and email verification.",
+    "why_it_matters": "The file combines substantial size and change history with a complex update path that handles several distinct checks.",
+    "suggested_action": "Extract the username, domain, and email validation blocks in `server/channels/app/user.go:1582\u20131623` into focused helper functions.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "05fc30fdff",
+   "type": "god_file",
+   "title": "app/import_functions.go is very large (2732 lines)",
+   "severity": 0.686,
+   "files": [
+    "server/channels/app/import_functions.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "nloc": 2732,
+    "functions": 36,
+    "long_functions": 12,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/import_functions.go",
+     "start": 367,
+     "end": 1063,
+     "why": "largest complexity in importUser"
+    }
+   ]
+  },
+  {
+   "id": "7b6ca77a59",
+   "type": "god_file",
+   "title": "actions/websocket_actions.ts is very large (2244 lines)",
+   "severity": 0.564,
+   "files": [
+    "webapp/channels/src/actions/websocket_actions.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/actions"
+   ],
+   "evidence": {
+    "nloc": 2244,
+    "functions": 183,
+    "long_functions": 4,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/actions/websocket_actions.ts",
+     "start": 461,
+     "end": 827,
+     "why": "largest complexity in handleEvent"
+    }
+   ],
+   "explanation": {
+    "judgement": "`webapp/channels/src/actions/websocket_actions.ts` is a substantial maintenance hotspot: it has 2,244 lines and 183 functions, and its `handleEvent` dispatcher spans lines 461\u2013827. It has also seen 38 commits, including 5 bug fixes, with 1,649 lines of churn and a maximum function complexity of 97.",
+    "why_it_matters": "The file\u2019s size, complexity, and repeated changes make it a focused area for maintenance attention (`webapp/channels/src/actions/websocket_actions.ts:461-827`).",
+    "suggested_action": "Extract event-specific handling from `handleEvent` into smaller modules, starting with one event group from the switch at `webapp/channels/src/actions/websocket_actions.ts:461-520`.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "4a19dc745a",
+   "type": "god_file",
+   "title": "searchtest/post_layer.go is very large (2206 lines)",
+   "severity": 0.554,
+   "files": [
+    "server/channels/store/searchtest/post_layer.go"
+   ],
+   "modules": [
+    "server/channels/store"
+   ],
+   "evidence": {
+    "nloc": 2206,
+    "functions": 174,
+    "long_functions": 2,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/channels/store/searchtest/post_layer.go",
+     "start": 472,
+     "end": 481,
+     "why": "largest complexity in anonymous__0"
+    }
+   ]
+  },
+  {
+   "id": "020776478e",
+   "type": "god_file",
+   "title": "metrics/metrics.go is very large (2130 lines)",
+   "severity": 0.535,
+   "files": [
+    "server/enterprise/metrics/metrics.go"
+   ],
+   "modules": [
+    "server/enterprise/metrics"
+   ],
+   "evidence": {
+    "nloc": 2130,
+    "functions": 135,
+    "long_functions": 2,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/enterprise/metrics/metrics.go",
+     "start": 1809,
+     "end": 1913,
+     "why": "largest complexity in IncrementWebSocketBroadcast"
+    }
+   ]
+  },
+  {
+   "id": "b640439bc1",
+   "type": "god_file",
+   "title": "sqlstore/user_store.go is very large (2104 lines)",
+   "severity": 0.529,
+   "files": [
+    "server/channels/store/sqlstore/user_store.go"
+   ],
+   "modules": [
+    "server/channels/store"
+   ],
+   "evidence": {
+    "nloc": 2104,
+    "functions": 107,
+    "long_functions": 3,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/channels/store/sqlstore/user_store.go",
+     "start": 730,
+     "end": 777,
+     "why": "largest complexity in applyMultiRoleFilters"
+    }
+   ]
+  },
+  {
+   "id": "02a7703d19",
+   "type": "god_file",
+   "title": "app/access_control.go is very large (2010 lines)",
+   "severity": 0.505,
+   "files": [
+    "server/channels/app/access_control.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "nloc": 2010,
+    "functions": 103,
+    "long_functions": 1,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/access_control.go",
+     "start": 342,
+     "end": 464,
+     "why": "largest complexity in mergeStoredPolicyExpressions"
+    }
+   ]
+  },
+  {
+   "id": "ce2cb2f9a4",
+   "type": "god_file",
+   "title": "opensearch/opensearch.go is very large (1985 lines)",
+   "severity": 0.499,
+   "files": [
+    "server/enterprise/elasticsearch/opensearch/opensearch.go"
+   ],
+   "modules": [
+    "server/enterprise/elasticsearch"
+   ],
+   "evidence": {
+    "nloc": 1985,
+    "functions": 56,
+    "long_functions": 7,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/enterprise/elasticsearch/opensearch/opensearch.go",
+     "start": 430,
+     "end": 822,
+     "why": "largest complexity in SearchPosts"
+    }
+   ]
+  },
+  {
+   "id": "c1f55e9757",
+   "type": "god_file",
+   "title": "app/team.go is very large (1976 lines)",
+   "severity": 0.496,
+   "files": [
+    "server/channels/app/team.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "nloc": 1976,
+    "functions": 106,
+    "long_functions": 5,
+    "threshold": 1326
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/team.go",
+     "start": 1264,
+     "end": 1381,
+     "why": "largest complexity in leaveTeam"
+    }
+   ],
+   "explanation": {
+    "judgement": "server/channels/app/team.go is a 1,976-line file with 106 functions; its history shows 41 commits, 1,018 lines of churn, and 20 authors. The shown leaveTeam function (server/channels/app/team.go:1264-1318) handles membership and channel lookup, policy-removal audit setup, and channel-removal iteration.",
+    "why_it_matters": "The file\u2019s size, churn, and high complexity (total CCN 515, maximum 24) make changes harder to isolate and review.",
+    "suggested_action": "Extract the policy-removal audit setup and deferred logging from leaveTeam into a focused helper, preserving its current behavior.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "8ef126fddb",
+   "type": "hidden_coupling",
+   "title": "config/client.go and src/config.ts change together without an import",
+   "severity": 1.0,
+   "files": [
+    "server/config/client.go",
+    "webapp/platform/types/src/config.ts"
+   ],
+   "modules": [
+    "server/config",
+    "webapp/platform/types/src"
+   ],
+   "evidence": {
+    "changed_together": 31,
+    "confidence": 0.72,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/config/client.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 31 times"
+    },
+    {
+     "path": "webapp/platform/types/src/config.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 31 times"
+    }
+   ]
+  },
+  {
+   "id": "b97065adff",
+   "type": "hidden_coupling",
+   "title": "model/config.go and src/config.ts change together without an import",
+   "severity": 1.0,
+   "files": [
+    "server/public/model/config.go",
+    "webapp/platform/types/src/config.ts"
+   ],
+   "modules": [
+    "server/public/model",
+    "webapp/platform/types/src"
+   ],
+   "evidence": {
+    "changed_together": 60,
+    "confidence": 0.71,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/public/model/config.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 60 times"
+    },
+    {
+     "path": "webapp/platform/types/src/config.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 60 times"
+    }
+   ]
+  },
+  {
+   "id": "d21d7fff2d",
+   "type": "hidden_coupling",
+   "title": "config/client.go and admin_console/admin_definition.tsx change together without an import",
+   "severity": 0.848,
+   "files": [
+    "server/config/client.go",
+    "webapp/channels/src/components/admin_console/admin_definition.tsx"
+   ],
+   "modules": [
+    "server/config",
+    "webapp/channels/src/components/admin_console"
+   ],
+   "evidence": {
+    "changed_together": 27,
+    "confidence": 0.63,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/config/client.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 27 times"
+    },
+    {
+     "path": "webapp/channels/src/components/admin_console/admin_definition.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 27 times"
+    }
+   ]
+  },
+  {
+   "id": "5ef7269a36",
+   "type": "hidden_coupling",
+   "title": "app/metrics.go and metrics/metrics.go change together without an import",
+   "severity": 0.604,
+   "files": [
+    "server/channels/app/metrics.go",
+    "server/enterprise/metrics/metrics.go"
+   ],
+   "modules": [
+    "server/channels/app",
+    "server/enterprise/metrics"
+   ],
+   "evidence": {
+    "changed_together": 13,
+    "confidence": 0.93,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/metrics.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 13 times"
+    },
+    {
+     "path": "server/enterprise/metrics/metrics.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 13 times"
+    }
+   ]
+  },
+  {
+   "id": "d66ceb5793",
+   "type": "hidden_coupling",
+   "title": "model/integration_action.go and utils/dialog_conversion.ts change together without an import",
+   "severity": 0.563,
+   "files": [
+    "server/public/model/integration_action.go",
+    "webapp/channels/src/utils/dialog_conversion.ts"
+   ],
+   "modules": [
+    "server/public/model",
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "changed_together": 13,
+    "confidence": 0.87,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/public/model/integration_action.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 13 times"
+    },
+    {
+     "path": "webapp/channels/src/utils/dialog_conversion.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 13 times"
+    }
+   ]
+  },
+  {
+   "id": "9f56f29eb8",
+   "type": "hidden_coupling",
+   "title": "plugins/registry.ts and plugins/index.ts change together without an import",
+   "severity": 0.554,
+   "files": [
+    "webapp/channels/src/plugins/registry.ts",
+    "webapp/channels/src/reducers/plugins/index.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/plugins",
+    "webapp/channels/src/reducers/plugins"
+   ],
+   "evidence": {
+    "changed_together": 12,
+    "confidence": 0.92,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/plugins/registry.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 12 times"
+    },
+    {
+     "path": "webapp/channels/src/reducers/plugins/index.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 12 times"
+    }
+   ]
+  },
+  {
+   "id": "c21c48dc29",
+   "type": "hidden_coupling",
+   "title": "model/integration_action.go and apps_form/apps_form_component.tsx change together without an import",
+   "severity": 0.528,
+   "files": [
+    "server/public/model/integration_action.go",
+    "webapp/channels/src/components/apps_form/apps_form_component.tsx"
+   ],
+   "modules": [
+    "server/public/model",
+    "webapp/channels/src/components/apps_form"
+   ],
+   "evidence": {
+    "changed_together": 13,
+    "confidence": 0.81,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/public/model/integration_action.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 13 times"
+    },
+    {
+     "path": "webapp/channels/src/components/apps_form/apps_form_component.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 13 times"
+    }
+   ]
+  },
+  {
+   "id": "e717527236",
+   "type": "hidden_coupling",
+   "title": "actions/websocket_actions.ts and src/websocket_messages.ts change together without an import",
+   "severity": 0.504,
+   "files": [
+    "webapp/channels/src/actions/websocket_actions.ts",
+    "webapp/platform/client/src/websocket_messages.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/actions",
+    "webapp/platform/client/src"
+   ],
+   "evidence": {
+    "changed_together": 11,
+    "confidence": 0.92,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/actions/websocket_actions.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 11 times"
+    },
+    {
+     "path": "webapp/platform/client/src/websocket_messages.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 11 times"
+    }
+   ]
+  },
+  {
+   "id": "f42cf1d7b7",
+   "type": "hidden_coupling",
+   "title": "model/integration_action.go and src/integrations.ts change together without an import",
+   "severity": 0.467,
+   "files": [
+    "server/public/model/integration_action.go",
+    "webapp/platform/types/src/integrations.ts"
+   ],
+   "modules": [
+    "server/public/model",
+    "webapp/platform/types/src"
+   ],
+   "evidence": {
+    "changed_together": 14,
+    "confidence": 0.67,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/public/model/integration_action.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 14 times"
+    },
+    {
+     "path": "webapp/platform/types/src/integrations.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 14 times"
+    }
+   ]
+  },
+  {
+   "id": "018e7bf0b1",
+   "type": "hidden_coupling",
+   "title": "app/permissions_migrations.go and constants/permissions.ts change together without an import",
+   "severity": 0.45,
+   "files": [
+    "server/channels/app/permissions_migrations.go",
+    "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
+   ],
+   "modules": [
+    "server/channels/app",
+    "webapp/channels/src/packages/mattermost-redux"
+   ],
+   "evidence": {
+    "changed_together": 9,
+    "confidence": 1.0,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/permissions_migrations.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times"
+    },
+    {
+     "path": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times"
+    }
+   ]
+  },
+  {
+   "id": "330ddeb929",
+   "type": "hidden_coupling",
+   "title": "model/migration.go and constants/permissions.ts change together without an import",
+   "severity": 0.45,
+   "files": [
+    "server/public/model/migration.go",
+    "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
+   ],
+   "modules": [
+    "server/public/model",
+    "webapp/channels/src/packages/mattermost-redux"
+   ],
+   "evidence": {
+    "changed_together": 9,
+    "confidence": 1.0,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/public/model/migration.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times"
+    },
+    {
+     "path": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times"
+    }
+   ]
+  },
+  {
+   "id": "b9203718f3",
+   "type": "hidden_coupling",
+   "title": "model/permission.go and constants/permissions.ts change together without an import",
+   "severity": 0.45,
+   "files": [
+    "server/public/model/permission.go",
+    "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
+   ],
+   "modules": [
+    "server/public/model",
+    "webapp/channels/src/packages/mattermost-redux"
+   ],
+   "evidence": {
+    "changed_together": 9,
+    "confidence": 1.0,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/public/model/permission.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times"
+    },
+    {
+     "path": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times"
+    }
+   ]
+  },
+  {
+   "id": "ad705293cf",
+   "type": "hidden_coupling",
+   "title": "model/integration_action.go and src/apps.ts change together without an import",
+   "severity": 0.432,
+   "files": [
+    "server/public/model/integration_action.go",
+    "webapp/platform/types/src/apps.ts"
+   ],
+   "modules": [
+    "server/public/model",
+    "webapp/platform/types/src"
+   ],
+   "evidence": {
+    "changed_together": 11,
+    "confidence": 0.79,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/public/model/integration_action.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 11 times"
+    },
+    {
+     "path": "webapp/platform/types/src/apps.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 11 times"
+    }
+   ]
+  },
+  {
+   "id": "4ccca40545",
+   "type": "hidden_coupling",
+   "title": "properties/property_field.go and sqlstore/property_field_store.go change together without an import",
+   "severity": 0.423,
+   "files": [
+    "server/channels/app/properties/property_field.go",
+    "server/channels/store/sqlstore/property_field_store.go"
+   ],
+   "modules": [
+    "server/channels/app",
+    "server/channels/store"
+   ],
+   "evidence": {
+    "changed_together": 13,
+    "confidence": 0.65,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/properties/property_field.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 13 times"
+    },
+    {
+     "path": "server/channels/store/sqlstore/property_field_store.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 13 times"
+    }
+   ]
+  },
+  {
+   "id": "470e962ab3",
+   "type": "hidden_coupling",
+   "title": "apps_form_field/apps_form_field.tsx and utils/dialog_conversion.ts change together without an import",
+   "severity": 0.368,
+   "files": [
+    "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx",
+    "webapp/channels/src/utils/dialog_conversion.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/components/apps_form",
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "changed_together": 9,
+    "confidence": 0.82,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times"
+    },
+    {
+     "path": "webapp/channels/src/utils/dialog_conversion.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times"
+    }
+   ]
+  },
+  {
+   "id": "73eacec1ba",
+   "type": "hidden_coupling",
+   "title": "store/views.ts and utils/constants.tsx change together without an import",
+   "severity": 0.368,
+   "files": [
+    "webapp/channels/src/types/store/views.ts",
+    "webapp/channels/src/utils/constants.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/types/store",
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "changed_together": 9,
+    "confidence": 0.82,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/types/store/views.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times"
+    },
+    {
+     "path": "webapp/channels/src/utils/constants.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times"
+    }
+   ]
+  },
+  {
+   "id": "e0a22100c4",
+   "type": "hidden_coupling",
+   "title": "actions/admin.ts and src/client4.ts change together without an import",
+   "severity": 0.368,
+   "files": [
+    "webapp/channels/src/packages/mattermost-redux/src/actions/admin.ts",
+    "webapp/platform/client/src/client4.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/packages/mattermost-redux",
+    "webapp/platform/client/src"
+   ],
+   "evidence": {
+    "changed_together": 9,
+    "confidence": 0.82,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/packages/mattermost-redux/src/actions/admin.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times"
+    },
+    {
+     "path": "webapp/platform/client/src/client4.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times"
+    }
+   ]
+  },
+  {
+   "id": "e80e546066",
+   "type": "hidden_coupling",
+   "title": "apps_form/apps_form_component.tsx and dialog_router/interactive_dialog_adapter.tsx change together without an import",
+   "severity": 0.368,
+   "files": [
+    "webapp/channels/src/components/apps_form/apps_form_component.tsx",
+    "webapp/channels/src/components/dialog_router/interactive_dialog_adapter.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/apps_form",
+    "webapp/channels/src/components/dialog_router"
+   ],
+   "evidence": {
+    "changed_together": 9,
+    "confidence": 0.82,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/apps_form/apps_form_component.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times"
+    },
+    {
+     "path": "webapp/channels/src/components/dialog_router/interactive_dialog_adapter.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times"
+    }
+   ]
+  },
+  {
+   "id": "bf50976cd5",
+   "type": "hidden_coupling",
+   "title": "store/initial_state.ts and src/client4.ts change together without an import",
+   "severity": 0.356,
+   "files": [
+    "webapp/channels/src/packages/mattermost-redux/src/store/initial_state.ts",
+    "webapp/platform/client/src/client4.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/packages/mattermost-redux",
+    "webapp/platform/client/src"
+   ],
+   "evidence": {
+    "changed_together": 11,
+    "confidence": 0.65,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/packages/mattermost-redux/src/store/initial_state.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 11 times"
+    },
+    {
+     "path": "webapp/platform/client/src/client4.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 11 times"
+    }
+   ]
+  },
+  {
+   "id": "eee352f109",
+   "type": "hidden_coupling",
+   "title": "constants/permissions.ts and utils/constants.tsx change together without an import",
+   "severity": 0.356,
+   "files": [
+    "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts",
+    "webapp/channels/src/utils/constants.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/packages/mattermost-redux",
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "changed_together": 8,
+    "confidence": 0.89,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 8 times"
+    },
+    {
+     "path": "webapp/channels/src/utils/constants.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 8 times"
+    }
+   ]
+  },
+  {
+   "id": "044db9af2a",
+   "type": "hotspot",
+   "title": "model/client4.go changes often and is complex",
+   "severity": 0.999,
+   "files": [
+    "server/public/model/client4.go"
+   ],
+   "modules": [
+    "server/public/model"
+   ],
+   "evidence": {
+    "commits": 123,
+    "bugfixes": 4,
+    "churn": 10101,
+    "authors": 32,
+    "ccn_total": 1679,
+    "ccn_max": 16,
+    "nloc": 7068,
+    "functions": 812
+   },
+   "locations": [
+    {
+     "path": "server/public/model/client4.go",
+     "start": 2088,
+     "end": 2139,
+     "why": "most complex function GetUsersForReporting (complexity 16)"
+    }
+   ],
+   "explanation": {
+    "judgement": "Static and history analysis flags `server/public/model/client4.go` as a large, frequently changed hotspot (7,068 lines, 812 functions, 123 commits). `GetUsersForReporting` builds many optional query parameters in one function (`server/public/model/client4.go:2088-2139`), illustrating one area to consider when addressing maintainability.",
+    "why_it_matters": "The file\u2019s size and change history make it a reasonable refactoring priority, while the shown function offers a bounded place to start.",
+    "suggested_action": "Extract the optional query-parameter construction in `GetUsersForReporting` into a helper and preserve its current request behavior.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "7aff45b31c",
+   "type": "hotspot",
+   "title": "model/config.go changes often and is complex",
+   "severity": 0.999,
+   "files": [
+    "server/public/model/config.go"
+   ],
+   "modules": [
+    "server/public/model"
+   ],
+   "evidence": {
+    "commits": 176,
+    "bugfixes": 9,
+    "churn": 5897,
+    "authors": 38,
+    "ccn_total": 1445,
+    "ccn_max": 147,
+    "nloc": 4864,
+    "functions": 127
+   },
+   "locations": [
+    {
+     "path": "server/public/model/config.go",
+     "start": 549,
+     "end": 1127,
+     "why": "most complex function SetDefaults (complexity 147)"
+    }
+   ],
+   "explanation": {
+    "judgement": "`server/public/model/config.go` is a substantial hotspot: it has 4,864 lines and 127 functions, and its history records 176 commits, including 9 bug fixes, by 38 authors. `ServiceSettings.SetDefaults` (lines 549\u20131127) is identified as the largest-complexity area and contains many sequential defaulting branches.",
+    "why_it_matters": "The file\u2019s size, complexity, and change history make it a high-value target for reducing the scope of future changes.",
+    "suggested_action": "Split `SetDefaults` into focused helper functions for groups of related settings, preserving the existing defaults.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "2e49666d4a",
+   "type": "hotspot",
+   "title": "src/client4.ts changes often and is complex",
+   "severity": 0.998,
+   "files": [
+    "webapp/platform/client/src/client4.ts"
+   ],
+   "modules": [
+    "webapp/platform/client/src"
+   ],
+   "evidence": {
+    "commits": 139,
+    "bugfixes": 5,
+    "churn": 3063,
+    "authors": 36,
+    "ccn_total": 1063,
+    "ccn_max": 18,
+    "nloc": 4751,
+    "functions": 692
+   },
+   "locations": [
+    {
+     "path": "webapp/platform/client/src/client4.ts",
+     "start": 4996,
+     "end": 5060,
+     "why": "most complex function async (complexity 18)"
+    }
+   ],
+   "explanation": {
+    "judgement": "`src/client4.ts` is 4,751 lines\u2014well above the 1,326-line threshold\u2014with 692 functions; its history shows 139 commits and 3,063 lines of churn. In `doFetchWithResponse` (`src/client4.ts:4996-5055`), fetching, response parsing, version and cluster updates, and error handling are handled in one function.",
+    "why_it_matters": "The file combines high change activity with substantial complexity, making it a priority for targeted maintenance.",
+    "suggested_action": "Extract response-body parsing from `doFetchWithResponse` (`src/client4.ts:5000-5022`) into a separate helper.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "cd698a507c",
+   "type": "hotspot",
+   "title": "app/post.go changes often and is complex",
+   "severity": 0.997,
+   "files": [
+    "server/channels/app/post.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "commits": 109,
+    "bugfixes": 13,
+    "churn": 4708,
+    "authors": 29,
+    "ccn_total": 964,
+    "ccn_max": 90,
+    "nloc": 3629,
+    "functions": 156
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/post.go",
+     "start": 174,
+     "end": 622,
+     "why": "most complex function CreatePost (complexity 90)"
+    }
+   ],
+   "explanation": {
+    "judgement": "`server/channels/app/post.go` is a substantial maintenance hotspot: the findings report 3,629 lines, 156 functions, 109 commits, and 13 bugfixes. `CreatePost` is identified as its most complex function; lines 174\u2013233 already show several distinct checks and deduplication/cache handling.",
+    "why_it_matters": "The file\u2019s size, complexity, and change history make it a priority for focused maintenance, though the supplied evidence does not establish a specific defect.",
+    "suggested_action": "Extract one cohesive responsibility from `CreatePost` (lines 174\u2013233) into a separately named helper and add or retain tests for that behavior.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "1cf288e407",
+   "type": "hotspot",
+   "title": "api4/user.go changes often and is complex",
+   "severity": 0.996,
+   "files": [
+    "server/channels/api4/user.go"
+   ],
+   "modules": [
+    "server/channels/api4"
+   ],
+   "evidence": {
+    "commits": 77,
+    "bugfixes": 3,
+    "churn": 1911,
+    "authors": 33,
+    "ccn_total": 839,
+    "ccn_max": 90,
+    "nloc": 3551,
+    "functions": 87
+   },
+   "locations": [
+    {
+     "path": "server/channels/api4/user.go",
+     "start": 852,
+     "end": 1184,
+     "why": "most complex function getUsers (complexity 90)"
+    }
+   ]
+  },
+  {
+   "id": "82401efc7e",
+   "type": "hotspot",
+   "title": "app/channel.go changes often and is complex",
+   "severity": 0.996,
+   "files": [
+    "server/channels/app/channel.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "commits": 97,
+    "bugfixes": 9,
+    "churn": 3183,
+    "authors": 30,
+    "ccn_total": 1035,
+    "ccn_max": 52,
+    "nloc": 4083,
+    "functions": 173
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/channel.go",
+     "start": 4992,
+     "end": 5191,
+     "why": "most complex function SetChannelMembers (complexity 52)"
+    }
+   ],
+   "explanation": {
+    "judgement": "`server/channels/app/channel.go` is a 4,083-line file with 173 functions, including 14 long functions (god-file finding). It is also a hotspot with 97 commits, 9 bug-fix commits, and total cyclomatic complexity of 1,035; `SetChannelMembers` contains member diffing, validation, and batched removal logic at lines 4992\u20135051.",
+    "why_it_matters": "The file\u2019s size and change history, together with the complexity concentrated in `SetChannelMembers`, make it a clear maintenance hotspot.",
+    "suggested_action": "Extract the member-diffing and batch-processing logic from `SetChannelMembers` into focused helper functions in `server/channels/app/channel.go`.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "20f10ea99a",
+   "type": "hotspot",
+   "title": "api4/channel.go changes often and is complex",
+   "severity": 0.995,
+   "files": [
+    "server/channels/api4/channel.go"
+   ],
+   "modules": [
+    "server/channels/api4"
+   ],
+   "evidence": {
+    "commits": 70,
+    "bugfixes": 3,
+    "churn": 2293,
+    "authors": 26,
+    "ccn_total": 777,
+    "ccn_max": 76,
+    "nloc": 2910,
+    "functions": 73
+   },
+   "locations": [
+    {
+     "path": "server/channels/api4/channel.go",
+     "start": 550,
+     "end": 750,
+     "why": "most complex function patchChannel (complexity 76)"
+    }
+   ]
+  },
+  {
+   "id": "279437b4b7",
+   "type": "hotspot",
+   "title": "app/user.go changes often and is complex",
+   "severity": 0.995,
+   "files": [
+    "server/channels/app/user.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "commits": 77,
+    "bugfixes": 6,
+    "churn": 1580,
+    "authors": 30,
+    "ccn_total": 770,
+    "ccn_max": 38,
+    "nloc": 2781,
+    "functions": 170
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/user.go",
+     "start": 1566,
+     "end": 1707,
+     "why": "most complex function UpdateUser (complexity 38)"
+    }
+   ],
+   "explanation": {
+    "judgement": "`server/channels/app/user.go` is 2,781 lines with 170 functions; its history records 77 commits, 1,580 churn, 30 authors, and six bugfixes. `UpdateUser` at lines 1566\u20131625 handles user retrieval and error mapping, username checks, domain restrictions, and email verification.",
+    "why_it_matters": "The file combines substantial size and change history with a complex update path that handles several distinct checks.",
+    "suggested_action": "Extract the username, domain, and email validation blocks in `server/channels/app/user.go:1582\u20131623` into focused helper functions.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "585a628ad8",
+   "type": "hotspot",
+   "title": "sqlstore/channel_store.go changes often and is complex",
+   "severity": 0.993,
+   "files": [
+    "server/channels/store/sqlstore/channel_store.go"
+   ],
+   "modules": [
+    "server/channels/store"
+   ],
+   "evidence": {
+    "commits": 64,
+    "bugfixes": 5,
+    "churn": 3023,
+    "authors": 26,
+    "ccn_total": 700,
+    "ccn_max": 29,
+    "nloc": 3996,
+    "functions": 166
+   },
+   "locations": [
+    {
+     "path": "server/channels/store/sqlstore/channel_store.go",
+     "start": 3778,
+     "end": 3910,
+     "why": "most complex function channelSearchQuery (complexity 29)"
+    }
+   ],
+   "explanation": {
+    "judgement": "`server/channels/store/sqlstore/channel_store.go` is a 3,996-line file with 166 functions, and its history shows 64 commits and 3,023 lines of churn. The `channelSearchQuery` function combines count selection, deletion filters, pagination, and policy joins (lines 3787\u20133835), illustrating the complexity concentrated in this file.",
+    "why_it_matters": "The file\u2019s size, complexity, and frequent changes make it a concentrated maintenance hotspot.",
+    "suggested_action": "Move `channelSearchQuery` into a focused source file, keeping its behavior unchanged.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "b143ab7f8a",
+   "type": "hotspot",
+   "title": "app/plugin_api.go changes often and is complex",
+   "severity": 0.993,
+   "files": [
+    "server/channels/app/plugin_api.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "commits": 68,
+    "bugfixes": 3,
+    "churn": 1401,
+    "authors": 28,
+    "ccn_total": 524,
+    "ccn_max": 12,
+    "nloc": 1818,
+    "functions": 296
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/plugin_api.go",
+     "start": 1252,
+     "end": 1274,
+     "why": "most complex function HasPermissionToFileAction (complexity 12)"
+    }
+   ]
+  },
+  {
+   "id": "043a92a973",
+   "type": "hotspot",
+   "title": "app/server.go changes often and is complex",
+   "severity": 0.992,
+   "files": [
+    "server/channels/app/server.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "commits": 103,
+    "bugfixes": 1,
+    "churn": 1283,
+    "authors": 28,
+    "ccn_total": 387,
+    "ccn_max": 50,
+    "nloc": 1684,
+    "functions": 130
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/server.go",
+     "start": 230,
+     "end": 748,
+     "why": "most complex function NewServer (complexity 50)"
+    }
+   ]
+  },
+  {
+   "id": "44ce706634",
+   "type": "hotspot",
+   "title": "sqlstore/post_store.go changes often and is complex",
+   "severity": 0.992,
+   "files": [
+    "server/channels/store/sqlstore/post_store.go"
+   ],
+   "modules": [
+    "server/channels/store"
+   ],
+   "evidence": {
+    "commits": 50,
+    "bugfixes": 9,
+    "churn": 2672,
+    "authors": 20,
+    "ccn_total": 592,
+    "ccn_max": 41,
+    "nloc": 3006,
+    "functions": 122
+   },
+   "locations": [
+    {
+     "path": "server/channels/store/sqlstore/post_store.go",
+     "start": 188,
+     "end": 368,
+     "why": "most complex function SaveMultiple (complexity 41)"
+    }
+   ],
+   "explanation": {
+    "judgement": "`server/channels/store/sqlstore/post_store.go` is a 3,006-line file with 122 functions and a history of 50 commits, including 9 bug-fix commits. In `SaveMultiple` (lines 188\u2013247), validation, burn-on-read handling, and per-channel bookkeeping are interleaved; the file has aggregate cyclomatic complexity 592, with a maximum of 41.",
+    "why_it_matters": "The file\u2019s size, complexity, and history of frequent changes make it a concentrated maintenance hotspot.",
+    "suggested_action": "Extract post validation and burn-on-read handling from `SaveMultiple` (`server/channels/store/sqlstore/post_store.go`, lines 196\u2013229) into focused helper functions.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "951342257e",
+   "type": "hotspot",
+   "title": "app/access_control.go changes often and is complex",
+   "severity": 0.992,
+   "files": [
+    "server/channels/app/access_control.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "commits": 49,
+    "bugfixes": 3,
+    "churn": 4374,
+    "authors": 11,
+    "ccn_total": 602,
+    "ccn_max": 27,
+    "nloc": 2010,
+    "functions": 103
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/access_control.go",
+     "start": 342,
+     "end": 464,
+     "why": "most complex function mergeStoredPolicyExpressions (complexity 27)"
+    }
+   ]
+  },
+  {
+   "id": "06782f6d6b",
+   "type": "hotspot",
+   "title": "api4/post.go changes often and is complex",
+   "severity": 0.991,
+   "files": [
+    "server/channels/api4/post.go"
+   ],
+   "modules": [
+    "server/channels/api4"
+   ],
+   "evidence": {
+    "commits": 65,
+    "bugfixes": 6,
+    "churn": 1725,
+    "authors": 28,
+    "ccn_total": 422,
+    "ccn_max": 36,
+    "nloc": 1660,
+    "functions": 36
+   },
+   "locations": [
+    {
+     "path": "server/channels/api4/post.go",
+     "start": 905,
+     "end": 1061,
+     "why": "most complex function getPostThread (complexity 36)"
+    }
+   ]
+  },
+  {
+   "id": "61492665c9",
+   "type": "hotspot",
+   "title": "app/team.go changes often and is complex",
+   "severity": 0.988,
+   "files": [
+    "server/channels/app/team.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "commits": 41,
+    "bugfixes": 5,
+    "churn": 1018,
+    "authors": 20,
+    "ccn_total": 515,
+    "ccn_max": 24,
+    "nloc": 1976,
+    "functions": 106
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/team.go",
+     "start": 1264,
+     "end": 1381,
+     "why": "most complex function leaveTeam (complexity 24)"
+    }
+   ],
+   "explanation": {
+    "judgement": "server/channels/app/team.go is a 1,976-line file with 106 functions; its history shows 41 commits, 1,018 lines of churn, and 20 authors. The shown leaveTeam function (server/channels/app/team.go:1264-1318) handles membership and channel lookup, policy-removal audit setup, and channel-removal iteration.",
+    "why_it_matters": "The file\u2019s size, churn, and high complexity (total CCN 515, maximum 24) make changes harder to isolate and review.",
+    "suggested_action": "Extract the policy-removal audit setup and deferred logging from leaveTeam into a focused helper, preserving its current behavior.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "65c90d2c29",
+   "type": "hotspot",
+   "title": "sqlstore/user_store.go changes often and is complex",
+   "severity": 0.988,
+   "files": [
+    "server/channels/store/sqlstore/user_store.go"
+   ],
+   "modules": [
+    "server/channels/store"
+   ],
+   "evidence": {
+    "commits": 42,
+    "bugfixes": 2,
+    "churn": 1222,
+    "authors": 19,
+    "ccn_total": 448,
+    "ccn_max": 19,
+    "nloc": 2104,
+    "functions": 107
+   },
+   "locations": [
+    {
+     "path": "server/channels/store/sqlstore/user_store.go",
+     "start": 730,
+     "end": 777,
+     "why": "most complex function applyMultiRoleFilters (complexity 19)"
+    }
+   ]
+  },
+  {
+   "id": "56a697e537",
+   "type": "hotspot",
+   "title": "actions/websocket_actions.ts changes often and is complex",
+   "severity": 0.987,
+   "files": [
+    "webapp/channels/src/actions/websocket_actions.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/actions"
+   ],
+   "evidence": {
+    "commits": 38,
+    "bugfixes": 5,
+    "churn": 1649,
+    "authors": 21,
+    "ccn_total": 572,
+    "ccn_max": 97,
+    "nloc": 2244,
+    "functions": 183
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/actions/websocket_actions.ts",
+     "start": 461,
+     "end": 827,
+     "why": "most complex function handleEvent (complexity 97)"
+    }
+   ],
+   "explanation": {
+    "judgement": "`webapp/channels/src/actions/websocket_actions.ts` is a substantial maintenance hotspot: it has 2,244 lines and 183 functions, and its `handleEvent` dispatcher spans lines 461\u2013827. It has also seen 38 commits, including 5 bug fixes, with 1,649 lines of churn and a maximum function complexity of 97.",
+    "why_it_matters": "The file\u2019s size, complexity, and repeated changes make it a focused area for maintenance attention (`webapp/channels/src/actions/websocket_actions.ts:461-827`).",
+    "suggested_action": "Extract event-specific handling from `handleEvent` into smaller modules, starting with one event group from the switch at `webapp/channels/src/actions/websocket_actions.ts:461-520`.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "id": "c5949e16a9",
+   "type": "hotspot",
+   "title": "app/notification.go changes often and is complex",
+   "severity": 0.987,
+   "files": [
+    "server/channels/app/notification.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "commits": 45,
+    "bugfixes": 4,
+    "churn": 2014,
+    "authors": 20,
+    "ccn_total": 373,
+    "ccn_max": 125,
+    "nloc": 1510,
+    "functions": 42
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/notification.go",
+     "start": 45,
+     "end": 932,
+     "why": "most complex function SendNotifications (complexity 125)"
+    }
+   ]
+  },
+  {
+   "id": "d6fb78e0a2",
+   "type": "hotspot",
+   "title": "app/import_functions.go changes often and is complex",
+   "severity": 0.986,
+   "files": [
+    "server/channels/app/import_functions.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "commits": 36,
+    "bugfixes": 4,
+    "churn": 1970,
+    "authors": 12,
+    "ccn_total": 748,
+    "ccn_max": 145,
+    "nloc": 2732,
+    "functions": 36
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/import_functions.go",
+     "start": 367,
+     "end": 1063,
+     "why": "most complex function importUser (complexity 145)"
+    }
+   ]
+  },
+  {
+   "id": "ee0dbfb402",
+   "type": "hotspot",
+   "title": "app/file.go changes often and is complex",
+   "severity": 0.986,
+   "files": [
+    "server/channels/app/file.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "commits": 43,
+    "bugfixes": 2,
+    "churn": 1185,
+    "authors": 18,
+    "ccn_total": 374,
+    "ccn_max": 20,
+    "nloc": 1518,
+    "functions": 122
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/file.go",
+     "start": 785,
+     "end": 883,
+     "why": "most complex function UploadFileX (complexity 20)"
+    }
+   ]
+  },
+  {
+   "id": "7ee5019fa5",
+   "type": "hub",
+   "title": "utils/utils.tsx is a dependency hub",
+   "severity": 0.991,
+   "files": [
+    "webapp/channels/src/utils/utils.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "fan_in": 200,
+    "fan_out": 31,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/utils/utils.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "702e6db30b",
+   "type": "hub",
+   "title": "action_types/index.ts is a dependency hub",
+   "severity": 0.99,
+   "files": [
+    "webapp/channels/src/packages/mattermost-redux/src/action_types/index.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/packages/mattermost-redux"
+   ],
+   "evidence": {
+    "fan_in": 132,
+    "fan_out": 35,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/packages/mattermost-redux/src/action_types/index.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "87b1b78edb",
+   "type": "hub",
+   "title": "src/store.ts is a dependency hub",
+   "severity": 0.989,
+   "files": [
+    "webapp/platform/types/src/store.ts"
+   ],
+   "modules": [
+    "webapp/platform/types/src"
+   ],
+   "evidence": {
+    "fan_in": 147,
+    "fan_out": 32,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/platform/types/src/store.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "82235587d6",
+   "type": "hub",
+   "title": "utils/post_utils.ts is a dependency hub",
+   "severity": 0.98,
+   "files": [
+    "webapp/channels/src/utils/post_utils.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "fan_in": 45,
+    "fan_out": 34,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/utils/post_utils.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "090847189c",
+   "type": "hub",
+   "title": "actions/global_actions.tsx is a dependency hub",
+   "severity": 0.978,
+   "files": [
+    "webapp/channels/src/actions/global_actions.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/actions"
+   ],
+   "evidence": {
+    "fan_in": 36,
+    "fan_out": 38,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/actions/global_actions.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "5d6a104262",
+   "type": "hub",
+   "title": "entities/channels.ts is a dependency hub",
+   "severity": 0.976,
+   "files": [
+    "webapp/channels/src/packages/mattermost-redux/src/selectors/entities/channels.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/packages/mattermost-redux"
+   ],
+   "evidence": {
+    "fan_in": 198,
+    "fan_out": 21,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/packages/mattermost-redux/src/selectors/entities/channels.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "4c78c752b7",
+   "type": "hub",
+   "title": "actions/posts.ts is a dependency hub",
+   "severity": 0.975,
+   "files": [
+    "webapp/channels/src/packages/mattermost-redux/src/actions/posts.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/packages/mattermost-redux"
+   ],
+   "evidence": {
+    "fan_in": 36,
+    "fan_out": 33,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/packages/mattermost-redux/src/actions/posts.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "83d67dc47e",
+   "type": "hub",
+   "title": "actions/channels.ts is a dependency hub",
+   "severity": 0.975,
+   "files": [
+    "webapp/channels/src/packages/mattermost-redux/src/actions/channels.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/packages/mattermost-redux"
+   ],
+   "evidence": {
+    "fan_in": 92,
+    "fan_out": 22,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/packages/mattermost-redux/src/actions/channels.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "19ba65d305",
+   "type": "hub",
+   "title": "actions/post_actions.ts is a dependency hub",
+   "severity": 0.972,
+   "files": [
+    "webapp/channels/src/actions/post_actions.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/actions"
+   ],
+   "evidence": {
+    "fan_in": 28,
+    "fan_out": 37,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/actions/post_actions.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "f02d297ed8",
+   "type": "hub",
+   "title": "views/channel.ts is a dependency hub",
+   "severity": 0.969,
+   "files": [
+    "webapp/channels/src/actions/views/channel.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/actions/views"
+   ],
+   "evidence": {
+    "fan_in": 29,
+    "fan_out": 31,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/actions/views/channel.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "22ef4f7be9",
+   "type": "hub",
+   "title": "views/rhs.ts is a dependency hub",
+   "severity": 0.967,
+   "files": [
+    "webapp/channels/src/actions/views/rhs.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/actions/views"
+   ],
+   "evidence": {
+    "fan_in": 61,
+    "fan_out": 21,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/actions/views/rhs.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "2ade5eb207",
+   "type": "hub",
+   "title": "admin_console/schema_admin_settings.tsx is a dependency hub",
+   "severity": 0.961,
+   "files": [
+    "webapp/channels/src/components/admin_console/schema_admin_settings.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/admin_console"
+   ],
+   "evidence": {
+    "fan_in": 20,
+    "fan_out": 38,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/admin_console/schema_admin_settings.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "89a758ccaa",
+   "type": "hub",
+   "title": "actions/admin_actions.ts is a dependency hub",
+   "severity": 0.956,
+   "files": [
+    "webapp/channels/src/actions/admin_actions.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/actions"
+   ],
+   "evidence": {
+    "fan_in": 43,
+    "fan_out": 19,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/actions/admin_actions.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "8be7c6ced2",
+   "type": "hub",
+   "title": "entities/posts.ts is a dependency hub",
+   "severity": 0.955,
+   "files": [
+    "webapp/channels/src/packages/mattermost-redux/src/selectors/entities/posts.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/packages/mattermost-redux"
+   ],
+   "evidence": {
+    "fan_in": 63,
+    "fan_out": 18,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/packages/mattermost-redux/src/selectors/entities/posts.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "7f25788386",
+   "type": "hub",
+   "title": "actions/teams.ts is a dependency hub",
+   "severity": 0.953,
+   "files": [
+    "webapp/channels/src/packages/mattermost-redux/src/actions/teams.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/packages/mattermost-redux"
+   ],
+   "evidence": {
+    "fan_in": 55,
+    "fan_out": 18,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/packages/mattermost-redux/src/actions/teams.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "409cf4a467",
+   "type": "hub",
+   "title": "actions/user_actions.ts is a dependency hub",
+   "severity": 0.951,
+   "files": [
+    "webapp/channels/src/actions/user_actions.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/actions"
+   ],
+   "evidence": {
+    "fan_in": 22,
+    "fan_out": 23,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/actions/user_actions.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "d8bdefab0a",
+   "type": "hub",
+   "title": "store/plugins.ts is a dependency hub",
+   "severity": 0.951,
+   "files": [
+    "webapp/channels/src/types/store/plugins.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/types/store"
+   ],
+   "evidence": {
+    "fan_in": 74,
+    "fan_out": 17,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/types/store/plugins.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "10a5e9b341",
+   "type": "hub",
+   "title": "actions/admin.ts is a dependency hub",
+   "severity": 0.941,
+   "files": [
+    "webapp/channels/src/packages/mattermost-redux/src/actions/admin.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/packages/mattermost-redux"
+   ],
+   "evidence": {
+    "fan_in": 38,
+    "fan_out": 17,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/packages/mattermost-redux/src/actions/admin.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "60d90a0c9d",
+   "type": "hub",
+   "title": "utils/channel_utils.tsx is a dependency hub",
+   "severity": 0.927,
+   "files": [
+    "webapp/channels/src/utils/channel_utils.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "fan_in": 27,
+    "fan_out": 16,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/utils/channel_utils.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "7348b24615",
+   "type": "hub",
+   "title": "actions/threads.ts is a dependency hub",
+   "severity": 0.919,
+   "files": [
+    "webapp/channels/src/packages/mattermost-redux/src/actions/threads.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/packages/mattermost-redux"
+   ],
+   "evidence": {
+    "fan_in": 15,
+    "fan_out": 18,
+    "thresholds": [
+     14.75,
+     16.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/packages/mattermost-redux/src/actions/threads.ts",
+     "start": 1,
+     "end": 1,
+     "why": "imported by and importing many files"
+    }
+   ]
+  },
+  {
+   "id": "fbba864260",
+   "type": "knowledge_risk",
+   "title": "platform/support_packet.go is mostly maintained by one person",
+   "severity": 0.859,
+   "files": [
+    "server/channels/app/platform/support_packet.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "evidence": {
+    "commits": 41,
+    "authors": 5,
+    "top_author_share": 0.9
+   },
+   "locations": [
+    {
+     "path": "server/channels/app/platform/support_packet.go",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ]
+  },
+  {
+   "id": "fad598d8a4",
+   "type": "knowledge_risk",
+   "title": "utils/dialog_conversion.ts is mostly maintained by one person",
+   "severity": 0.775,
+   "files": [
+    "webapp/channels/src/utils/dialog_conversion.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "commits": 17,
+    "authors": 4,
+    "top_author_share": 0.82
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/utils/dialog_conversion.ts",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ]
+  },
+  {
+   "id": "e38205cb94",
+   "type": "knowledge_risk",
+   "title": "utils/desktop_api.ts is mostly maintained by one person",
+   "severity": 0.773,
+   "files": [
+    "webapp/channels/src/utils/desktop_api.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "commits": 12,
+    "authors": 2,
+    "top_author_share": 0.92
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/utils/desktop_api.ts",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ]
+  },
+  {
+   "id": "9f85039ae4",
+   "type": "knowledge_risk",
+   "title": "data_spillage_report/data_spillage_report.tsx is mostly maintained by one person",
+   "severity": 0.651,
+   "files": [
+    "webapp/channels/src/components/post_view/data_spillage_report/data_spillage_report.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/post_view"
+   ],
+   "evidence": {
+    "commits": 12,
+    "authors": 2,
+    "top_author_share": 0.92
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/post_view/data_spillage_report/data_spillage_report.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ]
+  },
+  {
+   "id": "e1640f2274",
+   "type": "knowledge_risk",
+   "title": "apps_form_field/apps_form_field.tsx is mostly maintained by one person",
+   "severity": 0.64,
+   "files": [
+    "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/apps_form"
+   ],
+   "evidence": {
+    "commits": 12,
+    "authors": 3,
+    "top_author_share": 0.83
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ]
+  },
+  {
+   "id": "5617c8c3bc",
+   "type": "unstable_dependency",
+   "title": "Stable module src/utils depends on less stable modules",
+   "severity": 0.586,
+   "files": [
+    "webapp/channels/src/utils/admin_console_index.tsx",
+    "webapp/channels/src/utils/browser_history.tsx",
+    "webapp/channels/src/utils/message_html_to_component.tsx",
+    "webapp/channels/src/utils/paste.tsx",
+    "webapp/channels/src/utils/property_options.ts",
+    "webapp/channels/src/utils/utils.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "instability": 0.119,
+    "unstable_targets": {
+     "webapp/channels/src/components/admin_console": 0.779,
+     "webapp/channels/src": 0.667,
+     "webapp/channels/src/components/at_mention": 0.545,
+     "webapp/channels/src/components/code_block": 0.625,
+     "webapp/channels/src/components/entity_mention": 0.667,
+     "webapp/channels/src/components/inline_action_button": 0.8,
+     "webapp/channels/src/components/inline_entity_link": 0.857,
+     "webapp/channels/src/components/latex_block": 0.75,
+     "webapp/channels/src/components/latex_inline": 0.667,
+     "webapp/channels/src/components/markdown_image": 0.917
+    },
+    "dependents": 214
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/utils/admin_console_index.tsx",
+     "start": 10,
+     "end": 10,
+     "why": "depends on less stable admin_definition.tsx"
+    },
+    {
+     "path": "webapp/channels/src/utils/browser_history.tsx",
+     "start": 9,
+     "end": 9,
+     "why": "depends on less stable module_registry.ts"
+    },
+    {
+     "path": "webapp/channels/src/utils/message_html_to_component.tsx",
+     "start": 10,
+     "end": 10,
+     "why": "depends on less stable index.tsx"
+    },
+    {
+     "path": "webapp/channels/src/utils/message_html_to_component.tsx",
+     "start": 11,
+     "end": 11,
+     "why": "depends on less stable code_block.tsx"
+    },
+    {
+     "path": "webapp/channels/src/utils/message_html_to_component.tsx",
+     "start": 12,
+     "end": 12,
+     "why": "depends on less stable entity_mention.tsx"
+    }
+   ]
+  },
+  {
+   "id": "29e96d24fa",
+   "type": "unstable_dependency",
+   "title": "Stable module components/common depends on less stable modules",
+   "severity": 0.35,
+   "files": [
+    "webapp/channels/src/components/common/chip/chip.tsx",
+    "webapp/channels/src/components/common/hooks/useChannelClassificationBanner.ts",
+    "webapp/channels/src/components/common/hooks/useGraphAttributeNames.ts",
+    "webapp/channels/src/components/common/hooks/useOpenInvitePeopleModal.ts",
+    "webapp/channels/src/components/common/hooks/useOpenStartTrialFormModal.ts",
+    "webapp/channels/src/components/common/hooks/use_search_results_actions.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/components/common"
+   ],
+   "evidence": {
+    "instability": 0.215,
+    "unstable_targets": {
+     "webapp/channels/src/components/emoji": 0.714,
+     "webapp/channels/src/components/admin_console": 0.779,
+     "webapp/channels/src/components/channel_attributes": 0.522,
+     "webapp/channels/src/components/property_fields": 0.667,
+     "webapp/channels/src/components/invitation_modal": 0.571,
+     "webapp/channels/src/components/start_trial_form_modal": 0.923,
+     "webapp/channels/src/components/search": 0.833
+    },
+    "dependents": 73
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/common/chip/chip.tsx",
+     "start": 9,
+     "end": 9,
+     "why": "depends on less stable render_emoji.tsx"
+    },
+    {
+     "path": "webapp/channels/src/components/common/hooks/useChannelClassificationBanner.ts",
+     "start": 27,
+     "end": 27,
+     "why": "depends on less stable index.ts"
+    },
+    {
+     "path": "webapp/channels/src/components/common/hooks/useChannelClassificationBanner.ts",
+     "start": 28,
+     "end": 28,
+     "why": "depends on less stable banner_template.ts"
+    },
+    {
+     "path": "webapp/channels/src/components/common/hooks/useGraphAttributeNames.ts",
+     "start": 11,
+     "end": 11,
+     "why": "depends on less stable assignment_prefetch.ts"
+    },
+    {
+     "path": "webapp/channels/src/components/common/hooks/useOpenInvitePeopleModal.ts",
+     "start": 9,
+     "end": 9,
+     "why": "depends on less stable index.tsx"
+    }
+   ]
+  },
+  {
+   "id": "319899269b",
+   "type": "unstable_dependency",
+   "title": "Stable module src/selectors depends on less stable modules",
+   "severity": 0.333,
+   "files": [
+    "webapp/channels/src/selectors/admin_console.tsx",
+    "webapp/channels/src/selectors/lhs.ts",
+    "webapp/channels/src/selectors/onboarding.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/selectors"
+   ],
+   "evidence": {
+    "instability": 0.091,
+    "unstable_targets": {
+     "webapp/channels/src/components/admin_console": 0.779,
+     "webapp/channels/src/components/resizable_sidebar": 0.364,
+     "webapp/channels/src/components/onboarding_tasks": 0.65
+    },
+    "dependents": 90
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/selectors/admin_console.tsx",
+     "start": 12,
+     "end": 12,
+     "why": "depends on less stable admin_definition.tsx"
+    },
+    {
+     "path": "webapp/channels/src/selectors/lhs.ts",
+     "start": 11,
+     "end": 11,
+     "why": "depends on less stable constants.ts"
+    },
+    {
+     "path": "webapp/channels/src/selectors/onboarding.ts",
+     "start": 10,
+     "end": 10,
+     "why": "depends on less stable index.ts"
+    }
+   ]
+  },
+  {
+   "id": "203ffb7f34",
+   "type": "unstable_dependency",
+   "title": "Stable module components/widgets depends on less stable modules",
+   "severity": 0.312,
+   "files": [
+    "webapp/channels/src/components/widgets/advanced_textbox/advanced_textbox.tsx",
+    "webapp/channels/src/components/widgets/menu/menu_items/menu_cloud_trial.tsx",
+    "webapp/channels/src/components/widgets/menu/menu_items/restricted_indicator.tsx",
+    "webapp/channels/src/components/widgets/users/avatars/avatars.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/widgets"
+   ],
+   "evidence": {
+    "instability": 0.137,
+    "unstable_targets": {
+     "webapp/channels/src/components/advanced_text_editor": 0.902,
+     "webapp/channels/src/components/textbox": 0.45,
+     "webapp/channels/src/components/trial_benefits_modal": 0.7,
+     "webapp/channels/src/components/feature_restricted_modal": 0.909,
+     "webapp/channels/src/components/profile_popover": 0.76
+    },
+    "dependents": 101
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/widgets/advanced_textbox/advanced_textbox.tsx",
+     "start": 8,
+     "end": 8,
+     "why": "depends on less stable show_formatting.tsx"
+    },
+    {
+     "path": "webapp/channels/src/components/widgets/advanced_textbox/advanced_textbox.tsx",
+     "start": 9,
+     "end": 9,
+     "why": "depends on less stable index.ts"
+    },
+    {
+     "path": "webapp/channels/src/components/widgets/menu/menu_items/menu_cloud_trial.tsx",
+     "start": 16,
+     "end": 16,
+     "why": "depends on less stable trial_benefits_modal.tsx"
+    },
+    {
+     "path": "webapp/channels/src/components/widgets/menu/menu_items/restricted_indicator.tsx",
+     "start": 11,
+     "end": 11,
+     "why": "depends on less stable feature_restricted_modal.tsx"
+    },
+    {
+     "path": "webapp/channels/src/components/widgets/users/avatars/avatars.tsx",
+     "start": 17,
+     "end": 17,
+     "why": "depends on less stable index.ts"
+    }
+   ]
+  },
+  {
+   "id": "d1e20ca072",
+   "type": "violation",
+   "title": "Store layer depends on app/API layer (2 imports)",
+   "severity": 0.238,
+   "files": [
+    "server/channels/store/sqlstore",
+    "server/channels/store/storetest"
+   ],
+   "modules": [
+    "server/channels/store"
+   ],
+   "evidence": {
+    "rule": "Store layer depends on app/API layer",
+    "violations": 2,
+    "examples": [
+     "server/channels/store/sqlstore -> server/channels/app/password/hashers",
+     "server/channels/store/storetest -> server/channels/app/password/hashers"
+    ]
+   },
+   "locations": [
+    {
+     "path": "server/channels/store/sqlstore",
+     "start": 1,
+     "end": 1,
+     "why": "imports hashers"
+    },
+    {
+     "path": "server/channels/store/storetest",
+     "start": 1,
+     "end": 1,
+     "why": "imports hashers"
+    }
+   ]
+  }
+ ]
+}

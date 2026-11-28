@@ -1,0 +1,5089 @@
+{
+ "version": "2.1.0",
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "repo-judge",
+     "informationUri": "https://github.com/Mkhaled4",
+     "rules": [
+      {
+       "id": "hotspot",
+       "shortDescription": {
+        "text": "Changes often and is complex"
+       }
+      },
+      {
+       "id": "cycle",
+       "shortDescription": {
+        "text": "Modules depend on each other"
+       }
+      },
+      {
+       "id": "hub",
+       "shortDescription": {
+        "text": "Many incoming and outgoing dependencies"
+       }
+      },
+      {
+       "id": "god_file",
+       "shortDescription": {
+        "text": "Very large file with many functions"
+       }
+      },
+      {
+       "id": "unstable_dependency",
+       "shortDescription": {
+        "text": "Stable module depends on less stable modules"
+       }
+      },
+      {
+       "id": "hidden_coupling",
+       "shortDescription": {
+        "text": "Files change together without an import"
+       }
+      },
+      {
+       "id": "knowledge_risk",
+       "shortDescription": {
+        "text": "Mostly changed by one person"
+       }
+      },
+      {
+       "id": "untested_churn",
+       "shortDescription": {
+        "text": "Changes often without its tests"
+       }
+      },
+      {
+       "id": "violation",
+       "shortDescription": {
+        "text": "Breaks an architecture rule"
+       }
+      }
+     ]
+    }
+   },
+   "versionControlProvenance": [
+    {
+     "repositoryUri": "https://github.com/mattermost/mattermost",
+     "revisionId": "bb899772282ba447d6c96b6c49045ca0f7ffba21"
+    }
+   ],
+   "results": [
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "src/utils and components/admin_console depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/admin_console_index.tsx"
+        },
+        "region": {
+         "startLine": 10,
+         "endLine": 10
+        }
+       },
+       "message": {
+        "text": "imports admin_definition.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/admin_console_index.tsx"
+        },
+        "region": {
+         "startLine": 8,
+         "endLine": 8
+        }
+       },
+       "message": {
+        "text": "imports types.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/admin_console_plugin_index.ts"
+        },
+        "region": {
+         "startLine": 8,
+         "endLine": 8
+        }
+       },
+       "message": {
+        "text": "imports enable_plugin_setting.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/admin_console_plugin_index.ts"
+        },
+        "region": {
+         "startLine": 6,
+         "endLine": 6
+        }
+       },
+       "message": {
+        "text": "imports types.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "97ccf9f003"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "imports_main_direction": 257,
+       "imports_back_direction": 4,
+       "cut_these": [
+        "webapp/channels/src/utils/admin_console_index.tsx -> webapp/channels/src/components/admin_console/admin_definition.tsx",
+        "webapp/channels/src/utils/admin_console_index.tsx -> webapp/channels/src/components/admin_console/types.ts",
+        "webapp/channels/src/utils/admin_console_plugin_index.ts -> webapp/channels/src/components/admin_console/custom_plugin_settings/enable_plugin_setting.ts",
+        "webapp/channels/src/utils/admin_console_plugin_index.ts -> webapp/channels/src/components/admin_console/types.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "src/utils and components/post_view depend on each other. `src/utils` and `components/post_view` depend on each other, with 79 imports in the main direction and one in the reverse direction. The reverse dependency is closed by the import of `PostEditedIndicator` in `webapp/channels/src/utils/message_html_to_component.tsx:22`."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/message_html_to_component.tsx"
+        },
+        "region": {
+         "startLine": 22,
+         "endLine": 22
+        }
+       },
+       "message": {
+        "text": "imports index.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "4ff70f17ab"
+     },
+     "properties": {
+      "severity": 0.826,
+      "evidence": {
+       "imports_main_direction": 79,
+       "imports_back_direction": 1,
+       "cut_these": [
+        "webapp/channels/src/utils/message_html_to_component.tsx -> webapp/channels/src/components/post_view/post_edited_indicator/index.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "components/common and components/admin_console depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/common/hooks/useChannelClassificationBanner.ts"
+        },
+        "region": {
+         "startLine": 27,
+         "endLine": 27
+        }
+       },
+       "message": {
+        "text": "imports index.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/common/hooks/useClassificationMarkings.ts"
+        },
+        "region": {
+         "startLine": 21,
+         "endLine": 21
+        }
+       },
+       "message": {
+        "text": "imports index.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/common/hooks/useClassificationMarkings.ts"
+        },
+        "region": {
+         "startLine": 22,
+         "endLine": 22
+        }
+       },
+       "message": {
+        "text": "imports presets.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "ccbc64a6d1"
+     },
+     "properties": {
+      "severity": 0.775,
+      "evidence": {
+       "imports_main_direction": 60,
+       "imports_back_direction": 3,
+       "cut_these": [
+        "webapp/channels/src/components/common/hooks/useChannelClassificationBanner.ts -> webapp/channels/src/components/admin_console/classification_markings/utils/index.ts",
+        "webapp/channels/src/components/common/hooks/useClassificationMarkings.ts -> webapp/channels/src/components/admin_console/classification_markings/utils/index.ts",
+        "webapp/channels/src/components/common/hooks/useClassificationMarkings.ts -> webapp/channels/src/components/admin_console/classification_markings/utils/presets.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "src/utils and src/actions depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/burn_on_read_expiration_scheduler.ts"
+        },
+        "region": {
+         "startLine": 4,
+         "endLine": 4
+        }
+       },
+       "message": {
+        "text": "imports burn_on_read_deletion.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/utils.tsx"
+        },
+        "region": {
+         "startLine": 50,
+         "endLine": 50
+        }
+       },
+       "message": {
+        "text": "imports post_actions.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/utils.tsx"
+        },
+        "region": {
+         "startLine": 51,
+         "endLine": 51
+        }
+       },
+       "message": {
+        "text": "imports team_actions.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "57333caeec"
+     },
+     "properties": {
+      "severity": 0.718,
+      "evidence": {
+       "imports_main_direction": 44,
+       "imports_back_direction": 3,
+       "cut_these": [
+        "webapp/channels/src/utils/burn_on_read_expiration_scheduler.ts -> webapp/channels/src/actions/burn_on_read_deletion.ts",
+        "webapp/channels/src/utils/utils.tsx -> webapp/channels/src/actions/post_actions.ts",
+        "webapp/channels/src/utils/utils.tsx -> webapp/channels/src/actions/team_actions.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "src/utils and actions/views depend on each other. The dependency cycle is asymmetric: 31 imports run in one direction and one returns. The return edge is `webapp/channels/src/utils/channel_utils.tsx:15`, which imports `openModal` from `actions/views/modals` and is identified as the edge to cut."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/channel_utils.tsx"
+        },
+        "region": {
+         "startLine": 15,
+         "endLine": 15
+        }
+       },
+       "message": {
+        "text": "imports modals.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "0e55bf7346"
+     },
+     "properties": {
+      "severity": 0.654,
+      "evidence": {
+       "imports_main_direction": 31,
+       "imports_back_direction": 1,
+       "cut_these": [
+        "webapp/channels/src/utils/channel_utils.tsx -> webapp/channels/src/actions/views/modals.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "channels/jobs and channels/app depend on each other. A dependency cycle exists between `server/channels/jobs` and `server/channels/app`. `server/channels/jobs/import_process` imports `server/channels/app/imports` at line 1; the analysis reports 29 imports in the main direction and one in the reverse direction."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/jobs/import_process"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imports imports, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "325ab05544"
+     },
+     "properties": {
+      "severity": 0.641,
+      "evidence": {
+       "imports_main_direction": 29,
+       "imports_back_direction": 1,
+       "cut_these": [
+        "server/channels/jobs/import_process -> server/channels/app/imports"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "types/store and src/actions depend on each other. The dependency graph has a cycle between `webapp/channels/src/types/store` and `webapp/channels/src/actions`, with 28 imports in the main direction and one in the reverse direction. The identified edge closing the cycle is the type-only import in `webapp/channels/src/types/store/plugins.ts:23`."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/types/store/plugins.ts"
+        },
+        "region": {
+         "startLine": 23,
+         "endLine": 23
+        }
+       },
+       "message": {
+        "text": "imports new_post.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "485d51fec5"
+     },
+     "properties": {
+      "severity": 0.635,
+      "evidence": {
+       "imports_main_direction": 28,
+       "imports_back_direction": 1,
+       "cut_these": [
+        "webapp/channels/src/types/store/plugins.ts -> webapp/channels/src/actions/new_post.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "src/utils and src/components depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/channel_utils.tsx"
+        },
+        "region": {
+         "startLine": 18,
+         "endLine": 18
+        }
+       },
+       "message": {
+        "text": "imports join_private_channel_modal.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/message_html_to_component.tsx"
+        },
+        "region": {
+         "startLine": 18,
+         "endLine": 18
+        }
+       },
+       "message": {
+        "text": "imports markdown_list_ordered.tsx, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "93f0b68b58"
+     },
+     "properties": {
+      "severity": 0.614,
+      "evidence": {
+       "imports_main_direction": 25,
+       "imports_back_direction": 2,
+       "cut_these": [
+        "webapp/channels/src/utils/channel_utils.tsx -> webapp/channels/src/components/join_private_channel_modal.tsx",
+        "webapp/channels/src/utils/message_html_to_component.tsx -> webapp/channels/src/components/markdown_list_ordered.tsx"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "src/utils and src/selectors depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/i18n.tsx"
+        },
+        "region": {
+         "startLine": 7,
+         "endLine": 7
+        }
+       },
+       "message": {
+        "text": "imports i18n.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/post_utils.ts"
+        },
+        "region": {
+         "startLine": 38,
+         "endLine": 38
+        }
+       },
+       "message": {
+        "text": "imports emojis.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/products.ts"
+        },
+        "region": {
+         "startLine": 8,
+         "endLine": 8
+        }
+       },
+       "message": {
+        "text": "imports products.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "65b6dfb320"
+     },
+     "properties": {
+      "severity": 0.591,
+      "evidence": {
+       "imports_main_direction": 22,
+       "imports_back_direction": 3,
+       "cut_these": [
+        "webapp/channels/src/utils/i18n.tsx -> webapp/channels/src/selectors/i18n.ts",
+        "webapp/channels/src/utils/post_utils.ts -> webapp/channels/src/selectors/emojis.ts",
+        "webapp/channels/src/utils/products.ts -> webapp/channels/src/selectors/products.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "src/utils and components/widgets depend on each other. There is a dependency cycle between `src/utils` and `components/widgets`, with 21 imports in the main direction and one in the reverse direction. The identified back-edge is the type-only import at `webapp/channels/src/utils/notification_sounds.tsx:9` from `react_select_item.tsx`."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/notification_sounds.tsx"
+        },
+        "region": {
+         "startLine": 9,
+         "endLine": 9
+        }
+       },
+       "message": {
+        "text": "imports react_select_item.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "065d355672"
+     },
+     "properties": {
+      "severity": 0.583,
+      "evidence": {
+       "imports_main_direction": 21,
+       "imports_back_direction": 1,
+       "cut_these": [
+        "webapp/channels/src/utils/notification_sounds.tsx -> webapp/channels/src/components/widgets/modals/components/react_select_item.tsx"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "src/selectors and components/admin_console depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/selectors/admin_console.tsx"
+        },
+        "region": {
+         "startLine": 12,
+         "endLine": 12
+        }
+       },
+       "message": {
+        "text": "imports admin_definition.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "cd217a8649"
+     },
+     "properties": {
+      "severity": 0.565,
+      "evidence": {
+       "imports_main_direction": 19,
+       "imports_back_direction": 1,
+       "cut_these": [
+        "webapp/channels/src/selectors/admin_console.tsx -> webapp/channels/src/components/admin_console/admin_definition.tsx"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "components/post_view and components/post depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/post_view/combined_user_activity_post/index.ts"
+        },
+        "region": {
+         "startLine": 6,
+         "endLine": 6
+        }
+       },
+       "message": {
+        "text": "imports index.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/post_view/post_list_row/post_list_row.tsx"
+        },
+        "region": {
+         "startLine": 8,
+         "endLine": 8
+        }
+       },
+       "message": {
+        "text": "imports index.tsx, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/post_view/post_message_preview/post_message_preview.tsx"
+        },
+        "region": {
+         "startLine": 16,
+         "endLine": 16
+        }
+       },
+       "message": {
+        "text": "imports post_header_translate_icon.tsx, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "f449f9af05"
+     },
+     "properties": {
+      "severity": 0.565,
+      "evidence": {
+       "imports_main_direction": 19,
+       "imports_back_direction": 3,
+       "cut_these": [
+        "webapp/channels/src/components/post_view/combined_user_activity_post/index.ts -> webapp/channels/src/components/post/index.tsx",
+        "webapp/channels/src/components/post_view/post_list_row/post_list_row.tsx -> webapp/channels/src/components/post/index.tsx",
+        "webapp/channels/src/components/post_view/post_message_preview/post_message_preview.tsx -> webapp/channels/src/components/post/post_header_translate_icon.tsx"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "types/store and src/utils depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/types/store/draft.ts"
+        },
+        "region": {
+         "startLine": 8,
+         "endLine": 8
+        }
+       },
+       "message": {
+        "text": "imports constants.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/types/store/rhs.ts"
+        },
+        "region": {
+         "startLine": 9,
+         "endLine": 9
+        }
+       },
+       "message": {
+        "text": "imports constants.tsx, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "3e7752d1a7"
+     },
+     "properties": {
+      "severity": 0.534,
+      "evidence": {
+       "imports_main_direction": 16,
+       "imports_back_direction": 2,
+       "cut_these": [
+        "webapp/channels/src/types/store/draft.ts -> webapp/channels/src/utils/constants.tsx",
+        "webapp/channels/src/types/store/rhs.ts -> webapp/channels/src/utils/constants.tsx"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "src/hooks and components/admin_console depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/hooks/useEnabledSessionAttributeFields.ts"
+        },
+        "region": {
+         "startLine": 13,
+         "endLine": 13
+        }
+       },
+       "message": {
+        "text": "imports utils.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "d93a4cadfc"
+     },
+     "properties": {
+      "severity": 0.534,
+      "evidence": {
+       "imports_main_direction": 16,
+       "imports_back_direction": 1,
+       "cut_these": [
+        "webapp/channels/src/hooks/useEnabledSessionAttributeFields.ts -> webapp/channels/src/components/admin_console/session_attributes/utils.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "channels/store and channels/app depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/store/sqlstore"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imports hashers, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/store/storetest"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imports hashers, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "c064490073"
+     },
+     "properties": {
+      "severity": 0.523,
+      "evidence": {
+       "imports_main_direction": 15,
+       "imports_back_direction": 2,
+       "cut_these": [
+        "server/channels/store/sqlstore -> server/channels/app/password/hashers",
+        "server/channels/store/storetest -> server/channels/app/password/hashers"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "components/widgets and src/components depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/widgets/inputs/channels_input.tsx"
+        },
+        "region": {
+         "startLine": 22,
+         "endLine": 22
+        }
+       },
+       "message": {
+        "text": "imports formatted_markdown_message.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/widgets/inputs/users_emails_input.tsx"
+        },
+        "region": {
+         "startLine": 19,
+         "endLine": 19
+        }
+       },
+       "message": {
+        "text": "imports formatted_markdown_message.tsx, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/widgets/menu/menu_items/menu_item_toggle_modal_redux.tsx"
+        },
+        "region": {
+         "startLine": 7,
+         "endLine": 7
+        }
+       },
+       "message": {
+        "text": "imports toggle_modal_button.tsx, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/widgets/menu/menu_items/restricted_indicator.tsx"
+        },
+        "region": {
+         "startLine": 12,
+         "endLine": 12
+        }
+       },
+       "message": {
+        "text": "imports toggle_modal_button.tsx, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "d028250a40"
+     },
+     "properties": {
+      "severity": 0.484,
+      "evidence": {
+       "imports_main_direction": 12,
+       "imports_back_direction": 4,
+       "cut_these": [
+        "webapp/channels/src/components/widgets/inputs/channels_input.tsx -> webapp/channels/src/components/formatted_markdown_message.tsx",
+        "webapp/channels/src/components/widgets/inputs/users_emails_input.tsx -> webapp/channels/src/components/formatted_markdown_message.tsx",
+        "webapp/channels/src/components/widgets/menu/menu_items/menu_item_toggle_modal_redux.tsx -> webapp/channels/src/components/toggle_modal_button.tsx",
+        "webapp/channels/src/components/widgets/menu/menu_items/restricted_indicator.tsx -> webapp/channels/src/components/toggle_modal_button.tsx"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "components/property_fields and components/admin_console depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/property_fields/attribute_combobox/attribute_combobox.tsx"
+        },
+        "region": {
+         "startLine": 16,
+         "endLine": 16
+        }
+       },
+       "message": {
+        "text": "imports rank_badge.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "e134477a74"
+     },
+     "properties": {
+      "severity": 0.469,
+      "evidence": {
+       "imports_main_direction": 11,
+       "imports_back_direction": 1,
+       "cut_these": [
+        "webapp/channels/src/components/property_fields/attribute_combobox/attribute_combobox.tsx -> webapp/channels/src/components/admin_console/system_properties/rank_badge.tsx"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "components/admin_console and components/channel_settings_modal depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/admin_console/team_channel_settings/channel/details/channel_details.tsx"
+        },
+        "region": {
+         "startLine": 24,
+         "endLine": 24
+        }
+       },
+       "message": {
+        "text": "imports channel_access_rules_confirm_modal.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "99d8c55d4e"
+     },
+     "properties": {
+      "severity": 0.452,
+      "evidence": {
+       "imports_main_direction": 10,
+       "imports_back_direction": 1,
+       "cut_these": [
+        "webapp/channels/src/components/admin_console/team_channel_settings/channel/details/channel_details.tsx -> webapp/channels/src/components/channel_settings_modal/channel_access_rules_confirm_modal.tsx"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "components/integrations and components/backstage depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/integrations/abstract_command.tsx"
+        },
+        "region": {
+         "startLine": 14,
+         "endLine": 14
+        }
+       },
+       "message": {
+        "text": "imports backstage_header.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/integrations/abstract_incoming_webhook.tsx"
+        },
+        "region": {
+         "startLine": 15,
+         "endLine": 15
+        }
+       },
+       "message": {
+        "text": "imports backstage_header.tsx, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/integrations/abstract_oauth_app.tsx"
+        },
+        "region": {
+         "startLine": 17,
+         "endLine": 17
+        }
+       },
+       "message": {
+        "text": "imports backstage_header.tsx, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/integrations/abstract_outgoing_webhook.tsx"
+        },
+        "region": {
+         "startLine": 14,
+         "endLine": 14
+        }
+       },
+       "message": {
+        "text": "imports backstage_header.tsx, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/integrations/bots/add_bot/add_bot.tsx"
+        },
+        "region": {
+         "startLine": 20,
+         "endLine": 20
+        }
+       },
+       "message": {
+        "text": "imports backstage_header.tsx, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "d8a6f0ab0f"
+     },
+     "properties": {
+      "severity": 0.436,
+      "evidence": {
+       "imports_main_direction": 17,
+       "imports_back_direction": 13,
+       "cut_these": [
+        "webapp/channels/src/components/integrations/abstract_command.tsx -> webapp/channels/src/components/backstage/components/backstage_header.tsx",
+        "webapp/channels/src/components/integrations/abstract_incoming_webhook.tsx -> webapp/channels/src/components/backstage/components/backstage_header.tsx",
+        "webapp/channels/src/components/integrations/abstract_oauth_app.tsx -> webapp/channels/src/components/backstage/components/backstage_header.tsx",
+        "webapp/channels/src/components/integrations/abstract_outgoing_webhook.tsx -> webapp/channels/src/components/backstage/components/backstage_header.tsx",
+        "webapp/channels/src/components/integrations/bots/add_bot/add_bot.tsx -> webapp/channels/src/components/backstage/components/backstage_header.tsx",
+        "webapp/channels/src/components/integrations/bots/bots.tsx -> webapp/channels/src/components/backstage/components/backstage_list.tsx",
+        "webapp/channels/src/components/integrations/confirm_integration/confirm_integration.tsx -> webapp/channels/src/components/backstage/components/backstage_header.tsx",
+        "webapp/channels/src/components/integrations/installed_commands/installed_commands.tsx -> webapp/channels/src/components/backstage/components/backstage_list.tsx",
+        "webapp/channels/src/components/integrations/installed_incoming_webhooks/installed_incoming_webhooks.tsx -> webapp/channels/src/components/backstage/components/backstage_list.tsx",
+        "webapp/channels/src/components/integrations/installed_oauth_apps/installed_oauth_apps.tsx -> webapp/channels/src/components/backstage/components/backstage_list.tsx"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "actions/views and src/actions depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/actions/views/channel.ts"
+        },
+        "region": {
+         "startLine": 48,
+         "endLine": 48
+        }
+       },
+       "message": {
+        "text": "imports channel_actions.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/actions/views/channel.ts"
+        },
+        "region": {
+         "startLine": 49,
+         "endLine": 49
+        }
+       },
+       "message": {
+        "text": "imports emoji_actions.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/actions/views/create_comment.tsx"
+        },
+        "region": {
+         "startLine": 26,
+         "endLine": 26
+        }
+       },
+       "message": {
+        "text": "imports command.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/actions/views/create_comment.tsx"
+        },
+        "region": {
+         "startLine": 28,
+         "endLine": 28
+        }
+       },
+       "message": {
+        "text": "imports hooks.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/actions/views/create_comment.tsx"
+        },
+        "region": {
+         "startLine": 29,
+         "endLine": 29
+        }
+       },
+       "message": {
+        "text": "imports post_actions.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "62bcb5182f"
+     },
+     "properties": {
+      "severity": 0.409,
+      "evidence": {
+       "imports_main_direction": 14,
+       "imports_back_direction": 8,
+       "cut_these": [
+        "webapp/channels/src/actions/views/channel.ts -> webapp/channels/src/actions/channel_actions.ts",
+        "webapp/channels/src/actions/views/channel.ts -> webapp/channels/src/actions/emoji_actions.ts",
+        "webapp/channels/src/actions/views/create_comment.tsx -> webapp/channels/src/actions/command.ts",
+        "webapp/channels/src/actions/views/create_comment.tsx -> webapp/channels/src/actions/hooks.ts",
+        "webapp/channels/src/actions/views/create_comment.tsx -> webapp/channels/src/actions/post_actions.ts",
+        "webapp/channels/src/actions/views/drafts.ts -> webapp/channels/src/actions/storage.ts",
+        "webapp/channels/src/actions/views/onboarding_tasks.ts -> webapp/channels/src/actions/global_actions.tsx",
+        "webapp/channels/src/actions/views/posts.ts -> webapp/channels/src/actions/hooks.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "model/config.go is very large (4864 lines). `server/public/model/config.go` is a substantial hotspot: it has 4,864 lines and 127 functions, and its history records 176 commits, including 9 bug fixes, by 38 authors. `ServiceSettings.SetDefaults` (lines 549\u20131127) is identified as the largest-complexity area and contains many sequential defaulting branches."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/config.go"
+        },
+        "region": {
+         "startLine": 549,
+         "endLine": 1127
+        }
+       },
+       "message": {
+        "text": "largest complexity in SetDefaults"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7d6061c91e"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "nloc": 4864,
+       "functions": 127,
+       "long_functions": 16,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "model/client4.go is very large (7068 lines). Static and history analysis flags `server/public/model/client4.go` as a large, frequently changed hotspot (7,068 lines, 812 functions, 123 commits). `GetUsersForReporting` builds many optional query parameters in one function (`server/public/model/client4.go:2088-2139`), illustrating one area to consider when addressing maintainability."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/client4.go"
+        },
+        "region": {
+         "startLine": 2088,
+         "endLine": 2139
+        }
+       },
+       "message": {
+        "text": "largest complexity in GetUsersForReporting"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "875c846caa"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "nloc": 7068,
+       "functions": 812,
+       "long_functions": 0,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "src/client4.ts is very large (4751 lines). `src/client4.ts` is 4,751 lines\u2014well above the 1,326-line threshold\u2014with 692 functions; its history shows 139 commits and 3,063 lines of churn. In `doFetchWithResponse` (`src/client4.ts:4996-5055`), fetching, response parsing, version and cluster updates, and error handling are handled in one function."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/platform/client/src/client4.ts"
+        },
+        "region": {
+         "startLine": 4996,
+         "endLine": 5060
+        }
+       },
+       "message": {
+        "text": "largest complexity in async"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "a8ce934c8b"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "nloc": 4751,
+       "functions": 692,
+       "long_functions": 0,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "sqlstore/channel_store.go is very large (3996 lines). `server/channels/store/sqlstore/channel_store.go` is a 3,996-line file with 166 functions, and its history shows 64 commits and 3,023 lines of churn. The `channelSearchQuery` function combines count selection, deletion filters, pagination, and policy joins (lines 3787\u20133835), illustrating the complexity concentrated in this file."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/store/sqlstore/channel_store.go"
+        },
+        "region": {
+         "startLine": 3778,
+         "endLine": 3910
+        }
+       },
+       "message": {
+        "text": "largest complexity in channelSearchQuery"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "c478c677ac"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "nloc": 3996,
+       "functions": 166,
+       "long_functions": 7,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "plugin/client_rpc_generated.go is very large (8723 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/plugin/client_rpc_generated.go"
+        },
+        "region": {
+         "startLine": 29,
+         "endLine": 38
+        }
+       },
+       "message": {
+        "text": "largest complexity in OnDeactivate"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "c9a49d90b7"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "nloc": 8723,
+       "functions": 706,
+       "long_functions": 0,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "admin_console/admin_definition.tsx is very large (6582 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/admin_console/admin_definition.tsx"
+        },
+        "region": {
+         "startLine": 5583,
+         "endLine": 5616
+        }
+       },
+       "message": {
+        "text": "largest complexity in onConfigSave"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "cb6143d364"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "nloc": 6582,
+       "functions": 112,
+       "long_functions": 0,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "app/channel.go is very large (4083 lines). `server/channels/app/channel.go` is a 4,083-line file with 173 functions, including 14 long functions (god-file finding). It is also a hotspot with 97 commits, 9 bug-fix commits, and total cyclomatic complexity of 1,035; `SetChannelMembers` contains member diffing, validation, and batched removal logic at lines 4992\u20135051."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/channel.go"
+        },
+        "region": {
+         "startLine": 4992,
+         "endLine": 5191
+        }
+       },
+       "message": {
+        "text": "largest complexity in SetChannelMembers"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "cc9d5064b8"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "nloc": 4083,
+       "functions": 173,
+       "long_functions": 14,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "app/post.go is very large (3629 lines). `server/channels/app/post.go` is a substantial maintenance hotspot: the findings report 3,629 lines, 156 functions, 109 commits, and 13 bugfixes. `CreatePost` is identified as its most complex function; lines 174\u2013233 already show several distinct checks and deduplication/cache handling."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/post.go"
+        },
+        "region": {
+         "startLine": 174,
+         "endLine": 622
+        }
+       },
+       "message": {
+        "text": "largest complexity in CreatePost"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "9adb9e7ad4"
+     },
+     "properties": {
+      "severity": 0.912,
+      "evidence": {
+       "nloc": 3629,
+       "functions": 156,
+       "long_functions": 7,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "api4/user.go is very large (3551 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/api4/user.go"
+        },
+        "region": {
+         "startLine": 852,
+         "endLine": 1184
+        }
+       },
+       "message": {
+        "text": "largest complexity in getUsers"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "c017a6c834"
+     },
+     "properties": {
+      "severity": 0.892,
+      "evidence": {
+       "nloc": 3551,
+       "functions": 87,
+       "long_functions": 16,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "sqlstore/post_store.go is very large (3006 lines). `server/channels/store/sqlstore/post_store.go` is a 3,006-line file with 122 functions and a history of 50 commits, including 9 bug-fix commits. In `SaveMultiple` (lines 188\u2013247), validation, burn-on-read handling, and per-channel bookkeeping are interleaved; the file has aggregate cyclomatic complexity 592, with a maximum of 41."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/store/sqlstore/post_store.go"
+        },
+        "region": {
+         "startLine": 188,
+         "endLine": 368
+        }
+       },
+       "message": {
+        "text": "largest complexity in SaveMultiple"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "956d532e52"
+     },
+     "properties": {
+      "severity": 0.755,
+      "evidence": {
+       "nloc": 3006,
+       "functions": 122,
+       "long_functions": 8,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "api4/channel.go is very large (2910 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/api4/channel.go"
+        },
+        "region": {
+         "startLine": 550,
+         "endLine": 750
+        }
+       },
+       "message": {
+        "text": "largest complexity in patchChannel"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "ea546c400b"
+     },
+     "properties": {
+      "severity": 0.731,
+      "evidence": {
+       "nloc": 2910,
+       "functions": 73,
+       "long_functions": 12,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "app/user.go is very large (2781 lines). `server/channels/app/user.go` is 2,781 lines with 170 functions; its history records 77 commits, 1,580 churn, 30 authors, and six bugfixes. `UpdateUser` at lines 1566\u20131625 handles user retrieval and error mapping, username checks, domain restrictions, and email verification."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/user.go"
+        },
+        "region": {
+         "startLine": 1566,
+         "endLine": 1707
+        }
+       },
+       "message": {
+        "text": "largest complexity in UpdateUser"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "4f9b2c047b"
+     },
+     "properties": {
+      "severity": 0.699,
+      "evidence": {
+       "nloc": 2781,
+       "functions": 170,
+       "long_functions": 6,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "app/import_functions.go is very large (2732 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/import_functions.go"
+        },
+        "region": {
+         "startLine": 367,
+         "endLine": 1063
+        }
+       },
+       "message": {
+        "text": "largest complexity in importUser"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "05fc30fdff"
+     },
+     "properties": {
+      "severity": 0.686,
+      "evidence": {
+       "nloc": 2732,
+       "functions": 36,
+       "long_functions": 12,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "actions/websocket_actions.ts is very large (2244 lines). `webapp/channels/src/actions/websocket_actions.ts` is a substantial maintenance hotspot: it has 2,244 lines and 183 functions, and its `handleEvent` dispatcher spans lines 461\u2013827. It has also seen 38 commits, including 5 bug fixes, with 1,649 lines of churn and a maximum function complexity of 97."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/actions/websocket_actions.ts"
+        },
+        "region": {
+         "startLine": 461,
+         "endLine": 827
+        }
+       },
+       "message": {
+        "text": "largest complexity in handleEvent"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7b6ca77a59"
+     },
+     "properties": {
+      "severity": 0.564,
+      "evidence": {
+       "nloc": 2244,
+       "functions": 183,
+       "long_functions": 4,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "searchtest/post_layer.go is very large (2206 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/store/searchtest/post_layer.go"
+        },
+        "region": {
+         "startLine": 472,
+         "endLine": 481
+        }
+       },
+       "message": {
+        "text": "largest complexity in anonymous__0"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "4a19dc745a"
+     },
+     "properties": {
+      "severity": 0.554,
+      "evidence": {
+       "nloc": 2206,
+       "functions": 174,
+       "long_functions": 2,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "metrics/metrics.go is very large (2130 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/enterprise/metrics/metrics.go"
+        },
+        "region": {
+         "startLine": 1809,
+         "endLine": 1913
+        }
+       },
+       "message": {
+        "text": "largest complexity in IncrementWebSocketBroadcast"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "020776478e"
+     },
+     "properties": {
+      "severity": 0.535,
+      "evidence": {
+       "nloc": 2130,
+       "functions": 135,
+       "long_functions": 2,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "sqlstore/user_store.go is very large (2104 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/store/sqlstore/user_store.go"
+        },
+        "region": {
+         "startLine": 730,
+         "endLine": 777
+        }
+       },
+       "message": {
+        "text": "largest complexity in applyMultiRoleFilters"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "b640439bc1"
+     },
+     "properties": {
+      "severity": 0.529,
+      "evidence": {
+       "nloc": 2104,
+       "functions": 107,
+       "long_functions": 3,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "app/access_control.go is very large (2010 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/access_control.go"
+        },
+        "region": {
+         "startLine": 342,
+         "endLine": 464
+        }
+       },
+       "message": {
+        "text": "largest complexity in mergeStoredPolicyExpressions"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "02a7703d19"
+     },
+     "properties": {
+      "severity": 0.505,
+      "evidence": {
+       "nloc": 2010,
+       "functions": 103,
+       "long_functions": 1,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "opensearch/opensearch.go is very large (1985 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/enterprise/elasticsearch/opensearch/opensearch.go"
+        },
+        "region": {
+         "startLine": 430,
+         "endLine": 822
+        }
+       },
+       "message": {
+        "text": "largest complexity in SearchPosts"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "ce2cb2f9a4"
+     },
+     "properties": {
+      "severity": 0.499,
+      "evidence": {
+       "nloc": 1985,
+       "functions": 56,
+       "long_functions": 7,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "app/team.go is very large (1976 lines). server/channels/app/team.go is a 1,976-line file with 106 functions; its history shows 41 commits, 1,018 lines of churn, and 20 authors. The shown leaveTeam function (server/channels/app/team.go:1264-1318) handles membership and channel lookup, policy-removal audit setup, and channel-removal iteration."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/team.go"
+        },
+        "region": {
+         "startLine": 1264,
+         "endLine": 1381
+        }
+       },
+       "message": {
+        "text": "largest complexity in leaveTeam"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "c1f55e9757"
+     },
+     "properties": {
+      "severity": 0.496,
+      "evidence": {
+       "nloc": 1976,
+       "functions": 106,
+       "long_functions": 5,
+       "threshold": 1326
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "warning",
+     "message": {
+      "text": "config/client.go and src/config.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/config/client.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 31 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/platform/types/src/config.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 31 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "8ef126fddb"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "changed_together": 31,
+       "confidence": 0.72,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "warning",
+     "message": {
+      "text": "model/config.go and src/config.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/config.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 60 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/platform/types/src/config.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 60 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "b97065adff"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "changed_together": 60,
+       "confidence": 0.71,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "warning",
+     "message": {
+      "text": "config/client.go and admin_console/admin_definition.tsx change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/config/client.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 27 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/admin_console/admin_definition.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 27 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "d21d7fff2d"
+     },
+     "properties": {
+      "severity": 0.848,
+      "evidence": {
+       "changed_together": 27,
+       "confidence": 0.63,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "app/metrics.go and metrics/metrics.go change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/metrics.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 13 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/enterprise/metrics/metrics.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 13 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "5ef7269a36"
+     },
+     "properties": {
+      "severity": 0.604,
+      "evidence": {
+       "changed_together": 13,
+       "confidence": 0.93,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "model/integration_action.go and utils/dialog_conversion.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/integration_action.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 13 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/dialog_conversion.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 13 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "d66ceb5793"
+     },
+     "properties": {
+      "severity": 0.563,
+      "evidence": {
+       "changed_together": 13,
+       "confidence": 0.87,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "plugins/registry.ts and plugins/index.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/plugins/registry.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 12 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/reducers/plugins/index.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 12 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "9f56f29eb8"
+     },
+     "properties": {
+      "severity": 0.554,
+      "evidence": {
+       "changed_together": 12,
+       "confidence": 0.92,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "model/integration_action.go and apps_form/apps_form_component.tsx change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/integration_action.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 13 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/apps_form/apps_form_component.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 13 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "c21c48dc29"
+     },
+     "properties": {
+      "severity": 0.528,
+      "evidence": {
+       "changed_together": 13,
+       "confidence": 0.81,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "actions/websocket_actions.ts and src/websocket_messages.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/actions/websocket_actions.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/platform/client/src/websocket_messages.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "e717527236"
+     },
+     "properties": {
+      "severity": 0.504,
+      "evidence": {
+       "changed_together": 11,
+       "confidence": 0.92,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "model/integration_action.go and src/integrations.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/integration_action.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 14 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/platform/types/src/integrations.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 14 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "f42cf1d7b7"
+     },
+     "properties": {
+      "severity": 0.467,
+      "evidence": {
+       "changed_together": 14,
+       "confidence": 0.67,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "app/permissions_migrations.go and constants/permissions.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/permissions_migrations.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "018e7bf0b1"
+     },
+     "properties": {
+      "severity": 0.45,
+      "evidence": {
+       "changed_together": 9,
+       "confidence": 1.0,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "model/migration.go and constants/permissions.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/migration.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "330ddeb929"
+     },
+     "properties": {
+      "severity": 0.45,
+      "evidence": {
+       "changed_together": 9,
+       "confidence": 1.0,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "model/permission.go and constants/permissions.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/permission.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "b9203718f3"
+     },
+     "properties": {
+      "severity": 0.45,
+      "evidence": {
+       "changed_together": 9,
+       "confidence": 1.0,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "model/integration_action.go and src/apps.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/integration_action.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/platform/types/src/apps.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "ad705293cf"
+     },
+     "properties": {
+      "severity": 0.432,
+      "evidence": {
+       "changed_together": 11,
+       "confidence": 0.79,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "properties/property_field.go and sqlstore/property_field_store.go change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/properties/property_field.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 13 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/store/sqlstore/property_field_store.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 13 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "4ccca40545"
+     },
+     "properties": {
+      "severity": 0.423,
+      "evidence": {
+       "changed_together": 13,
+       "confidence": 0.65,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "apps_form_field/apps_form_field.tsx and utils/dialog_conversion.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/dialog_conversion.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "470e962ab3"
+     },
+     "properties": {
+      "severity": 0.368,
+      "evidence": {
+       "changed_together": 9,
+       "confidence": 0.82,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "store/views.ts and utils/constants.tsx change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/types/store/views.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/constants.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "73eacec1ba"
+     },
+     "properties": {
+      "severity": 0.368,
+      "evidence": {
+       "changed_together": 9,
+       "confidence": 0.82,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "actions/admin.ts and src/client4.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/packages/mattermost-redux/src/actions/admin.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/platform/client/src/client4.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "e0a22100c4"
+     },
+     "properties": {
+      "severity": 0.368,
+      "evidence": {
+       "changed_together": 9,
+       "confidence": 0.82,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "apps_form/apps_form_component.tsx and dialog_router/interactive_dialog_adapter.tsx change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/apps_form/apps_form_component.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/dialog_router/interactive_dialog_adapter.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "e80e546066"
+     },
+     "properties": {
+      "severity": 0.368,
+      "evidence": {
+       "changed_together": 9,
+       "confidence": 0.82,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "store/initial_state.ts and src/client4.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/packages/mattermost-redux/src/store/initial_state.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/platform/client/src/client4.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "bf50976cd5"
+     },
+     "properties": {
+      "severity": 0.356,
+      "evidence": {
+       "changed_together": 11,
+       "confidence": 0.65,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "constants/permissions.ts and utils/constants.tsx change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/constants.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "eee352f109"
+     },
+     "properties": {
+      "severity": 0.356,
+      "evidence": {
+       "changed_together": 8,
+       "confidence": 0.89,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "model/client4.go changes often and is complex. Static and history analysis flags `server/public/model/client4.go` as a large, frequently changed hotspot (7,068 lines, 812 functions, 123 commits). `GetUsersForReporting` builds many optional query parameters in one function (`server/public/model/client4.go:2088-2139`), illustrating one area to consider when addressing maintainability."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/client4.go"
+        },
+        "region": {
+         "startLine": 2088,
+         "endLine": 2139
+        }
+       },
+       "message": {
+        "text": "most complex function GetUsersForReporting (complexity 16)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "044db9af2a"
+     },
+     "properties": {
+      "severity": 0.999,
+      "evidence": {
+       "commits": 123,
+       "bugfixes": 4,
+       "churn": 10101,
+       "authors": 32,
+       "ccn_total": 1679,
+       "ccn_max": 16,
+       "nloc": 7068,
+       "functions": 812
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "model/config.go changes often and is complex. `server/public/model/config.go` is a substantial hotspot: it has 4,864 lines and 127 functions, and its history records 176 commits, including 9 bug fixes, by 38 authors. `ServiceSettings.SetDefaults` (lines 549\u20131127) is identified as the largest-complexity area and contains many sequential defaulting branches."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/config.go"
+        },
+        "region": {
+         "startLine": 549,
+         "endLine": 1127
+        }
+       },
+       "message": {
+        "text": "most complex function SetDefaults (complexity 147)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7aff45b31c"
+     },
+     "properties": {
+      "severity": 0.999,
+      "evidence": {
+       "commits": 176,
+       "bugfixes": 9,
+       "churn": 5897,
+       "authors": 38,
+       "ccn_total": 1445,
+       "ccn_max": 147,
+       "nloc": 4864,
+       "functions": 127
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "src/client4.ts changes often and is complex. `src/client4.ts` is 4,751 lines\u2014well above the 1,326-line threshold\u2014with 692 functions; its history shows 139 commits and 3,063 lines of churn. In `doFetchWithResponse` (`src/client4.ts:4996-5055`), fetching, response parsing, version and cluster updates, and error handling are handled in one function."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/platform/client/src/client4.ts"
+        },
+        "region": {
+         "startLine": 4996,
+         "endLine": 5060
+        }
+       },
+       "message": {
+        "text": "most complex function async (complexity 18)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "2e49666d4a"
+     },
+     "properties": {
+      "severity": 0.998,
+      "evidence": {
+       "commits": 139,
+       "bugfixes": 5,
+       "churn": 3063,
+       "authors": 36,
+       "ccn_total": 1063,
+       "ccn_max": 18,
+       "nloc": 4751,
+       "functions": 692
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "app/post.go changes often and is complex. `server/channels/app/post.go` is a substantial maintenance hotspot: the findings report 3,629 lines, 156 functions, 109 commits, and 13 bugfixes. `CreatePost` is identified as its most complex function; lines 174\u2013233 already show several distinct checks and deduplication/cache handling."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/post.go"
+        },
+        "region": {
+         "startLine": 174,
+         "endLine": 622
+        }
+       },
+       "message": {
+        "text": "most complex function CreatePost (complexity 90)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "cd698a507c"
+     },
+     "properties": {
+      "severity": 0.997,
+      "evidence": {
+       "commits": 109,
+       "bugfixes": 13,
+       "churn": 4708,
+       "authors": 29,
+       "ccn_total": 964,
+       "ccn_max": 90,
+       "nloc": 3629,
+       "functions": 156
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "api4/user.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/api4/user.go"
+        },
+        "region": {
+         "startLine": 852,
+         "endLine": 1184
+        }
+       },
+       "message": {
+        "text": "most complex function getUsers (complexity 90)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "1cf288e407"
+     },
+     "properties": {
+      "severity": 0.996,
+      "evidence": {
+       "commits": 77,
+       "bugfixes": 3,
+       "churn": 1911,
+       "authors": 33,
+       "ccn_total": 839,
+       "ccn_max": 90,
+       "nloc": 3551,
+       "functions": 87
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "app/channel.go changes often and is complex. `server/channels/app/channel.go` is a 4,083-line file with 173 functions, including 14 long functions (god-file finding). It is also a hotspot with 97 commits, 9 bug-fix commits, and total cyclomatic complexity of 1,035; `SetChannelMembers` contains member diffing, validation, and batched removal logic at lines 4992\u20135051."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/channel.go"
+        },
+        "region": {
+         "startLine": 4992,
+         "endLine": 5191
+        }
+       },
+       "message": {
+        "text": "most complex function SetChannelMembers (complexity 52)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "82401efc7e"
+     },
+     "properties": {
+      "severity": 0.996,
+      "evidence": {
+       "commits": 97,
+       "bugfixes": 9,
+       "churn": 3183,
+       "authors": 30,
+       "ccn_total": 1035,
+       "ccn_max": 52,
+       "nloc": 4083,
+       "functions": 173
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "api4/channel.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/api4/channel.go"
+        },
+        "region": {
+         "startLine": 550,
+         "endLine": 750
+        }
+       },
+       "message": {
+        "text": "most complex function patchChannel (complexity 76)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "20f10ea99a"
+     },
+     "properties": {
+      "severity": 0.995,
+      "evidence": {
+       "commits": 70,
+       "bugfixes": 3,
+       "churn": 2293,
+       "authors": 26,
+       "ccn_total": 777,
+       "ccn_max": 76,
+       "nloc": 2910,
+       "functions": 73
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "app/user.go changes often and is complex. `server/channels/app/user.go` is 2,781 lines with 170 functions; its history records 77 commits, 1,580 churn, 30 authors, and six bugfixes. `UpdateUser` at lines 1566\u20131625 handles user retrieval and error mapping, username checks, domain restrictions, and email verification."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/user.go"
+        },
+        "region": {
+         "startLine": 1566,
+         "endLine": 1707
+        }
+       },
+       "message": {
+        "text": "most complex function UpdateUser (complexity 38)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "279437b4b7"
+     },
+     "properties": {
+      "severity": 0.995,
+      "evidence": {
+       "commits": 77,
+       "bugfixes": 6,
+       "churn": 1580,
+       "authors": 30,
+       "ccn_total": 770,
+       "ccn_max": 38,
+       "nloc": 2781,
+       "functions": 170
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "sqlstore/channel_store.go changes often and is complex. `server/channels/store/sqlstore/channel_store.go` is a 3,996-line file with 166 functions, and its history shows 64 commits and 3,023 lines of churn. The `channelSearchQuery` function combines count selection, deletion filters, pagination, and policy joins (lines 3787\u20133835), illustrating the complexity concentrated in this file."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/store/sqlstore/channel_store.go"
+        },
+        "region": {
+         "startLine": 3778,
+         "endLine": 3910
+        }
+       },
+       "message": {
+        "text": "most complex function channelSearchQuery (complexity 29)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "585a628ad8"
+     },
+     "properties": {
+      "severity": 0.993,
+      "evidence": {
+       "commits": 64,
+       "bugfixes": 5,
+       "churn": 3023,
+       "authors": 26,
+       "ccn_total": 700,
+       "ccn_max": 29,
+       "nloc": 3996,
+       "functions": 166
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "app/plugin_api.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/plugin_api.go"
+        },
+        "region": {
+         "startLine": 1252,
+         "endLine": 1274
+        }
+       },
+       "message": {
+        "text": "most complex function HasPermissionToFileAction (complexity 12)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "b143ab7f8a"
+     },
+     "properties": {
+      "severity": 0.993,
+      "evidence": {
+       "commits": 68,
+       "bugfixes": 3,
+       "churn": 1401,
+       "authors": 28,
+       "ccn_total": 524,
+       "ccn_max": 12,
+       "nloc": 1818,
+       "functions": 296
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "app/server.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/server.go"
+        },
+        "region": {
+         "startLine": 230,
+         "endLine": 748
+        }
+       },
+       "message": {
+        "text": "most complex function NewServer (complexity 50)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "043a92a973"
+     },
+     "properties": {
+      "severity": 0.992,
+      "evidence": {
+       "commits": 103,
+       "bugfixes": 1,
+       "churn": 1283,
+       "authors": 28,
+       "ccn_total": 387,
+       "ccn_max": 50,
+       "nloc": 1684,
+       "functions": 130
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "sqlstore/post_store.go changes often and is complex. `server/channels/store/sqlstore/post_store.go` is a 3,006-line file with 122 functions and a history of 50 commits, including 9 bug-fix commits. In `SaveMultiple` (lines 188\u2013247), validation, burn-on-read handling, and per-channel bookkeeping are interleaved; the file has aggregate cyclomatic complexity 592, with a maximum of 41."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/store/sqlstore/post_store.go"
+        },
+        "region": {
+         "startLine": 188,
+         "endLine": 368
+        }
+       },
+       "message": {
+        "text": "most complex function SaveMultiple (complexity 41)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "44ce706634"
+     },
+     "properties": {
+      "severity": 0.992,
+      "evidence": {
+       "commits": 50,
+       "bugfixes": 9,
+       "churn": 2672,
+       "authors": 20,
+       "ccn_total": 592,
+       "ccn_max": 41,
+       "nloc": 3006,
+       "functions": 122
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "app/access_control.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/access_control.go"
+        },
+        "region": {
+         "startLine": 342,
+         "endLine": 464
+        }
+       },
+       "message": {
+        "text": "most complex function mergeStoredPolicyExpressions (complexity 27)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "951342257e"
+     },
+     "properties": {
+      "severity": 0.992,
+      "evidence": {
+       "commits": 49,
+       "bugfixes": 3,
+       "churn": 4374,
+       "authors": 11,
+       "ccn_total": 602,
+       "ccn_max": 27,
+       "nloc": 2010,
+       "functions": 103
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "api4/post.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/api4/post.go"
+        },
+        "region": {
+         "startLine": 905,
+         "endLine": 1061
+        }
+       },
+       "message": {
+        "text": "most complex function getPostThread (complexity 36)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "06782f6d6b"
+     },
+     "properties": {
+      "severity": 0.991,
+      "evidence": {
+       "commits": 65,
+       "bugfixes": 6,
+       "churn": 1725,
+       "authors": 28,
+       "ccn_total": 422,
+       "ccn_max": 36,
+       "nloc": 1660,
+       "functions": 36
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "app/team.go changes often and is complex. server/channels/app/team.go is a 1,976-line file with 106 functions; its history shows 41 commits, 1,018 lines of churn, and 20 authors. The shown leaveTeam function (server/channels/app/team.go:1264-1318) handles membership and channel lookup, policy-removal audit setup, and channel-removal iteration."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/team.go"
+        },
+        "region": {
+         "startLine": 1264,
+         "endLine": 1381
+        }
+       },
+       "message": {
+        "text": "most complex function leaveTeam (complexity 24)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "61492665c9"
+     },
+     "properties": {
+      "severity": 0.988,
+      "evidence": {
+       "commits": 41,
+       "bugfixes": 5,
+       "churn": 1018,
+       "authors": 20,
+       "ccn_total": 515,
+       "ccn_max": 24,
+       "nloc": 1976,
+       "functions": 106
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "sqlstore/user_store.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/store/sqlstore/user_store.go"
+        },
+        "region": {
+         "startLine": 730,
+         "endLine": 777
+        }
+       },
+       "message": {
+        "text": "most complex function applyMultiRoleFilters (complexity 19)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "65c90d2c29"
+     },
+     "properties": {
+      "severity": 0.988,
+      "evidence": {
+       "commits": 42,
+       "bugfixes": 2,
+       "churn": 1222,
+       "authors": 19,
+       "ccn_total": 448,
+       "ccn_max": 19,
+       "nloc": 2104,
+       "functions": 107
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "actions/websocket_actions.ts changes often and is complex. `webapp/channels/src/actions/websocket_actions.ts` is a substantial maintenance hotspot: it has 2,244 lines and 183 functions, and its `handleEvent` dispatcher spans lines 461\u2013827. It has also seen 38 commits, including 5 bug fixes, with 1,649 lines of churn and a maximum function complexity of 97."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/actions/websocket_actions.ts"
+        },
+        "region": {
+         "startLine": 461,
+         "endLine": 827
+        }
+       },
+       "message": {
+        "text": "most complex function handleEvent (complexity 97)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "56a697e537"
+     },
+     "properties": {
+      "severity": 0.987,
+      "evidence": {
+       "commits": 38,
+       "bugfixes": 5,
+       "churn": 1649,
+       "authors": 21,
+       "ccn_total": 572,
+       "ccn_max": 97,
+       "nloc": 2244,
+       "functions": 183
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "app/notification.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/notification.go"
+        },
+        "region": {
+         "startLine": 45,
+         "endLine": 932
+        }
+       },
+       "message": {
+        "text": "most complex function SendNotifications (complexity 125)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "c5949e16a9"
+     },
+     "properties": {
+      "severity": 0.987,
+      "evidence": {
+       "commits": 45,
+       "bugfixes": 4,
+       "churn": 2014,
+       "authors": 20,
+       "ccn_total": 373,
+       "ccn_max": 125,
+       "nloc": 1510,
+       "functions": 42
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "app/import_functions.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/import_functions.go"
+        },
+        "region": {
+         "startLine": 367,
+         "endLine": 1063
+        }
+       },
+       "message": {
+        "text": "most complex function importUser (complexity 145)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "d6fb78e0a2"
+     },
+     "properties": {
+      "severity": 0.986,
+      "evidence": {
+       "commits": 36,
+       "bugfixes": 4,
+       "churn": 1970,
+       "authors": 12,
+       "ccn_total": 748,
+       "ccn_max": 145,
+       "nloc": 2732,
+       "functions": 36
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "app/file.go changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/file.go"
+        },
+        "region": {
+         "startLine": 785,
+         "endLine": 883
+        }
+       },
+       "message": {
+        "text": "most complex function UploadFileX (complexity 20)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "ee0dbfb402"
+     },
+     "properties": {
+      "severity": 0.986,
+      "evidence": {
+       "commits": 43,
+       "bugfixes": 2,
+       "churn": 1185,
+       "authors": 18,
+       "ccn_total": 374,
+       "ccn_max": 20,
+       "nloc": 1518,
+       "functions": 122
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "utils/utils.tsx is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/utils.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7ee5019fa5"
+     },
+     "properties": {
+      "severity": 0.991,
+      "evidence": {
+       "fan_in": 200,
+       "fan_out": 31,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "action_types/index.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/packages/mattermost-redux/src/action_types/index.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "702e6db30b"
+     },
+     "properties": {
+      "severity": 0.99,
+      "evidence": {
+       "fan_in": 132,
+       "fan_out": 35,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "src/store.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/platform/types/src/store.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "87b1b78edb"
+     },
+     "properties": {
+      "severity": 0.989,
+      "evidence": {
+       "fan_in": 147,
+       "fan_out": 32,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "utils/post_utils.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/post_utils.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "82235587d6"
+     },
+     "properties": {
+      "severity": 0.98,
+      "evidence": {
+       "fan_in": 45,
+       "fan_out": 34,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "actions/global_actions.tsx is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/actions/global_actions.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "090847189c"
+     },
+     "properties": {
+      "severity": 0.978,
+      "evidence": {
+       "fan_in": 36,
+       "fan_out": 38,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "entities/channels.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/packages/mattermost-redux/src/selectors/entities/channels.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "5d6a104262"
+     },
+     "properties": {
+      "severity": 0.976,
+      "evidence": {
+       "fan_in": 198,
+       "fan_out": 21,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "actions/posts.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/packages/mattermost-redux/src/actions/posts.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "4c78c752b7"
+     },
+     "properties": {
+      "severity": 0.975,
+      "evidence": {
+       "fan_in": 36,
+       "fan_out": 33,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "actions/channels.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/packages/mattermost-redux/src/actions/channels.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "83d67dc47e"
+     },
+     "properties": {
+      "severity": 0.975,
+      "evidence": {
+       "fan_in": 92,
+       "fan_out": 22,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "actions/post_actions.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/actions/post_actions.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "19ba65d305"
+     },
+     "properties": {
+      "severity": 0.972,
+      "evidence": {
+       "fan_in": 28,
+       "fan_out": 37,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "views/channel.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/actions/views/channel.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "f02d297ed8"
+     },
+     "properties": {
+      "severity": 0.969,
+      "evidence": {
+       "fan_in": 29,
+       "fan_out": 31,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "views/rhs.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/actions/views/rhs.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "22ef4f7be9"
+     },
+     "properties": {
+      "severity": 0.967,
+      "evidence": {
+       "fan_in": 61,
+       "fan_out": 21,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "admin_console/schema_admin_settings.tsx is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/admin_console/schema_admin_settings.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "2ade5eb207"
+     },
+     "properties": {
+      "severity": 0.961,
+      "evidence": {
+       "fan_in": 20,
+       "fan_out": 38,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "actions/admin_actions.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/actions/admin_actions.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "89a758ccaa"
+     },
+     "properties": {
+      "severity": 0.956,
+      "evidence": {
+       "fan_in": 43,
+       "fan_out": 19,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "entities/posts.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/packages/mattermost-redux/src/selectors/entities/posts.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "8be7c6ced2"
+     },
+     "properties": {
+      "severity": 0.955,
+      "evidence": {
+       "fan_in": 63,
+       "fan_out": 18,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "actions/teams.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/packages/mattermost-redux/src/actions/teams.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7f25788386"
+     },
+     "properties": {
+      "severity": 0.953,
+      "evidence": {
+       "fan_in": 55,
+       "fan_out": 18,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "actions/user_actions.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/actions/user_actions.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "409cf4a467"
+     },
+     "properties": {
+      "severity": 0.951,
+      "evidence": {
+       "fan_in": 22,
+       "fan_out": 23,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "store/plugins.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/types/store/plugins.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "d8bdefab0a"
+     },
+     "properties": {
+      "severity": 0.951,
+      "evidence": {
+       "fan_in": 74,
+       "fan_out": 17,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "actions/admin.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/packages/mattermost-redux/src/actions/admin.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "10a5e9b341"
+     },
+     "properties": {
+      "severity": 0.941,
+      "evidence": {
+       "fan_in": 38,
+       "fan_out": 17,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "utils/channel_utils.tsx is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/channel_utils.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "60d90a0c9d"
+     },
+     "properties": {
+      "severity": 0.927,
+      "evidence": {
+       "fan_in": 27,
+       "fan_out": 16,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "actions/threads.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/packages/mattermost-redux/src/actions/threads.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7348b24615"
+     },
+     "properties": {
+      "severity": 0.919,
+      "evidence": {
+       "fan_in": 15,
+       "fan_out": 18,
+       "thresholds": [
+        14.75,
+        16.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "platform/support_packet.go is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/app/platform/support_packet.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "fbba864260"
+     },
+     "properties": {
+      "severity": 0.859,
+      "evidence": {
+       "commits": 41,
+       "authors": 5,
+       "top_author_share": 0.9
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "utils/dialog_conversion.ts is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/dialog_conversion.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "fad598d8a4"
+     },
+     "properties": {
+      "severity": 0.775,
+      "evidence": {
+       "commits": 17,
+       "authors": 4,
+       "top_author_share": 0.82
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "utils/desktop_api.ts is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/desktop_api.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "e38205cb94"
+     },
+     "properties": {
+      "severity": 0.773,
+      "evidence": {
+       "commits": 12,
+       "authors": 2,
+       "top_author_share": 0.92
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "note",
+     "message": {
+      "text": "data_spillage_report/data_spillage_report.tsx is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/post_view/data_spillage_report/data_spillage_report.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "9f85039ae4"
+     },
+     "properties": {
+      "severity": 0.651,
+      "evidence": {
+       "commits": 12,
+       "authors": 2,
+       "top_author_share": 0.92
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "note",
+     "message": {
+      "text": "apps_form_field/apps_form_field.tsx is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "e1640f2274"
+     },
+     "properties": {
+      "severity": 0.64,
+      "evidence": {
+       "commits": 12,
+       "authors": 3,
+       "top_author_share": 0.83
+      }
+     }
+    },
+    {
+     "ruleId": "unstable_dependency",
+     "level": "note",
+     "message": {
+      "text": "Stable module src/utils depends on less stable modules"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/admin_console_index.tsx"
+        },
+        "region": {
+         "startLine": 10,
+         "endLine": 10
+        }
+       },
+       "message": {
+        "text": "depends on less stable admin_definition.tsx"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/browser_history.tsx"
+        },
+        "region": {
+         "startLine": 9,
+         "endLine": 9
+        }
+       },
+       "message": {
+        "text": "depends on less stable module_registry.ts"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/message_html_to_component.tsx"
+        },
+        "region": {
+         "startLine": 10,
+         "endLine": 10
+        }
+       },
+       "message": {
+        "text": "depends on less stable index.tsx"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/message_html_to_component.tsx"
+        },
+        "region": {
+         "startLine": 11,
+         "endLine": 11
+        }
+       },
+       "message": {
+        "text": "depends on less stable code_block.tsx"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/message_html_to_component.tsx"
+        },
+        "region": {
+         "startLine": 12,
+         "endLine": 12
+        }
+       },
+       "message": {
+        "text": "depends on less stable entity_mention.tsx"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "5617c8c3bc"
+     },
+     "properties": {
+      "severity": 0.586,
+      "evidence": {
+       "instability": 0.119,
+       "unstable_targets": {
+        "webapp/channels/src/components/admin_console": 0.779,
+        "webapp/channels/src": 0.667,
+        "webapp/channels/src/components/at_mention": 0.545,
+        "webapp/channels/src/components/code_block": 0.625,
+        "webapp/channels/src/components/entity_mention": 0.667,
+        "webapp/channels/src/components/inline_action_button": 0.8,
+        "webapp/channels/src/components/inline_entity_link": 0.857,
+        "webapp/channels/src/components/latex_block": 0.75,
+        "webapp/channels/src/components/latex_inline": 0.667,
+        "webapp/channels/src/components/markdown_image": 0.917
+       },
+       "dependents": 214
+      }
+     }
+    },
+    {
+     "ruleId": "unstable_dependency",
+     "level": "note",
+     "message": {
+      "text": "Stable module components/common depends on less stable modules"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/common/chip/chip.tsx"
+        },
+        "region": {
+         "startLine": 9,
+         "endLine": 9
+        }
+       },
+       "message": {
+        "text": "depends on less stable render_emoji.tsx"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/common/hooks/useChannelClassificationBanner.ts"
+        },
+        "region": {
+         "startLine": 27,
+         "endLine": 27
+        }
+       },
+       "message": {
+        "text": "depends on less stable index.ts"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/common/hooks/useChannelClassificationBanner.ts"
+        },
+        "region": {
+         "startLine": 28,
+         "endLine": 28
+        }
+       },
+       "message": {
+        "text": "depends on less stable banner_template.ts"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/common/hooks/useGraphAttributeNames.ts"
+        },
+        "region": {
+         "startLine": 11,
+         "endLine": 11
+        }
+       },
+       "message": {
+        "text": "depends on less stable assignment_prefetch.ts"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/common/hooks/useOpenInvitePeopleModal.ts"
+        },
+        "region": {
+         "startLine": 9,
+         "endLine": 9
+        }
+       },
+       "message": {
+        "text": "depends on less stable index.tsx"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "29e96d24fa"
+     },
+     "properties": {
+      "severity": 0.35,
+      "evidence": {
+       "instability": 0.215,
+       "unstable_targets": {
+        "webapp/channels/src/components/emoji": 0.714,
+        "webapp/channels/src/components/admin_console": 0.779,
+        "webapp/channels/src/components/channel_attributes": 0.522,
+        "webapp/channels/src/components/property_fields": 0.667,
+        "webapp/channels/src/components/invitation_modal": 0.571,
+        "webapp/channels/src/components/start_trial_form_modal": 0.923,
+        "webapp/channels/src/components/search": 0.833
+       },
+       "dependents": 73
+      }
+     }
+    },
+    {
+     "ruleId": "unstable_dependency",
+     "level": "note",
+     "message": {
+      "text": "Stable module src/selectors depends on less stable modules"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/selectors/admin_console.tsx"
+        },
+        "region": {
+         "startLine": 12,
+         "endLine": 12
+        }
+       },
+       "message": {
+        "text": "depends on less stable admin_definition.tsx"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/selectors/lhs.ts"
+        },
+        "region": {
+         "startLine": 11,
+         "endLine": 11
+        }
+       },
+       "message": {
+        "text": "depends on less stable constants.ts"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/selectors/onboarding.ts"
+        },
+        "region": {
+         "startLine": 10,
+         "endLine": 10
+        }
+       },
+       "message": {
+        "text": "depends on less stable index.ts"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "319899269b"
+     },
+     "properties": {
+      "severity": 0.333,
+      "evidence": {
+       "instability": 0.091,
+       "unstable_targets": {
+        "webapp/channels/src/components/admin_console": 0.779,
+        "webapp/channels/src/components/resizable_sidebar": 0.364,
+        "webapp/channels/src/components/onboarding_tasks": 0.65
+       },
+       "dependents": 90
+      }
+     }
+    },
+    {
+     "ruleId": "unstable_dependency",
+     "level": "note",
+     "message": {
+      "text": "Stable module components/widgets depends on less stable modules"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/widgets/advanced_textbox/advanced_textbox.tsx"
+        },
+        "region": {
+         "startLine": 8,
+         "endLine": 8
+        }
+       },
+       "message": {
+        "text": "depends on less stable show_formatting.tsx"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/widgets/advanced_textbox/advanced_textbox.tsx"
+        },
+        "region": {
+         "startLine": 9,
+         "endLine": 9
+        }
+       },
+       "message": {
+        "text": "depends on less stable index.ts"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/widgets/menu/menu_items/menu_cloud_trial.tsx"
+        },
+        "region": {
+         "startLine": 16,
+         "endLine": 16
+        }
+       },
+       "message": {
+        "text": "depends on less stable trial_benefits_modal.tsx"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/widgets/menu/menu_items/restricted_indicator.tsx"
+        },
+        "region": {
+         "startLine": 11,
+         "endLine": 11
+        }
+       },
+       "message": {
+        "text": "depends on less stable feature_restricted_modal.tsx"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/widgets/users/avatars/avatars.tsx"
+        },
+        "region": {
+         "startLine": 17,
+         "endLine": 17
+        }
+       },
+       "message": {
+        "text": "depends on less stable index.ts"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "203ffb7f34"
+     },
+     "properties": {
+      "severity": 0.312,
+      "evidence": {
+       "instability": 0.137,
+       "unstable_targets": {
+        "webapp/channels/src/components/advanced_text_editor": 0.902,
+        "webapp/channels/src/components/textbox": 0.45,
+        "webapp/channels/src/components/trial_benefits_modal": 0.7,
+        "webapp/channels/src/components/feature_restricted_modal": 0.909,
+        "webapp/channels/src/components/profile_popover": 0.76
+       },
+       "dependents": 101
+      }
+     }
+    },
+    {
+     "ruleId": "violation",
+     "level": "note",
+     "message": {
+      "text": "Store layer depends on app/API layer (2 imports)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/store/sqlstore"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imports hashers"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/store/storetest"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imports hashers"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "d1e20ca072"
+     },
+     "properties": {
+      "severity": 0.238,
+      "evidence": {
+       "rule": "Store layer depends on app/API layer",
+       "violations": 2,
+       "examples": [
+        "server/channels/store/sqlstore -> server/channels/app/password/hashers",
+        "server/channels/store/storetest -> server/channels/app/password/hashers"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

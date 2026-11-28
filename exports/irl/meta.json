@@ -1,0 +1,23 @@
+{
+ "repo": "irl",
+ "url": "https://github.com/kieker-monitoring/instrumentation-languages.git",
+ "head_sha": "6c5318c591406d58b677fb882f90c68715fbd06b",
+ "since": "1970-01-01",
+ "boundary_shas": {
+  "before_start": "77b32a6347ac4bc928457410b8bc9ce866d54f34",
+  "ai_cutoff": "77b32a6347ac4bc928457410b8bc9ce866d54f34",
+  "after_end": "ef5f74b270f844dd34dcce264ede503cdc6c820d"
+ },
+ "commits": 860,
+ "file_changes": 21691,
+ "schema_version": 1,
+ "web_url": "https://github.com/kieker-monitoring/instrumentation-languages",
+ "files": 270,
+ "modules": 22,
+ "finding_counts": {
+  "hotspot": 20,
+  "hidden_coupling": 1,
+  "knowledge_risk": 16,
+  "untested_churn": 8
+ }
+}

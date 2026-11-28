@@ -1,0 +1,1 @@
+{"edges": [{"source": "kieker.develop.al.ide", "target": "kieker.develop.al", "weight": 2}, {"source": "kieker.develop.rl.cli", "target": "kieker.develop.rl", "weight": 1}, {"source": "kieker.develop.rl.ui", "target": "kieker.develop.rl", "weight": 4}]}

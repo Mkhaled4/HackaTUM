@@ -1,0 +1,276 @@
+// repo-judge UI: reads ../exports/<repo>/*.json and shows findings, sections and the dependency graph.
+const BASE = "../exports/";
+const DIM_OF = { cycle: "structure", hub: "structure", god_file: "structure", unstable_dependency: "structure",
+  hotspot: "change_risk", untested_churn: "change_risk", hidden_coupling: "change_risk",
+  knowledge_risk: "knowledge", violation: "rules" };
+const S = { tab: "fix", typeFilter: new Set() };   // UI state
+let cy;
+
+const $ = (q) => document.querySelector(q);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const short = (p, n = 2) => p.split("/").slice(-n).join("/");
+const dimTag = (d) => `<span class="dim ${d}">${({ structure: "Structure", change_risk: "Change risk", knowledge: "Knowledge", rules: "Rules" })[d]}</span>`;
+const LABELS = { nloc: "Lines of code", ccn_total: "Total complexity", ccn_max: "Highest function complexity",
+  churn: "Lines changed", bugfixes: "Bug-fix commits", commits: "Commits", fan_in: "Files depending on it",
+  fan_out: "Files it depends on", hotspot_score: "Hotspot score", long_functions: "Functions over 60 lines",
+  threshold: "Size threshold", imports_main_direction: "Imports one way", imports_back_direction: "Imports back (to cut)",
+  changed_together: "Changed together", confidence: "Co-change confidence", static_dependency: "Import between them",
+  top_author_share: "Share of top author", share_with_tests: "Share of commits with tests", dependents: "Modules depending on it",
+  unstable_targets: "Less stable dependencies", violations: "Violating imports" };
+const typeName = (t) => LABELS[t] || t.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
+const getJSON = (f) => fetch(BASE + S.repo + "/" + f).then((r) => r.json());
+
+function parseCSV(text) {
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cur); cur = ""; }
+    else if (c === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; }
+    else if (c !== "\r") cur += c;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  const [head, ...body] = rows;
+  return body.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+// ------------------------------------------------------------ loading
+async function init() {
+  const idx = await fetch(BASE + "index.json").then((r) => r.json());
+  $("#repo").innerHTML = idx.repos.map((r) => `<option>${r}</option>`).join("");
+  $("#repo").onchange = () => load($("#repo").value);
+  document.querySelectorAll("#tabs button").forEach((b) => (b.onclick = () => {
+    document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("active", x === b));
+    S.tab = b.dataset.tab; renderList();
+  }));
+  $("#back").onclick = overview;
+  $("#strong").onchange = overview;
+  load(idx.repos.includes("artemis") ? "artemis" : idx.repos[0]);
+}
+
+async function load(repo) {
+  S.repo = repo; $("#repo").value = repo;
+  const [meta, findings, report, mgraph, graph, metricsTxt] = await Promise.all([
+    getJSON("meta.json"), getJSON("findings.json"), getJSON("report.json"), getJSON("module_graph.json"),
+    getJSON("graph.json"), fetch(BASE + repo + "/metrics.csv").then((r) => r.text())]);
+  Object.assign(S, { meta, report, mgraph, graph, findings: findings.findings });
+  S.byId = Object.fromEntries(S.findings.map((f) => [f.id, f]));
+  S.sections = Object.fromEntries(report.sections.map((s) => [s.module, s]));
+  S.metrics = parseCSV(metricsTxt);
+  S.typeFilter = new Set();
+  $("#commit").textContent = "@ " + meta.head_sha.slice(0, 10);
+  $("#commit").href = `${meta.web_url}/tree/${meta.head_sha}`;
+  $("#counts").innerHTML = Object.entries(findings.counts).map(([t, n]) =>
+    `<span class="chip" data-type="${t}">${typeName(t)}<b>${n}</b></span>`).join("");
+  document.querySelectorAll("#counts .chip").forEach((c) => (c.onclick = () => {
+    const t = c.dataset.type; S.typeFilter.has(t) ? S.typeFilter.delete(t) : S.typeFilter.add(t);
+    document.querySelectorAll(`.chip[data-type="${t}"]`).forEach((x) => x.classList.toggle("on", S.typeFilter.has(t)));
+    $("#tabs button[data-tab=all]").click();
+  }));
+  renderList(); overview();
+  const top = report.fix_now[0], win = report.quick_wins[0];
+  $("#summary h1").textContent = top ? `${S.findings.length} findings in ${meta.modules} modules. Start with ${short(top.files[0] || top.title, 1)}.` : `${S.findings.length} findings in ${meta.modules} modules.`;
+  $("#summary p").textContent = `${meta.files.toLocaleString()} source files analysed at commit ${meta.head_sha.slice(0, 7)}` +
+    (win ? `, ${report.quick_wins.length} quick wins available` : "") + ".";
+  $("#detail").innerHTML = `<h2>How to read this</h2>
+    <p><b>Fix first</b> lists code that several independent signals flag at once, ordered by how many bug fixes it already needed.</p>
+    <p><b>Quick wins</b> are cheap fixes: dependency cycles you can break by removing a handful of imports.</p>
+    <p class="hint">Select an item or a module in the graph to see the evidence and the exact lines of code.</p>`;
+}
+
+// ------------------------------------------------------------ left list
+function renderList() {
+  const L = $("#list"), F = $("#filters");
+  F.hidden = S.tab !== "all";
+  let html = "";
+  if (S.tab === "fix" || S.tab === "wins") {
+    const items = S.tab === "fix" ? S.report.fix_now : S.report.quick_wins;
+    html = items.map((it, i) => `<li data-kind="item" data-i="${i}">
+      <div class="t">${S.tab === "fix" ? `<span class="rank">${it.rank}</span>` : ""}${esc(it.title)}</div>
+      <div class="sub">${it.dimensions.map(dimTag).join("")}<span>${it.bugfixes} bug-fix commits</span></div></li>`).join("");
+  } else if (S.tab === "sections") {
+    html = S.report.sections.filter((s) => s.flagged).map((s) => `<li data-kind="section" data-m="${esc(s.module)}">
+      <div class="t">${esc(short(s.module, 3))}</div>
+      <div class="sub"><span>${s.flagged} findings</span><span>${s.files} files</span><span>${s.bugfixes} bug fixes</span>${s.in_cycle ? "<span>in a cycle</span>" : ""}</div></li>`).join("");
+  } else {
+    F.innerHTML = Object.keys(S.report.counts).map((t) =>
+      `<span class="chip ${S.typeFilter.has(t) ? "on" : ""}" data-type="${t}">${typeName(t)}</span>`).join("");
+    F.querySelectorAll(".chip").forEach((c) => (c.onclick = () => {
+      const t = c.dataset.type; S.typeFilter.has(t) ? S.typeFilter.delete(t) : S.typeFilter.add(t); renderList();
+    }));
+    const fs = S.findings.filter((f) => !S.typeFilter.size || S.typeFilter.has(f.type))
+      .sort((a, b) => b.severity - a.severity);
+    html = fs.map((f) => `<li data-kind="finding" data-id="${f.id}"><div class="t">${esc(f.title)}</div>
+      <div class="sub">${dimTag(DIM_OF[f.type])}<span>${typeName(f.type)}</span><span>severity ${f.severity}</span></div></li>`).join("");
+  }
+  L.innerHTML = html || `<li class="sub">Nothing here.</li>`;
+  L.querySelectorAll("li[data-kind]").forEach((li) => (li.onclick = () => {
+    L.querySelectorAll("li").forEach((x) => x.classList.toggle("sel", x === li));
+    const k = li.dataset.kind;
+    if (k === "item") showItem((S.tab === "fix" ? S.report.fix_now : S.report.quick_wins)[+li.dataset.i]);
+    else if (k === "section") showSection(li.dataset.m);
+    else showFinding(S.byId[li.dataset.id]);
+  }));
+}
+
+// ------------------------------------------------------------ graph
+const STYLE = [
+  { selector: "node", style: { "background-color": "data(color)", width: "data(size)", height: "data(size)",
+      label: "data(label)", color: "#5E6B7A", "font-family": "IBM Plex Sans, sans-serif", "font-size": 10,
+      "text-wrap": "ellipsis", "text-max-width": 380, "text-valign": "bottom", "text-margin-y": 4,
+      "text-background-color": "#F7F8F6", "text-background-opacity": 0.85, "text-background-padding": 1,
+      "border-width": 1, "border-color": "#1B2330", "border-opacity": 0.35 } },
+  { selector: "edge", style: { width: "data(w)", "line-color": "#B9C1CB", "target-arrow-color": "#B9C1CB",
+      "target-arrow-shape": "triangle", "arrow-scale": 0.55, "curve-style": "bezier", opacity: 0.6 } },
+  { selector: ".dim", style: { opacity: 0.12 } },
+  { selector: ".colhead", style: { "font-size": 13, "font-weight": 600, color: "#1B2330", "text-valign": "top",
+      "border-width": 0, "text-background-opacity": 0 } },
+  { selector: "node.hl", style: { "border-width": 3, "border-color": "#2F5BD3", "border-opacity": 1, color: "#1B2330", "font-weight": 600, opacity: 1 } },
+  { selector: "edge.hl", style: { "line-color": "#2F5BD3", "target-arrow-color": "#2F5BD3", opacity: 0.9 } },
+  { selector: "edge.cut", style: { "line-color": "#C8322A", "target-arrow-color": "#C8322A", width: 2.5, opacity: 1, "arrow-scale": 0.9 } },
+  { selector: "node.file", style: { "font-family": "IBM Plex Mono, monospace", "font-size": 10.5, color: "#1B2330" } },
+];
+
+const RISK = ["#E4E8ED", "#F3C9BF", "#E58C78", "#C8463A", "#8E1F1F"];
+function colorFor(n) { return RISK[n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 10 ? 3 : 4]; }
+
+function draw(elements, layout) {
+  if (cy) cy.destroy();
+  cy = cytoscape({ container: $("#cy"), elements, style: STYLE, wheelSensitivity: 0.25, maxZoom: 1.6, minZoom: 0.05,
+    layout: layout || { name: "cose", animate: false, nodeRepulsion: 9000, idealEdgeLength: 90, randomize: false } });
+  cy.on("tap", "node", (e) => { const d = e.target.data(); d.module ? showSection(d.module) : showFile(d.id); });
+}
+
+function overview() {
+  $("#mode").textContent = "Module overview"; $("#back").hidden = true;
+  const strong = $("#strong").checked;
+  const mods = S.report.sections;
+  const maxW = Math.max(1, ...S.mgraph.edges.map((e) => e.weight));
+  const cut = strong ? Math.max(2, Math.round(maxW * 0.02)) : 1;
+  const nodes = mods.map((s) => ({ data: { id: s.module, module: s.module, label: short(s.module),
+    size: 10 + Math.sqrt(s.nloc) / 3, color: colorFor(s.flagged) } }));
+  const ids = new Set(mods.map((s) => s.module));
+  const edges = S.mgraph.edges.filter((e) => e.weight >= cut && ids.has(e.source) && ids.has(e.target))
+    .map((e) => ({ data: { id: e.source + ">" + e.target, source: e.source, target: e.target,
+      w: 0.5 + 3 * Math.sqrt(e.weight / maxW) } }));
+  draw([...nodes, ...edges]);
+}
+
+function highlightModules(mods) {
+  if (!cy || $("#mode").textContent !== "Module overview") overview();
+  const set = new Set(mods);
+  cy.elements().removeClass("hl dim");
+  const hl = cy.nodes().filter((n) => set.has(n.id()));
+  if (!hl.length) return;
+  cy.elements().addClass("dim");
+  hl.removeClass("dim").addClass("hl");
+  hl.edgesWith(hl).removeClass("dim").addClass("hl");
+  cy.animate({ fit: { eles: hl, padding: 80 } }, { duration: 300 });
+}
+
+// file-level view for findings that name concrete files (cycles, violations, coupling)
+function fileView(f) {
+  const files = new Set(f.files);
+  const cutEdges = new Set((f.evidence.cut_these || f.evidence.examples || []).map((s) => s.replace(" -> ", ">")));
+  const node = (id) => ({ data: { id, label: short(id), size: 16, color: "#FFFFFF" }, classes: "file" });
+  const nodes = [...files].map(node);
+  const edges = S.graph.edges.filter((e) => files.has(e.source) && files.has(e.target))
+    .map((e) => ({ data: { id: e.source + ">" + e.target, source: e.source, target: e.target, w: 1.5 },
+      classes: cutEdges.has(e.source + ">" + e.target) ? "cut" : "" }));
+  // add cut edges whose target is outside the listed files
+  for (const k of cutEdges) {
+    const [s, t] = k.split(">");
+    if (!files.has(t)) { nodes.push({ data: { id: t, label: short(t), size: 12, color: "#E4E8ED" }, classes: "file" }); files.add(t); }
+    if (!files.has(s)) { nodes.push(node(s)); files.add(s); }
+    if (!edges.some((e) => e.data.id === k)) edges.push({ data: { id: k, source: s, target: t, w: 2 }, classes: "cut" });
+  }
+  // one column per module, files stacked inside: a cycle reads as "left module <-> right module"
+  const modOf = Object.fromEntries(S.metrics.map((m) => [m.path, m.module]));
+  const cols = [...new Set(nodes.map((n) => modOf[n.data.id] || n.data.id.split("/").slice(0, -1).join("/")))];
+  const rowIn = {};
+  for (const n of nodes) {
+    const c = cols.indexOf(modOf[n.data.id] || n.data.id.split("/").slice(0, -1).join("/"));
+    rowIn[c] = (rowIn[c] || 0) + 1;
+    n.position = { x: c * 420, y: rowIn[c] * 90 };
+  }
+  cols.forEach((c, i) => nodes.push({ data: { id: "col:" + c, label: short(c, 2), size: 1, color: "#F7F8F6" },
+    position: { x: i * 420, y: 20 }, classes: "colhead" }));
+  $("#mode").textContent = "Files involved, grouped by module"; $("#back").hidden = false;
+  draw([...nodes, ...edges], { name: "preset", fit: true, padding: 60 });
+}
+
+// ------------------------------------------------------------ right panel
+function ghLink(l) {
+  const lines = l.start > 1 ? `#L${l.start}${l.end > l.start ? "-L" + l.end : ""}` : "";
+  return `<a class="loc" target="_blank" rel="noopener" href="${S.meta.web_url}/blob/${S.meta.head_sha}/${l.path}${lines}">
+    <span class="p">${esc(short(l.path, 3))}${l.start > 1 ? `:${l.start}${l.end > l.start ? "–" + l.end : ""}` : ""}</span><span>${esc(l.why)}</span></a>`;
+}
+
+function explanationBox(ex) {
+  if (!ex) return "";
+  const ai = ex.source && ex.source.startsWith("llm");
+  return `<div class="explain"><p class="lead">${esc(ex.judgement)}</p>
+    ${ex.why_it_matters ? `<p><b>Why it matters.</b> ${esc(ex.why_it_matters)}</p>` : ""}
+    ${ex.suggested_action ? `<p><b>Next step.</b> ${esc(ex.suggested_action)}</p>` : ""}
+    <p class="src">${ai ? "Written by " + esc(ex.source.slice(4)) + " from the evidence below" : "Summary generated without a language model"}</p></div>`;
+}
+
+function evidenceTable(ev) {
+  return `<table>${Object.entries(ev).filter(([k]) => !["cut_these", "examples", "thresholds"].includes(k)).map(([k, v]) =>
+    `<tr><td>${esc(typeName(k))}</td><td>${esc(typeof v === "object" ? JSON.stringify(v) : v)}</td></tr>`).join("")}</table>`;
+}
+
+function showItem(it) {
+  const fs = it.findings;
+  $("#detail").innerHTML = `<h2>${esc(it.title)}</h2>
+    <div class="sub">${it.dimensions.map(dimTag).join("")}<span>${it.bugfixes} bug-fix commits</span></div>
+    ${explanationBox(it.explanation)}
+    <h3>Evidence</h3>${fs.map((f) => `<div class="ev"><b>${typeName(f.type)}</b>${evidenceTable(f.evidence)}</div>`).join("")}
+    <h3>Code</h3>${it.locations.slice(0, 8).map(ghLink).join("")}`;
+  const multi = fs.find((f) => ["cycle", "violation", "hidden_coupling", "unstable_dependency"].includes(f.type) && f.files.length);
+  multi ? fileView(multi) : highlightModules(it.modules);
+}
+
+function showFinding(f) {
+  $("#detail").innerHTML = `<h2>${esc(f.title)}</h2>
+    <div class="sub">${dimTag(DIM_OF[f.type])}<span>${typeName(f.type)}</span></div>
+    <div class="sev"><div class="bar"><div style="width:${f.severity * 100}%"></div></div>severity ${f.severity}</div>
+    ${explanationBox(f.explanation)}
+    <h3>Evidence</h3>${evidenceTable(f.evidence)}
+    ${(f.evidence.cut_these || f.evidence.examples) ? `<h3>Imports to remove</h3><div class="imports">${(f.evidence.cut_these || f.evidence.examples).map((e) => `<div>${esc(e.split(" -> ").map((p) => short(p)).join(" imports "))}</div>`).join("")}</div>` : ""}
+    <h3>Code</h3>${f.locations.map(ghLink).join("") || '<p class="hint">Module-level finding.</p>'}`;
+  (["cycle", "violation", "hidden_coupling", "unstable_dependency"].includes(f.type) && f.files.length) ? fileView(f) : highlightModules(f.modules);
+}
+
+function showSection(mod) {
+  const s = S.sections[mod]; if (!s) return;
+  const ids = Object.values(s.dimensions).flat();
+  const files = S.metrics.filter((m) => m.module === mod).sort((a, b) => b.hotspot_score - a.hotspot_score).slice(0, 8);
+  $("#detail").innerHTML = `<h2>${esc(short(mod, 2))}</h2><p class="path">${esc(mod)}</p>
+    <table><tr><td>Files</td><td>${s.files}</td></tr><tr><td>Lines of code</td><td>${s.nloc.toLocaleString()}</td></tr>
+      <tr><td>Bug-fix commits</td><td>${s.bugfixes}</td></tr><tr><td>Instability</td><td>${s.instability}</td></tr>
+      <tr><td>File changes before / after Mar 2025</td><td>${s.activity_before} / ${s.activity_after}</td></tr></table>
+    <h3>By dimension</h3><table>${Object.entries(s.dimensions).map(([d, v]) =>
+      `<tr><td>${dimTag(d)}</td><td>${v.length ? v.length + " finding" + (v.length > 1 ? "s" : "") : "Nothing flagged"}</td></tr>`).join("")}</table>
+    <h3>Findings</h3>${ids.map((id) => S.byId[id]).filter(Boolean).map((f) =>
+      `<a class="loc" href="#" data-id="${f.id}">${esc(f.title)}<span>${typeName(f.type)}, severity ${f.severity}</span></a>`).join("") || '<p class="hint">None.</p>'}
+    <h3>Most active files</h3>${files.map((m) => `<a class="loc" href="#" data-file="${esc(m.path)}"><span class="p">${esc(short(m.path, 2))}</span>
+      <span>${m.commits} commits, complexity ${m.ccn_total}</span></a>`).join("")}`;
+  $("#detail").querySelectorAll("a[data-id]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); showFinding(S.byId[a.dataset.id]); }));
+  $("#detail").querySelectorAll("a[data-file]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); showFile(a.dataset.file); }));
+  highlightModules([mod]);
+}
+
+function showFile(path) {
+  const m = S.metrics.find((x) => x.path === path);
+  const fs = S.findings.filter((f) => f.files.includes(path));
+  $("#detail").innerHTML = `<h2>${esc(short(path, 1))}</h2><p class="path">${esc(path)}</p>
+    ${m ? `<h3>Metrics</h3><table>${["nloc", "functions", "ccn_total", "ccn_max", "commits", "bugfixes", "authors", "fan_in", "fan_out", "hotspot_score"]
+      .map((k) => `<tr><td>${typeName(k)}</td><td>${esc(m[k])}</td></tr>`).join("")}</table>` : ""}
+    <h3>Findings</h3>${fs.map((f) => `<a class="loc" href="#" data-id="${f.id}">${esc(f.title)}<span>${typeName(f.type)}</span></a>`).join("") || '<p class="hint">None.</p>'}
+    ${ghLink({ path, start: m && +m.worst_fn_start > 0 ? +m.worst_fn_start : 1, end: m ? +m.worst_fn_end : 1, why: m && m.worst_fn ? "most complex function: " + m.worst_fn : "open file" })}`;
+  $("#detail").querySelectorAll("a[data-id]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); showFinding(S.byId[a.dataset.id]); }));
+}
+
+init();

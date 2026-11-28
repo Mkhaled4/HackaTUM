@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>repo-judge</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">repo-judge <span>codebase review</span></div>
+  <select id="repo"></select>
+  <a id="commit" target="_blank"></a>
+  <div id="counts"></div>
+</header>
+<main>
+  <aside id="left">
+    <nav id="tabs">
+      <button data-tab="fix" class="active">Fix first</button>
+      <button data-tab="wins">Quick wins</button>
+      <button data-tab="sections">Sections</button>
+      <button data-tab="all">All findings</button>
+    </nav>
+    <div id="filters" hidden></div>
+    <ol id="list"></ol>
+  </aside>
+  <section id="center">
+    <div id="summary"><h1>Loading…</h1><p></p></div>
+    <div id="graphbar">
+      <span id="mode">Module overview</span>
+      <button id="back" hidden>← Back to overview</button>
+      <label><input type="checkbox" id="strong" checked> hide weak edges</label>
+    </div>
+    <div id="cy"></div>
+    <div id="legend"><span>Findings per module<span class="scale"><i style="background:#E4E8ED"></i><i style="background:#F3C9BF"></i><i style="background:#E58C78"></i><i style="background:#C8463A"></i><i style="background:#8E1F1F"></i></span></span><span>Size: lines of code</span><span><span class="cutkey"></span>Import to cut</span></div>
+  </section>
+  <aside id="detail"><p class="hint">Select an item on the left or a module in the graph.</p></aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

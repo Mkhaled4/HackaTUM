@@ -1,0 +1,2575 @@
+{
+ "repo": "irl",
+ "head_sha": "6c5318c591406d58b677fb882f90c68715fbd06b",
+ "schema_version": 1,
+ "fix_now": [
+  {
+   "key": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend",
+   "title": "record/EventTypeGenerator.xtend: hotspot, knowledge risk, untested churn",
+   "findings": [
+    {
+     "id": "7a77263d02",
+     "type": "hotspot",
+     "title": "record/EventTypeGenerator.xtend changes often and is complex",
+     "severity": 0.907,
+     "files": [
+      "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.java"
+     ],
+     "evidence": {
+      "commits": 33,
+      "bugfixes": 12,
+      "churn": 671,
+      "authors": 2,
+      "ccn_total": 22,
+      "ccn_max": 11,
+      "nloc": 182,
+      "functions": 6
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend",
+       "start": 234,
+       "end": 251,
+       "why": "most complex function EventTypeGenerator::createSizeConstant (complexity 11)"
+      }
+     ]
+    },
+    {
+     "id": "6f0a73c4f8",
+     "type": "knowledge_risk",
+     "title": "record/EventTypeGenerator.xtend is mostly maintained by one person",
+     "severity": 0.852,
+     "files": [
+      "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.java"
+     ],
+     "evidence": {
+      "commits": 33,
+      "authors": 2,
+      "top_author_share": 0.94
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    },
+    {
+     "id": "11948e479c",
+     "type": "untested_churn",
+     "title": "record/EventTypeGenerator.xtend changes often without its tests",
+     "severity": 0.77,
+     "files": [
+      "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.java"
+     ],
+     "evidence": {
+      "commits": 33,
+      "share_with_tests": 0.15
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend",
+       "start": 234,
+       "end": 251,
+       "why": "complex code changed without test changes"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl.generator.java"
+   ],
+   "types": [
+    "hotspot",
+    "knowledge_risk",
+    "untested_churn"
+   ],
+   "dimensions": [
+    "change_risk",
+    "knowledge"
+   ],
+   "max_severity": 0.907,
+   "bugfixes": 12,
+   "locations": [
+    {
+     "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend",
+     "start": 234,
+     "end": 251,
+     "why": "most complex function EventTypeGenerator::createSizeConstant (complexity 11)"
+    },
+    {
+     "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ],
+   "finding_ids": [
+    "7a77263d02",
+    "6f0a73c4f8",
+    "11948e479c"
+   ],
+   "rank": 1,
+   "explanation": {
+    "judgement": "`EventTypeGenerator.xtend` is a high-churn, complex hotspot: it has 33 commits and 671 lines of churn, and `createSizeConstant` has complexity 11 (`kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend:234-251`). One author accounts for 94% of commits, while only 15% of commits included tests.",
+    "why_it_matters": "The low test co-change rate provides limited evidence that behavior was checked alongside frequent changes to this file.",
+    "suggested_action": "Add focused tests for `createSizeConstant` covering its base-type and enumeration mappings in `kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend:234-251`.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "key": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend",
+   "title": "visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend: hotspot, knowledge risk, untested churn",
+   "findings": [
+    {
+     "id": "bf2f46e20b",
+     "type": "hotspot",
+     "title": "visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend changes often and is complex",
+     "severity": 0.991,
+     "files": [
+      "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend"
+     ],
+     "modules": [
+      "kieker.architecture.visualization"
+     ],
+     "evidence": {
+      "commits": 28,
+      "bugfixes": 11,
+      "churn": 2417,
+      "authors": 3,
+      "ccn_total": 81,
+      "ccn_max": 8,
+      "nloc": 539,
+      "functions": 32
+     },
+     "locations": [
+      {
+       "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend",
+       "start": 441,
+       "end": 476,
+       "why": "most complex function KiekerArchitectureExecutionDiagramSynthesis::createLinkInterComponentDataflowStorage (complexity 8)"
+      }
+     ]
+    },
+    {
+     "id": "79cb9bd234",
+     "type": "knowledge_risk",
+     "title": "visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend is mostly maintained by one person",
+     "severity": 0.849,
+     "files": [
+      "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend"
+     ],
+     "modules": [
+      "kieker.architecture.visualization"
+     ],
+     "evidence": {
+      "commits": 28,
+      "authors": 3,
+      "top_author_share": 0.86
+     },
+     "locations": [
+      {
+       "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    },
+    {
+     "id": "c7a0852986",
+     "type": "untested_churn",
+     "title": "visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend changes often without its tests",
+     "severity": 0.956,
+     "files": [
+      "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend"
+     ],
+     "modules": [
+      "kieker.architecture.visualization"
+     ],
+     "evidence": {
+      "commits": 28,
+      "share_with_tests": 0.04
+     },
+     "locations": [
+      {
+       "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend",
+       "start": 441,
+       "end": 476,
+       "why": "complex code changed without test changes"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend"
+   ],
+   "modules": [
+    "kieker.architecture.visualization"
+   ],
+   "types": [
+    "hotspot",
+    "knowledge_risk",
+    "untested_churn"
+   ],
+   "dimensions": [
+    "change_risk",
+    "knowledge"
+   ],
+   "max_severity": 0.991,
+   "bugfixes": 11,
+   "locations": [
+    {
+     "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend",
+     "start": 441,
+     "end": 476,
+     "why": "most complex function KiekerArchitectureExecutionDiagramSynthesis::createLinkInterComponentDataflowStorage (complexity 8)"
+    },
+    {
+     "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ],
+   "finding_ids": [
+    "bf2f46e20b",
+    "79cb9bd234",
+    "c7a0852986"
+   ],
+   "rank": 2,
+   "explanation": {
+    "judgement": "`KiekerArchitectureExecutionDiagramSynthesis.xtend` is a hotspot, with 28 commits, 2,417 lines of churn, and 11 bugfixes; its most complex function, `createLinkInterComponentDataflowStorage`, is at lines 441\u2013476. The file has three authors, with one responsible for 86% of changes, and only 4% of its changes occurred alongside test changes.",
+    "why_it_matters": "The combination of concentrated maintenance and churn rarely accompanied by test changes makes regressions in this 539-NLOC file harder to detect and maintain.",
+    "suggested_action": "Add or update focused tests for the read and write flow connection paths in `createLinkInterComponentDataflowStorage` (lines 441\u2013476).",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "key": "kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend",
+   "title": "visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend: hotspot, knowledge risk, untested churn",
+   "findings": [
+    {
+     "id": "e820c75ef9",
+     "type": "hotspot",
+     "title": "visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend changes often and is complex",
+     "severity": 0.982,
+     "files": [
+      "kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend"
+     ],
+     "modules": [
+      "kieker.architecture.visualization"
+     ],
+     "evidence": {
+      "commits": 22,
+      "bugfixes": 9,
+      "churn": 937,
+      "authors": 3,
+      "ccn_total": 78,
+      "ccn_max": 11,
+      "nloc": 368,
+      "functions": 30
+     },
+     "locations": [
+      {
+       "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend",
+       "start": 432,
+       "end": 453,
+       "why": "most complex function AbstractKiekerArchitectureDiagramSynthesis::lookupColor (complexity 11)"
+      }
+     ]
+    },
+    {
+     "id": "c63a1cbc2c",
+     "type": "knowledge_risk",
+     "title": "visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend is mostly maintained by one person",
+     "severity": 0.893,
+     "files": [
+      "kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend"
+     ],
+     "modules": [
+      "kieker.architecture.visualization"
+     ],
+     "evidence": {
+      "commits": 22,
+      "authors": 3,
+      "top_author_share": 0.91
+     },
+     "locations": [
+      {
+       "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    },
+    {
+     "id": "8093129ff9",
+     "type": "untested_churn",
+     "title": "visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend changes often without its tests",
+     "severity": 0.937,
+     "files": [
+      "kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend"
+     ],
+     "modules": [
+      "kieker.architecture.visualization"
+     ],
+     "evidence": {
+      "commits": 22,
+      "share_with_tests": 0.05
+     },
+     "locations": [
+      {
+       "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend",
+       "start": 432,
+       "end": 453,
+       "why": "complex code changed without test changes"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend"
+   ],
+   "modules": [
+    "kieker.architecture.visualization"
+   ],
+   "types": [
+    "hotspot",
+    "knowledge_risk",
+    "untested_churn"
+   ],
+   "dimensions": [
+    "change_risk",
+    "knowledge"
+   ],
+   "max_severity": 0.982,
+   "bugfixes": 9,
+   "locations": [
+    {
+     "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend",
+     "start": 432,
+     "end": 453,
+     "why": "most complex function AbstractKiekerArchitectureDiagramSynthesis::lookupColor (complexity 11)"
+    },
+    {
+     "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ],
+   "finding_ids": [
+    "e820c75ef9",
+    "c63a1cbc2c",
+    "8093129ff9"
+   ],
+   "rank": 3,
+   "explanation": {
+    "judgement": "`AbstractKiekerArchitectureDiagramSynthesis.xtend` is a hotspot, with 22 commits, 937 lines of churn, 9 bugfixes, and total CCN 78; its `lookupColor` function has complexity 11 (lines 432\u2013453). One author accounts for 91% of its commits, and only 5% of its changes included tests.",
+    "why_it_matters": "The combination of complex, frequently changed code and limited test coverage increases the risk that future changes will introduce regressions that are difficult to catch.",
+    "suggested_action": "Add focused tests for `lookupColor` in `AbstractKiekerArchitectureDiagramSynthesis.xtend` (lines 432\u2013453), covering its default-color and mapping branches.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "key": "kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend",
+   "title": "jar/JarModelResource.xtend: hotspot, knowledge risk",
+   "findings": [
+    {
+     "id": "4808939b9d",
+     "type": "hotspot",
+     "title": "jar/JarModelResource.xtend changes often and is complex",
+     "severity": 0.954,
+     "files": [
+      "kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl"
+     ],
+     "evidence": {
+      "commits": 13,
+      "bugfixes": 6,
+      "churn": 316,
+      "authors": 1,
+      "ccn_total": 68,
+      "ccn_max": 12,
+      "nloc": 324,
+      "functions": 20
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend",
+       "start": 328,
+       "end": 363,
+       "why": "most complex function JarModelResource::createAttributes (complexity 12)"
+      }
+     ]
+    },
+    {
+     "id": "d979e4ad89",
+     "type": "knowledge_risk",
+     "title": "jar/JarModelResource.xtend is mostly maintained by one person",
+     "severity": 0.954,
+     "files": [
+      "kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl"
+     ],
+     "evidence": {
+      "commits": 13,
+      "authors": 1,
+      "top_author_share": 1.0
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl"
+   ],
+   "types": [
+    "hotspot",
+    "knowledge_risk"
+   ],
+   "dimensions": [
+    "change_risk",
+    "knowledge"
+   ],
+   "max_severity": 0.954,
+   "bugfixes": 6,
+   "locations": [
+    {
+     "path": "kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend",
+     "start": 328,
+     "end": 363,
+     "why": "most complex function JarModelResource::createAttributes (complexity 12)"
+    },
+    {
+     "path": "kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ],
+   "finding_ids": [
+    "4808939b9d",
+    "d979e4ad89"
+   ],
+   "rank": 4,
+   "explanation": {
+    "judgement": "`JarModelResource.xtend` is a hotspot: it has 13 commits, 6 bugfixes, 316 lines of churn, and a total cyclomatic complexity of 68; its most complex function, `createAttributes`, branches between constant and property creation (`kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend:328-363`). All 13 commits came from one author, indicating a knowledge-concentration risk (`kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend:1`).",
+    "why_it_matters": "Frequent changes and bugfixes in a complex file maintained by one author may make its behavior harder for other developers to review and maintain.",
+    "suggested_action": "Have a second maintainer review and document the constant/property handling in `createAttributes` (`kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend:328-363`).",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "key": "kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend",
+   "title": "generator/AspectLangGenerator.xtend: hotspot, knowledge risk, untested churn",
+   "findings": [
+    {
+     "id": "3323e266ea",
+     "type": "hotspot",
+     "title": "generator/AspectLangGenerator.xtend changes often and is complex",
+     "severity": 0.932,
+     "files": [
+      "kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.al"
+     ],
+     "evidence": {
+      "commits": 16,
+      "bugfixes": 5,
+      "churn": 1004,
+      "authors": 1,
+      "ccn_total": 30,
+      "ccn_max": 6,
+      "nloc": 177,
+      "functions": 14
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend",
+       "start": 77,
+       "end": 108,
+       "why": "most complex function AspectLangGenerator::runGenerators (complexity 6)"
+      }
+     ]
+    },
+    {
+     "id": "3239ff8ba6",
+     "type": "knowledge_risk",
+     "title": "generator/AspectLangGenerator.xtend is mostly maintained by one person",
+     "severity": 0.932,
+     "files": [
+      "kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.al"
+     ],
+     "evidence": {
+      "commits": 16,
+      "authors": 1,
+      "top_author_share": 1.0
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    },
+    {
+     "id": "ac47867ce1",
+     "type": "untested_churn",
+     "title": "generator/AspectLangGenerator.xtend changes often without its tests",
+     "severity": 0.757,
+     "files": [
+      "kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.al"
+     ],
+     "evidence": {
+      "commits": 16,
+      "share_with_tests": 0.19
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend",
+       "start": 77,
+       "end": 108,
+       "why": "complex code changed without test changes"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend"
+   ],
+   "modules": [
+    "kieker.develop.al"
+   ],
+   "types": [
+    "hotspot",
+    "knowledge_risk",
+    "untested_churn"
+   ],
+   "dimensions": [
+    "change_risk",
+    "knowledge"
+   ],
+   "max_severity": 0.932,
+   "bugfixes": 5,
+   "locations": [
+    {
+     "path": "kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend",
+     "start": 77,
+     "end": 108,
+     "why": "most complex function AspectLangGenerator::runGenerators (complexity 6)"
+    },
+    {
+     "path": "kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ],
+   "finding_ids": [
+    "3323e266ea",
+    "3239ff8ba6",
+    "ac47867ce1"
+   ],
+   "rank": 5,
+   "explanation": {
+    "judgement": "`AspectLangGenerator.xtend` is a hotspot, with 16 commits, 5 bug fixes, and 1,004 lines of churn; its `runGenerators` method coordinates model creation and two generator-processing paths (lines 77\u2013108). The file has one author, and only 19% of its commits were made alongside tests.",
+    "why_it_matters": "Changes to this coordination logic carry concentrated maintainer and test-coverage risk.",
+    "suggested_action": "Add tests for `runGenerators` covering active and inactive advice and configuration generators, plus the missing-model path (lines 89\u2013106).",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "key": "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend",
+   "title": "generator/RecordLangGenerator.xtend: hotspot, knowledge risk",
+   "findings": [
+    {
+     "id": "46c1940967",
+     "type": "hotspot",
+     "title": "generator/RecordLangGenerator.xtend changes often and is complex",
+     "severity": 0.767,
+     "files": [
+      "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl"
+     ],
+     "evidence": {
+      "commits": 21,
+      "bugfixes": 5,
+      "churn": 389,
+      "authors": 1,
+      "ccn_total": 10,
+      "ccn_max": 5,
+      "nloc": 83,
+      "functions": 5
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend",
+       "start": 66,
+       "end": 108,
+       "why": "most complex function RecordLangGenerator::runGenerators (complexity 5)"
+      }
+     ]
+    },
+    {
+     "id": "a0267b1e44",
+     "type": "knowledge_risk",
+     "title": "generator/RecordLangGenerator.xtend is mostly maintained by one person",
+     "severity": 0.767,
+     "files": [
+      "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl"
+     ],
+     "evidence": {
+      "commits": 21,
+      "authors": 1,
+      "top_author_share": 1.0
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl"
+   ],
+   "types": [
+    "hotspot",
+    "knowledge_risk"
+   ],
+   "dimensions": [
+    "change_risk",
+    "knowledge"
+   ],
+   "max_severity": 0.767,
+   "bugfixes": 5,
+   "locations": [
+    {
+     "path": "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend",
+     "start": 66,
+     "end": 108,
+     "why": "most complex function RecordLangGenerator::runGenerators (complexity 5)"
+    },
+    {
+     "path": "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ],
+   "finding_ids": [
+    "46c1940967",
+    "a0267b1e44"
+   ],
+   "rank": 6,
+   "explanation": {
+    "judgement": "`RecordLangGenerator.xtend` is a hotspot, with 21 commits, 5 bugfixes, 389 lines of churn, and a maximum CCN of 5; its most complex function is `runGenerators` (lines 66\u2013108). History attributes all 21 commits to one author, indicating concentrated maintenance knowledge (line 1).",
+    "why_it_matters": "The combination of frequent changes and single-author maintenance creates the knowledge risk identified for this generator.",
+    "suggested_action": "Have a second maintainer review and document `runGenerators` (lines 66\u2013108).",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "key": "kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend",
+   "title": "main/EventTypeGenerator.xtend: hotspot, knowledge risk, untested churn",
+   "findings": [
+    {
+     "id": "31db62b52b",
+     "type": "hotspot",
+     "title": "main/EventTypeGenerator.xtend changes often and is complex",
+     "severity": 0.803,
+     "files": [
+      "kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.c"
+     ],
+     "evidence": {
+      "commits": 12,
+      "bugfixes": 4,
+      "churn": 126,
+      "authors": 1,
+      "ccn_total": 13,
+      "ccn_max": 10,
+      "nloc": 74,
+      "functions": 3
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend",
+       "start": 105,
+       "end": 122,
+       "why": "most complex function EventTypeGenerator::valueSerializerName (complexity 10)"
+      }
+     ]
+    },
+    {
+     "id": "a78274cd85",
+     "type": "knowledge_risk",
+     "title": "main/EventTypeGenerator.xtend is mostly maintained by one person",
+     "severity": 0.803,
+     "files": [
+      "kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.c"
+     ],
+     "evidence": {
+      "commits": 12,
+      "authors": 1,
+      "top_author_share": 1.0
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    },
+    {
+     "id": "7ff21cbeb3",
+     "type": "untested_churn",
+     "title": "main/EventTypeGenerator.xtend changes often without its tests",
+     "severity": 0.669,
+     "files": [
+      "kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.c"
+     ],
+     "evidence": {
+      "commits": 12,
+      "share_with_tests": 0.17
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend",
+       "start": 105,
+       "end": 122,
+       "why": "complex code changed without test changes"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl.generator.c"
+   ],
+   "types": [
+    "hotspot",
+    "knowledge_risk",
+    "untested_churn"
+   ],
+   "dimensions": [
+    "change_risk",
+    "knowledge"
+   ],
+   "max_severity": 0.803,
+   "bugfixes": 4,
+   "locations": [
+    {
+     "path": "kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend",
+     "start": 105,
+     "end": 122,
+     "why": "most complex function EventTypeGenerator::valueSerializerName (complexity 10)"
+    },
+    {
+     "path": "kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ],
+   "finding_ids": [
+    "31db62b52b",
+    "a78274cd85",
+    "7ff21cbeb3"
+   ],
+   "rank": 7,
+   "explanation": {
+    "judgement": "`kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend` is a review hotspot: history shows 12 commits, 126 lines of churn, four bug fixes, and total complexity of 13; its most complex function maps classifier types to serializer names (lines 105\u2013122). One author made all 12 commits, and only 17% included tests.",
+    "why_it_matters": "The type-to-serializer mapping is complex and frequently changed, while its history shows limited test accompaniment and knowledge concentrated in one author.",
+    "suggested_action": "Add focused tests for each base-type mapping, enumeration handling, and the unsupported-type error in `EventTypeGenerator.xtend` (lines 105\u2013122).",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "key": "kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend",
+   "title": "generator/AbstractTypeGenerator.xtend: hotspot, knowledge risk",
+   "findings": [
+    {
+     "id": "2b79485003",
+     "type": "hotspot",
+     "title": "generator/AbstractTypeGenerator.xtend changes often and is complex",
+     "severity": 0.907,
+     "files": [
+      "kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl"
+     ],
+     "evidence": {
+      "commits": 14,
+      "bugfixes": 3,
+      "churn": 294,
+      "authors": 1,
+      "ccn_total": 27,
+      "ccn_max": 8,
+      "nloc": 107,
+      "functions": 7
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend",
+       "start": 53,
+       "end": 87,
+       "why": "most complex function AbstractTypeGenerator::isSupported (complexity 8)"
+      }
+     ]
+    },
+    {
+     "id": "dd850492be",
+     "type": "knowledge_risk",
+     "title": "generator/AbstractTypeGenerator.xtend is mostly maintained by one person",
+     "severity": 0.907,
+     "files": [
+      "kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl"
+     ],
+     "evidence": {
+      "commits": 14,
+      "authors": 1,
+      "top_author_share": 1.0
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl"
+   ],
+   "types": [
+    "hotspot",
+    "knowledge_risk"
+   ],
+   "dimensions": [
+    "change_risk",
+    "knowledge"
+   ],
+   "max_severity": 0.907,
+   "bugfixes": 3,
+   "locations": [
+    {
+     "path": "kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend",
+     "start": 53,
+     "end": 87,
+     "why": "most complex function AbstractTypeGenerator::isSupported (complexity 8)"
+    },
+    {
+     "path": "kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ],
+   "finding_ids": [
+    "2b79485003",
+    "dd850492be"
+   ],
+   "rank": 8,
+   "explanation": {
+    "judgement": "`kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend` is a maintenance hotspot: its `isSupported` function has complexity 8 across lines 53\u201387, and history records 14 commits, 3 bugfixes, and 294 lines of churn. History also attributes all 14 commits to one author, indicating a knowledge-concentration risk.",
+    "why_it_matters": "Frequent changes and bug fixes in complex code maintained by one person can make future changes harder to review and sustain.",
+    "suggested_action": "Have another maintainer review and document the version-range cases handled by `isSupported` at lines 53\u201387.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "key": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/junit/EventTypeGenerator.xtend",
+   "title": "junit/EventTypeGenerator.xtend: hotspot, knowledge risk",
+   "findings": [
+    {
+     "id": "4d901557d5",
+     "type": "hotspot",
+     "title": "junit/EventTypeGenerator.xtend changes often and is complex",
+     "severity": 0.814,
+     "files": [
+      "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/junit/EventTypeGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.java"
+     ],
+     "evidence": {
+      "commits": 13,
+      "bugfixes": 3,
+      "churn": 348,
+      "authors": 1,
+      "ccn_total": 13,
+      "ccn_max": 3,
+      "nloc": 218,
+      "functions": 8
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/junit/EventTypeGenerator.xtend",
+       "start": 49,
+       "end": 54,
+       "why": "most complex function EventTypeGenerator::accepts (complexity 3)"
+      }
+     ]
+    },
+    {
+     "id": "c8be6522a7",
+     "type": "knowledge_risk",
+     "title": "junit/EventTypeGenerator.xtend is mostly maintained by one person",
+     "severity": 0.814,
+     "files": [
+      "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/junit/EventTypeGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.java"
+     ],
+     "evidence": {
+      "commits": 13,
+      "authors": 1,
+      "top_author_share": 1.0
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/junit/EventTypeGenerator.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/junit/EventTypeGenerator.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl.generator.java"
+   ],
+   "types": [
+    "hotspot",
+    "knowledge_risk"
+   ],
+   "dimensions": [
+    "change_risk",
+    "knowledge"
+   ],
+   "max_severity": 0.814,
+   "bugfixes": 3,
+   "locations": [
+    {
+     "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/junit/EventTypeGenerator.xtend",
+     "start": 49,
+     "end": 54,
+     "why": "most complex function EventTypeGenerator::accepts (complexity 3)"
+    },
+    {
+     "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/junit/EventTypeGenerator.xtend",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ],
+   "finding_ids": [
+    "4d901557d5",
+    "c8be6522a7"
+   ],
+   "rank": 9,
+   "explanation": {
+    "judgement": "`kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/junit/EventTypeGenerator.xtend` is a change hotspot, with 13 commits, 348 lines of churn, and 3 bug fixes. All 13 commits are attributed to one author; the listed `accepts` function has complexity 3 and is shown at lines 49\u201354.",
+    "why_it_matters": "Frequent changes and sole-author history make this file a knowledge-concentration concern for future maintenance.",
+    "suggested_action": "Have another maintainer review the file and document its behavior, including the `accepts` condition at lines 49\u201354.",
+    "source": "llm:gpt-6-luna"
+   }
+  },
+  {
+   "key": "kieker.develop.rl/src/kieker/develop/rl/validation/RecordLangValidator.xtend",
+   "title": "validation/RecordLangValidator.xtend: hotspot, knowledge risk",
+   "findings": [
+    {
+     "id": "102a151989",
+     "type": "hotspot",
+     "title": "validation/RecordLangValidator.xtend changes often and is complex",
+     "severity": 0.946,
+     "files": [
+      "kieker.develop.rl/src/kieker/develop/rl/validation/RecordLangValidator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl"
+     ],
+     "evidence": {
+      "commits": 11,
+      "bugfixes": 2,
+      "churn": 174,
+      "authors": 1,
+      "ccn_total": 88,
+      "ccn_max": 23,
+      "nloc": 295,
+      "functions": 26
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl/src/kieker/develop/rl/validation/RecordLangValidator.xtend",
+       "start": 289,
+       "end": 336,
+       "why": "most complex function RecordLangValidator::checkTypeEquivalenceSet (complexity 23)"
+      }
+     ]
+    },
+    {
+     "id": "45be300b88",
+     "type": "knowledge_risk",
+     "title": "validation/RecordLangValidator.xtend is mostly maintained by one person",
+     "severity": 0.946,
+     "files": [
+      "kieker.develop.rl/src/kieker/develop/rl/validation/RecordLangValidator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl"
+     ],
+     "evidence": {
+      "commits": 11,
+      "authors": 1,
+      "top_author_share": 1.0
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl/src/kieker/develop/rl/validation/RecordLangValidator.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl/src/kieker/develop/rl/validation/RecordLangValidator.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl"
+   ],
+   "types": [
+    "hotspot",
+    "knowledge_risk"
+   ],
+   "dimensions": [
+    "change_risk",
+    "knowledge"
+   ],
+   "max_severity": 0.946,
+   "bugfixes": 2,
+   "locations": [
+    {
+     "path": "kieker.develop.rl/src/kieker/develop/rl/validation/RecordLangValidator.xtend",
+     "start": 289,
+     "end": 336,
+     "why": "most complex function RecordLangValidator::checkTypeEquivalenceSet (complexity 23)"
+    },
+    {
+     "path": "kieker.develop.rl/src/kieker/develop/rl/validation/RecordLangValidator.xtend",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ],
+   "finding_ids": [
+    "102a151989",
+    "45be300b88"
+   ],
+   "rank": 10,
+   "explanation": {
+    "judgement": "`RecordLangValidator.xtend` is a hotspot, with 11 commits, 174 lines of churn, and total complexity of 88; its most complex function has complexity 23 (`RecordLangValidator.xtend`, lines 289\u2013336). The analysis attributes all 11 commits to one author, indicating a knowledge-concentration risk (`RecordLangValidator.xtend`, line 1).",
+    "why_it_matters": "Frequent changes to complex validation logic maintained by one person may make future changes harder to review and maintain.",
+    "suggested_action": "Have another developer review `checkTypeEquivalenceSet` and document its type-and-literal cases (`RecordLangValidator.xtend`, lines 289\u2013336).",
+    "source": "llm:gpt-6-luna"
+   }
+  }
+ ],
+ "quick_wins": [],
+ "all_items": [
+  {
+   "key": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/BinaryConstructorTemplate.xtend",
+   "title": "record/BinaryConstructorTemplate.xtend: hotspot, knowledge risk",
+   "findings": [
+    {
+     "id": "b14343afa7",
+     "type": "hotspot",
+     "title": "record/BinaryConstructorTemplate.xtend changes often and is complex",
+     "severity": 0.809,
+     "files": [
+      "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/BinaryConstructorTemplate.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.java"
+     ],
+     "evidence": {
+      "commits": 10,
+      "bugfixes": 2,
+      "churn": 245,
+      "authors": 2,
+      "ccn_total": 17,
+      "ccn_max": 10,
+      "nloc": 89,
+      "functions": 5
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/BinaryConstructorTemplate.xtend",
+       "start": 134,
+       "end": 150,
+       "why": "most complex function BinaryConstructorTemplate::createPropertyPrimitiveTypeDeserialization (complexity 10)"
+      }
+     ]
+    },
+    {
+     "id": "ba1aebb383",
+     "type": "knowledge_risk",
+     "title": "record/BinaryConstructorTemplate.xtend is mostly maintained by one person",
+     "severity": 0.647,
+     "files": [
+      "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/BinaryConstructorTemplate.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.java"
+     ],
+     "evidence": {
+      "commits": 10,
+      "authors": 2,
+      "top_author_share": 0.8
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/BinaryConstructorTemplate.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/BinaryConstructorTemplate.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl.generator.java"
+   ],
+   "types": [
+    "hotspot",
+    "knowledge_risk"
+   ],
+   "dimensions": [
+    "change_risk",
+    "knowledge"
+   ],
+   "max_severity": 0.809,
+   "bugfixes": 2,
+   "finding_ids": [
+    "b14343afa7",
+    "ba1aebb383"
+   ],
+   "rank": 11
+  },
+  {
+   "key": "kieker.develop.rl.ui/src/kieker/develop/rl/ui/preferences/AbstractFieldEditorOverlayPage.java",
+   "title": "preferences/AbstractFieldEditorOverlayPage.java: knowledge risk, untested churn",
+   "findings": [
+    {
+     "id": "6be74dfbe6",
+     "type": "knowledge_risk",
+     "title": "preferences/AbstractFieldEditorOverlayPage.java is mostly maintained by one person",
+     "severity": 0.687,
+     "files": [
+      "kieker.develop.rl.ui/src/kieker/develop/rl/ui/preferences/AbstractFieldEditorOverlayPage.java"
+     ],
+     "modules": [
+      "kieker.develop.rl.ui"
+     ],
+     "evidence": {
+      "commits": 11,
+      "authors": 1,
+      "top_author_share": 1.0
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.ui/src/kieker/develop/rl/ui/preferences/AbstractFieldEditorOverlayPage.java",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    },
+    {
+     "id": "99ae350e15",
+     "type": "untested_churn",
+     "title": "preferences/AbstractFieldEditorOverlayPage.java changes often without its tests",
+     "severity": 0.625,
+     "files": [
+      "kieker.develop.rl.ui/src/kieker/develop/rl/ui/preferences/AbstractFieldEditorOverlayPage.java"
+     ],
+     "modules": [
+      "kieker.develop.rl.ui"
+     ],
+     "evidence": {
+      "commits": 11,
+      "share_with_tests": 0.09
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.ui/src/kieker/develop/rl/ui/preferences/AbstractFieldEditorOverlayPage.java",
+       "start": 105,
+       "end": 121,
+       "why": "complex code changed without test changes"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl.ui/src/kieker/develop/rl/ui/preferences/AbstractFieldEditorOverlayPage.java"
+   ],
+   "modules": [
+    "kieker.develop.rl.ui"
+   ],
+   "types": [
+    "knowledge_risk",
+    "untested_churn"
+   ],
+   "dimensions": [
+    "change_risk",
+    "knowledge"
+   ],
+   "max_severity": 0.687,
+   "bugfixes": 2,
+   "finding_ids": [
+    "6be74dfbe6",
+    "99ae350e15"
+   ],
+   "rank": 12
+  },
+  {
+   "key": "e89161ebb2",
+   "title": "preferences/AbstractFieldEditorOverlayPage.java and generator/RecordLangGenerator.xtend change together without an import",
+   "findings": [
+    {
+     "id": "e89161ebb2",
+     "type": "hidden_coupling",
+     "title": "preferences/AbstractFieldEditorOverlayPage.java and generator/RecordLangGenerator.xtend change together without an import",
+     "severity": 0.2,
+     "files": [
+      "kieker.develop.rl.ui/src/kieker/develop/rl/ui/preferences/AbstractFieldEditorOverlayPage.java",
+      "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl",
+      "kieker.develop.rl.ui"
+     ],
+     "evidence": {
+      "changed_together": 6,
+      "confidence": 0.67,
+      "static_dependency": false
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.ui/src/kieker/develop/rl/ui/preferences/AbstractFieldEditorOverlayPage.java",
+       "start": 1,
+       "end": 1,
+       "why": "co-changed 6 times"
+      },
+      {
+       "path": "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "co-changed 6 times"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl.ui/src/kieker/develop/rl/ui/preferences/AbstractFieldEditorOverlayPage.java",
+    "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl",
+    "kieker.develop.rl.ui"
+   ],
+   "types": [
+    "hidden_coupling"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.2,
+   "bugfixes": 7,
+   "finding_ids": [
+    "e89161ebb2"
+   ],
+   "rank": 13
+  },
+  {
+   "key": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/ConstantConstructionTemplates.xtend",
+   "title": "record/ConstantConstructionTemplates.xtend: hotspot",
+   "findings": [
+    {
+     "id": "5cca6036c4",
+     "type": "hotspot",
+     "title": "record/ConstantConstructionTemplates.xtend changes often and is complex",
+     "severity": 0.742,
+     "files": [
+      "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/ConstantConstructionTemplates.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.java"
+     ],
+     "evidence": {
+      "commits": 9,
+      "bugfixes": 5,
+      "churn": 95,
+      "authors": 1,
+      "ccn_total": 12,
+      "ccn_max": 4,
+      "nloc": 66,
+      "functions": 4
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/ConstantConstructionTemplates.xtend",
+       "start": 53,
+       "end": 66,
+       "why": "most complex function ConstantConstructionTemplates::createDefaultConstants (complexity 4)"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/ConstantConstructionTemplates.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl.generator.java"
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.742,
+   "bugfixes": 5,
+   "finding_ids": [
+    "5cca6036c4"
+   ],
+   "rank": 14
+  },
+  {
+   "key": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/TemplateTypeGenerator.xtend",
+   "title": "record/TemplateTypeGenerator.xtend: knowledge risk",
+   "findings": [
+    {
+     "id": "c47d9357e6",
+     "type": "knowledge_risk",
+     "title": "record/TemplateTypeGenerator.xtend is mostly maintained by one person",
+     "severity": 0.513,
+     "files": [
+      "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/TemplateTypeGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.java"
+     ],
+     "evidence": {
+      "commits": 13,
+      "authors": 1,
+      "top_author_share": 1.0
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/TemplateTypeGenerator.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/TemplateTypeGenerator.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl.generator.java"
+   ],
+   "types": [
+    "knowledge_risk"
+   ],
+   "dimensions": [
+    "knowledge"
+   ],
+   "max_severity": 0.513,
+   "bugfixes": 5,
+   "finding_ids": [
+    "c47d9357e6"
+   ],
+   "rank": 15
+  },
+  {
+   "key": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/GenericDeserializationConstructorTemplate.xtend",
+   "title": "record/GenericDeserializationConstructorTemplate.xtend: hotspot",
+   "findings": [
+    {
+     "id": "d4e8921371",
+     "type": "hotspot",
+     "title": "record/GenericDeserializationConstructorTemplate.xtend changes often and is complex",
+     "severity": 0.862,
+     "files": [
+      "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/GenericDeserializationConstructorTemplate.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.java"
+     ],
+     "evidence": {
+      "commits": 9,
+      "bugfixes": 4,
+      "churn": 286,
+      "authors": 2,
+      "ccn_total": 30,
+      "ccn_max": 10,
+      "nloc": 119,
+      "functions": 8
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/GenericDeserializationConstructorTemplate.xtend",
+       "start": 158,
+       "end": 173,
+       "why": "most complex function GenericDeserializationConstructorTemplate::createDefaultValue (complexity 10)"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/GenericDeserializationConstructorTemplate.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl.generator.java"
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.862,
+   "bugfixes": 4,
+   "finding_ids": [
+    "d4e8921371"
+   ],
+   "rank": 16
+  },
+  {
+   "key": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/PropertyConstructionModule.xtend",
+   "title": "record/PropertyConstructionModule.xtend: knowledge risk",
+   "findings": [
+    {
+     "id": "9657c09b79",
+     "type": "knowledge_risk",
+     "title": "record/PropertyConstructionModule.xtend is mostly maintained by one person",
+     "severity": 0.717,
+     "files": [
+      "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/PropertyConstructionModule.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.java"
+     ],
+     "evidence": {
+      "commits": 11,
+      "authors": 1,
+      "top_author_share": 1.0
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/PropertyConstructionModule.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/PropertyConstructionModule.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl.generator.java"
+   ],
+   "types": [
+    "knowledge_risk"
+   ],
+   "dimensions": [
+    "knowledge"
+   ],
+   "max_severity": 0.717,
+   "bugfixes": 4,
+   "finding_ids": [
+    "9657c09b79"
+   ],
+   "rank": 17
+  },
+  {
+   "key": "kieker.architecture.visualization/src/kieker/architecture/visualization/display/DisplayModelComponentCreator.xtend",
+   "title": "display/DisplayModelComponentCreator.xtend: hotspot",
+   "findings": [
+    {
+     "id": "83095bf043",
+     "type": "hotspot",
+     "title": "display/DisplayModelComponentCreator.xtend changes often and is complex",
+     "severity": 0.882,
+     "files": [
+      "kieker.architecture.visualization/src/kieker/architecture/visualization/display/DisplayModelComponentCreator.xtend"
+     ],
+     "modules": [
+      "kieker.architecture.visualization"
+     ],
+     "evidence": {
+      "commits": 9,
+      "bugfixes": 3,
+      "churn": 210,
+      "authors": 3,
+      "ccn_total": 43,
+      "ccn_max": 8,
+      "nloc": 285,
+      "functions": 18
+     },
+     "locations": [
+      {
+       "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/display/DisplayModelComponentCreator.xtend",
+       "start": 145,
+       "end": 176,
+       "why": "most complex function DisplayModelComponentCreator::createProvidedPorts4Operation2OperationDataflows (complexity 8)"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.architecture.visualization/src/kieker/architecture/visualization/display/DisplayModelComponentCreator.xtend"
+   ],
+   "modules": [
+    "kieker.architecture.visualization"
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.882,
+   "bugfixes": 3,
+   "finding_ids": [
+    "83095bf043"
+   ],
+   "rank": 18
+  },
+  {
+   "key": "kieker.develop.rl.generator.python/src/kieker/develop/rl/generator/python/EventTypeGenerator.xtend",
+   "title": "python/EventTypeGenerator.xtend: hotspot, untested churn",
+   "findings": [
+    {
+     "id": "4f3a58a414",
+     "type": "hotspot",
+     "title": "python/EventTypeGenerator.xtend changes often and is complex",
+     "severity": 0.809,
+     "files": [
+      "kieker.develop.rl.generator.python/src/kieker/develop/rl/generator/python/EventTypeGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.python"
+     ],
+     "evidence": {
+      "commits": 10,
+      "bugfixes": 3,
+      "churn": 461,
+      "authors": 2,
+      "ccn_total": 17,
+      "ccn_max": 3,
+      "nloc": 91,
+      "functions": 8
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.python/src/kieker/develop/rl/generator/python/EventTypeGenerator.xtend",
+       "start": 47,
+       "end": 80,
+       "why": "most complex function EventTypeGenerator::createOutputModel (complexity 3)"
+      }
+     ]
+    },
+    {
+     "id": "2abecef77b",
+     "type": "untested_churn",
+     "title": "python/EventTypeGenerator.xtend changes often without its tests",
+     "severity": 0.809,
+     "files": [
+      "kieker.develop.rl.generator.python/src/kieker/develop/rl/generator/python/EventTypeGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.python"
+     ],
+     "evidence": {
+      "commits": 10,
+      "share_with_tests": 0.0
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.python/src/kieker/develop/rl/generator/python/EventTypeGenerator.xtend",
+       "start": 47,
+       "end": 80,
+       "why": "complex code changed without test changes"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl.generator.python/src/kieker/develop/rl/generator/python/EventTypeGenerator.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl.generator.python"
+   ],
+   "types": [
+    "hotspot",
+    "untested_churn"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.809,
+   "bugfixes": 3,
+   "finding_ids": [
+    "4f3a58a414",
+    "2abecef77b"
+   ],
+   "rank": 19
+  },
+  {
+   "key": "kieker.develop.rl/src/kieker/develop/rl/typing/PropertyResolution.xtend",
+   "title": "typing/PropertyResolution.xtend: hotspot",
+   "findings": [
+    {
+     "id": "82611f1f00",
+     "type": "hotspot",
+     "title": "typing/PropertyResolution.xtend changes often and is complex",
+     "severity": 0.802,
+     "files": [
+      "kieker.develop.rl/src/kieker/develop/rl/typing/PropertyResolution.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl"
+     ],
+     "evidence": {
+      "commits": 7,
+      "bugfixes": 2,
+      "churn": 250,
+      "authors": 1,
+      "ccn_total": 29,
+      "ccn_max": 4,
+      "nloc": 102,
+      "functions": 15
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl/src/kieker/develop/rl/typing/PropertyResolution.xtend",
+       "start": 200,
+       "end": 206,
+       "why": "most complex function PropertyResolution::containsProperty (complexity 4)"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl/src/kieker/develop/rl/typing/PropertyResolution.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl"
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.802,
+   "bugfixes": 2,
+   "finding_ids": [
+    "82611f1f00"
+   ],
+   "rank": 20
+  },
+  {
+   "key": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/uid/ComputeUID.java",
+   "title": "uid/ComputeUID.java: hotspot",
+   "findings": [
+    {
+     "id": "b77d4b45a8",
+     "type": "hotspot",
+     "title": "uid/ComputeUID.java changes often and is complex",
+     "severity": 0.782,
+     "files": [
+      "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/uid/ComputeUID.java"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.java"
+     ],
+     "evidence": {
+      "commits": 6,
+      "bugfixes": 2,
+      "churn": 179,
+      "authors": 1,
+      "ccn_total": 43,
+      "ccn_max": 12,
+      "nloc": 225,
+      "functions": 13
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/uid/ComputeUID.java",
+       "start": 57,
+       "end": 91,
+       "why": "most complex function ComputeUID::getClassSignature (complexity 12)"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/uid/ComputeUID.java"
+   ],
+   "modules": [
+    "kieker.develop.rl.generator.java"
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.782,
+   "bugfixes": 2,
+   "finding_ids": [
+    "b77d4b45a8"
+   ],
+   "rank": 21
+  },
+  {
+   "key": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/factory/EventTypeGenerator.xtend",
+   "title": "factory/EventTypeGenerator.xtend: knowledge risk",
+   "findings": [
+    {
+     "id": "f9a0114fc1",
+     "type": "knowledge_risk",
+     "title": "factory/EventTypeGenerator.xtend is mostly maintained by one person",
+     "severity": 0.474,
+     "files": [
+      "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/factory/EventTypeGenerator.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.java"
+     ],
+     "evidence": {
+      "commits": 13,
+      "authors": 2,
+      "top_author_share": 0.92
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/factory/EventTypeGenerator.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/factory/EventTypeGenerator.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl.generator.java"
+   ],
+   "types": [
+    "knowledge_risk"
+   ],
+   "dimensions": [
+    "knowledge"
+   ],
+   "max_severity": 0.474,
+   "bugfixes": 2,
+   "finding_ids": [
+    "f9a0114fc1"
+   ],
+   "rank": 22
+  },
+  {
+   "key": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeAPITemplates.xtend",
+   "title": "record/EventTypeAPITemplates.xtend: knowledge risk",
+   "findings": [
+    {
+     "id": "bd224df64f",
+     "type": "knowledge_risk",
+     "title": "record/EventTypeAPITemplates.xtend is mostly maintained by one person",
+     "severity": 0.468,
+     "files": [
+      "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeAPITemplates.xtend"
+     ],
+     "modules": [
+      "kieker.develop.rl.generator.java"
+     ],
+     "evidence": {
+      "commits": 12,
+      "authors": 2,
+      "top_author_share": 0.83
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeAPITemplates.xtend",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeAPITemplates.xtend"
+   ],
+   "modules": [
+    "kieker.develop.rl.generator.java"
+   ],
+   "types": [
+    "knowledge_risk"
+   ],
+   "dimensions": [
+    "knowledge"
+   ],
+   "max_severity": 0.468,
+   "bugfixes": 2,
+   "finding_ids": [
+    "bd224df64f"
+   ],
+   "rank": 23
+  },
+  {
+   "key": "kieker.develop.rl.cli/src/kieker/develop/rl/cli/CompilerMain.java",
+   "title": "cli/CompilerMain.java: hotspot",
+   "findings": [
+    {
+     "id": "b4b8a9c0be",
+     "type": "hotspot",
+     "title": "cli/CompilerMain.java changes often and is complex",
+     "severity": 0.786,
+     "files": [
+      "kieker.develop.rl.cli/src/kieker/develop/rl/cli/CompilerMain.java"
+     ],
+     "modules": [
+      "kieker.develop.rl.cli"
+     ],
+     "evidence": {
+      "commits": 6,
+      "bugfixes": 1,
+      "churn": 473,
+      "authors": 1,
+      "ccn_total": 45,
+      "ccn_max": 12,
+      "nloc": 245,
+      "functions": 10
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.rl.cli/src/kieker/develop/rl/cli/CompilerMain.java",
+       "start": 123,
+       "end": 180,
+       "why": "most complex function CompilerMain::start (complexity 12)"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.rl.cli/src/kieker/develop/rl/cli/CompilerMain.java"
+   ],
+   "modules": [
+    "kieker.develop.rl.cli"
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.786,
+   "bugfixes": 1,
+   "finding_ids": [
+    "b4b8a9c0be"
+   ],
+   "rank": 24
+  },
+  {
+   "key": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureAssemblyDiagramSynthesis.xtend",
+   "title": "visualization/KiekerArchitectureAssemblyDiagramSynthesis.xtend: hotspot, untested churn",
+   "findings": [
+    {
+     "id": "77c054bb61",
+     "type": "hotspot",
+     "title": "visualization/KiekerArchitectureAssemblyDiagramSynthesis.xtend changes often and is complex",
+     "severity": 0.908,
+     "files": [
+      "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureAssemblyDiagramSynthesis.xtend"
+     ],
+     "modules": [
+      "kieker.architecture.visualization"
+     ],
+     "evidence": {
+      "commits": 11,
+      "bugfixes": 0,
+      "churn": 129,
+      "authors": 3,
+      "ccn_total": 40,
+      "ccn_max": 8,
+      "nloc": 286,
+      "functions": 19
+     },
+     "locations": [
+      {
+       "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureAssemblyDiagramSynthesis.xtend",
+       "start": 150,
+       "end": 196,
+       "why": "most complex function KiekerArchitectureAssemblyDiagramSynthesis::createAssemblyComponent (complexity 8)"
+      }
+     ]
+    },
+    {
+     "id": "622fa683b0",
+     "type": "untested_churn",
+     "title": "visualization/KiekerArchitectureAssemblyDiagramSynthesis.xtend changes often without its tests",
+     "severity": 0.825,
+     "files": [
+      "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureAssemblyDiagramSynthesis.xtend"
+     ],
+     "modules": [
+      "kieker.architecture.visualization"
+     ],
+     "evidence": {
+      "commits": 11,
+      "share_with_tests": 0.09
+     },
+     "locations": [
+      {
+       "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureAssemblyDiagramSynthesis.xtend",
+       "start": 150,
+       "end": 196,
+       "why": "complex code changed without test changes"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureAssemblyDiagramSynthesis.xtend"
+   ],
+   "modules": [
+    "kieker.architecture.visualization"
+   ],
+   "types": [
+    "hotspot",
+    "untested_churn"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.908,
+   "bugfixes": 0,
+   "finding_ids": [
+    "77c054bb61",
+    "622fa683b0"
+   ],
+   "rank": 25
+  },
+  {
+   "key": "kieker.develop.al/src/kieker/develop/al/modelhandling/ForeignModelResource.xtend",
+   "title": "modelhandling/ForeignModelResource.xtend: hotspot",
+   "findings": [
+    {
+     "id": "f22ee9ee96",
+     "type": "hotspot",
+     "title": "modelhandling/ForeignModelResource.xtend changes often and is complex",
+     "severity": 0.768,
+     "files": [
+      "kieker.develop.al/src/kieker/develop/al/modelhandling/ForeignModelResource.xtend"
+     ],
+     "modules": [
+      "kieker.develop.al"
+     ],
+     "evidence": {
+      "commits": 7,
+      "bugfixes": 0,
+      "churn": 104,
+      "authors": 1,
+      "ccn_total": 19,
+      "ccn_max": 5,
+      "nloc": 74,
+      "functions": 8
+     },
+     "locations": [
+      {
+       "path": "kieker.develop.al/src/kieker/develop/al/modelhandling/ForeignModelResource.xtend",
+       "start": 66,
+       "end": 77,
+       "why": "most complex function ForeignModelResource::getEObject (complexity 5)"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "kieker.develop.al/src/kieker/develop/al/modelhandling/ForeignModelResource.xtend"
+   ],
+   "modules": [
+    "kieker.develop.al"
+   ],
+   "types": [
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.768,
+   "bugfixes": 0,
+   "finding_ids": [
+    "f22ee9ee96"
+   ],
+   "rank": 26
+  }
+ ],
+ "sections": [
+  {
+   "module": "kieker.develop.rl.generator.java",
+   "files": 34,
+   "nloc": 2062,
+   "commits": 240,
+   "bugfixes": 70,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [
+     "7a77263d02",
+     "d4e8921371",
+     "4d901557d5",
+     "b14343afa7",
+     "b77d4b45a8",
+     "5cca6036c4",
+     "11948e479c"
+    ],
+    "knowledge": [
+     "6f0a73c4f8",
+     "c8be6522a7",
+     "9657c09b79",
+     "ba1aebb383",
+     "c47d9357e6",
+     "f9a0114fc1",
+     "bd224df64f"
+    ],
+    "rules": []
+   },
+   "activity_before": 240,
+   "activity_after": 0,
+   "flagged": 14
+  },
+  {
+   "module": "kieker.develop.rl",
+   "files": 56,
+   "nloc": 2439,
+   "commits": 239,
+   "bugfixes": 46,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [
+     "e89161ebb2",
+     "4808939b9d",
+     "102a151989",
+     "2b79485003",
+     "82611f1f00",
+     "46c1940967"
+    ],
+    "knowledge": [
+     "d979e4ad89",
+     "45be300b88",
+     "dd850492be",
+     "a0267b1e44"
+    ],
+    "rules": []
+   },
+   "activity_before": 239,
+   "activity_after": 0,
+   "flagged": 10
+  },
+  {
+   "module": "kieker.architecture.visualization",
+   "files": 22,
+   "nloc": 2167,
+   "commits": 113,
+   "bugfixes": 36,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [
+     "bf2f46e20b",
+     "e820c75ef9",
+     "77c054bb61",
+     "83095bf043",
+     "c7a0852986",
+     "8093129ff9",
+     "622fa683b0"
+    ],
+    "knowledge": [
+     "c63a1cbc2c",
+     "79cb9bd234"
+    ],
+    "rules": []
+   },
+   "activity_before": 110,
+   "activity_after": 0,
+   "flagged": 9
+  },
+  {
+   "module": "kieker.develop.al",
+   "files": 24,
+   "nloc": 1054,
+   "commits": 89,
+   "bugfixes": 13,
+   "instability": 0.5,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [
+     "3323e266ea",
+     "f22ee9ee96",
+     "ac47867ce1"
+    ],
+    "knowledge": [
+     "3239ff8ba6"
+    ],
+    "rules": []
+   },
+   "activity_before": 89,
+   "activity_after": 0,
+   "flagged": 4
+  },
+  {
+   "module": "kieker.develop.rl.generator.c",
+   "files": 10,
+   "nloc": 286,
+   "commits": 50,
+   "bugfixes": 12,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [
+     "31db62b52b",
+     "7ff21cbeb3"
+    ],
+    "knowledge": [
+     "a78274cd85"
+    ],
+    "rules": []
+   },
+   "activity_before": 50,
+   "activity_after": 0,
+   "flagged": 3
+  },
+  {
+   "module": "kieker.develop.rl.ui",
+   "files": 27,
+   "nloc": 1762,
+   "commits": 51,
+   "bugfixes": 6,
+   "instability": 1.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [
+     "e89161ebb2",
+     "99ae350e15"
+    ],
+    "knowledge": [
+     "6be74dfbe6"
+    ],
+    "rules": []
+   },
+   "activity_before": 51,
+   "activity_after": 0,
+   "flagged": 3
+  },
+  {
+   "module": "kieker.develop.rl.generator.python",
+   "files": 9,
+   "nloc": 358,
+   "commits": 33,
+   "bugfixes": 8,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [
+     "4f3a58a414",
+     "2abecef77b"
+    ],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 18,
+   "activity_after": 0,
+   "flagged": 2
+  },
+  {
+   "module": "kieker.develop.rl.cli",
+   "files": 4,
+   "nloc": 353,
+   "commits": 16,
+   "bugfixes": 3,
+   "instability": 1.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [
+     "b4b8a9c0be"
+    ],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 16,
+   "activity_after": 0,
+   "flagged": 1
+  },
+  {
+   "module": "kieker.develop.al.generator.java",
+   "files": 28,
+   "nloc": 899,
+   "commits": 123,
+   "bugfixes": 18,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 123,
+   "activity_after": 0,
+   "flagged": 0
+  },
+  {
+   "module": "kieker.develop.al.ui",
+   "files": 6,
+   "nloc": 32,
+   "commits": 8,
+   "bugfixes": 6,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 8,
+   "activity_after": 0,
+   "flagged": 0
+  },
+  {
+   "module": "kieker.develop.rl.generator.delphi",
+   "files": 5,
+   "nloc": 60,
+   "commits": 26,
+   "bugfixes": 6,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 26,
+   "activity_after": 0,
+   "flagged": 0
+  },
+  {
+   "module": "kieker.develop.rl.generator.perl",
+   "files": 6,
+   "nloc": 173,
+   "commits": 24,
+   "bugfixes": 6,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 24,
+   "activity_after": 0,
+   "flagged": 0
+  },
+  {
+   "module": "kieker.develop.al.ide",
+   "files": 2,
+   "nloc": 15,
+   "commits": 4,
+   "bugfixes": 3,
+   "instability": 1.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 4,
+   "activity_after": 0,
+   "flagged": 0
+  },
+  {
+   "module": "kieker.architecture.languageServer",
+   "files": 4,
+   "nloc": 84,
+   "commits": 6,
+   "bugfixes": 2,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 6,
+   "activity_after": 0,
+   "flagged": 0
+  },
+  {
+   "module": "kieker.develop.al.handler.pcm",
+   "files": 4,
+   "nloc": 261,
+   "commits": 16,
+   "bugfixes": 2,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 16,
+   "activity_after": 0,
+   "flagged": 0
+  },
+  {
+   "module": "kieker.develop.rl.ide",
+   "files": 3,
+   "nloc": 14,
+   "commits": 5,
+   "bugfixes": 2,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 5,
+   "activity_after": 0,
+   "flagged": 0
+  },
+  {
+   "module": "kieker.develop.semantics.java",
+   "files": 4,
+   "nloc": 103,
+   "commits": 11,
+   "bugfixes": 2,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 11,
+   "activity_after": 0,
+   "flagged": 0
+  },
+  {
+   "module": "buildLs",
+   "files": 1,
+   "nloc": 241,
+   "commits": 1,
+   "bugfixes": 1,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 1,
+   "activity_after": 0,
+   "flagged": 0
+  },
+  {
+   "module": "kieker.develop.al.generator.c",
+   "files": 2,
+   "nloc": 20,
+   "commits": 2,
+   "bugfixes": 0,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 2,
+   "activity_after": 0,
+   "flagged": 0
+  },
+  {
+   "module": "kieker.develop.al.generator.perl",
+   "files": 2,
+   "nloc": 20,
+   "commits": 2,
+   "bugfixes": 0,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 2,
+   "activity_after": 0,
+   "flagged": 0
+  },
+  {
+   "module": "kieker.develop.al.handler.java",
+   "files": 4,
+   "nloc": 138,
+   "commits": 7,
+   "bugfixes": 0,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 7,
+   "activity_after": 0,
+   "flagged": 0
+  },
+  {
+   "module": "kieker.develop.semantics",
+   "files": 13,
+   "nloc": 127,
+   "commits": 15,
+   "bugfixes": 0,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 15,
+   "activity_after": 0,
+   "flagged": 0
+  }
+ ],
+ "counts": {
+  "hotspot": 20,
+  "hidden_coupling": 1,
+  "knowledge_risk": 16,
+  "untested_churn": 8
+ }
+}

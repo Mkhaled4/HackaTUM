@@ -1,0 +1,6320 @@
+{
+ "version": "2.1.0",
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "repo-judge",
+     "informationUri": "https://github.com/Mkhaled4",
+     "rules": [
+      {
+       "id": "hotspot",
+       "shortDescription": {
+        "text": "Changes often and is complex"
+       }
+      },
+      {
+       "id": "cycle",
+       "shortDescription": {
+        "text": "Modules depend on each other"
+       }
+      },
+      {
+       "id": "hub",
+       "shortDescription": {
+        "text": "Many incoming and outgoing dependencies"
+       }
+      },
+      {
+       "id": "god_file",
+       "shortDescription": {
+        "text": "Very large file with many functions"
+       }
+      },
+      {
+       "id": "unstable_dependency",
+       "shortDescription": {
+        "text": "Stable module depends on less stable modules"
+       }
+      },
+      {
+       "id": "hidden_coupling",
+       "shortDescription": {
+        "text": "Files change together without an import"
+       }
+      },
+      {
+       "id": "knowledge_risk",
+       "shortDescription": {
+        "text": "Mostly changed by one person"
+       }
+      },
+      {
+       "id": "untested_churn",
+       "shortDescription": {
+        "text": "Changes often without its tests"
+       }
+      },
+      {
+       "id": "violation",
+       "shortDescription": {
+        "text": "Breaks an architecture rule"
+       }
+      }
+     ]
+    }
+   },
+   "versionControlProvenance": [
+    {
+     "repositoryUri": "https://github.com/ls1intum/Artemis",
+     "revisionId": "1bb1f31906ab0134e5174f7f1700d5fef691504d"
+    }
+   ],
+   "results": [
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "app/foundation and app/programming depend on each other. The dependency cycle between `app/foundation` and `app/programming` is heavily asymmetric: the evidence reports 310 imports in one direction and 2 in the other. Two imports close the cycle: `file.service.ts:6` imports from `programming-exercise.model.ts`, and `navigation.utils.ts:6` imports from `code-editor.model.ts`."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/service/file.service.ts"
+        },
+        "region": {
+         "startLine": 6,
+         "endLine": 6
+        }
+       },
+       "message": {
+        "text": "imports programming-exercise.model.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/util/navigation.utils.ts"
+        },
+        "region": {
+         "startLine": 6,
+         "endLine": 6
+        }
+       },
+       "message": {
+        "text": "imports code-editor.model.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "0941bf4ca4"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "imports_main_direction": 310,
+       "imports_back_direction": 2,
+       "cut_these": [
+        "src/main/webapp/app/foundation/service/file.service.ts -> src/main/webapp/app/programming/shared/entities/programming-exercise.model.ts",
+        "src/main/webapp/app/foundation/util/navigation.utils.ts -> src/main/webapp/app/programming/shared/code-editor/model/code-editor.model.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "app/foundation and app/admin depend on each other. The dependency cycle is highly asymmetric: `app/foundation` imports `app/admin` 216 times, while the reverse direction occurs once. The back-edge is `src/main/webapp/app/foundation/service/base-api-http.service.ts:1`, which imports `HttpMethod` from `src/main/webapp/app/admin/metrics/metrics.model.ts` and is identified as the edge to cut."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/service/base-api-http.service.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imports metrics.model.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "1d39d54227"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "imports_main_direction": 216,
+       "imports_back_direction": 1,
+       "cut_these": [
+        "src/main/webapp/app/foundation/service/base-api-http.service.ts -> src/main/webapp/app/admin/metrics/metrics.model.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "app/foundation and app/exam depend on each other. The dependency cycle is strongly asymmetric: `app/exam` imports `app/foundation` 295 times, while `app/foundation` imports `app/exam` once. The import at `src/main/webapp/app/foundation/types/sidebar.ts:7` of `StudentExam` from `src/main/webapp/app/exam/shared/entities/student-exam.model.ts` closes the cycle."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/types/sidebar.ts"
+        },
+        "region": {
+         "startLine": 7,
+         "endLine": 7
+        }
+       },
+       "message": {
+        "text": "imports student-exam.model.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7c3a2ace6b"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "imports_main_direction": 295,
+       "imports_back_direction": 1,
+       "cut_these": [
+        "src/main/webapp/app/foundation/types/sidebar.ts -> src/main/webapp/app/exam/shared/entities/student-exam.model.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "artemis/core and artemis/atlas depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolArguments.java"
+        },
+        "region": {
+         "startLine": 10,
+         "endLine": 10
+        }
+       },
+       "message": {
+        "text": "imports RelationType.java, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolArguments.java"
+        },
+        "region": {
+         "startLine": 11,
+         "endLine": 11
+        }
+       },
+       "message": {
+        "text": "imports CourseCompetencyRequestDTO.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolService.java"
+        },
+        "region": {
+         "startLine": 19,
+         "endLine": 19
+        }
+       },
+       "message": {
+        "text": "imports CompetencyRelationDTO.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolService.java"
+        },
+        "region": {
+         "startLine": 20,
+         "endLine": 20
+        }
+       },
+       "message": {
+        "text": "imports UpdateCourseCompetencyRelationDTO.java, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "96a418bf18"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "imports_main_direction": 203,
+       "imports_back_direction": 4,
+       "cut_these": [
+        "src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolArguments.java -> src/main/java/de/tum/cit/aet/artemis/atlas/domain/competency/RelationType.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolArguments.java -> src/main/java/de/tum/cit/aet/artemis/atlas/dto/CourseCompetencyRequestDTO.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolService.java -> src/main/java/de/tum/cit/aet/artemis/atlas/dto/CompetencyRelationDTO.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolService.java -> src/main/java/de/tum/cit/aet/artemis/atlas/dto/UpdateCourseCompetencyRelationDTO.java"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "artemis/core and artemis/assessment depend on each other. `artemis/core` and `artemis/assessment` form a dependency cycle: the main direction has 284 imports and the back direction has 4. The cycle-closing imports shown are in `AgentProgrammingTimelinePatchDeserializer.java:12`, `StaticCodeAnalysisConfigurer.java:8`, and `AuthorizationCheckService.java:26`."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/AgentProgrammingTimelinePatchDeserializer.java"
+        },
+        "region": {
+         "startLine": 12,
+         "endLine": 12
+        }
+       },
+       "message": {
+        "text": "imports AssessmentType.java, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/StaticCodeAnalysisConfigurer.java"
+        },
+        "region": {
+         "startLine": 8,
+         "endLine": 8
+        }
+       },
+       "message": {
+        "text": "imports CategoryState.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java"
+        },
+        "region": {
+         "startLine": 26,
+         "endLine": 26
+        }
+       },
+       "message": {
+        "text": "imports Result.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/messaging/InstanceMessageReceiveService.java"
+        },
+        "region": {
+         "startLine": 18,
+         "endLine": 18
+        }
+       },
+       "message": {
+        "text": "imports ParticipantScoreScheduleService.java, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "d07530a05e"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "imports_main_direction": 284,
+       "imports_back_direction": 4,
+       "cut_these": [
+        "src/main/java/de/tum/cit/aet/artemis/core/config/AgentProgrammingTimelinePatchDeserializer.java -> src/main/java/de/tum/cit/aet/artemis/assessment/domain/AssessmentType.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/StaticCodeAnalysisConfigurer.java -> src/main/java/de/tum/cit/aet/artemis/assessment/domain/CategoryState.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java -> src/main/java/de/tum/cit/aet/artemis/assessment/domain/Result.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/messaging/InstanceMessageReceiveService.java -> src/main/java/de/tum/cit/aet/artemis/assessment/service/ParticipantScoreScheduleService.java"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "app/foundation and app/course depend on each other. Static analysis reports a dependency cycle between `app/foundation` and `app/course`, with 333 imports in the main direction and 2 in the reverse direction. The cycle is closed by imports of `Course` in `src/main/webapp/app/foundation/util/course.util.ts:1` and `src/main/webapp/app/foundation/util/utils.ts:4`."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/util/course.util.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imports course.model.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/util/utils.ts"
+        },
+        "region": {
+         "startLine": 4,
+         "endLine": 4
+        }
+       },
+       "message": {
+        "text": "imports course.model.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "ddfc8285fe"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "imports_main_direction": 333,
+       "imports_back_direction": 2,
+       "cut_these": [
+        "src/main/webapp/app/foundation/util/course.util.ts -> src/main/webapp/app/course/shared/entities/course.model.ts",
+        "src/main/webapp/app/foundation/util/utils.ts -> src/main/webapp/app/course/shared/entities/course.model.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "artemis/core and artemis/communication depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/dto/UserRoleDTO.java"
+        },
+        "region": {
+         "startLine": 5,
+         "endLine": 5
+        }
+       },
+       "message": {
+        "text": "imports UserRole.java, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolService.java"
+        },
+        "region": {
+         "startLine": 21,
+         "endLine": 21
+        }
+       },
+       "message": {
+        "text": "imports CreateAnnouncementDTO.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java"
+        },
+        "region": {
+         "startLine": 21,
+         "endLine": 21
+        }
+       },
+       "message": {
+        "text": "imports WebsocketMessagingService.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/file/FileUploadService.java"
+        },
+        "region": {
+         "startLine": 17,
+         "endLine": 17
+        }
+       },
+       "message": {
+        "text": "imports ConversationFileAccessApi.java, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "e093a63408"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "imports_main_direction": 208,
+       "imports_back_direction": 4,
+       "cut_these": [
+        "src/main/java/de/tum/cit/aet/artemis/core/dto/UserRoleDTO.java -> src/main/java/de/tum/cit/aet/artemis/communication/domain/UserRole.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolService.java -> src/main/java/de/tum/cit/aet/artemis/communication/dto/CreateAnnouncementDTO.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java -> src/main/java/de/tum/cit/aet/artemis/communication/service/WebsocketMessagingService.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/file/FileUploadService.java -> src/main/java/de/tum/cit/aet/artemis/communication/api/ConversationFileAccessApi.java"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "artemis/core and artemis/exercise depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java"
+        },
+        "region": {
+         "startLine": 57,
+         "endLine": 57
+        }
+       },
+       "message": {
+        "text": "imports ExerciseType.java, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java"
+        },
+        "region": {
+         "startLine": 58,
+         "endLine": 58
+        }
+       },
+       "message": {
+        "text": "imports ExerciseTypeMetricsEntry.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java"
+        },
+        "region": {
+         "startLine": 59,
+         "endLine": 59
+        }
+       },
+       "message": {
+        "text": "imports ExerciseRepository.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java"
+        },
+        "region": {
+         "startLine": 60,
+         "endLine": 60
+        }
+       },
+       "message": {
+        "text": "imports ExerciseMetricsService.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/security/websocket/WebsocketTopicRegistry.java"
+        },
+        "region": {
+         "startLine": 40,
+         "endLine": 40
+        }
+       },
+       "message": {
+        "text": "imports ExerciseRepository.java, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "14f85fbfcc"
+     },
+     "properties": {
+      "severity": 0.8,
+      "evidence": {
+       "imports_main_direction": 290,
+       "imports_back_direction": 22,
+       "cut_these": [
+        "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java -> src/main/java/de/tum/cit/aet/artemis/exercise/domain/ExerciseType.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java -> src/main/java/de/tum/cit/aet/artemis/exercise/dto/ExerciseTypeMetricsEntry.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java -> src/main/java/de/tum/cit/aet/artemis/exercise/repository/ExerciseRepository.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java -> src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseMetricsService.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/security/websocket/WebsocketTopicRegistry.java -> src/main/java/de/tum/cit/aet/artemis/exercise/repository/ExerciseRepository.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/ArchivalReportEntry.java -> src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java -> src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java -> src/main/java/de/tum/cit/aet/artemis/exercise/domain/Team.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java -> src/main/java/de/tum/cit/aet/artemis/exercise/domain/participation/StudentParticipation.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java -> src/main/java/de/tum/cit/aet/artemis/exercise/repository/TeamRepository.java"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "app/foundation and app/exercise depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/pipes/exercise-course-title.pipe.ts"
+        },
+        "region": {
+         "startLine": 2,
+         "endLine": 2
+        }
+       },
+       "message": {
+        "text": "imports exercise.model.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/pipes/exercise-type.pipe.ts"
+        },
+        "region": {
+         "startLine": 2,
+         "endLine": 2
+        }
+       },
+       "message": {
+        "text": "imports exercise.model.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/types/exercise-filter.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imports exercise-category.model.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/types/exercise-filter.ts"
+        },
+        "region": {
+         "startLine": 2,
+         "endLine": 2
+        }
+       },
+       "message": {
+        "text": "imports exercise.model.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/types/sidebar.ts"
+        },
+        "region": {
+         "startLine": 2,
+         "endLine": 2
+        }
+       },
+       "message": {
+        "text": "imports exercise.model.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "39fc0ff353"
+     },
+     "properties": {
+      "severity": 0.8,
+      "evidence": {
+       "imports_main_direction": 315,
+       "imports_back_direction": 12,
+       "cut_these": [
+        "src/main/webapp/app/foundation/pipes/exercise-course-title.pipe.ts -> src/main/webapp/app/exercise/shared/entities/exercise/exercise.model.ts",
+        "src/main/webapp/app/foundation/pipes/exercise-type.pipe.ts -> src/main/webapp/app/exercise/shared/entities/exercise/exercise.model.ts",
+        "src/main/webapp/app/foundation/types/exercise-filter.ts -> src/main/webapp/app/exercise/shared/entities/exercise/exercise-category.model.ts",
+        "src/main/webapp/app/foundation/types/exercise-filter.ts -> src/main/webapp/app/exercise/shared/entities/exercise/exercise.model.ts",
+        "src/main/webapp/app/foundation/types/sidebar.ts -> src/main/webapp/app/exercise/shared/entities/exercise/exercise.model.ts",
+        "src/main/webapp/app/foundation/types/sidebar.ts -> src/main/webapp/app/exercise/shared/entities/participation/student-participation.model.ts",
+        "src/main/webapp/app/foundation/util/navigate-back.util.ts -> src/main/webapp/app/exercise/shared/entities/exercise/exercise.model.ts",
+        "src/main/webapp/app/foundation/util/navigate-back.util.ts -> src/main/webapp/app/exercise/shared/entities/participation/student-participation.model.ts",
+        "src/main/webapp/app/foundation/util/navigate-back.util.ts -> src/main/webapp/app/exercise/shared/entities/submission/submission.model.ts",
+        "src/main/webapp/app/foundation/util/navigation.utils.ts -> src/main/webapp/app/exercise/shared/entities/exercise/exercise.model.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "artemis/exercise and artemis/programming depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java"
+        },
+        "region": {
+         "startLine": 68,
+         "endLine": 68
+        }
+       },
+       "message": {
+        "text": "imports ProgrammingExercise.java, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/ExerciseLifecycle.java"
+        },
+        "region": {
+         "startLine": 5,
+         "endLine": 5
+        }
+       },
+       "message": {
+        "text": "imports ProgrammingExercise.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/ExerciseType.java"
+        },
+        "region": {
+         "startLine": 9,
+         "endLine": 9
+        }
+       },
+       "message": {
+        "text": "imports ProgrammingExercise.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/Submission.java"
+        },
+        "region": {
+         "startLine": 46,
+         "endLine": 46
+        }
+       },
+       "message": {
+        "text": "imports ProgrammingSubmission.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/participation/Participation.java"
+        },
+        "region": {
+         "startLine": 39,
+         "endLine": 39
+        }
+       },
+       "message": {
+        "text": "imports ProgrammingExerciseStudentParticipation.java, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "3e4796947f"
+     },
+     "properties": {
+      "severity": 0.8,
+      "evidence": {
+       "imports_main_direction": 212,
+       "imports_back_direction": 134,
+       "cut_these": [
+        "src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java",
+        "src/main/java/de/tum/cit/aet/artemis/exercise/domain/ExerciseLifecycle.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java",
+        "src/main/java/de/tum/cit/aet/artemis/exercise/domain/ExerciseType.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java",
+        "src/main/java/de/tum/cit/aet/artemis/exercise/domain/Submission.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingSubmission.java",
+        "src/main/java/de/tum/cit/aet/artemis/exercise/domain/participation/Participation.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExerciseStudentParticipation.java",
+        "src/main/java/de/tum/cit/aet/artemis/exercise/domain/participation/Participation.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/SolutionProgrammingExerciseParticipation.java",
+        "src/main/java/de/tum/cit/aet/artemis/exercise/domain/participation/Participation.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/TemplateProgrammingExerciseParticipation.java",
+        "src/main/java/de/tum/cit/aet/artemis/exercise/dto/DetailedParticipationDTO.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExerciseStudentParticipation.java",
+        "src/main/java/de/tum/cit/aet/artemis/exercise/dto/DetailedSubmissionDTO.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingSubmission.java",
+        "src/main/java/de/tum/cit/aet/artemis/exercise/dto/ExerciseCourseDTO.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingLanguage.java"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "artemis/core and artemis/lecture depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/migration/entries/MigrationEntry20260907_175735.java"
+        },
+        "region": {
+         "startLine": 16,
+         "endLine": 16
+        }
+       },
+       "message": {
+        "text": "imports LectureAttachmentApi.java, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/migration/entries/MigrationEntry20260907_175735.java"
+        },
+        "region": {
+         "startLine": 17,
+         "endLine": 17
+        }
+       },
+       "message": {
+        "text": "imports AttachmentFileLocationDTO.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java"
+        },
+        "region": {
+         "startLine": 41,
+         "endLine": 41
+        }
+       },
+       "message": {
+        "text": "imports Lecture.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java"
+        },
+        "region": {
+         "startLine": 42,
+         "endLine": 42
+        }
+       },
+       "message": {
+        "text": "imports LectureUnit.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/ScheduleService.java"
+        },
+        "region": {
+         "startLine": 44,
+         "endLine": 44
+        }
+       },
+       "message": {
+        "text": "imports SlideLifecycleServiceApi.java, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "54a79e7b9e"
+     },
+     "properties": {
+      "severity": 0.8,
+      "evidence": {
+       "imports_main_direction": 201,
+       "imports_back_direction": 18,
+       "cut_these": [
+        "src/main/java/de/tum/cit/aet/artemis/core/config/migration/entries/MigrationEntry20260907_175735.java -> src/main/java/de/tum/cit/aet/artemis/lecture/api/LectureAttachmentApi.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/migration/entries/MigrationEntry20260907_175735.java -> src/main/java/de/tum/cit/aet/artemis/lecture/dto/AttachmentFileLocationDTO.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java -> src/main/java/de/tum/cit/aet/artemis/lecture/domain/Lecture.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java -> src/main/java/de/tum/cit/aet/artemis/lecture/domain/LectureUnit.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/ScheduleService.java -> src/main/java/de/tum/cit/aet/artemis/lecture/api/SlideLifecycleServiceApi.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/ScheduleService.java -> src/main/java/de/tum/cit/aet/artemis/lecture/domain/Slide.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/ScheduleService.java -> src/main/java/de/tum/cit/aet/artemis/lecture/domain/SlideLifecycle.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/messaging/InstanceMessageReceiveService.java -> src/main/java/de/tum/cit/aet/artemis/lecture/api/SlideUnhideScheduleApi.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java -> src/main/java/de/tum/cit/aet/artemis/lecture/api/LectureAttachmentApi.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java -> src/main/java/de/tum/cit/aet/artemis/lecture/api/LectureRepositoryApi.java"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "artemis/core and artemis/exam depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java"
+        },
+        "region": {
+         "startLine": 55,
+         "endLine": 55
+        }
+       },
+       "message": {
+        "text": "imports ExamMetricsApi.java, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java"
+        },
+        "region": {
+         "startLine": 56,
+         "endLine": 56
+        }
+       },
+       "message": {
+        "text": "imports ExamStudentCountDTO.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java"
+        },
+        "region": {
+         "startLine": 35,
+         "endLine": 35
+        }
+       },
+       "message": {
+        "text": "imports Exam.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java"
+        },
+        "region": {
+         "startLine": 71,
+         "endLine": 71
+        }
+       },
+       "message": {
+        "text": "imports ExamAccessApi.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java"
+        },
+        "region": {
+         "startLine": 72,
+         "endLine": 72
+        }
+       },
+       "message": {
+        "text": "imports ExamUserApi.java, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "616c50986b"
+     },
+     "properties": {
+      "severity": 0.8,
+      "evidence": {
+       "imports_main_direction": 235,
+       "imports_back_direction": 7,
+       "cut_these": [
+        "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java -> src/main/java/de/tum/cit/aet/artemis/exam/api/ExamMetricsApi.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java -> src/main/java/de/tum/cit/aet/artemis/exam/dto/ExamStudentCountDTO.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java -> src/main/java/de/tum/cit/aet/artemis/exam/domain/Exam.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java -> src/main/java/de/tum/cit/aet/artemis/exam/api/ExamAccessApi.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java -> src/main/java/de/tum/cit/aet/artemis/exam/api/ExamUserApi.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java -> src/main/java/de/tum/cit/aet/artemis/exam/config/ExamApiNotPresentException.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java -> src/main/java/de/tum/cit/aet/artemis/exam/domain/ExamUser.java"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "app/exercise and app/programming depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exercise/course-exercises/course-exercise.service.ts"
+        },
+        "region": {
+         "startLine": 4,
+         "endLine": 4
+        }
+       },
+       "message": {
+        "text": "imports programming-exercise.model.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exercise/dashboards/tutor-participation-graph/tutor-participation-graph.component.ts"
+        },
+        "region": {
+         "startLine": 14,
+         "endLine": 14
+        }
+       },
+       "message": {
+        "text": "imports programming-exercise.model.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exercise/exam-exercise-row-buttons/exam-exercise-row-buttons.component.ts"
+        },
+        "region": {
+         "startLine": 13,
+         "endLine": 13
+        }
+       },
+       "message": {
+        "text": "imports programming-exercise.service.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exercise/exam-exercise-row-buttons/exam-exercise-row-buttons.component.ts"
+        },
+        "region": {
+         "startLine": 41,
+         "endLine": 41
+        }
+       },
+       "message": {
+        "text": "imports code-editor.model.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exercise/exercise-headers/exercise-header-actions/exercise-header-actions.component.ts"
+        },
+        "region": {
+         "startLine": 20,
+         "endLine": 20
+        }
+       },
+       "message": {
+        "text": "imports external-cloning.service.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "6312c089e8"
+     },
+     "properties": {
+      "severity": 0.8,
+      "evidence": {
+       "imports_main_direction": 203,
+       "imports_back_direction": 79,
+       "cut_these": [
+        "src/main/webapp/app/exercise/course-exercises/course-exercise.service.ts -> src/main/webapp/app/programming/shared/entities/programming-exercise.model.ts",
+        "src/main/webapp/app/exercise/dashboards/tutor-participation-graph/tutor-participation-graph.component.ts -> src/main/webapp/app/programming/shared/entities/programming-exercise.model.ts",
+        "src/main/webapp/app/exercise/exam-exercise-row-buttons/exam-exercise-row-buttons.component.ts -> src/main/webapp/app/programming/manage/services/programming-exercise.service.ts",
+        "src/main/webapp/app/exercise/exam-exercise-row-buttons/exam-exercise-row-buttons.component.ts -> src/main/webapp/app/programming/shared/code-editor/model/code-editor.model.ts",
+        "src/main/webapp/app/exercise/exercise-headers/exercise-header-actions/exercise-header-actions.component.ts -> src/main/webapp/app/programming/shared/services/external-cloning.service.ts",
+        "src/main/webapp/app/exercise/exercise-headers/exercise-header/exercise-header.component.ts -> src/main/webapp/app/programming/overview/build-notifications/programming-build-notifications.component.ts",
+        "src/main/webapp/app/exercise/exercise-headers/exercise-headers-information/exercise-headers-information.component.ts -> src/main/webapp/app/programming/shared/entities/programming-exercise.model.ts",
+        "src/main/webapp/app/exercise/exercise-headers/exercise-headers-information/result-history-dropdown/result-history-dropdown.component.ts -> src/main/webapp/app/programming/shared/entities/programming-submission.model.ts",
+        "src/main/webapp/app/exercise/exercise-headers/with-details/header-exercise-page-with-details.component.ts -> src/main/webapp/app/programming/shared/entities/programming-exercise.model.ts",
+        "src/main/webapp/app/exercise/exercise-scores/export-button/exercise-scores-export-button.component.ts -> src/main/webapp/app/programming/shared/entities/programming-exercise.model.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "artemis/core and artemis/account depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java"
+        },
+        "region": {
+         "startLine": 45,
+         "endLine": 45
+        }
+       },
+       "message": {
+        "text": "imports UserRepository.java, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java"
+        },
+        "region": {
+         "startLine": 54,
+         "endLine": 54
+        }
+       },
+       "message": {
+        "text": "imports ArtemisInternalAuthenticationProvider.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java"
+        },
+        "region": {
+         "startLine": 55,
+         "endLine": 55
+        }
+       },
+       "message": {
+        "text": "imports PersonalAccessTokenFilter.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java"
+        },
+        "region": {
+         "startLine": 56,
+         "endLine": 56
+        }
+       },
+       "message": {
+        "text": "imports ArtemisPasskeyWebAuthnConfigurer.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java"
+        },
+        "region": {
+         "startLine": 57,
+         "endLine": 57
+        }
+       },
+       "message": {
+        "text": "imports PersonalAccessTokenService.java, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "91e4ebd8c7"
+     },
+     "properties": {
+      "severity": 0.8,
+      "evidence": {
+       "imports_main_direction": 259,
+       "imports_back_direction": 64,
+       "cut_these": [
+        "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java -> src/main/java/de/tum/cit/aet/artemis/account/repository/UserRepository.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java -> src/main/java/de/tum/cit/aet/artemis/account/security/ArtemisInternalAuthenticationProvider.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java -> src/main/java/de/tum/cit/aet/artemis/account/security/PersonalAccessTokenFilter.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java -> src/main/java/de/tum/cit/aet/artemis/account/security/passkey/ArtemisPasskeyWebAuthnConfigurer.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java -> src/main/java/de/tum/cit/aet/artemis/account/service/PersonalAccessTokenService.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java -> src/main/java/de/tum/cit/aet/artemis/account/service/user/PasswordService.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/domain/CalendarSubscriptionTokenStore.java -> src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/domain/UserCourseAssociation.java -> src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/domain/UserCourseRole.java -> src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/dto/CourseRoleMemberDTO.java -> src/main/java/de/tum/cit/aet/artemis/account/domain/User.java"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "artemis/core and artemis/course depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java"
+        },
+        "region": {
+         "startLine": 53,
+         "endLine": 53
+        }
+       },
+       "message": {
+        "text": "imports ActiveCourseDTO.java, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java"
+        },
+        "region": {
+         "startLine": 54,
+         "endLine": 54
+        }
+       },
+       "message": {
+        "text": "imports CourseRepository.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/domain/UserCourseAssociation.java"
+        },
+        "region": {
+         "startLine": 12,
+         "endLine": 12
+        }
+       },
+       "message": {
+        "text": "imports Course.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/domain/UserCourseRole.java"
+        },
+        "region": {
+         "startLine": 15,
+         "endLine": 15
+        }
+       },
+       "message": {
+        "text": "imports Course.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/dto/UserPublicInfoDTO.java"
+        },
+        "region": {
+         "startLine": 10,
+         "endLine": 10
+        }
+       },
+       "message": {
+        "text": "imports Course.java, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "9f3eb6bb98"
+     },
+     "properties": {
+      "severity": 0.8,
+      "evidence": {
+       "imports_main_direction": 202,
+       "imports_back_direction": 13,
+       "cut_these": [
+        "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java -> src/main/java/de/tum/cit/aet/artemis/course/dto/ActiveCourseDTO.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java -> src/main/java/de/tum/cit/aet/artemis/course/repository/CourseRepository.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/domain/UserCourseAssociation.java -> src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/domain/UserCourseRole.java -> src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/dto/UserPublicInfoDTO.java -> src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java -> src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/EnrollmentService.java -> src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/EnrollmentService.java -> src/main/java/de/tum/cit/aet/artemis/course/repository/CourseRepository.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/util/RoundingUtil.java -> src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java -> src/main/java/de/tum/cit/aet/artemis/course/domain/Course.java"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "artemis/core and artemis/admin depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java"
+        },
+        "region": {
+         "startLine": 46,
+         "endLine": 46
+        }
+       },
+       "message": {
+        "text": "imports ActiveUserWindowCountsDTO.java, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java"
+        },
+        "region": {
+         "startLine": 47,
+         "endLine": 47
+        }
+       },
+       "message": {
+        "text": "imports StatisticsRepository.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/audit/AuditEventConverter.java"
+        },
+        "region": {
+         "startLine": 18,
+         "endLine": 18
+        }
+       },
+       "message": {
+        "text": "imports PersistedAuditEvent.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/migration/MigrationService.java"
+        },
+        "region": {
+         "startLine": 27,
+         "endLine": 27
+        }
+       },
+       "message": {
+        "text": "imports MigrationChangelog.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/migration/MigrationService.java"
+        },
+        "region": {
+         "startLine": 28,
+         "endLine": 28
+        }
+       },
+       "message": {
+        "text": "imports MigrationChangeRepository.java, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "cebba45c37"
+     },
+     "properties": {
+      "severity": 0.8,
+      "evidence": {
+       "imports_main_direction": 207,
+       "imports_back_direction": 29,
+       "cut_these": [
+        "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java -> src/main/java/de/tum/cit/aet/artemis/admin/dto/ActiveUserWindowCountsDTO.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java -> src/main/java/de/tum/cit/aet/artemis/admin/repository/StatisticsRepository.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/audit/AuditEventConverter.java -> src/main/java/de/tum/cit/aet/artemis/admin/domain/PersistedAuditEvent.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/migration/MigrationService.java -> src/main/java/de/tum/cit/aet/artemis/admin/domain/MigrationChangelog.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/migration/MigrationService.java -> src/main/java/de/tum/cit/aet/artemis/admin/repository/MigrationChangeRepository.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/dto/UserDTO.java -> src/main/java/de/tum/cit/aet/artemis/admin/dto/AuditingEntityDTO.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/security/annotations/LimitRequestsPerMinuteAspect.java -> src/main/java/de/tum/cit/aet/artemis/admin/service/RateLimitConfigurationService.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/security/annotations/LimitRequestsPerMinuteAspect.java -> src/main/java/de/tum/cit/aet/artemis/admin/service/RateLimitService.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/ClientErrorReportService.java -> src/main/java/de/tum/cit/aet/artemis/admin/service/RateLimitService.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java -> src/main/java/de/tum/cit/aet/artemis/admin/service/RateLimitConfigurationService.java"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "artemis/core and artemis/programming depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/AgentProgrammingTimelinePatchDeserializer.java"
+        },
+        "region": {
+         "startLine": 14,
+         "endLine": 14
+        }
+       },
+       "message": {
+        "text": "imports ProgrammingExerciseTimelineUpdateDTO.java, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/LoggingAspect.java"
+        },
+        "region": {
+         "startLine": 20,
+         "endLine": 20
+        }
+       },
+       "message": {
+        "text": "imports BuildOutsideTimeWindowException.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/ProgrammingLanguageConfiguration.java"
+        },
+        "region": {
+         "startLine": 18,
+         "endLine": 18
+        }
+       },
+       "message": {
+        "text": "imports ProgrammingLanguage.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/ProgrammingLanguageConfiguration.java"
+        },
+        "region": {
+         "startLine": 19,
+         "endLine": 19
+        }
+       },
+       "message": {
+        "text": "imports ProjectType.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/RestClientConfiguration.java"
+        },
+        "region": {
+         "startLine": 26,
+         "endLine": 26
+        }
+       },
+       "message": {
+        "text": "imports SharingEnabled.java, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "dc7d44c912"
+     },
+     "properties": {
+      "severity": 0.8,
+      "evidence": {
+       "imports_main_direction": 466,
+       "imports_back_direction": 26,
+       "cut_these": [
+        "src/main/java/de/tum/cit/aet/artemis/core/config/AgentProgrammingTimelinePatchDeserializer.java -> src/main/java/de/tum/cit/aet/artemis/programming/dto/ProgrammingExerciseTimelineUpdateDTO.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/LoggingAspect.java -> src/main/java/de/tum/cit/aet/artemis/programming/exception/BuildOutsideTimeWindowException.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/ProgrammingLanguageConfiguration.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingLanguage.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/ProgrammingLanguageConfiguration.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/ProjectType.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/RestClientConfiguration.java -> src/main/java/de/tum/cit/aet/artemis/programming/service/sharing/SharingEnabled.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/StaticCodeAnalysisConfigurer.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingLanguage.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/StaticCodeAnalysisConfigurer.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/StaticCodeAnalysisDefaultCategory.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/StaticCodeAnalysisConfigurer.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/StaticCodeAnalysisTool.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/TheiaConfiguration.java -> src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingLanguage.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/config/TheiaConfiguration.java -> src/main/java/de/tum/cit/aet/artemis/programming/theia/TheiaEnabled.java"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "app/exercise and app/course depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exercise/additional-feedback/additional-feedback.component.ts"
+        },
+        "region": {
+         "startLine": 4,
+         "endLine": 4
+        }
+       },
+       "message": {
+        "text": "imports course.model.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exercise/course-exercises/course-exercise.service.ts"
+        },
+        "region": {
+         "startLine": 13,
+         "endLine": 13
+        }
+       },
+       "message": {
+        "text": "imports participation-child-route.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exercise/course-exercises/course-exercise.service.ts"
+        },
+        "region": {
+         "startLine": 17,
+         "endLine": 17
+        }
+       },
+       "message": {
+        "text": "imports course-content-response.dto.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exercise/course-exercises/course-exercise.service.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imports participation-websocket.service.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exercise/course-exercises/course-utils.ts"
+        },
+        "region": {
+         "startLine": 4,
+         "endLine": 4
+        }
+       },
+       "message": {
+        "text": "imports course-management.service.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "4ad9cdd034"
+     },
+     "properties": {
+      "severity": 0.795,
+      "evidence": {
+       "imports_main_direction": 194,
+       "imports_back_direction": 48,
+       "cut_these": [
+        "src/main/webapp/app/exercise/additional-feedback/additional-feedback.component.ts -> src/main/webapp/app/course/shared/entities/course.model.ts",
+        "src/main/webapp/app/exercise/course-exercises/course-exercise.service.ts -> src/main/webapp/app/course/overview/exercise-details/participation-child-route.ts",
+        "src/main/webapp/app/exercise/course-exercises/course-exercise.service.ts -> src/main/webapp/app/course/shared/entities/course-content-response.dto.ts",
+        "src/main/webapp/app/exercise/course-exercises/course-exercise.service.ts -> src/main/webapp/app/course/shared/services/participation-websocket.service.ts",
+        "src/main/webapp/app/exercise/course-exercises/course-utils.ts -> src/main/webapp/app/course/manage/services/course-management.service.ts",
+        "src/main/webapp/app/exercise/dashboards/tutor-leaderboard/tutor-leaderboard.component.ts -> src/main/webapp/app/course/shared/entities/course.model.ts",
+        "src/main/webapp/app/exercise/exam-exercise-row-buttons/exam-exercise-row-buttons.component.ts -> src/main/webapp/app/course/shared/entities/course.model.ts",
+        "src/main/webapp/app/exercise/exercise-create-buttons/exercise-manage-button/exercise-manage-button.component.ts -> src/main/webapp/app/course/shared/entities/course.model.ts",
+        "src/main/webapp/app/exercise/exercise-detail-common-actions/non-programming-exercise-detail-common-actions.component.ts -> src/main/webapp/app/course/shared/entities/course.model.ts",
+        "src/main/webapp/app/exercise/exercise-filter/exercise-filter-modal.component.ts -> src/main/webapp/app/course/sidebar/sidebar.helper.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "artemis/core and artemis/quiz depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/ScheduleService.java"
+        },
+        "region": {
+         "startLine": 48,
+         "endLine": 48
+        }
+       },
+       "message": {
+        "text": "imports QuizBatch.java, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/ScheduleService.java"
+        },
+        "region": {
+         "startLine": 49,
+         "endLine": 49
+        }
+       },
+       "message": {
+        "text": "imports QuizExercise.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/messaging/InstanceMessageReceiveService.java"
+        },
+        "region": {
+         "startLine": 29,
+         "endLine": 29
+        }
+       },
+       "message": {
+        "text": "imports QuizScheduleService.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java"
+        },
+        "region": {
+         "startLine": 89,
+         "endLine": 89
+        }
+       },
+       "message": {
+        "text": "imports DragAndDropQuestion.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java"
+        },
+        "region": {
+         "startLine": 90,
+         "endLine": 90
+        }
+       },
+       "message": {
+        "text": "imports DragItem.java, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "e345c24a63"
+     },
+     "properties": {
+      "severity": 0.792,
+      "evidence": {
+       "imports_main_direction": 190,
+       "imports_back_direction": 6,
+       "cut_these": [
+        "src/main/java/de/tum/cit/aet/artemis/core/service/ScheduleService.java -> src/main/java/de/tum/cit/aet/artemis/quiz/domain/QuizBatch.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/ScheduleService.java -> src/main/java/de/tum/cit/aet/artemis/quiz/domain/QuizExercise.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/service/messaging/InstanceMessageReceiveService.java -> src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizScheduleService.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java -> src/main/java/de/tum/cit/aet/artemis/quiz/domain/DragAndDropQuestion.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java -> src/main/java/de/tum/cit/aet/artemis/quiz/domain/DragItem.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java -> src/main/java/de/tum/cit/aet/artemis/quiz/repository/QuizQuestionRepository.java"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "artemis/programming and artemis/localci depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/programming/dto/BuildResultNotification.java"
+        },
+        "region": {
+         "startLine": 13,
+         "endLine": 13
+        }
+       },
+       "message": {
+        "text": "imports BuildJobInterface.java, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/programming/service/AsyncBuildTriggerService.java"
+        },
+        "region": {
+         "startLine": 16,
+         "endLine": 16
+        }
+       },
+       "message": {
+        "text": "imports ContinuousIntegrationTriggerService.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/programming/service/AutomaticBuildJobCleanupService.java"
+        },
+        "region": {
+         "startLine": 15,
+         "endLine": 15
+        }
+       },
+       "message": {
+        "text": "imports BuildJobRepository.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/programming/service/BuildLogEntryService.java"
+        },
+        "region": {
+         "startLine": 31,
+         "endLine": 31
+        }
+       },
+       "message": {
+        "text": "imports BuildJob.java, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/programming/service/BuildLogEntryService.java"
+        },
+        "region": {
+         "startLine": 32,
+         "endLine": 32
+        }
+       },
+       "message": {
+        "text": "imports BuildJobRepository.java, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "559ffb16b8"
+     },
+     "properties": {
+      "severity": 0.788,
+      "evidence": {
+       "imports_main_direction": 185,
+       "imports_back_direction": 34,
+       "cut_these": [
+        "src/main/java/de/tum/cit/aet/artemis/programming/dto/BuildResultNotification.java -> src/main/java/de/tum/cit/aet/artemis/localci/dto/BuildJobInterface.java",
+        "src/main/java/de/tum/cit/aet/artemis/programming/service/AsyncBuildTriggerService.java -> src/main/java/de/tum/cit/aet/artemis/localci/service/ci/ContinuousIntegrationTriggerService.java",
+        "src/main/java/de/tum/cit/aet/artemis/programming/service/AutomaticBuildJobCleanupService.java -> src/main/java/de/tum/cit/aet/artemis/localci/repository/BuildJobRepository.java",
+        "src/main/java/de/tum/cit/aet/artemis/programming/service/BuildLogEntryService.java -> src/main/java/de/tum/cit/aet/artemis/localci/domain/BuildJob.java",
+        "src/main/java/de/tum/cit/aet/artemis/programming/service/BuildLogEntryService.java -> src/main/java/de/tum/cit/aet/artemis/localci/repository/BuildJobRepository.java",
+        "src/main/java/de/tum/cit/aet/artemis/programming/service/BuildLogEntryService.java -> src/main/java/de/tum/cit/aet/artemis/localci/service/ci/ContinuousIntegrationService.java",
+        "src/main/java/de/tum/cit/aet/artemis/programming/service/ConsistencyCheckService.java -> src/main/java/de/tum/cit/aet/artemis/localci/service/ci/ContinuousIntegrationService.java",
+        "src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingDemoService.java -> src/main/java/de/tum/cit/aet/artemis/localci/service/ci/ContinuousIntegrationService.java",
+        "src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseBuildPlanService.java -> src/main/java/de/tum/cit/aet/artemis/localci/service/BuildPhasesTemplateService.java",
+        "src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseBuildPlanService.java -> src/main/java/de/tum/cit/aet/artemis/localci/service/ci/ContinuousIntegrationService.java"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "repository/StudentParticipationRepository.java is very large (1676 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java"
+        },
+        "region": {
+         "startLine": 1712,
+         "endLine": 1733
+        }
+       },
+       "message": {
+        "text": "largest complexity in StudentParticipationRepository::findByStudentExamWithEagerLatestSubmissionResult"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "a7a5cdaac1"
+     },
+     "properties": {
+      "severity": 0.698,
+      "evidence": {
+       "nloc": 1676,
+       "functions": 22,
+       "long_functions": 0,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "update/programming-exercise-update.component.ts is very large (1435 lines). `programming-exercise-update.component.ts` is a 1,435-line file with 165 functions, and its history shows 66 commits and 1,827 lines of churn. The excerpt at lines 1541\u20131598 shows package-name validation handling multiple languages, project types, and import/edit states within the component."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts"
+        },
+        "region": {
+         "startLine": 1541,
+         "endLine": 1598
+        }
+       },
+       "message": {
+        "text": "largest complexity in validateExercisePackageName"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "8be4fd302d"
+     },
+     "properties": {
+      "severity": 0.598,
+      "evidence": {
+       "nloc": 1435,
+       "functions": 165,
+       "long_functions": 0,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "exam-scores/exam-scores.component.ts is very large (1282 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts"
+        },
+        "region": {
+         "startLine": 329,
+         "endLine": 414
+        }
+       },
+       "message": {
+        "text": "largest complexity in calculateFilterDependentStatistics"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "17645ecca6"
+     },
+     "properties": {
+      "severity": 0.534,
+      "evidence": {
+       "nloc": 1282,
+       "functions": 90,
+       "long_functions": 2,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "service/ExamService.java is very large (1258 lines). `src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java` is a 1,258-line, 65-function file and a hotspot, with 65 commits, 11 bug fixes, and 2,273 churn. Its `getStatsForChecklist` method contains substantial counting and aggregation logic (lines 1405\u20131528)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java"
+        },
+        "region": {
+         "startLine": 1405,
+         "endLine": 1528
+        }
+       },
+       "message": {
+        "text": "largest complexity in ExamService::getStatsForChecklist"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "c5968e3a56"
+     },
+     "properties": {
+      "severity": 0.524,
+      "evidence": {
+       "nloc": 1258,
+       "functions": 65,
+       "long_functions": 1,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "base-chatbot/iris-base-chatbot.component.ts is very large (1216 lines). `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts` is a god file at 1,216 lines and 191 functions, and its history shows 65 commits with 3,348 lines of churn. The message-handling effect alone contains branching for draft finalization, anchoring, scrolling, and animation (`iris-base-chatbot.component.ts:580-647`)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts"
+        },
+        "region": {
+         "startLine": 580,
+         "endLine": 647
+        }
+       },
+       "message": {
+        "text": "largest complexity in (anonymous)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "f3b6928e07"
+     },
+     "properties": {
+      "severity": 0.507,
+      "evidence": {
+       "nloc": 1216,
+       "functions": 191,
+       "long_functions": 0,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "repository/UserRepository.java is very large (1144 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/account/repository/UserRepository.java"
+        },
+        "region": {
+         "startLine": 1216,
+         "endLine": 1251
+        }
+       },
+       "message": {
+        "text": "largest complexity in UserRepository::getAllManagedUsers"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "c00e6c83f3"
+     },
+     "properties": {
+      "severity": 0.477,
+      "evidence": {
+       "nloc": 1144,
+       "functions": 61,
+       "long_functions": 0,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "quiz-question-pool/quiz-question-pool.component.ts is very large (1083 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/hyperion/manage/quiz-question-pool/quiz-question-pool.component.ts"
+        },
+        "region": {
+         "startLine": 83,
+         "endLine": 115
+        }
+       },
+       "message": {
+        "text": "largest complexity in buildFactsOf"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "0314d151ae"
+     },
+     "properties": {
+      "severity": 0.451,
+      "evidence": {
+       "nloc": 1083,
+       "functions": 182,
+       "long_functions": 0,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "service/QuizExerciseService.java is very large (1039 lines). `QuizExerciseService.java` is a 1,039-line file with 54 functions and is a hotspot with 42 commits, 2,118 churn, and total CCN of 236. Its `applyShortAnswerSolutionsFromDTOs` method combines validation, removal, and addition of solutions while tracking recalculation at lines 364\u2013423."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java"
+        },
+        "region": {
+         "startLine": 364,
+         "endLine": 436
+        }
+       },
+       "message": {
+        "text": "largest complexity in QuizExerciseService::applyShortAnswerSolutionsFromDTOs"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "2c8670f7d5"
+     },
+     "properties": {
+      "severity": 0.433,
+      "evidence": {
+       "nloc": 1039,
+       "functions": 54,
+       "long_functions": 1,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "services/iris-chat.service.ts is very large (1038 lines). `src/main/webapp/app/iris/overview/services/iris-chat.service.ts` is a 1,038-line file with 140 functions, 53 commits, and 1,895 lines of churn; it is also a dependency hub with fan-in 19 and fan-out 29. Its `next` callback contains several validation and outcome branches (lines 1299\u20131325), consistent with the reported complexity hotspot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts"
+        },
+        "region": {
+         "startLine": 1299,
+         "endLine": 1326
+        }
+       },
+       "message": {
+        "text": "largest complexity in next"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "76a7c63181"
+     },
+     "properties": {
+      "severity": 0.432,
+      "evidence": {
+       "nloc": 1038,
+       "functions": 140,
+       "long_functions": 0,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "lecture-units/lecture-units.component.ts is very large (1018 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/lecture/manage/lecture-units/lecture-units.component.ts"
+        },
+        "region": {
+         "startLine": 444,
+         "endLine": 519
+        }
+       },
+       "message": {
+        "text": "largest complexity in createAttachmentVideoUnit"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "493966495f"
+     },
+     "properties": {
+      "severity": 0.424,
+      "evidence": {
+       "nloc": 1018,
+       "functions": 141,
+       "long_functions": 0,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "exam-participation/exam-participation.component.ts is very large (1002 lines). `src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts` is a 1,002-line file with 140 functions, exceeding the 800-line threshold. It is also a hotspot: 43 commits, 1,297 lines of churn, and five bug fixes; `examStarted` handles layout, dates, submission state, and programming subscriptions (lines 518\u2013575)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts"
+        },
+        "region": {
+         "startLine": 518,
+         "endLine": 594
+        }
+       },
+       "message": {
+        "text": "largest complexity in examStarted"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "5e1e62d7ed"
+     },
+     "properties": {
+      "severity": 0.417,
+      "evidence": {
+       "nloc": 1002,
+       "functions": 140,
+       "long_functions": 0,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "web/ExamResource.java is very large (999 lines). `src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java` is a 999-line file with 58 functions and a hotspot history of 61 commits, 1,318 churn, and 15 authors. Its `updateExam` method spans validation, persistence, auditing, and follow-up work (lines 305\u2013364), illustrating the responsibilities concentrated in the resource."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java"
+        },
+        "region": {
+         "startLine": 305,
+         "endLine": 406
+        }
+       },
+       "message": {
+        "text": "largest complexity in ExamResource::updateExam"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7f8b6e9b5c"
+     },
+     "properties": {
+      "severity": 0.416,
+      "evidence": {
+       "nloc": 999,
+       "functions": 58,
+       "long_functions": 1,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "grading/grading.component.ts is very large (971 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/assessment/manage/grading/grading.component.ts"
+        },
+        "region": {
+         "startLine": 633,
+         "endLine": 675
+        }
+       },
+       "message": {
+        "text": "largest complexity in validPresentationsConfig"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "f80427a08a"
+     },
+     "properties": {
+      "severity": 0.405,
+      "evidence": {
+       "nloc": 971,
+       "functions": 104,
+       "long_functions": 1,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "export/CourseStudentDataExportService.java is very large (927 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/admin/service/export/CourseStudentDataExportService.java"
+        },
+        "region": {
+         "startLine": 717,
+         "endLine": 954
+        }
+       },
+       "message": {
+        "text": "largest complexity in CourseStudentDataExportService::exportExamScoresFromData"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "702bd7b13e"
+     },
+     "properties": {
+      "severity": 0.386,
+      "evidence": {
+       "nloc": 927,
+       "functions": 29,
+       "long_functions": 2,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "participation/quiz-participation.component.ts is very large (919 lines). `src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts` is a refactoring candidate: it has 919 lines and 104 functions, and its history shows 41 commits and 1,262 lines of churn. The nested conditions in `updateLiveHeaderInfo` illustrate decision logic concentrated in the component (`src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts:1229-1253`)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts"
+        },
+        "region": {
+         "startLine": 1229,
+         "endLine": 1253
+        }
+       },
+       "message": {
+        "text": "largest complexity in updateLiveHeaderInfo"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "ed9d3713cb"
+     },
+     "properties": {
+      "severity": 0.383,
+      "evidence": {
+       "nloc": 919,
+       "functions": 104,
+       "long_functions": 0,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts is very large (914 lines). `code-editor-instructor-and-editor-container.component.ts` is a 914-line component with 103 functions; it has also seen 41 commits and 4,929 lines of churn. Its `navigateToLocation` method handles multiple location types and repository-switch cases (lines 978\u20131037), adding to the case for focused refactoring."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts"
+        },
+        "region": {
+         "startLine": 978,
+         "endLine": 1053
+        }
+       },
+       "message": {
+        "text": "largest complexity in navigateToLocation"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "843475ac5f"
+     },
+     "properties": {
+      "severity": 0.381,
+      "evidence": {
+       "nloc": 914,
+       "functions": 103,
+       "long_functions": 1,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "navbar/navbar.component.ts is very large (904 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/core/navbar/navbar.component.ts"
+        },
+        "region": {
+         "startLine": 565,
+         "endLine": 642
+        }
+       },
+       "message": {
+        "text": "largest complexity in addBreadcrumbForUrlSegment"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "8f1ea17057"
+     },
+     "properties": {
+      "severity": 0.377,
+      "evidence": {
+       "nloc": 904,
+       "functions": 62,
+       "long_functions": 2,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "persistence/GenerationPersistenceService.java is very large (880 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/hyperion/service/exercisegeneration/persistence/GenerationPersistenceService.java"
+        },
+        "region": {
+         "startLine": 235,
+         "endLine": 357
+        }
+       },
+       "message": {
+        "text": "largest complexity in GenerationPersistenceService::persistCoordinated"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "bfde1d7262"
+     },
+     "properties": {
+      "severity": 0.367,
+      "evidence": {
+       "nloc": 880,
+       "functions": 48,
+       "long_functions": 2,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "attachment-video-unit/attachment-video-unit.component.ts is very large (873 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts"
+        },
+        "region": {
+         "startLine": 1171,
+         "endLine": 1226
+        }
+       },
+       "message": {
+        "text": "largest complexity in getAttachmentIcon"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "b03d38a35f"
+     },
+     "properties": {
+      "severity": 0.364,
+      "evidence": {
+       "nloc": 873,
+       "functions": 100,
+       "long_functions": 0,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "checklist-panel/checklist-panel.component.ts is very large (871 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/hyperion/problem-statement/checklist-panel/checklist-panel.component.ts"
+        },
+        "region": {
+         "startLine": 999,
+         "endLine": 1040
+        }
+       },
+       "message": {
+        "text": "largest complexity in reconcileCompetencies"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "141303f482"
+     },
+     "properties": {
+      "severity": 0.363,
+      "evidence": {
+       "nloc": 871,
+       "functions": 138,
+       "long_functions": 0,
+       "threshold": 800
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "web/FileUploadExerciseResource.java and web/ModelingExerciseResource.java change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/fileupload/web/FileUploadExerciseResource.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 13 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/modeling/web/ModelingExerciseResource.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 13 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "257a55c191"
+     },
+     "properties": {
+      "severity": 0.563,
+      "evidence": {
+       "changed_together": 13,
+       "confidence": 0.87,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "config/Constants.java and app/app.constants.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 14 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/app.constants.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 14 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "69efdfb720"
+     },
+     "properties": {
+      "severity": 0.544,
+      "evidence": {
+       "changed_together": 14,
+       "confidence": 0.78,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "update/modeling-exercise-update.component.ts and update/text-exercise-update.component.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/modeling/manage/update/modeling-exercise-update.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 13 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/text/manage/text-exercise/update/text-exercise-update.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 13 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "12a73d0a6c"
+     },
+     "properties": {
+      "severity": 0.528,
+      "evidence": {
+       "changed_together": 13,
+       "confidence": 0.81,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "update/file-upload-exercise-update.component.ts and update/text-exercise-update.component.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/fileupload/manage/update/file-upload-exercise-update.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/text/manage/text-exercise/update/text-exercise-update.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "9b6affc17f"
+     },
+     "properties": {
+      "severity": 0.465,
+      "evidence": {
+       "changed_together": 11,
+       "confidence": 0.85,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "modeling-assessment-editor/modeling-assessment-editor.component.ts and submission-assessment/text-submission-assessment.component.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 10 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/text/manage/assess/submission-assessment/text-submission-assessment.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 10 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "5bf018f552"
+     },
+     "properties": {
+      "severity": 0.417,
+      "evidence": {
+       "changed_together": 10,
+       "confidence": 0.83,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "modeling-assessment-editor/modeling-assessment-editor.component.ts and code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 10 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 10 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "972bb9ccee"
+     },
+     "properties": {
+      "severity": 0.417,
+      "evidence": {
+       "changed_together": 10,
+       "confidence": 0.83,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts and submission-assessment/text-submission-assessment.component.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/text/manage/assess/submission-assessment/text-submission-assessment.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "7f960c29db"
+     },
+     "properties": {
+      "severity": 0.403,
+      "evidence": {
+       "changed_together": 11,
+       "confidence": 0.73,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "dto/CourseUpdateDTO.java and update/course-update.component.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/course/dto/CourseUpdateDTO.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/course/manage/update/course-update.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "1ddc799dc5"
+     },
+     "properties": {
+      "severity": 0.4,
+      "evidence": {
+       "changed_together": 8,
+       "confidence": 1.0,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "update/file-upload-exercise-update.component.ts and update/modeling-exercise-update.component.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/fileupload/manage/update/file-upload-exercise-update.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 10 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/modeling/manage/update/modeling-exercise-update.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 10 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "1cdba252af"
+     },
+     "properties": {
+      "severity": 0.385,
+      "evidence": {
+       "changed_together": 10,
+       "confidence": 0.77,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "service/ModelingExerciseFeedbackService.java and service/TextExerciseFeedbackService.java change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/modeling/service/ModelingExerciseFeedbackService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/text/service/TextExerciseFeedbackService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "94d1e36146"
+     },
+     "properties": {
+      "severity": 0.368,
+      "evidence": {
+       "changed_together": 9,
+       "confidence": 0.82,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "assess/file-upload-assessment.component.ts and modeling-assessment-editor/modeling-assessment-editor.component.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/fileupload/manage/assess/file-upload-assessment.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "53009c720f"
+     },
+     "properties": {
+      "severity": 0.338,
+      "evidence": {
+       "changed_together": 9,
+       "confidence": 0.75,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "config/ArtemisConfigHelper.java and app/app.constants.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/config/ArtemisConfigHelper.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/app.constants.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "ccff65010a"
+     },
+     "properties": {
+      "severity": 0.338,
+      "evidence": {
+       "changed_together": 9,
+       "confidence": 0.75,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "service/IrisSessionService.java and services/iris-chat.service.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/iris/service/IrisSessionService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "d19686ecee"
+     },
+     "properties": {
+      "severity": 0.289,
+      "evidence": {
+       "changed_together": 9,
+       "confidence": 0.64,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "web/CourseUpdateResource.java and update/course-update.component.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/course/web/CourseUpdateResource.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 7 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/course/manage/update/course-update.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 7 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "2fdd3c9127"
+     },
+     "properties": {
+      "severity": 0.272,
+      "evidence": {
+       "changed_together": 7,
+       "confidence": 0.78,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "web/IrisChatSessionResource.java and services/iris-chat.service.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/iris/web/IrisChatSessionResource.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 7 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 7 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "c029a6ee76"
+     },
+     "properties": {
+      "severity": 0.272,
+      "evidence": {
+       "changed_together": 7,
+       "confidence": 0.78,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "chat/PyrisChatStatusUpdateDTO.java and services/iris-chat.service.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/chat/PyrisChatStatusUpdateDTO.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 7 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 7 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "e63b23b7c9"
+     },
+     "properties": {
+      "severity": 0.272,
+      "evidence": {
+       "changed_together": 7,
+       "confidence": 0.78,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "assess/file-upload-assessment.component.ts and submission-assessment/text-submission-assessment.component.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/fileupload/manage/assess/file-upload-assessment.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/text/manage/assess/submission-assessment/text-submission-assessment.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "210ae3bc41"
+     },
+     "properties": {
+      "severity": 0.267,
+      "evidence": {
+       "changed_together": 8,
+       "confidence": 0.67,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "assess/file-upload-assessment.component.ts and code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/fileupload/manage/assess/file-upload-assessment.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "2b07b16a63"
+     },
+     "properties": {
+      "severity": 0.267,
+      "evidence": {
+       "changed_together": 8,
+       "confidence": 0.67,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "service/ProgrammingExerciseValidationService.java and update/programming-exercise-update.component.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseValidationService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "353fe668d7"
+     },
+     "properties": {
+      "severity": 0.267,
+      "evidence": {
+       "changed_together": 8,
+       "confidence": 0.67,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "session/AbstractIrisChatSessionService.java and services/iris-chat.service.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/iris/service/session/AbstractIrisChatSessionService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 10 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 10 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "cc4e773c67"
+     },
+     "properties": {
+      "severity": 0.263,
+      "evidence": {
+       "changed_together": 10,
+       "confidence": 0.53,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "update/programming-exercise-update.component.ts changes often and is complex. `programming-exercise-update.component.ts` is a 1,435-line file with 165 functions, and its history shows 66 commits and 1,827 lines of churn. The excerpt at lines 1541\u20131598 shows package-name validation handling multiple languages, project types, and import/edit states within the component."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts"
+        },
+        "region": {
+         "startLine": 1541,
+         "endLine": 1598
+        }
+       },
+       "message": {
+        "text": "most complex function validateExercisePackageName (complexity 17)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "6d97a337f6"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "commits": 66,
+       "bugfixes": 4,
+       "churn": 1827,
+       "authors": 26,
+       "ccn_total": 456,
+       "ccn_max": 17,
+       "nloc": 1435,
+       "functions": 165
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "base-chatbot/iris-base-chatbot.component.ts changes often and is complex. `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts` is a god file at 1,216 lines and 191 functions, and its history shows 65 commits with 3,348 lines of churn. The message-handling effect alone contains branching for draft finalization, anchoring, scrolling, and animation (`iris-base-chatbot.component.ts:580-647`)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts"
+        },
+        "region": {
+         "startLine": 580,
+         "endLine": 647
+        }
+       },
+       "message": {
+        "text": "most complex function (anonymous) (complexity 23)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "dd929227d1"
+     },
+     "properties": {
+      "severity": 0.999,
+      "evidence": {
+       "commits": 65,
+       "bugfixes": 5,
+       "churn": 3348,
+       "authors": 17,
+       "ccn_total": 451,
+       "ccn_max": 23,
+       "nloc": 1216,
+       "functions": 191
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "service/ExamService.java changes often and is complex. `src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java` is a 1,258-line, 65-function file and a hotspot, with 65 commits, 11 bug fixes, and 2,273 churn. Its `getStatsForChecklist` method contains substantial counting and aggregation logic (lines 1405\u20131528)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java"
+        },
+        "region": {
+         "startLine": 1405,
+         "endLine": 1528
+        }
+       },
+       "message": {
+        "text": "most complex function ExamService::getStatsForChecklist (complexity 25)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "65e1f65e19"
+     },
+     "properties": {
+      "severity": 0.998,
+      "evidence": {
+       "commits": 65,
+       "bugfixes": 11,
+       "churn": 2273,
+       "authors": 18,
+       "ccn_total": 299,
+       "ccn_max": 25,
+       "nloc": 1258,
+       "functions": 65
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "services/iris-chat.service.ts changes often and is complex. `src/main/webapp/app/iris/overview/services/iris-chat.service.ts` is a 1,038-line file with 140 functions, 53 commits, and 1,895 lines of churn; it is also a dependency hub with fan-in 19 and fan-out 29. Its `next` callback contains several validation and outcome branches (lines 1299\u20131325), consistent with the reported complexity hotspot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts"
+        },
+        "region": {
+         "startLine": 1299,
+         "endLine": 1326
+        }
+       },
+       "message": {
+        "text": "most complex function next (complexity 15)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "c35770c633"
+     },
+     "properties": {
+      "severity": 0.997,
+      "evidence": {
+       "commits": 53,
+       "bugfixes": 5,
+       "churn": 1895,
+       "authors": 15,
+       "ccn_total": 326,
+       "ccn_max": 15,
+       "nloc": 1038,
+       "functions": 140
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "update/quiz-exercise-update.component.ts changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts"
+        },
+        "region": {
+         "startLine": 813,
+         "endLine": 833
+        }
+       },
+       "message": {
+        "text": "most complex function reconcileMappingReferences (complexity 21)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "b0396f4434"
+     },
+     "properties": {
+      "severity": 0.995,
+      "evidence": {
+       "commits": 49,
+       "bugfixes": 6,
+       "churn": 1428,
+       "authors": 16,
+       "ccn_total": 259,
+       "ccn_max": 21,
+       "nloc": 808,
+       "functions": 98
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "conversation-messages/conversation-messages.component.ts changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts"
+        },
+        "region": {
+         "startLine": 219,
+         "endLine": 239
+        }
+       },
+       "message": {
+        "text": "most complex function (anonymous) (complexity 13)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "4be781e41c"
+     },
+     "properties": {
+      "severity": 0.994,
+      "evidence": {
+       "commits": 44,
+       "bugfixes": 8,
+       "churn": 1597,
+       "authors": 12,
+       "ccn_total": 290,
+       "ccn_max": 13,
+       "nloc": 868,
+       "functions": 117
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "exam-participation/exam-participation.component.ts changes often and is complex. `src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts` is a 1,002-line file with 140 functions, exceeding the 800-line threshold. It is also a hotspot: 43 commits, 1,297 lines of churn, and five bug fixes; `examStarted` handles layout, dates, submission state, and programming subscriptions (lines 518\u2013575)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts"
+        },
+        "region": {
+         "startLine": 518,
+         "endLine": 594
+        }
+       },
+       "message": {
+        "text": "most complex function examStarted (complexity 12)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "81daac96f4"
+     },
+     "properties": {
+      "severity": 0.994,
+      "evidence": {
+       "commits": 43,
+       "bugfixes": 5,
+       "churn": 1297,
+       "authors": 10,
+       "ccn_total": 304,
+       "ccn_max": 12,
+       "nloc": 1002,
+       "functions": 140
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts changes often and is complex. `code-editor-instructor-and-editor-container.component.ts` is a 914-line component with 103 functions; it has also seen 41 commits and 4,929 lines of churn. Its `navigateToLocation` method handles multiple location types and repository-switch cases (lines 978\u20131037), adding to the case for focused refactoring."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts"
+        },
+        "region": {
+         "startLine": 978,
+         "endLine": 1053
+        }
+       },
+       "message": {
+        "text": "most complex function navigateToLocation (complexity 21)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "e9df4bfaa3"
+     },
+     "properties": {
+      "severity": 0.993,
+      "evidence": {
+       "commits": 41,
+       "bugfixes": 2,
+       "churn": 4929,
+       "authors": 11,
+       "ccn_total": 299,
+       "ccn_max": 21,
+       "nloc": 914,
+       "functions": 103
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "participation/quiz-participation.component.ts changes often and is complex. `src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts` is a refactoring candidate: it has 919 lines and 104 functions, and its history shows 41 commits and 1,262 lines of churn. The nested conditions in `updateLiveHeaderInfo` illustrate decision logic concentrated in the component (`src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts:1229-1253`)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts"
+        },
+        "region": {
+         "startLine": 1229,
+         "endLine": 1253
+        }
+       },
+       "message": {
+        "text": "most complex function updateLiveHeaderInfo (complexity 16)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "21b658eb9d"
+     },
+     "properties": {
+      "severity": 0.992,
+      "evidence": {
+       "commits": 41,
+       "bugfixes": 5,
+       "churn": 1262,
+       "authors": 14,
+       "ccn_total": 281,
+       "ccn_max": 16,
+       "nloc": 919,
+       "functions": 104
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "service/QuizExerciseService.java changes often and is complex. `QuizExerciseService.java` is a 1,039-line file with 54 functions and is a hotspot with 42 commits, 2,118 churn, and total CCN of 236. Its `applyShortAnswerSolutionsFromDTOs` method combines validation, removal, and addition of solutions while tracking recalculation at lines 364\u2013423."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java"
+        },
+        "region": {
+         "startLine": 364,
+         "endLine": 436
+        }
+       },
+       "message": {
+        "text": "most complex function QuizExerciseService::applyShortAnswerSolutionsFromDTOs (complexity 19)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "231800dad8"
+     },
+     "properties": {
+      "severity": 0.992,
+      "evidence": {
+       "commits": 42,
+       "bugfixes": 6,
+       "churn": 2118,
+       "authors": 11,
+       "ccn_total": 236,
+       "ccn_max": 19,
+       "nloc": 1039,
+       "functions": 54
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "navbar/navbar.component.ts changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/core/navbar/navbar.component.ts"
+        },
+        "region": {
+         "startLine": 565,
+         "endLine": 642
+        }
+       },
+       "message": {
+        "text": "most complex function addBreadcrumbForUrlSegment (complexity 34)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "b51ae41901"
+     },
+     "properties": {
+      "severity": 0.992,
+      "evidence": {
+       "commits": 60,
+       "bugfixes": 2,
+       "churn": 1179,
+       "authors": 20,
+       "ccn_total": 202,
+       "ccn_max": 34,
+       "nloc": 904,
+       "functions": 62
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "service/ParticipationService.java changes often and is complex. `ParticipationService.java` is a maintenance hotspot: the supplied history reports 55 commits, 8 bug fixes, and 2,214 lines of churn, and identifies it as a dependency hub with fan-in 20 and fan-out 52. Its `mapToManagementDTO` method has complexity 28 and handles participant, submission, result, duration, and programming-participation data (`src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java:1282-1341`)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java"
+        },
+        "region": {
+         "startLine": 1282,
+         "endLine": 1352
+        }
+       },
+       "message": {
+        "text": "most complex function ParticipationService::mapToManagementDTO (complexity 28)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "6c115f0219"
+     },
+     "properties": {
+      "severity": 0.991,
+      "evidence": {
+       "commits": 55,
+       "bugfixes": 8,
+       "churn": 2214,
+       "authors": 17,
+       "ccn_total": 193,
+       "ccn_max": 28,
+       "nloc": 815,
+       "functions": 41
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "web/ExamResource.java changes often and is complex. `src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java` is a 999-line file with 58 functions and a hotspot history of 61 commits, 1,318 churn, and 15 authors. Its `updateExam` method spans validation, persistence, auditing, and follow-up work (lines 305\u2013364), illustrating the responsibilities concentrated in the resource."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java"
+        },
+        "region": {
+         "startLine": 305,
+         "endLine": 406
+        }
+       },
+       "message": {
+        "text": "most complex function ExamResource::updateExam (complexity 22)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "6793fc8332"
+     },
+     "properties": {
+      "severity": 0.989,
+      "evidence": {
+       "commits": 61,
+       "bugfixes": 5,
+       "churn": 1318,
+       "authors": 15,
+       "ccn_total": 162,
+       "ccn_max": 22,
+       "nloc": 999,
+       "functions": 58
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "course-conversations/course-conversations.component.ts changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/communication/shared/course-conversations/course-conversations.component.ts"
+        },
+        "region": {
+         "startLine": 412,
+         "endLine": 468
+        }
+       },
+       "message": {
+        "text": "most complex function (anonymous) (complexity 11)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "e2b08c3c29"
+     },
+     "properties": {
+      "severity": 0.989,
+      "evidence": {
+       "commits": 43,
+       "bugfixes": 5,
+       "churn": 1340,
+       "authors": 15,
+       "ccn_total": 204,
+       "ccn_max": 11,
+       "nloc": 856,
+       "functions": 113
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "modeling-submission/modeling-submission.component.ts changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts"
+        },
+        "region": {
+         "startLine": 398,
+         "endLine": 479
+        }
+       },
+       "message": {
+        "text": "most complex function updateModelingSubmission (complexity 30)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "0583b0bcbe"
+     },
+     "properties": {
+      "severity": 0.988,
+      "evidence": {
+       "commits": 37,
+       "bugfixes": 3,
+       "churn": 1405,
+       "authors": 14,
+       "ccn_total": 230,
+       "ccn_max": 30,
+       "nloc": 730,
+       "functions": 95
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "service/SharedQueueProcessingService.java changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/buildagent/service/SharedQueueProcessingService.java"
+        },
+        "region": {
+         "startLine": 481,
+         "endLine": 604
+        }
+       },
+       "message": {
+        "text": "most complex function SharedQueueProcessingService::detectAndCleanupStaleBuildJobs (complexity 21)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "91225f5db8"
+     },
+     "properties": {
+      "severity": 0.988,
+      "evidence": {
+       "commits": 49,
+       "bugfixes": 9,
+       "churn": 2682,
+       "authors": 6,
+       "ccn_total": 172,
+       "ccn_max": 21,
+       "nloc": 824,
+       "functions": 41
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "exercise-dashboard/exercise-assessment-dashboard.component.ts changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/assessment/shared/assessment-dashboard/exercise-dashboard/exercise-assessment-dashboard.component.ts"
+        },
+        "region": {
+         "startLine": 440,
+         "endLine": 526
+        }
+       },
+       "message": {
+        "text": "most complex function next (complexity 22)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "9420450391"
+     },
+     "properties": {
+      "severity": 0.988,
+      "evidence": {
+       "commits": 42,
+       "bugfixes": 4,
+       "churn": 1106,
+       "authors": 15,
+       "ccn_total": 195,
+       "ccn_max": 22,
+       "nloc": 842,
+       "functions": 88
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "update/course-update.component.ts changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/course/manage/update/course-update.component.ts"
+        },
+        "region": {
+         "startLine": 648,
+         "endLine": 702
+        }
+       },
+       "message": {
+        "text": "most complex function save (complexity 16)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "03a6b18da0"
+     },
+     "properties": {
+      "severity": 0.986,
+      "evidence": {
+       "commits": 38,
+       "bugfixes": 4,
+       "churn": 1127,
+       "authors": 10,
+       "ccn_total": 198,
+       "ccn_max": 16,
+       "nloc": 781,
+       "functions": 87
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "exercise-details/course-exercise-details.component.ts changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/course/overview/exercise-details/course-exercise-details.component.ts"
+        },
+        "region": {
+         "startLine": 528,
+         "endLine": 576
+        }
+       },
+       "message": {
+        "text": "most complex function (anonymous) (complexity 14)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7a9be15c64"
+     },
+     "properties": {
+      "severity": 0.986,
+      "evidence": {
+       "commits": 36,
+       "bugfixes": 7,
+       "churn": 606,
+       "authors": 11,
+       "ccn_total": 228,
+       "ccn_max": 14,
+       "nloc": 711,
+       "functions": 105
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "monaco/code-editor-monaco.component.ts changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts"
+        },
+        "region": {
+         "startLine": 342,
+         "endLine": 392
+        }
+       },
+       "message": {
+        "text": "most complex function selectFileInEditor (complexity 17)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "bbfd171822"
+     },
+     "properties": {
+      "severity": 0.986,
+      "evidence": {
+       "commits": 34,
+       "bugfixes": 5,
+       "churn": 1241,
+       "authors": 11,
+       "ccn_total": 253,
+       "ccn_max": 17,
+       "nloc": 805,
+       "functions": 95
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "services/course-management.service.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/course/manage/services/course-management.service.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "291607706a"
+     },
+     "properties": {
+      "severity": 0.982,
+      "evidence": {
+       "fan_in": 69,
+       "fan_out": 36,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "service/ExerciseService.java is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "ba032c8824"
+     },
+     "properties": {
+      "severity": 0.968,
+      "evidence": {
+       "fan_in": 23,
+       "fan_out": 53,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "domain/Exercise.java is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7993c0a240"
+     },
+     "properties": {
+      "severity": 0.967,
+      "evidence": {
+       "fan_in": 285,
+       "fan_out": 24,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "service/ParticipationService.java is a dependency hub. `ParticipationService.java` is a maintenance hotspot: the supplied history reports 55 commits, 8 bug fixes, and 2,214 lines of churn, and identifies it as a dependency hub with fan-in 20 and fan-out 52. Its `mapToManagementDTO` method has complexity 28 and handles participant, submission, result, duration, and programming-participation data (`src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java:1282-1341`)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "0b67edd4be"
+     },
+     "properties": {
+      "severity": 0.964,
+      "evidence": {
+       "fan_in": 20,
+       "fan_out": 52,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "monaco/markdown-editor-monaco.component.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "6f683c5766"
+     },
+     "properties": {
+      "severity": 0.964,
+      "evidence": {
+       "fan_in": 25,
+       "fan_out": 37,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "services/exam-management.service.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exam/manage/services/exam-management.service.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "4537dd44a7"
+     },
+     "properties": {
+      "severity": 0.962,
+      "evidence": {
+       "fan_in": 28,
+       "fan_out": 33,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "services/exercise.service.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exercise/services/exercise.service.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "2ae1bd33d2"
+     },
+     "properties": {
+      "severity": 0.955,
+      "evidence": {
+       "fan_in": 69,
+       "fan_out": 22,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "repository/CourseRepository.java is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/course/repository/CourseRepository.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "8454ab8281"
+     },
+     "properties": {
+      "severity": 0.954,
+      "evidence": {
+       "fan_in": 128,
+       "fan_out": 21,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "repository/StudentParticipationRepository.java is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "196c33e05b"
+     },
+     "properties": {
+      "severity": 0.953,
+      "evidence": {
+       "fan_in": 61,
+       "fan_out": 22,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "service/AuthorizationCheckService.java is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "61065d8f88"
+     },
+     "properties": {
+      "severity": 0.95,
+      "evidence": {
+       "fan_in": 169,
+       "fan_out": 20,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "service/ExerciseVersionService.java is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "e6ef798e8e"
+     },
+     "properties": {
+      "severity": 0.949,
+      "evidence": {
+       "fan_in": 27,
+       "fan_out": 26,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "repository/ProgrammingExerciseRepository.java is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/programming/repository/ProgrammingExerciseRepository.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "9b70c03d02"
+     },
+     "properties": {
+      "severity": 0.948,
+      "evidence": {
+       "fan_in": 107,
+       "fan_out": 20,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "service/SubmissionService.java is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exercise/service/SubmissionService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "97f20361cd"
+     },
+     "properties": {
+      "severity": 0.945,
+      "evidence": {
+       "fan_in": 16,
+       "fan_out": 37,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "services/iris-chat.service.ts is a dependency hub. `src/main/webapp/app/iris/overview/services/iris-chat.service.ts` is a 1,038-line file with 140 functions, 53 commits, and 1,895 lines of churn; it is also a dependency hub with fan-in 19 and fan-out 29. Its `next` callback contains several validation and outcome branches (lines 1299\u20131325), consistent with the reported complexity hotspot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "694137dc51"
+     },
+     "properties": {
+      "severity": 0.944,
+      "evidence": {
+       "fan_in": 19,
+       "fan_out": 29,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "repository/SubmissionRepository.java is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/SubmissionRepository.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "5d5b77a19f"
+     },
+     "properties": {
+      "severity": 0.942,
+      "evidence": {
+       "fan_in": 51,
+       "fan_out": 20,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "service/communication.service.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/communication/service/communication.service.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "36abd99717"
+     },
+     "properties": {
+      "severity": 0.941,
+      "evidence": {
+       "fan_in": 20,
+       "fan_out": 27,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "service/SearchableEntityWeaviateService.java is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/globalsearch/service/SearchableEntityWeaviateService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "9fac4967fd"
+     },
+     "properties": {
+      "severity": 0.931,
+      "evidence": {
+       "fan_in": 25,
+       "fan_out": 21,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "conversation/ChannelService.java is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/communication/service/conversation/ChannelService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "433318cad4"
+     },
+     "properties": {
+      "severity": 0.926,
+      "evidence": {
+       "fan_in": 29,
+       "fan_out": 19,
+       "thresholds": [
+        15.0,
+        19.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "service/LocalVCServletService.java is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "28cc5a2b20"
+     },
+     "properties": {
+      "severity": 0.88,
+      "evidence": {
+       "commits": 34,
+       "authors": 4,
+       "top_author_share": 0.91
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "user/UserService.java is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/account/service/user/UserService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "fb29087dab"
+     },
+     "properties": {
+      "severity": 0.878,
+      "evidence": {
+       "commits": 26,
+       "authors": 3,
+       "top_author_share": 0.92
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "service/GitService.java is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "984941f817"
+     },
+     "properties": {
+      "severity": 0.852,
+      "evidence": {
+       "commits": 21,
+       "authors": 3,
+       "top_author_share": 0.9
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "domain/Feedback.java is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Feedback.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "a712c4c6dd"
+     },
+     "properties": {
+      "severity": 0.831,
+      "evidence": {
+       "commits": 15,
+       "authors": 2,
+       "top_author_share": 0.93
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "services/programming-submission.service.ts is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/programming/shared/services/programming-submission.service.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "8c8d8b441d"
+     },
+     "properties": {
+      "severity": 0.816,
+      "evidence": {
+       "commits": 25,
+       "authors": 5,
+       "top_author_share": 0.84
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "domain/User.java is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/account/domain/User.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "a2fbb7e2bb"
+     },
+     "properties": {
+      "severity": 0.795,
+      "evidence": {
+       "commits": 22,
+       "authors": 4,
+       "top_author_share": 0.86
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "update/user-management-update.component.ts is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/admin/user-management/update/user-management-update.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "c3ae2695c0"
+     },
+     "properties": {
+      "severity": 0.78,
+      "evidence": {
+       "commits": 25,
+       "authors": 3,
+       "top_author_share": 0.84
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "service/Lti13Service.java is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/lti/service/Lti13Service.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "0e53c8fc79"
+     },
+     "properties": {
+      "severity": 0.776,
+      "evidence": {
+       "commits": 24,
+       "authors": 5,
+       "top_author_share": 0.83
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "conversation-member-row/conversation-member-row.component.ts is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/communication/course-conversations-components/dialogs/conversation-detail-dialog/tabs/conversation-members/conversation-member-row/conversation-member-row.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "19879e4adb"
+     },
+     "properties": {
+      "severity": 0.748,
+      "evidence": {
+       "commits": 19,
+       "authors": 4,
+       "top_author_share": 0.84
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "admin/AdminUserResource.java is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/account/web/admin/AdminUserResource.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "4da1d55973"
+     },
+     "properties": {
+      "severity": 0.744,
+      "evidence": {
+       "commits": 15,
+       "authors": 3,
+       "top_author_share": 0.87
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "build-agent-details/build-agent-details.component.ts is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/localci/build-agent-details/build-agent-details.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "55655a77e3"
+     },
+     "properties": {
+      "severity": 0.734,
+      "evidence": {
+       "commits": 20,
+       "authors": 3,
+       "top_author_share": 0.8
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "build-job-detail/build-job-detail.component.ts is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/localci/build-queue/build-job-detail/build-job-detail.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "0c8cbc25b0"
+     },
+     "properties": {
+      "severity": 0.728,
+      "evidence": {
+       "commits": 15,
+       "authors": 2,
+       "top_author_share": 0.8
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "note",
+     "message": {
+      "text": "updating-result/updating-result.component.ts is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exercise/result/updating-result/updating-result.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "637c7642ed"
+     },
+     "properties": {
+      "severity": 0.689,
+      "evidence": {
+       "commits": 15,
+       "authors": 4,
+       "top_author_share": 0.8
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "note",
+     "message": {
+      "text": "team-participate/team-students-online-list.component.ts is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/exercise/team/team-participate/team-students-online-list.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "fd2ac2c5b6"
+     },
+     "properties": {
+      "severity": 0.678,
+      "evidence": {
+       "commits": 16,
+       "authors": 3,
+       "top_author_share": 0.81
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "note",
+     "message": {
+      "text": "web/ExerciseSharingResource.java is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/programming/web/ExerciseSharingResource.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "86f13c28ca"
+     },
+     "properties": {
+      "severity": 0.67,
+      "evidence": {
+       "commits": 15,
+       "authors": 3,
+       "top_author_share": 0.87
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "note",
+     "message": {
+      "text": "web/ProgrammingExerciseRetrievalResource.java is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/programming/web/ProgrammingExerciseRetrievalResource.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7041fb4ffd"
+     },
+     "properties": {
+      "severity": 0.663,
+      "evidence": {
+       "commits": 19,
+       "authors": 4,
+       "top_author_share": 0.84
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "note",
+     "message": {
+      "text": "web/AccountResource.java is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/account/web/AccountResource.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "6ebecf2ffd"
+     },
+     "properties": {
+      "severity": 0.653,
+      "evidence": {
+       "commits": 15,
+       "authors": 3,
+       "top_author_share": 0.87
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "note",
+     "message": {
+      "text": "conversation-header/conversation-header.component.ts is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/communication/course-conversations-components/layout/conversation-header/conversation-header.component.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "6e56e8be71"
+     },
+     "properties": {
+      "severity": 0.638,
+      "evidence": {
+       "commits": 15,
+       "authors": 4,
+       "top_author_share": 0.8
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "note",
+     "message": {
+      "text": "service/FileUploadSubmissionService.java is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/fileupload/service/FileUploadSubmissionService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "ddf2ab03e2"
+     },
+     "properties": {
+      "severity": 0.637,
+      "evidence": {
+       "commits": 20,
+       "authors": 3,
+       "top_author_share": 0.8
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "note",
+     "message": {
+      "text": "service/ContinuousPlagiarismControlService.java is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/plagiarism/service/ContinuousPlagiarismControlService.java"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "38c62d720d"
+     },
+     "properties": {
+      "severity": 0.612,
+      "evidence": {
+       "commits": 16,
+       "authors": 3,
+       "top_author_share": 0.81
+      }
+     }
+    },
+    {
+     "ruleId": "unstable_dependency",
+     "level": "note",
+     "message": {
+      "text": "Stable module app/foundation depends on less stable modules"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/pipes/artemis-date.pipe.ts"
+        },
+        "region": {
+         "startLine": 6,
+         "endLine": 6
+        }
+       },
+       "message": {
+        "text": "depends on less stable weekdays.ts"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/pipes/feedback-content.pipe.ts"
+        },
+        "region": {
+         "startLine": 2,
+         "endLine": 2
+        }
+       },
+       "message": {
+        "text": "depends on less stable feedback.model.ts"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/service/base-api-http.service.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "depends on less stable metrics.model.ts"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/service/file.service.ts"
+        },
+        "region": {
+         "startLine": 6,
+         "endLine": 6
+        }
+       },
+       "message": {
+        "text": "depends on less stable programming-exercise.model.ts"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/foundation/types/sidebar.ts"
+        },
+        "region": {
+         "startLine": 6,
+         "endLine": 6
+        }
+       },
+       "message": {
+        "text": "depends on less stable conversation.model.ts"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "8bf439887b"
+     },
+     "properties": {
+      "severity": 0.667,
+      "evidence": {
+       "instability": 0.267,
+       "unstable_targets": {
+        "src/main/webapp/app/tutorialgroup": 0.769,
+        "src/main/webapp/app/assessment": 0.552,
+        "src/main/webapp/app/admin": 0.609,
+        "src/main/webapp/app/programming": 0.543,
+        "src/main/webapp/app/communication": 0.609,
+        "src/main/webapp/app/exam": 0.562,
+        "src/main/webapp/app/course": 0.527,
+        "src/main/webapp/app/quiz": 0.667
+       },
+       "dependents": 33
+      }
+     }
+    },
+    {
+     "ruleId": "unstable_dependency",
+     "level": "note",
+     "message": {
+      "text": "Stable module webapp/app depends on less stable modules"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/app.component.ts"
+        },
+        "region": {
+         "startLine": 20,
+         "endLine": 20
+        }
+       },
+       "message": {
+        "text": "depends on less stable setup-passkey-modal.component.ts"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/app.component.ts"
+        },
+        "region": {
+         "startLine": 7,
+         "endLine": 7
+        }
+       },
+       "message": {
+        "text": "depends on less stable exam-participation.service.ts"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/app.component.ts"
+        },
+        "region": {
+         "startLine": 11,
+         "endLine": 11
+        }
+       },
+       "message": {
+        "text": "depends on less stable course-notification-popup-overlay.component.ts"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "b15b5a0d12"
+     },
+     "properties": {
+      "severity": 0.429,
+      "evidence": {
+       "instability": 0.219,
+       "unstable_targets": {
+        "src/main/webapp/app/course": 0.527,
+        "src/main/webapp/app/exam": 0.562,
+        "src/main/webapp/app/notification": 0.636
+       },
+       "dependents": 25
+      }
+     }
+    },
+    {
+     "ruleId": "unstable_dependency",
+     "level": "note",
+     "message": {
+      "text": "Stable module app/core depends on less stable modules"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/core/home/home.component.ts"
+        },
+        "region": {
+         "startLine": 27,
+         "endLine": 27
+        }
+       },
+       "message": {
+        "text": "depends on less stable lti-login-continuation.service.ts"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/core/legal/data-export/data-export.component.ts"
+        },
+        "region": {
+         "startLine": 10,
+         "endLine": 10
+        }
+       },
+       "message": {
+        "text": "depends on less stable data-export.model.ts"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/core/navbar/global-search/components/views/iris-answer/global-search-iris-answer.component.ts"
+        },
+        "region": {
+         "startLine": 8,
+         "endLine": 8
+        }
+       },
+       "message": {
+        "text": "depends on less stable iris-logo.component.ts"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/core/navbar/global-search/components/views/iris-answer/global-search-iris-answer.component.ts"
+        },
+        "region": {
+         "startLine": 22,
+         "endLine": 22
+        }
+       },
+       "message": {
+        "text": "depends on less stable lecture-deep-link.model.ts"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/webapp/app/core/navbar/navbar.component.ts"
+        },
+        "region": {
+         "startLine": 64,
+         "endLine": 64
+        }
+       },
+       "message": {
+        "text": "depends on less stable hyperion-activity-tray.component.ts"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "6e1bef351b"
+     },
+     "properties": {
+      "severity": 0.4,
+      "evidence": {
+       "instability": 0.326,
+       "unstable_targets": {
+        "src/main/webapp/app/lti": 0.7,
+        "src/main/webapp/app/admin": 0.609,
+        "src/main/webapp/app/iris": 0.588,
+        "src/main/webapp/app/lecture": 0.667,
+        "src/main/webapp/app/hyperion": 0.636,
+        "src/main/webapp/app/notification": 0.636
+       },
+       "dependents": 31
+      }
+     }
+    },
+    {
+     "ruleId": "violation",
+     "level": "warning",
+     "message": {
+      "text": "Repository layer depends on service/web layer (58 imports)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/account/repository/ldap/LdapUserRepository.java"
+        },
+        "region": {
+         "startLine": 9,
+         "endLine": 9
+        }
+       },
+       "message": {
+        "text": "imports LdapUserDto.java"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/account/repository/oidc/DistributedOIDCAuthorizationRequestRepository.java"
+        },
+        "region": {
+         "startLine": 26,
+         "endLine": 26
+        }
+       },
+       "message": {
+        "text": "imports DistributedDataProvider.java"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/account/repository/oidc/DistributedOIDCAuthorizationRequestRepository.java"
+        },
+        "region": {
+         "startLine": 27,
+         "endLine": 27
+        }
+       },
+       "message": {
+        "text": "imports DistributedMap.java"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/account/repository/passkey/DistributedHttpSessionPublicKeyCredentialCreationOptionsRepository.java"
+        },
+        "region": {
+         "startLine": 21,
+         "endLine": 21
+        }
+       },
+       "message": {
+        "text": "imports DistributedDataProvider.java"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/account/repository/passkey/DistributedHttpSessionPublicKeyCredentialCreationOptionsRepository.java"
+        },
+        "region": {
+         "startLine": 22,
+         "endLine": 22
+        }
+       },
+       "message": {
+        "text": "imports DistributedMap.java"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "571c14aa1e"
+     },
+     "properties": {
+      "severity": 0.884,
+      "evidence": {
+       "rule": "Repository layer depends on service/web layer",
+       "violations": 58,
+       "examples": [
+        "src/main/java/de/tum/cit/aet/artemis/account/repository/ldap/LdapUserRepository.java -> src/main/java/de/tum/cit/aet/artemis/account/service/ldap/LdapUserDto.java",
+        "src/main/java/de/tum/cit/aet/artemis/account/repository/oidc/DistributedOIDCAuthorizationRequestRepository.java -> src/main/java/de/tum/cit/aet/artemis/core/service/distributed/api/DistributedDataProvider.java",
+        "src/main/java/de/tum/cit/aet/artemis/account/repository/oidc/DistributedOIDCAuthorizationRequestRepository.java -> src/main/java/de/tum/cit/aet/artemis/core/service/distributed/api/map/DistributedMap.java",
+        "src/main/java/de/tum/cit/aet/artemis/account/repository/passkey/DistributedHttpSessionPublicKeyCredentialCreationOptionsRepository.java -> src/main/java/de/tum/cit/aet/artemis/core/service/distributed/api/DistributedDataProvider.java",
+        "src/main/java/de/tum/cit/aet/artemis/account/repository/passkey/DistributedHttpSessionPublicKeyCredentialCreationOptionsRepository.java -> src/main/java/de/tum/cit/aet/artemis/core/service/distributed/api/map/DistributedMap.java",
+        "src/main/java/de/tum/cit/aet/artemis/account/repository/passkey/DistributedPublicKeyCredentialRequestOptionsRepository.java -> src/main/java/de/tum/cit/aet/artemis/core/service/distributed/api/DistributedDataProvider.java",
+        "src/main/java/de/tum/cit/aet/artemis/account/repository/passkey/DistributedPublicKeyCredentialRequestOptionsRepository.java -> src/main/java/de/tum/cit/aet/artemis/core/service/distributed/api/map/DistributedMap.java",
+        "src/main/java/de/tum/cit/aet/artemis/assessment/repository/ParticipantScoreRepository.java -> src/main/java/de/tum/cit/aet/artemis/assessment/service/ParticipantScoreScheduleService.java",
+        "src/main/java/de/tum/cit/aet/artemis/atlas/repository/LearningPathRepository.java -> src/main/java/de/tum/cit/aet/artemis/atlas/service/learningpath/LearningPathRepositoryService.java",
+        "src/main/java/de/tum/cit/aet/artemis/exercise/repository/ExerciseRepository.java -> src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "violation",
+     "level": "warning",
+     "message": {
+      "text": "Service layer depends on web layer (28 imports)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/account/service/AccountService.java"
+        },
+        "region": {
+         "startLine": 21,
+         "endLine": 21
+        }
+       },
+       "message": {
+        "text": "imports AccountResource.java"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/account/service/AccountService.java"
+        },
+        "region": {
+         "startLine": 28,
+         "endLine": 28
+        }
+       },
+       "message": {
+        "text": "imports PublicAccountResource.java"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/assessment/service/AssessmentService.java"
+        },
+        "region": {
+         "startLine": 31,
+         "endLine": 31
+        }
+       },
+       "message": {
+        "text": "imports ResultWebsocketService.java"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/assessment/service/AssessmentUploadResultService.java"
+        },
+        "region": {
+         "startLine": 30,
+         "endLine": 30
+        }
+       },
+       "message": {
+        "text": "imports ResultWebsocketService.java"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/assessment/service/AthenaFeedbackScheduler.java"
+        },
+        "region": {
+         "startLine": 11,
+         "endLine": 11
+        }
+       },
+       "message": {
+        "text": "imports ResultWebsocketService.java"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "7f74b21ac7"
+     },
+     "properties": {
+      "severity": 0.73,
+      "evidence": {
+       "rule": "Service layer depends on web layer",
+       "violations": 28,
+       "examples": [
+        "src/main/java/de/tum/cit/aet/artemis/account/service/AccountService.java -> src/main/java/de/tum/cit/aet/artemis/account/web/AccountResource.java",
+        "src/main/java/de/tum/cit/aet/artemis/account/service/AccountService.java -> src/main/java/de/tum/cit/aet/artemis/core/web/open/PublicAccountResource.java",
+        "src/main/java/de/tum/cit/aet/artemis/assessment/service/AssessmentService.java -> src/main/java/de/tum/cit/aet/artemis/assessment/web/ResultWebsocketService.java",
+        "src/main/java/de/tum/cit/aet/artemis/assessment/service/AssessmentUploadResultService.java -> src/main/java/de/tum/cit/aet/artemis/assessment/web/ResultWebsocketService.java",
+        "src/main/java/de/tum/cit/aet/artemis/assessment/service/AthenaFeedbackScheduler.java -> src/main/java/de/tum/cit/aet/artemis/assessment/web/ResultWebsocketService.java",
+        "src/main/java/de/tum/cit/aet/artemis/assessment/service/ResultService.java -> src/main/java/de/tum/cit/aet/artemis/assessment/web/ResultWebsocketService.java",
+        "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamDeletionService.java -> src/main/java/de/tum/cit/aet/artemis/exam/web/ExamWebsocketTopics.java",
+        "src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseDeletionService.java -> src/main/java/de/tum/cit/aet/artemis/exercise/web/ExerciseWebsocketTopics.java",
+        "src/main/java/de/tum/cit/aet/artemis/exercise/service/team/TeamService.java -> src/main/java/de/tum/cit/aet/artemis/exercise/web/TeamResource.java",
+        "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/PyrisConnectorService.java -> src/main/java/de/tum/cit/aet/artemis/iris/web/internal/PyrisInternalStatusUpdateResource.java"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "violation",
+     "level": "note",
+     "message": {
+      "text": "Domain layer depends on service/web/repository layer (23 imports)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/BonusStrategy.java"
+        },
+        "region": {
+         "startLine": 9,
+         "endLine": 9
+        }
+       },
+       "message": {
+        "text": "imports GradingScaleRepository.java"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/IBonusStrategy.java"
+        },
+        "region": {
+         "startLine": 4,
+         "endLine": 4
+        }
+       },
+       "message": {
+        "text": "imports GradingScaleRepository.java"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/ParticipantScore.java"
+        },
+        "region": {
+         "startLine": 28,
+         "endLine": 28
+        }
+       },
+       "message": {
+        "text": "imports ParticipantScoreScheduleService.java"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Result.java"
+        },
+        "region": {
+         "startLine": 53,
+         "endLine": 53
+        }
+       },
+       "message": {
+        "text": "imports ExerciseDateService.java"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/main/java/de/tum/cit/aet/artemis/core/domain/FileUpload.java"
+        },
+        "region": {
+         "startLine": 10,
+         "endLine": 10
+        }
+       },
+       "message": {
+        "text": "imports FileUploadScheduleService.java"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "3d3d4e8c19"
+     },
+     "properties": {
+      "severity": 0.689,
+      "evidence": {
+       "rule": "Domain layer depends on service/web/repository layer",
+       "violations": 23,
+       "examples": [
+        "src/main/java/de/tum/cit/aet/artemis/assessment/domain/BonusStrategy.java -> src/main/java/de/tum/cit/aet/artemis/assessment/repository/GradingScaleRepository.java",
+        "src/main/java/de/tum/cit/aet/artemis/assessment/domain/IBonusStrategy.java -> src/main/java/de/tum/cit/aet/artemis/assessment/repository/GradingScaleRepository.java",
+        "src/main/java/de/tum/cit/aet/artemis/assessment/domain/ParticipantScore.java -> src/main/java/de/tum/cit/aet/artemis/assessment/service/ParticipantScoreScheduleService.java",
+        "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Result.java -> src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseDateService.java",
+        "src/main/java/de/tum/cit/aet/artemis/core/domain/FileUpload.java -> src/main/java/de/tum/cit/aet/artemis/core/service/file/FileUploadScheduleService.java",
+        "src/main/java/de/tum/cit/aet/artemis/exam/domain/event/ExamLiveEvent.java -> src/main/java/de/tum/cit/aet/artemis/exam/service/ExamLiveEventsService.java",
+        "src/main/java/de/tum/cit/aet/artemis/exercise/domain/TeamAssignmentConfig.java -> src/main/java/de/tum/cit/aet/artemis/exercise/web/TeamAssignmentConfigConstraints.java",
+        "src/main/java/de/tum/cit/aet/artemis/fileupload/domain/FileUploadSubmission.java -> src/main/java/de/tum/cit/aet/artemis/core/service/FileService.java",
+        "src/main/java/de/tum/cit/aet/artemis/iris/domain/message/IrisMessage.java -> src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/status/PyrisActivityDTO.java",
+        "src/main/java/de/tum/cit/aet/artemis/iris/domain/message/IrisMessageToolActivityConverter.java -> src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/status/PyrisActivityDTO.java"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

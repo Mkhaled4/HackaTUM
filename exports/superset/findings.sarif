@@ -1,0 +1,5338 @@
+{
+ "version": "2.1.0",
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "repo-judge",
+     "informationUri": "https://github.com/Mkhaled4",
+     "rules": [
+      {
+       "id": "hotspot",
+       "shortDescription": {
+        "text": "Changes often and is complex"
+       }
+      },
+      {
+       "id": "cycle",
+       "shortDescription": {
+        "text": "Modules depend on each other"
+       }
+      },
+      {
+       "id": "hub",
+       "shortDescription": {
+        "text": "Many incoming and outgoing dependencies"
+       }
+      },
+      {
+       "id": "god_file",
+       "shortDescription": {
+        "text": "Very large file with many functions"
+       }
+      },
+      {
+       "id": "unstable_dependency",
+       "shortDescription": {
+        "text": "Stable module depends on less stable modules"
+       }
+      },
+      {
+       "id": "hidden_coupling",
+       "shortDescription": {
+        "text": "Files change together without an import"
+       }
+      },
+      {
+       "id": "knowledge_risk",
+       "shortDescription": {
+        "text": "Mostly changed by one person"
+       }
+      },
+      {
+       "id": "untested_churn",
+       "shortDescription": {
+        "text": "Changes often without its tests"
+       }
+      },
+      {
+       "id": "violation",
+       "shortDescription": {
+        "text": "Breaks an architecture rule"
+       }
+      }
+     ]
+    }
+   },
+   "versionControlProvenance": [
+    {
+     "repositoryUri": "https://github.com/apache/superset",
+     "revisionId": "7810ec116b2be6b198b70a0c5b752711b03ee954"
+    }
+   ],
+   "results": [
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "superset/utils and superset/commands depend on each other. The reported cycle is highly asymmetric, with 223 imports in the main direction and 2 in the reverse direction. The two identified cycle-closing imports are in `superset/utils/date_parser.py:45` and `superset/utils/pdf.py:21`."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/utils/date_parser.py"
+        },
+        "region": {
+         "startLine": 45,
+         "endLine": 45
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/utils/pdf.py"
+        },
+        "region": {
+         "startLine": 21,
+         "endLine": 21
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "632da4244e"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "imports_main_direction": 223,
+       "imports_back_direction": 2,
+       "cut_these": [
+        "superset/utils/date_parser.py -> superset/commands/chart/exceptions.py",
+        "superset/utils/pdf.py -> superset/commands/report/exceptions.py"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "superset and superset/commands depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/app.py"
+        },
+        "region": {
+         "startLine": 226,
+         "endLine": 226
+        }
+       },
+       "message": {
+        "text": "imports seed.py, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/jinja_context.py"
+        },
+        "region": {
+         "startLine": 33,
+         "endLine": 33
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "be71ab2a74"
+     },
+     "properties": {
+      "severity": 0.981,
+      "evidence": {
+       "imports_main_direction": 181,
+       "imports_back_direction": 2,
+       "cut_these": [
+        "superset/app.py -> superset/commands/theme/seed.py",
+        "superset/jinja_context.py -> superset/commands/dataset/exceptions.py"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "superset/models and superset/commands depend on each other. The findings report a dependency cycle between `superset/models` and `superset/commands`, with 132 imports in one direction and 1 in the other, and identify `superset/models/core.py -> superset/commands/database/exceptions.py` as the edge to cut. However, the supplied `core.py` line 67 imports `marshmallow.exceptions.ValidationError`, so the provided code does not show that edge."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/core.py"
+        },
+        "region": {
+         "startLine": 67,
+         "endLine": 67
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "ea7595aef4"
+     },
+     "properties": {
+      "severity": 0.922,
+      "evidence": {
+       "imports_main_direction": 132,
+       "imports_back_direction": 1,
+       "cut_these": [
+        "superset/models/core.py -> superset/commands/database/exceptions.py"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "superset and superset/db_engine_specs depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/jinja_context.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imports presto.py, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/result_set.py"
+        },
+        "region": {
+         "startLine": 29,
+         "endLine": 29
+        }
+       },
+       "message": {
+        "text": "imports __init__.py, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/sql_lab.py"
+        },
+        "region": {
+         "startLine": 50,
+         "endLine": 50
+        }
+       },
+       "message": {
+        "text": "imports __init__.py, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "6ba71e8e08"
+     },
+     "properties": {
+      "severity": 0.896,
+      "evidence": {
+       "imports_main_direction": 115,
+       "imports_back_direction": 3,
+       "cut_these": [
+        "superset/jinja_context.py -> superset/db_engine_specs/presto.py",
+        "superset/result_set.py -> superset/db_engine_specs/__init__.py",
+        "superset/sql_lab.py -> superset/db_engine_specs/__init__.py"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "superset and superset/views depend on each other. The analysis reports a dependency cycle between `superset` and `superset/views`, with 83 imports in one direction and 1 in the other. However, its proposed cut (`superset/jinja_context.py` \u2192 `superset/views/utils.py`) does not match the supplied code at `superset/jinja_context.py:42`, which imports `superset.common.utils.time_range_utils`."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/jinja_context.py"
+        },
+        "region": {
+         "startLine": 42,
+         "endLine": 42
+        }
+       },
+       "message": {
+        "text": "imports utils.py, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "e4c37e2e20"
+     },
+     "properties": {
+      "severity": 0.835,
+      "evidence": {
+       "imports_main_direction": 83,
+       "imports_back_direction": 1,
+       "cut_these": [
+        "superset/jinja_context.py -> superset/views/utils.py"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "src/components and src/pages depend on each other. The reported cycle is strongly asymmetric: there are 80 imports from `src/components` to `src/pages` and one in the reverse direction. The identified edge is `src/components/MobileRouteGuard/index.tsx:21`, which imports `src/pages/MobileUnsupported`."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/MobileRouteGuard/index.tsx"
+        },
+        "region": {
+         "startLine": 21,
+         "endLine": 21
+        }
+       },
+       "message": {
+        "text": "imports index.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "1d281b2d39"
+     },
+     "properties": {
+      "severity": 0.829,
+      "evidence": {
+       "imports_main_direction": 80,
+       "imports_back_direction": 1,
+       "cut_these": [
+        "superset-frontend/src/components/MobileRouteGuard/index.tsx -> superset-frontend/src/pages/MobileUnsupported/index.tsx"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "superset/utils and superset/db_engine_specs depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/utils/hive.py"
+        },
+        "region": {
+         "startLine": 32,
+         "endLine": 32
+        }
+       },
+       "message": {
+        "text": "imports base.py, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/utils/oauth2.py"
+        },
+        "region": {
+         "startLine": 20,
+         "endLine": 20
+        }
+       },
+       "message": {
+        "text": "imports base.py, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "ca9c0206ba"
+     },
+     "properties": {
+      "severity": 0.772,
+      "evidence": {
+       "imports_main_direction": 59,
+       "imports_back_direction": 2,
+       "cut_these": [
+        "superset/utils/hive.py -> superset/db_engine_specs/base.py",
+        "superset/utils/oauth2.py -> superset/db_engine_specs/base.py"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "src/views and src/pages depend on each other. `src/views` and `src/pages` depend on each other, with 56 imports in one direction and 1 in the other. `superset-frontend/src/views/routes.tsx:29` imports `Home` from `src/pages/Home`, closing the cycle."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/views/routes.tsx"
+        },
+        "region": {
+         "startLine": 29,
+         "endLine": 29
+        }
+       },
+       "message": {
+        "text": "imports index.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "bc0e58898f"
+     },
+     "properties": {
+      "severity": 0.762,
+      "evidence": {
+       "imports_main_direction": 56,
+       "imports_back_direction": 1,
+       "cut_these": [
+        "superset-frontend/src/views/routes.tsx -> superset-frontend/src/pages/Home/index.tsx"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "superset/daos and superset/commands depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/daos/chart.py"
+        },
+        "region": {
+         "startLine": 28,
+         "endLine": 28
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/daos/dashboard.py"
+        },
+        "region": {
+         "startLine": 35,
+         "endLine": 35
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/daos/database.py"
+        },
+        "region": {
+         "startLine": 39,
+         "endLine": 39
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/daos/tag.py"
+        },
+        "region": {
+         "startLine": 23,
+         "endLine": 23
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/daos/tag.py"
+        },
+        "region": {
+         "startLine": 24,
+         "endLine": 24
+        }
+       },
+       "message": {
+        "text": "imports utils.py, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "22c4033d35"
+     },
+     "properties": {
+      "severity": 0.749,
+      "evidence": {
+       "imports_main_direction": 142,
+       "imports_back_direction": 7,
+       "cut_these": [
+        "superset/daos/chart.py -> superset/commands/chart/exceptions.py",
+        "superset/daos/dashboard.py -> superset/commands/dashboard/exceptions.py",
+        "superset/daos/database.py -> superset/commands/database/ssh_tunnel/exceptions.py",
+        "superset/daos/tag.py -> superset/commands/tag/exceptions.py",
+        "superset/daos/tag.py -> superset/commands/tag/utils.py",
+        "superset/daos/tag.py -> superset/commands/utils.py",
+        "superset/daos/tasks.py -> superset/commands/tasks/exceptions.py"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "src/utils and src/dashboard depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/utils/downloadUtils.ts"
+        },
+        "region": {
+         "startLine": 25,
+         "endLine": 25
+        }
+       },
+       "message": {
+        "text": "imports constants.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/utils/urlUtils.ts"
+        },
+        "region": {
+         "startLine": 33,
+         "endLine": 33
+        }
+       },
+       "message": {
+        "text": "imports activeDashboardFilters.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/utils/urlUtils.ts"
+        },
+        "region": {
+         "startLine": 34,
+         "endLine": 34
+        }
+       },
+       "message": {
+        "text": "imports serializeActiveFilterValues.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "b4578e596b"
+     },
+     "properties": {
+      "severity": 0.741,
+      "evidence": {
+       "imports_main_direction": 50,
+       "imports_back_direction": 3,
+       "cut_these": [
+        "superset-frontend/src/utils/downloadUtils.ts -> superset-frontend/src/dashboard/constants.ts",
+        "superset-frontend/src/utils/urlUtils.ts -> superset-frontend/src/dashboard/util/activeDashboardFilters.ts",
+        "superset-frontend/src/utils/urlUtils.ts -> superset-frontend/src/dashboard/util/serializeActiveFilterValues.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "src/features and src/pages depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/features/groups/GroupListModal.tsx"
+        },
+        "region": {
+         "startLine": 23,
+         "endLine": 23
+        }
+       },
+       "message": {
+        "text": "imports index.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/features/groups/types.ts"
+        },
+        "region": {
+         "startLine": 19,
+         "endLine": 19
+        }
+       },
+       "message": {
+        "text": "imports index.tsx, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/features/home/ActivityTable.tsx"
+        },
+        "region": {
+         "startLine": 27,
+         "endLine": 27
+        }
+       },
+       "message": {
+        "text": "imports index.tsx, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/features/home/ChartTable.tsx"
+        },
+        "region": {
+         "startLine": 41,
+         "endLine": 41
+        }
+       },
+       "message": {
+        "text": "imports index.tsx, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/features/home/DashboardTable.tsx"
+        },
+        "region": {
+         "startLine": 36,
+         "endLine": 36
+        }
+       },
+       "message": {
+        "text": "imports index.tsx, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "464c410464"
+     },
+     "properties": {
+      "severity": 0.727,
+      "evidence": {
+       "imports_main_direction": 123,
+       "imports_back_direction": 10,
+       "cut_these": [
+        "superset-frontend/src/features/groups/GroupListModal.tsx -> superset-frontend/src/pages/GroupsList/index.tsx",
+        "superset-frontend/src/features/groups/types.ts -> superset-frontend/src/pages/GroupsList/index.tsx",
+        "superset-frontend/src/features/home/ActivityTable.tsx -> superset-frontend/src/pages/Home/index.tsx",
+        "superset-frontend/src/features/home/ChartTable.tsx -> superset-frontend/src/pages/Home/index.tsx",
+        "superset-frontend/src/features/home/DashboardTable.tsx -> superset-frontend/src/pages/Home/index.tsx",
+        "superset-frontend/src/features/home/SavedQueries.tsx -> superset-frontend/src/pages/Home/index.tsx",
+        "superset-frontend/src/features/roles/RoleListDuplicateModal.tsx -> superset-frontend/src/pages/RolesList/index.tsx",
+        "superset-frontend/src/features/roles/RoleListEditModal.tsx -> superset-frontend/src/pages/RolesList/index.tsx",
+        "superset-frontend/src/features/roles/RoleListEditModal.tsx -> superset-frontend/src/pages/UsersList/types.ts",
+        "superset-frontend/src/features/users/UserListModal.tsx -> superset-frontend/src/pages/UsersList/types.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "src/utils and src/explore depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/utils/getControlsForVizType.ts"
+        },
+        "region": {
+         "startLine": 22,
+         "endLine": 22
+        }
+       },
+       "message": {
+        "text": "imports controls.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/utils/simpleFilterToAdhoc.ts"
+        },
+        "region": {
+         "startLine": 28,
+         "endLine": 28
+        }
+       },
+       "message": {
+        "text": "imports types.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/utils/simpleFilterToAdhoc.ts"
+        },
+        "region": {
+         "startLine": 30,
+         "endLine": 30
+        }
+       },
+       "message": {
+        "text": "imports translateToSQL.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/utils/simpleFilterToAdhoc.ts"
+        },
+        "region": {
+         "startLine": 29,
+         "endLine": 29
+        }
+       },
+       "message": {
+        "text": "imports constants.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "27fc656b0f"
+     },
+     "properties": {
+      "severity": 0.709,
+      "evidence": {
+       "imports_main_direction": 42,
+       "imports_back_direction": 4,
+       "cut_these": [
+        "superset-frontend/src/utils/getControlsForVizType.ts -> superset-frontend/src/explore/controls.tsx",
+        "superset-frontend/src/utils/simpleFilterToAdhoc.ts -> superset-frontend/src/explore/components/controls/FilterControl/types.ts",
+        "superset-frontend/src/utils/simpleFilterToAdhoc.ts -> superset-frontend/src/explore/components/controls/FilterControl/utils/translateToSQL.ts",
+        "superset-frontend/src/utils/simpleFilterToAdhoc.ts -> superset-frontend/src/explore/constants.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "warning",
+     "message": {
+      "text": "superset/extensions and superset/commands depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/extensions/exceptions.py"
+        },
+        "region": {
+         "startLine": 19,
+         "endLine": 19
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/extensions/ssh.py"
+        },
+        "region": {
+         "startLine": 38,
+         "endLine": 38
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "1ad57c6587"
+     },
+     "properties": {
+      "severity": 0.705,
+      "evidence": {
+       "imports_main_direction": 41,
+       "imports_back_direction": 2,
+       "cut_these": [
+        "superset/extensions/exceptions.py -> superset/commands/exceptions.py",
+        "superset/extensions/ssh.py -> superset/commands/database/ssh_tunnel/exceptions.py"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "superset/key_value and superset/commands depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/key_value/commands/prune.py"
+        },
+        "region": {
+         "startLine": 26,
+         "endLine": 26
+        }
+       },
+       "message": {
+        "text": "imports base.py, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/key_value/exceptions.py"
+        },
+        "region": {
+         "startLine": 19,
+         "endLine": 19
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "62981f5cfd"
+     },
+     "properties": {
+      "severity": 0.676,
+      "evidence": {
+       "imports_main_direction": 35,
+       "imports_back_direction": 2,
+       "cut_these": [
+        "superset/key_value/commands/prune.py -> superset/commands/base.py",
+        "superset/key_value/exceptions.py -> superset/commands/exceptions.py"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "src/components and src/features depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Chart/DrillBy/DrillByModal.tsx"
+        },
+        "region": {
+         "startLine": 54,
+         "endLine": 54
+        }
+       },
+       "message": {
+        "text": "imports useDatasetMetadataBar.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Chart/DrillDetail/DrillDetailPane.tsx"
+        },
+        "region": {
+         "startLine": 58,
+         "endLine": 58
+        }
+       },
+       "message": {
+        "text": "imports useDatasetMetadataBar.tsx, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Chart/DrillDetail/DrillDetailPane.tsx"
+        },
+        "region": {
+         "startLine": 63,
+         "endLine": 63
+        }
+       },
+       "message": {
+        "text": "imports label.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/DatabaseSelector/index.tsx"
+        },
+        "region": {
+         "startLine": 58,
+         "endLine": 58
+        }
+       },
+       "message": {
+        "text": "imports label.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Datasource/ChangeDatasourceModal/index.tsx"
+        },
+        "region": {
+         "startLine": 53,
+         "endLine": 53
+        }
+       },
+       "message": {
+        "text": "imports constants.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "9d7a0af9e5"
+     },
+     "properties": {
+      "severity": 0.661,
+      "evidence": {
+       "imports_main_direction": 79,
+       "imports_back_direction": 15,
+       "cut_these": [
+        "superset-frontend/src/components/Chart/DrillBy/DrillByModal.tsx -> superset-frontend/src/features/datasets/metadataBar/useDatasetMetadataBar.tsx",
+        "superset-frontend/src/components/Chart/DrillDetail/DrillDetailPane.tsx -> superset-frontend/src/features/datasets/metadataBar/useDatasetMetadataBar.tsx",
+        "superset-frontend/src/components/Chart/DrillDetail/DrillDetailPane.tsx -> superset-frontend/src/features/semanticLayers/label.ts",
+        "superset-frontend/src/components/DatabaseSelector/index.tsx -> superset-frontend/src/features/semanticLayers/label.ts",
+        "superset-frontend/src/components/Datasource/ChangeDatasourceModal/index.tsx -> superset-frontend/src/features/datasets/constants.ts",
+        "superset-frontend/src/components/Datasource/ChangeDatasourceModal/index.tsx -> superset-frontend/src/features/semanticLayers/label.ts",
+        "superset-frontend/src/components/Datasource/ChangeDatasourceModal/index.tsx -> superset-frontend/src/features/subjects/SubjectPile/index.tsx",
+        "superset-frontend/src/components/Datasource/DatasourceModal/index.tsx -> superset-frontend/src/features/datasets/types.ts",
+        "superset-frontend/src/components/Datasource/DatasourceModal/index.tsx -> superset-frontend/src/features/subjects/SubjectPicker/index.tsx",
+        "superset-frontend/src/components/Datasource/components/DatasourceEditor/DatasourceEditor.tsx -> superset-frontend/src/features/subjects/SubjectPicker/index.tsx"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "src/components and src/explore depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Chart/Chart.tsx"
+        },
+        "region": {
+         "startLine": 36,
+         "endLine": 36
+        }
+       },
+       "message": {
+        "text": "imports types.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Chart/ChartRenderer.tsx"
+        },
+        "region": {
+         "startLine": 68,
+         "endLine": 68
+        }
+       },
+       "message": {
+        "text": "imports getDisplayControlNames.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Chart/ChartRenderer.tsx"
+        },
+        "region": {
+         "startLine": 58,
+         "endLine": 58
+        }
+       },
+       "message": {
+        "text": "imports types.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Chart/DrillBy/DrillByModal.tsx"
+        },
+        "region": {
+         "startLine": 52,
+         "endLine": 52
+        }
+       },
+       "message": {
+        "text": "imports formData.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Chart/DrillBy/DrillByModal.tsx"
+        },
+        "region": {
+         "startLine": 52,
+         "endLine": 52
+        }
+       },
+       "message": {
+        "text": "imports index.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "717e0ebc4c"
+     },
+     "properties": {
+      "severity": 0.62,
+      "evidence": {
+       "imports_main_direction": 60,
+       "imports_back_direction": 28,
+       "cut_these": [
+        "superset-frontend/src/components/Chart/Chart.tsx -> superset-frontend/src/explore/types.ts",
+        "superset-frontend/src/components/Chart/ChartRenderer.tsx -> superset-frontend/src/explore/controlUtils/getDisplayControlNames.ts",
+        "superset-frontend/src/components/Chart/ChartRenderer.tsx -> superset-frontend/src/explore/types.ts",
+        "superset-frontend/src/components/Chart/DrillBy/DrillByModal.tsx -> superset-frontend/src/explore/exploreUtils/formData.ts",
+        "superset-frontend/src/components/Chart/DrillBy/DrillByModal.tsx -> superset-frontend/src/explore/exploreUtils/index.ts",
+        "superset-frontend/src/components/Chart/DrillBy/useResultsTableView.tsx -> superset-frontend/src/explore/components/DataTablesPane/components/SingleQueryResultPane.tsx",
+        "superset-frontend/src/components/Chart/DrillDetail/DrillDetailTableControls.tsx -> superset-frontend/src/explore/components/DataTableControl/index.tsx",
+        "superset-frontend/src/components/Datasource/ChangeDatasourceModal/index.tsx -> superset-frontend/src/explore/exploreUtils/index.ts",
+        "superset-frontend/src/components/Datasource/FoldersEditor/TreeItem.tsx -> superset-frontend/src/explore/components/controls/OptionControls/index.tsx",
+        "superset-frontend/src/components/Datasource/FoldersEditor/constants.ts -> superset-frontend/src/explore/components/DatasourcePanel/types.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "src/components and src/dashboard depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Chart/Chart.tsx"
+        },
+        "region": {
+         "startLine": 37,
+         "endLine": 37
+        }
+       },
+       "message": {
+        "text": "imports constants.ts, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Chart/ChartContextMenu/ChartContextMenu.tsx"
+        },
+        "region": {
+         "startLine": 46,
+         "endLine": 46
+        }
+       },
+       "message": {
+        "text": "imports types.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Chart/ChartContextMenu/ChartContextMenu.tsx"
+        },
+        "region": {
+         "startLine": 52,
+         "endLine": 52
+        }
+       },
+       "message": {
+        "text": "imports crossFilters.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Chart/ChartContextMenu/ChartContextMenu.tsx"
+        },
+        "region": {
+         "startLine": 51,
+         "endLine": 51
+        }
+       },
+       "message": {
+        "text": "imports sharedFilterStateHold.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Chart/ChartRenderer.tsx"
+        },
+        "region": {
+         "startLine": 59,
+         "endLine": 59
+        }
+       },
+       "message": {
+        "text": "imports sharedFilterStateHold.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "9e13bf53db"
+     },
+     "properties": {
+      "severity": 0.615,
+      "evidence": {
+       "imports_main_direction": 58,
+       "imports_back_direction": 15,
+       "cut_these": [
+        "superset-frontend/src/components/Chart/Chart.tsx -> superset-frontend/src/dashboard/constants.ts",
+        "superset-frontend/src/components/Chart/ChartContextMenu/ChartContextMenu.tsx -> superset-frontend/src/dashboard/types.ts",
+        "superset-frontend/src/components/Chart/ChartContextMenu/ChartContextMenu.tsx -> superset-frontend/src/dashboard/util/crossFilters.ts",
+        "superset-frontend/src/components/Chart/ChartContextMenu/ChartContextMenu.tsx -> superset-frontend/src/dashboard/util/sharedFilterStateHold.ts",
+        "superset-frontend/src/components/Chart/ChartRenderer.tsx -> superset-frontend/src/dashboard/util/sharedFilterStateHold.ts",
+        "superset-frontend/src/components/Chart/DrillBy/DrillByModal.tsx -> superset-frontend/src/dashboard/containers/DashboardPage.tsx",
+        "superset-frontend/src/components/Chart/DrillBy/DrillByModal.tsx -> superset-frontend/src/dashboard/types.ts",
+        "superset-frontend/src/components/Chart/DrillBy/DrillByModal.tsx -> superset-frontend/src/dashboard/util/isEmbedded.ts",
+        "superset-frontend/src/components/Chart/DrillDetail/DrillDetailModal.tsx -> superset-frontend/src/dashboard/containers/DashboardPage.tsx",
+        "superset-frontend/src/components/Chart/DrillDetail/DrillDetailModal.tsx -> superset-frontend/src/dashboard/types.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "superset and superset/utils depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/config.py"
+        },
+        "region": {
+         "startLine": 70,
+         "endLine": 70
+        }
+       },
+       "message": {
+        "text": "imports __init__.py, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/config.py"
+        },
+        "region": {
+         "startLine": 71,
+         "endLine": 71
+        }
+       },
+       "message": {
+        "text": "imports encrypt.py, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/config.py"
+        },
+        "region": {
+         "startLine": 72,
+         "endLine": 72
+        }
+       },
+       "message": {
+        "text": "imports export_storage.py, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/config.py"
+        },
+        "region": {
+         "startLine": 31,
+         "endLine": 31
+        }
+       },
+       "message": {
+        "text": "imports log.py, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/config.py"
+        },
+        "region": {
+         "startLine": 74,
+         "endLine": 74
+        }
+       },
+       "message": {
+        "text": "imports logging_configurator.py, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "e82da16ca9"
+     },
+     "properties": {
+      "severity": 0.61,
+      "evidence": {
+       "imports_main_direction": 56,
+       "imports_back_direction": 22,
+       "cut_these": [
+        "superset/config.py -> superset/utils/__init__.py",
+        "superset/config.py -> superset/utils/encrypt.py",
+        "superset/config.py -> superset/utils/export_storage.py",
+        "superset/config.py -> superset/utils/log.py",
+        "superset/config.py -> superset/utils/logging_configurator.py",
+        "superset/config.py -> superset/utils/version.py",
+        "superset/constants.py -> superset/utils/backports.py",
+        "superset/dataframe.py -> superset/utils/core.py",
+        "superset/errors.py -> superset/utils/backports.py",
+        "superset/forms.py -> superset/utils/__init__.py"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "superset/models and superset/db_engine_specs depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/core.py"
+        },
+        "region": {
+         "startLine": 97,
+         "endLine": 97
+        }
+       },
+       "message": {
+        "text": "imports base.py, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/helpers.py"
+        },
+        "region": {
+         "startLine": 132,
+         "endLine": 132
+        }
+       },
+       "message": {
+        "text": "imports __init__.py, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/helpers.py"
+        },
+        "region": {
+         "startLine": 132,
+         "endLine": 132
+        }
+       },
+       "message": {
+        "text": "imports base.py, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/helpers.py"
+        },
+        "region": {
+         "startLine": 354,
+         "endLine": 354
+        }
+       },
+       "message": {
+        "text": "imports clickhouse.py, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/helpers.py"
+        },
+        "region": {
+         "startLine": 64,
+         "endLine": 64
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "419b2191ee"
+     },
+     "properties": {
+      "severity": 0.605,
+      "evidence": {
+       "imports_main_direction": 54,
+       "imports_back_direction": 8,
+       "cut_these": [
+        "superset/models/core.py -> superset/db_engine_specs/base.py",
+        "superset/models/helpers.py -> superset/db_engine_specs/__init__.py",
+        "superset/models/helpers.py -> superset/db_engine_specs/base.py",
+        "superset/models/helpers.py -> superset/db_engine_specs/clickhouse.py",
+        "superset/models/helpers.py -> superset/db_engine_specs/exceptions.py",
+        "superset/models/helpers.py -> superset/db_engine_specs/mssql.py",
+        "superset/models/sql_lab.py -> superset/db_engine_specs/__init__.py",
+        "superset/models/sql_lab.py -> superset/db_engine_specs/base.py"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "cycle",
+     "level": "note",
+     "message": {
+      "text": "src/views and src/features depend on each other"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/views/App.tsx"
+        },
+        "region": {
+         "startLine": 39,
+         "endLine": 39
+        }
+       },
+       "message": {
+        "text": "imports Menu.tsx, closing the cycle"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/views/CRUD/hooks.ts"
+        },
+        "region": {
+         "startLine": 43,
+         "endLine": 43
+        }
+       },
+       "message": {
+        "text": "imports types.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/views/CRUD/utils.tsx"
+        },
+        "region": {
+         "startLine": 30,
+         "endLine": 30
+        }
+       },
+       "message": {
+        "text": "imports types.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/views/CRUD/utils.tsx"
+        },
+        "region": {
+         "startLine": 20,
+         "endLine": 20
+        }
+       },
+       "message": {
+        "text": "imports utils.ts, closing the cycle"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/views/store.ts"
+        },
+        "region": {
+         "startLine": 33,
+         "endLine": 33
+        }
+       },
+       "message": {
+        "text": "imports reducer.ts, closing the cycle"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "627c3a3f44"
+     },
+     "properties": {
+      "severity": 0.56,
+      "evidence": {
+       "imports_main_direction": 40,
+       "imports_back_direction": 8,
+       "cut_these": [
+        "superset-frontend/src/views/App.tsx -> superset-frontend/src/features/home/Menu.tsx",
+        "superset-frontend/src/views/CRUD/hooks.ts -> superset-frontend/src/features/databases/types.ts",
+        "superset-frontend/src/views/CRUD/utils.tsx -> superset-frontend/src/features/home/types.ts",
+        "superset-frontend/src/views/CRUD/utils.tsx -> superset-frontend/src/features/subjects/SubjectPicker/utils.ts",
+        "superset-frontend/src/views/store.ts -> superset-frontend/src/features/reports/ReportModal/reducer.ts",
+        "superset-frontend/src/views/store.ts -> superset-frontend/src/features/versionHistory/reducer.ts",
+        "superset-frontend/src/views/store.ts -> superset-frontend/src/features/versionHistory/sessionLogMiddleware.ts",
+        "superset-frontend/src/views/types.ts -> superset-frontend/src/features/alerts/types.ts"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "models/helpers.py is very large (5500 lines). Prioritize `superset/models/helpers.py`: it is a 5,500-line file with 245 functions and is reported as a high-churn, complex dependency hub. Its `get_sqla_query` method has numerous arguments and branch-related complexity suppressions (`superset/models/helpers.py:6970-7006`)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/helpers.py"
+        },
+        "region": {
+         "startLine": 6970,
+         "endLine": 8595
+        }
+       },
+       "message": {
+        "text": "largest complexity in get_sqla_query"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "34f6a5b140"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "nloc": 5500,
+       "functions": 245,
+       "long_functions": 9,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "security/manager.py is very large (4648 lines). `security/manager.py` is a maintenance hotspot: it has 4,648 lines and 241 functions, and its history shows 163 commits, including 102 bug fixes. The `raise_for_access` method spans lines 5829\u20136616 and explicitly suppresses complexity-related lint checks at lines 5829\u201330."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/security/manager.py"
+        },
+        "region": {
+         "startLine": 5829,
+         "endLine": 6616
+        }
+       },
+       "message": {
+        "text": "largest complexity in raise_for_access"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "56ce4de3ae"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "nloc": 4648,
+       "functions": 241,
+       "long_functions": 10,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "chart/schemas.py is very large (6243 lines). `superset/mcp_service/chart/schemas.py` is a 6,243-line file with 157 functions, and its 130 commits, 66 bug-fix commits, and 10,772 lines of churn mark it as a substantial maintenance hotspot. The complex `adapt_native_form_data` method (lines 5238\u20135297) sits in a dependency hub with fan-in 60 and fan-out 20."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/chart/schemas.py"
+        },
+        "region": {
+         "startLine": 5238,
+         "endLine": 5513
+        }
+       },
+       "message": {
+        "text": "largest complexity in adapt_native_form_data"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "8b2ff37483"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "nloc": 6243,
+       "functions": 157,
+       "long_functions": 8,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "chart/chart_utils.py is very large (3541 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/chart/chart_utils.py"
+        },
+        "region": {
+         "startLine": 4121,
+         "endLine": 4308
+        }
+       },
+       "message": {
+        "text": "largest complexity in merge_update_form_data"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "cae5ea670e"
+     },
+     "properties": {
+      "severity": 0.876,
+      "evidence": {
+       "nloc": 3541,
+       "functions": 118,
+       "long_functions": 13,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "dashboard/schemas.py is very large (3237 lines). Prioritize `superset/mcp_service/dashboard/schemas.py`: it is 3,237 lines with 78 functions, and the file has high change activity (86 commits, including 44 bug fixes) and dependency counts above the reported hub thresholds. Its `redact_filter_state_data_model_metadata` function contains substantial branching and validation logic (`superset/mcp_service/dashboard/schemas.py`, lines 2360\u20132419)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/dashboard/schemas.py"
+        },
+        "region": {
+         "startLine": 2360,
+         "endLine": 2452
+        }
+       },
+       "message": {
+        "text": "largest complexity in redact_filter_state_data_model_metadata"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "fa685e9bf8"
+     },
+     "properties": {
+      "severity": 0.801,
+      "evidence": {
+       "nloc": 3237,
+       "functions": 78,
+       "long_functions": 5,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "warning",
+     "message": {
+      "text": "alerts/AlertReportModal.tsx is very large (3078 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/features/alerts/AlertReportModal.tsx"
+        },
+        "region": {
+         "startLine": 576,
+         "endLine": 3530
+        }
+       },
+       "message": {
+        "text": "largest complexity in AlertReportModal"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "d745d50c62"
+     },
+     "properties": {
+      "severity": 0.761,
+      "evidence": {
+       "nloc": 3078,
+       "functions": 199,
+       "long_functions": 4,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "DatasourceEditor/DatasourceEditor.tsx is very large (2720 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Datasource/components/DatasourceEditor/DatasourceEditor.tsx"
+        },
+        "region": {
+         "startLine": 2559,
+         "endLine": 2870
+        }
+       },
+       "message": {
+        "text": "largest complexity in (anonymous)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "b912afa4d9"
+     },
+     "properties": {
+      "severity": 0.673,
+      "evidence": {
+       "nloc": 2720,
+       "functions": 198,
+       "long_functions": 8,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "sqla/models.py is very large (2527 lines). `superset/connectors/sqla/models.py` is a large, frequently changed dependency hub: it has 2,527 lines and 153 functions, with 123 commits (67 bug fixes) and fan-in of 135. The file\u2019s `data_for_slices` method is identified as its largest complexity hotspot; lines 957\u20131002 show it collecting metric and column references from slice form data."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/connectors/sqla/models.py"
+        },
+        "region": {
+         "startLine": 943,
+         "endLine": 1082
+        }
+       },
+       "message": {
+        "text": "largest complexity in data_for_slices"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "5ca4535bca"
+     },
+     "properties": {
+      "severity": 0.625,
+      "evidence": {
+       "nloc": 2527,
+       "functions": 153,
+       "long_functions": 7,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "examples/countries.py is very large (2481 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/examples/countries.py"
+        },
+        "region": {
+         "startLine": 2503,
+         "endLine": 2507
+        }
+       },
+       "message": {
+        "text": "largest complexity in get"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "b29755169f"
+     },
+     "properties": {
+      "severity": 0.614,
+      "evidence": {
+       "nloc": 2481,
+       "functions": 1,
+       "long_functions": 0,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "sql/parse.py is very large (2433 lines). Treat `superset/sql/parse.py` as a maintenance hotspot: it is 2,433 lines with 193 functions and has 110 commits, including 69 bug fixes. `tokenize_kql` is the largest-complexity function, with branching string-state logic at `superset/sql/parse.py:3264-3307`."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/sql/parse.py"
+        },
+        "region": {
+         "startLine": 3254,
+         "endLine": 3312
+        }
+       },
+       "message": {
+        "text": "largest complexity in tokenize_kql"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "ac5c224dea"
+     },
+     "properties": {
+      "severity": 0.602,
+      "evidence": {
+       "nloc": 2433,
+       "functions": 193,
+       "long_functions": 1,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "report/execute.py is very large (2404 lines). Prioritize `superset/commands/report/execute.py`: it is a 2,404-line file with 79 functions, and its history shows 70 commits, including 43 bug fixes. Its complex `run()` method handles retry gating and cancellation alongside execution ownership and context setup (`superset/commands/report/execute.py:2901-2960`)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/commands/report/execute.py"
+        },
+        "region": {
+         "startLine": 2901,
+         "endLine": 3098
+        }
+       },
+       "message": {
+        "text": "largest complexity in run"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "ed8dbd602a"
+     },
+     "properties": {
+      "severity": 0.595,
+      "evidence": {
+       "nloc": 2404,
+       "functions": 79,
+       "long_functions": 11,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "chart/preview_utils.py is very large (2396 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/chart/preview_utils.py"
+        },
+        "region": {
+         "startLine": 1060,
+         "endLine": 1234
+        }
+       },
+       "message": {
+        "text": "largest complexity in _prepare_gauge_preview"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "6f6ac263bc"
+     },
+     "properties": {
+      "severity": 0.593,
+      "evidence": {
+       "nloc": 2396,
+       "functions": 78,
+       "long_functions": 7,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "sqla/partition_mapping.py is very large (2377 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/connectors/sqla/partition_mapping.py"
+        },
+        "region": {
+         "startLine": 3320,
+         "endLine": 3424
+        }
+       },
+       "message": {
+        "text": "largest complexity in drop_unmapped_value_transforms"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "be3bb43035"
+     },
+     "properties": {
+      "severity": 0.588,
+      "evidence": {
+       "nloc": 2377,
+       "functions": 111,
+       "long_functions": 10,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "FiltersConfigForm/FiltersConfigForm.tsx is very large (2234 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/dashboard/components/nativeFilters/FiltersConfigModal/FiltersConfigForm/FiltersConfigForm.tsx"
+        },
+        "region": {
+         "startLine": 349,
+         "endLine": 2592
+        }
+       },
+       "message": {
+        "text": "largest complexity in FiltersConfigForm"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "53f8fb5c15"
+     },
+     "properties": {
+      "severity": 0.553,
+      "evidence": {
+       "nloc": 2234,
+       "functions": 75,
+       "long_functions": 1,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "DatabaseModal/index.tsx is very large (2183 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/features/databases/DatabaseModal/index.tsx"
+        },
+        "region": {
+         "startLine": 273,
+         "endLine": 708
+        }
+       },
+       "message": {
+        "text": "largest complexity in dbReducer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "2e2d80ba2b"
+     },
+     "properties": {
+      "severity": 0.54,
+      "evidence": {
+       "nloc": 2183,
+       "functions": 137,
+       "long_functions": 3,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "dashboards/api.py is very large (2127 lines). Static analysis identifies `superset/dashboards/api.py` as a 2,127-line file with 53 functions and a hotspot history of 105 commits, including 61 bugfixes. The `cache_dashboard_screenshot` method is explicitly marked `noqa: C901` at `superset/dashboards/api.py:2398`."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/dashboards/api.py"
+        },
+        "region": {
+         "startLine": 2398,
+         "endLine": 2819
+        }
+       },
+       "message": {
+        "text": "largest complexity in cache_dashboard_screenshot"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "b3ec00ebee"
+     },
+     "properties": {
+      "severity": 0.526,
+      "evidence": {
+       "nloc": 2127,
+       "functions": 53,
+       "long_functions": 3,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "db_engine_specs/base.py is very large (2117 lines). Static analysis identifies `superset/db_engine_specs/base.py` as a 2,117-line hotspot with 156 functions, frequent changes, and high dependency fan-in. Its `fetch_data` method combines cursor handling, row normalization, and exception mapping (`superset/db_engine_specs/base.py`, lines 1806\u20131849)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/db_engine_specs/base.py"
+        },
+        "region": {
+         "startLine": 1806,
+         "endLine": 1849
+        }
+       },
+       "message": {
+        "text": "largest complexity in fetch_data"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "ae8e78deed"
+     },
+     "properties": {
+      "severity": 0.524,
+      "evidence": {
+       "nloc": 2117,
+       "functions": 156,
+       "long_functions": 1,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "src/countries.ts is very large (2027 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/plugins/plugin-chart-world-map/src/countries.ts"
+        },
+        "region": {
+         "startLine": 2044,
+         "endLine": 2056
+        }
+       },
+       "message": {
+        "text": "largest complexity in getCountry"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "91a7ff4d78"
+     },
+     "properties": {
+      "severity": 0.501,
+      "evidence": {
+       "nloc": 2027,
+       "functions": 6,
+       "long_functions": 0,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "charts/schemas.py is very large (1922 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/charts/schemas.py"
+        },
+        "region": {
+         "startLine": 61,
+         "endLine": 77
+        }
+       },
+       "message": {
+        "text": "largest complexity in get_time_grain_choices"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "ef0225a07e"
+     },
+     "properties": {
+      "severity": 0.475,
+      "evidence": {
+       "nloc": 1922,
+       "functions": 11,
+       "long_functions": 0,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "god_file",
+     "level": "note",
+     "message": {
+      "text": "DatasetList/index.tsx is very large (1885 lines)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/pages/DatasetList/index.tsx"
+        },
+        "region": {
+         "startLine": 333,
+         "endLine": 2192
+        }
+       },
+       "message": {
+        "text": "largest complexity in DatasetList"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "105021a6cb"
+     },
+     "properties": {
+      "severity": 0.466,
+      "evidence": {
+       "nloc": 1885,
+       "functions": 121,
+       "long_functions": 5,
+       "threshold": 1347
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "warning",
+     "message": {
+      "text": "utils/featureFlags.ts and superset/config.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/packages/superset-ui-core/src/utils/featureFlags.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 21 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/config.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 21 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "51bbda4fd8"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "changed_together": 21,
+       "confidence": 1.0,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "warning",
+     "message": {
+      "text": "charts/api.py and dashboards/api.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/charts/api.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 35 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/dashboards/api.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 35 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "5aa6bee652"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "changed_together": 35,
+       "confidence": 0.81,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "src/controlPanel.tsx and src/controlPanel.tsx change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/plugins/plugin-chart-ag-grid-table/src/controlPanel.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 18 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/plugins/plugin-chart-table/src/controlPanel.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 18 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "8f409e2232"
+     },
+     "properties": {
+      "severity": 0.648,
+      "evidence": {
+       "changed_together": 18,
+       "confidence": 0.72,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "alerts/AlertReportModal.tsx and report/execute.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/features/alerts/AlertReportModal.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 15 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/commands/report/execute.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 15 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "b6d986994d"
+     },
+     "properties": {
+      "severity": 0.402,
+      "evidence": {
+       "changed_together": 15,
+       "confidence": 0.54,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "report/execute.py and notifications/email.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/commands/report/execute.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 10 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/reports/notifications/email.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 10 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "44f0e26c7f"
+     },
+     "properties": {
+      "severity": 0.357,
+      "evidence": {
+       "changed_together": 10,
+       "confidence": 0.71,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "superset/config.py and tasks/scheduler.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/config.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/tasks/scheduler.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "0626047c94"
+     },
+     "properties": {
+      "severity": 0.338,
+      "evidence": {
+       "changed_together": 9,
+       "confidence": 0.75,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "types/bootstrapTypes.ts and views/base.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/types/bootstrapTypes.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/views/base.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "4128ac1a19"
+     },
+     "properties": {
+      "severity": 0.336,
+      "evidence": {
+       "changed_together": 11,
+       "confidence": 0.61,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "alerts/AlertReportModal.tsx and reports/models.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/features/alerts/AlertReportModal.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/reports/models.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "4d4bcab5a3"
+     },
+     "properties": {
+      "severity": 0.336,
+      "evidence": {
+       "changed_together": 11,
+       "confidence": 0.61,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "views/routes.tsx and initialization/__init__.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/views/routes.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/initialization/__init__.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 9 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "74e417fd04"
+     },
+     "properties": {
+      "severity": 0.312,
+      "evidence": {
+       "changed_together": 9,
+       "confidence": 0.69,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "utils/D3Formatting.ts and setup/setupFormatters.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/packages/superset-ui-chart-controls/src/utils/D3Formatting.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 7 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/setup/setupFormatters.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 7 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "8a075e12ea"
+     },
+     "properties": {
+      "severity": 0.306,
+      "evidence": {
+       "changed_together": 7,
+       "confidence": 0.88,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "report/execute.py and notifications/slack_mixin.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/commands/report/execute.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 6 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/reports/notifications/slack_mixin.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 6 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "3121394fa4"
+     },
+     "properties": {
+      "severity": 0.3,
+      "evidence": {
+       "changed_together": 6,
+       "confidence": 1.0,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "utils/getColorFormatters.ts and ConditionalFormattingControl/FormattingPopoverContent.tsx change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/packages/superset-ui-chart-controls/src/utils/getColorFormatters.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/explore/components/controls/ConditionalFormattingControl/FormattingPopoverContent.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "fa7b4feae2"
+     },
+     "properties": {
+      "severity": 0.291,
+      "evidence": {
+       "changed_together": 8,
+       "confidence": 0.73,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "ChartContextMenu/ChartContextMenu.tsx and SliceHeaderControls/index.tsx change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/components/Chart/ChartContextMenu/ChartContextMenu.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/dashboard/components/SliceHeaderControls/index.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "485bcb9cc4"
+     },
+     "properties": {
+      "severity": 0.275,
+      "evidence": {
+       "changed_together": 11,
+       "confidence": 0.5,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "UploadDataModel/index.tsx and databases/schemas.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/features/databases/UploadDataModel/index.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 7 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/databases/schemas.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 7 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "43e87a620e"
+     },
+     "properties": {
+      "severity": 0.272,
+      "evidence": {
+       "changed_together": 7,
+       "confidence": 0.78,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "dashboards/api.py and saved_queries/api.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/dashboards/api.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/queries/saved_queries/api.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "33f488ed71"
+     },
+     "properties": {
+      "severity": 0.267,
+      "evidence": {
+       "changed_together": 8,
+       "confidence": 0.67,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "superset/config.py and utils/slack.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/config.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/utils/slack.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "34c7c93b85"
+     },
+     "properties": {
+      "severity": 0.267,
+      "evidence": {
+       "changed_together": 8,
+       "confidence": 0.67,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "charts/api.py and saved_queries/api.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/charts/api.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/queries/saved_queries/api.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "59b30b3e66"
+     },
+     "properties": {
+      "severity": 0.267,
+      "evidence": {
+       "changed_together": 8,
+       "confidence": 0.67,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "src/constants.ts and views/base.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/constants.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/views/base.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "73586e5b40"
+     },
+     "properties": {
+      "severity": 0.267,
+      "evidence": {
+       "changed_together": 8,
+       "confidence": 0.67,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "alerts/AlertReportModal.tsx and reports/schemas.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/features/alerts/AlertReportModal.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 10 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/reports/schemas.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 10 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "46936d56d2"
+     },
+     "properties": {
+      "severity": 0.263,
+      "evidence": {
+       "changed_together": 10,
+       "confidence": 0.53,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "alerts/AlertReportModal.tsx and notifications/base.py change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/features/alerts/AlertReportModal.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 6 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/reports/notifications/base.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 6 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "b7e8944b72"
+     },
+     "properties": {
+      "severity": 0.257,
+      "evidence": {
+       "changed_together": 6,
+       "confidence": 0.86,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "models/helpers.py changes often and is complex. Prioritize `superset/models/helpers.py`: it is a 5,500-line file with 245 functions and is reported as a high-churn, complex dependency hub. Its `get_sqla_query` method has numerous arguments and branch-related complexity suppressions (`superset/models/helpers.py:6970-7006`)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/helpers.py"
+        },
+        "region": {
+         "startLine": 6970,
+         "endLine": 8595
+        }
+       },
+       "message": {
+        "text": "most complex function get_sqla_query (complexity 313)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "32f02477bb"
+     },
+     "properties": {
+      "severity": 1.0,
+      "evidence": {
+       "commits": 180,
+       "bugfixes": 126,
+       "churn": 8814,
+       "authors": 56,
+       "ccn_total": 1512,
+       "ccn_max": 313,
+       "nloc": 5500,
+       "functions": 245
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "chart/schemas.py changes often and is complex. `superset/mcp_service/chart/schemas.py` is a 6,243-line file with 157 functions, and its 130 commits, 66 bug-fix commits, and 10,772 lines of churn mark it as a substantial maintenance hotspot. The complex `adapt_native_form_data` method (lines 5238\u20135297) sits in a dependency hub with fan-in 60 and fan-out 20."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/chart/schemas.py"
+        },
+        "region": {
+         "startLine": 5238,
+         "endLine": 5513
+        }
+       },
+       "message": {
+        "text": "most complex function adapt_native_form_data (complexity 73)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7730b17da5"
+     },
+     "properties": {
+      "severity": 0.999,
+      "evidence": {
+       "commits": 130,
+       "bugfixes": 66,
+       "churn": 10772,
+       "authors": 20,
+       "ccn_total": 1189,
+       "ccn_max": 73,
+       "nloc": 6243,
+       "functions": 157
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "security/manager.py changes often and is complex. `security/manager.py` is a maintenance hotspot: it has 4,648 lines and 241 functions, and its history shows 163 commits, including 102 bug fixes. The `raise_for_access` method spans lines 5829\u20136616 and explicitly suppresses complexity-related lint checks at lines 5829\u201330."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/security/manager.py"
+        },
+        "region": {
+         "startLine": 5829,
+         "endLine": 6616
+        }
+       },
+       "message": {
+        "text": "most complex function raise_for_access (complexity 139)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "90cc8d4809"
+     },
+     "properties": {
+      "severity": 0.999,
+      "evidence": {
+       "commits": 163,
+       "bugfixes": 102,
+       "churn": 7639,
+       "authors": 47,
+       "ccn_total": 1175,
+       "ccn_max": 139,
+       "nloc": 4648,
+       "functions": 241
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "sql/parse.py changes often and is complex. Treat `superset/sql/parse.py` as a maintenance hotspot: it is 2,433 lines with 193 functions and has 110 commits, including 69 bug fixes. `tokenize_kql` is the largest-complexity function, with branching string-state logic at `superset/sql/parse.py:3264-3307`."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/sql/parse.py"
+        },
+        "region": {
+         "startLine": 3254,
+         "endLine": 3312
+        }
+       },
+       "message": {
+        "text": "most complex function tokenize_kql (complexity 19)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "f45060fe0a"
+     },
+     "properties": {
+      "severity": 0.997,
+      "evidence": {
+       "commits": 110,
+       "bugfixes": 69,
+       "churn": 6324,
+       "authors": 35,
+       "ccn_total": 804,
+       "ccn_max": 19,
+       "nloc": 2433,
+       "functions": 193
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "sqla/models.py changes often and is complex. `superset/connectors/sqla/models.py` is a large, frequently changed dependency hub: it has 2,527 lines and 153 functions, with 123 commits (67 bug fixes) and fan-in of 135. The file\u2019s `data_for_slices` method is identified as its largest complexity hotspot; lines 957\u20131002 show it collecting metric and column references from slice form data."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/connectors/sqla/models.py"
+        },
+        "region": {
+         "startLine": 943,
+         "endLine": 1082
+        }
+       },
+       "message": {
+        "text": "most complex function data_for_slices (complexity 47)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "b00bdfe5c5"
+     },
+     "properties": {
+      "severity": 0.996,
+      "evidence": {
+       "commits": 123,
+       "bugfixes": 67,
+       "churn": 3360,
+       "authors": 39,
+       "ccn_total": 630,
+       "ccn_max": 47,
+       "nloc": 2527,
+       "functions": 153
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "Timeseries/transformProps.ts changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/plugins/plugin-chart-echarts/src/Timeseries/transformProps.ts"
+        },
+        "region": {
+         "startLine": 373,
+         "endLine": 2278
+        }
+       },
+       "message": {
+        "text": "most complex function transformProps (complexity 185)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "a8c9afeafc"
+     },
+     "properties": {
+      "severity": 0.994,
+      "evidence": {
+       "commits": 95,
+       "bugfixes": 58,
+       "churn": 2637,
+       "authors": 45,
+       "ccn_total": 526,
+       "ccn_max": 185,
+       "nloc": 1819,
+       "functions": 90
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "chart/chart_utils.py changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/chart/chart_utils.py"
+        },
+        "region": {
+         "startLine": 4121,
+         "endLine": 4308
+        }
+       },
+       "message": {
+        "text": "most complex function merge_update_form_data (complexity 63)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "e4a8b2956a"
+     },
+     "properties": {
+      "severity": 0.994,
+      "evidence": {
+       "commits": 67,
+       "bugfixes": 34,
+       "churn": 6154,
+       "authors": 17,
+       "ccn_total": 1046,
+       "ccn_max": 63,
+       "nloc": 3541,
+       "functions": 118
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "db_engine_specs/base.py changes often and is complex. Static analysis identifies `superset/db_engine_specs/base.py` as a 2,117-line hotspot with 156 functions, frequent changes, and high dependency fan-in. Its `fetch_data` method combines cursor handling, row normalization, and exception mapping (`superset/db_engine_specs/base.py`, lines 1806\u20131849)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/db_engine_specs/base.py"
+        },
+        "region": {
+         "startLine": 1806,
+         "endLine": 1849
+        }
+       },
+       "message": {
+        "text": "most complex function fetch_data (complexity 12)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "f9f4e4d364"
+     },
+     "properties": {
+      "severity": 0.993,
+      "evidence": {
+       "commits": 128,
+       "bugfixes": 66,
+       "churn": 3058,
+       "authors": 45,
+       "ccn_total": 359,
+       "ccn_max": 12,
+       "nloc": 2117,
+       "functions": 156
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "alerts/AlertReportModal.tsx changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/features/alerts/AlertReportModal.tsx"
+        },
+        "region": {
+         "startLine": 576,
+         "endLine": 3530
+        }
+       },
+       "message": {
+        "text": "most complex function AlertReportModal (complexity 119)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "c6162ebed5"
+     },
+     "properties": {
+      "severity": 0.992,
+      "evidence": {
+       "commits": 62,
+       "bugfixes": 25,
+       "churn": 5732,
+       "authors": 27,
+       "ccn_total": 639,
+       "ccn_max": 119,
+       "nloc": 3078,
+       "functions": 199
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "dashboard/schemas.py changes often and is complex. Prioritize `superset/mcp_service/dashboard/schemas.py`: it is 3,237 lines with 78 functions, and the file has high change activity (86 commits, including 44 bug fixes) and dependency counts above the reported hub thresholds. Its `redact_filter_state_data_model_metadata` function contains substantial branching and validation logic (`superset/mcp_service/dashboard/schemas.py`, lines 2360\u20132419)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/dashboard/schemas.py"
+        },
+        "region": {
+         "startLine": 2360,
+         "endLine": 2452
+        }
+       },
+       "message": {
+        "text": "most complex function redact_filter_state_data_model_metadata (complexity 27)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "0b3a73cc86"
+     },
+     "properties": {
+      "severity": 0.991,
+      "evidence": {
+       "commits": 86,
+       "bugfixes": 44,
+       "churn": 6582,
+       "authors": 17,
+       "ccn_total": 429,
+       "ccn_max": 27,
+       "nloc": 3237,
+       "functions": 78
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "report/execute.py changes often and is complex. Prioritize `superset/commands/report/execute.py`: it is a 2,404-line file with 79 functions, and its history shows 70 commits, including 43 bug fixes. Its complex `run()` method handles retry gating and cancellation alongside execution ownership and context setup (`superset/commands/report/execute.py:2901-2960`)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/commands/report/execute.py"
+        },
+        "region": {
+         "startLine": 2901,
+         "endLine": 3098
+        }
+       },
+       "message": {
+        "text": "most complex function run (complexity 33)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "10839449dc"
+     },
+     "properties": {
+      "severity": 0.991,
+      "evidence": {
+       "commits": 70,
+       "bugfixes": 43,
+       "churn": 3973,
+       "authors": 30,
+       "ccn_total": 479,
+       "ccn_max": 33,
+       "nloc": 2404,
+       "functions": 79
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "models/core.py changes often and is complex. `superset/models/core.py` is a hotspot, with 103 commits, 45 bugfixes, and 3,012 lines of churn; it is also a dependency hub with fan-in 140 and fan-out 25. Its `_get_sqla_engine` function has complexity 20 and spans lines 1153\u20131348, including engine configuration and embedded-guest OAuth handling (lines 1162\u20131205)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/core.py"
+        },
+        "region": {
+         "startLine": 1153,
+         "endLine": 1348
+        }
+       },
+       "message": {
+        "text": "most complex function _get_sqla_engine (complexity 20)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "8918476c16"
+     },
+     "properties": {
+      "severity": 0.991,
+      "evidence": {
+       "commits": 103,
+       "bugfixes": 45,
+       "churn": 3012,
+       "authors": 33,
+       "ccn_total": 363,
+       "ccn_max": 20,
+       "nloc": 1746,
+       "functions": 140
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "utils/core.py changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/utils/core.py"
+        },
+        "region": {
+         "startLine": 1195,
+         "endLine": 1271
+        }
+       },
+       "message": {
+        "text": "most complex function merge_extra_form_data (complexity 22)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "abfd79b571"
+     },
+     "properties": {
+      "severity": 0.991,
+      "evidence": {
+       "commits": 77,
+       "bugfixes": 36,
+       "churn": 1351,
+       "authors": 39,
+       "ccn_total": 448,
+       "ccn_max": 22,
+       "nloc": 1540,
+       "functions": 106
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "src/TableChart.tsx changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/plugins/plugin-chart-table/src/TableChart.tsx"
+        },
+        "region": {
+         "startLine": 1198,
+         "endLine": 1461
+        }
+       },
+       "message": {
+        "text": "most complex function Cell (complexity 46)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "f793b5ef89"
+     },
+     "properties": {
+      "severity": 0.989,
+      "evidence": {
+       "commits": 75,
+       "bugfixes": 39,
+       "churn": 2323,
+       "authors": 39,
+       "ccn_total": 357,
+       "ccn_max": 46,
+       "nloc": 1556,
+       "functions": 104
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "dashboards/api.py changes often and is complex. Static analysis identifies `superset/dashboards/api.py` as a 2,127-line file with 53 functions and a hotspot history of 105 commits, including 61 bugfixes. The `cache_dashboard_screenshot` method is explicitly marked `noqa: C901` at `superset/dashboards/api.py:2398`."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/dashboards/api.py"
+        },
+        "region": {
+         "startLine": 2398,
+         "endLine": 2819
+        }
+       },
+       "message": {
+        "text": "most complex function cache_dashboard_screenshot (complexity 47)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "cc88d9db9d"
+     },
+     "properties": {
+      "severity": 0.987,
+      "evidence": {
+       "commits": 105,
+       "bugfixes": 61,
+       "churn": 3600,
+       "authors": 45,
+       "ccn_total": 267,
+       "ccn_max": 47,
+       "nloc": 2127,
+       "functions": 53
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "FiltersConfigForm/FiltersConfigForm.tsx changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/dashboard/components/nativeFilters/FiltersConfigModal/FiltersConfigForm/FiltersConfigForm.tsx"
+        },
+        "region": {
+         "startLine": 349,
+         "endLine": 2592
+        }
+       },
+       "message": {
+        "text": "most complex function FiltersConfigForm (complexity 154)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "6d144efaee"
+     },
+     "properties": {
+      "severity": 0.985,
+      "evidence": {
+       "commits": 57,
+       "bugfixes": 20,
+       "churn": 3839,
+       "authors": 29,
+       "ccn_total": 333,
+       "ccn_max": 154,
+       "nloc": 2234,
+       "functions": 75
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "DatasetList/index.tsx changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/pages/DatasetList/index.tsx"
+        },
+        "region": {
+         "startLine": 333,
+         "endLine": 2192
+        }
+       },
+       "message": {
+        "text": "most complex function DatasetList (complexity 44)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7fa6f6c6c4"
+     },
+     "properties": {
+      "severity": 0.985,
+      "evidence": {
+       "commits": 55,
+       "bugfixes": 30,
+       "churn": 3191,
+       "authors": 22,
+       "ccn_total": 357,
+       "ccn_max": 44,
+       "nloc": 1885,
+       "functions": 121
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "tool/get_chart_data.py changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/chart/tool/get_chart_data.py"
+        },
+        "region": {
+         "startLine": 497,
+         "endLine": 1372
+        }
+       },
+       "message": {
+        "text": "most complex function _get_chart_data (complexity 108)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "8156b5bdc0"
+     },
+     "properties": {
+      "severity": 0.985,
+      "evidence": {
+       "commits": 65,
+       "bugfixes": 40,
+       "churn": 4420,
+       "authors": 17,
+       "ccn_total": 296,
+       "ccn_max": 108,
+       "nloc": 1603,
+       "functions": 42
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "DatabaseModal/index.tsx changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/features/databases/DatabaseModal/index.tsx"
+        },
+        "region": {
+         "startLine": 273,
+         "endLine": 708
+        }
+       },
+       "message": {
+        "text": "most complex function dbReducer (complexity 84)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "f07b8501e9"
+     },
+     "properties": {
+      "severity": 0.98,
+      "evidence": {
+       "commits": 46,
+       "bugfixes": 22,
+       "churn": 1439,
+       "authors": 21,
+       "ccn_total": 411,
+       "ccn_max": 84,
+       "nloc": 2183,
+       "functions": 137
+      }
+     }
+    },
+    {
+     "ruleId": "hotspot",
+     "level": "warning",
+     "message": {
+      "text": "tool/get_chart_preview.py changes often and is complex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/chart/tool/get_chart_preview.py"
+        },
+        "region": {
+         "startLine": 1343,
+         "endLine": 1729
+        }
+       },
+       "message": {
+        "text": "most complex function _get_chart_preview_internal (complexity 35)"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "f0e4ffda99"
+     },
+     "properties": {
+      "severity": 0.98,
+      "evidence": {
+       "commits": 52,
+       "bugfixes": 31,
+       "churn": 4819,
+       "authors": 13,
+       "ccn_total": 297,
+       "ccn_max": 35,
+       "nloc": 1456,
+       "functions": 49
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "models/helpers.py is a dependency hub. Prioritize `superset/models/helpers.py`: it is a 5,500-line file with 245 functions and is reported as a high-churn, complex dependency hub. Its `get_sqla_query` method has numerous arguments and branch-related complexity suppressions (`superset/models/helpers.py:6970-7006`)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/helpers.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "baeea84033"
+     },
+     "properties": {
+      "severity": 0.987,
+      "evidence": {
+       "fan_in": 56,
+       "fan_out": 32,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "models/core.py is a dependency hub. `superset/models/core.py` is a hotspot, with 103 commits, 45 bugfixes, and 3,012 lines of churn; it is also a dependency hub with fan-in 140 and fan-out 25. Its `_get_sqla_engine` function has complexity 20 and spans lines 1153\u20131348, including engine configuration and embedded-guest OAuth handling (lines 1162\u20131205)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/core.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "665a390852"
+     },
+     "properties": {
+      "severity": 0.986,
+      "evidence": {
+       "fan_in": 140,
+       "fan_out": 25,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "sqla/models.py is a dependency hub. `superset/connectors/sqla/models.py` is a large, frequently changed dependency hub: it has 2,527 lines and 153 functions, with 123 commits (67 bug fixes) and fan-in of 135. The file\u2019s `data_for_slices` method is identified as its largest complexity hotspot; lines 957\u20131002 show it collecting metric and column references from slice form data."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/connectors/sqla/models.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "5f15a3a8bd"
+     },
+     "properties": {
+      "severity": 0.984,
+      "evidence": {
+       "fan_in": 135,
+       "fan_out": 24,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "views/base.py is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/views/base.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "c4950eb8fa"
+     },
+     "properties": {
+      "severity": 0.983,
+      "evidence": {
+       "fan_in": 57,
+       "fan_out": 26,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "daos/dashboard.py is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/daos/dashboard.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "0dfd3c9a85"
+     },
+     "properties": {
+      "severity": 0.978,
+      "evidence": {
+       "fan_in": 51,
+       "fan_out": 24,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "views/store.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/views/store.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "6eb47c2ba6"
+     },
+     "properties": {
+      "severity": 0.977,
+      "evidence": {
+       "fan_in": 30,
+       "fan_out": 29,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "db_engine_specs/base.py is a dependency hub. Static analysis identifies `superset/db_engine_specs/base.py` as a 2,117-line hotspot with 156 functions, frequent changes, and high dependency fan-in. Its `fetch_data` method combines cursor handling, row normalization, and exception mapping (`superset/db_engine_specs/base.py`, lines 1806\u20131849)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/db_engine_specs/base.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "c53e4c9377"
+     },
+     "properties": {
+      "severity": 0.974,
+      "evidence": {
+       "fan_in": 89,
+       "fan_out": 20,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "chart/schemas.py is a dependency hub. `superset/mcp_service/chart/schemas.py` is a 6,243-line file with 157 functions, and its 130 commits, 66 bug-fix commits, and 10,772 lines of churn mark it as a substantial maintenance hotspot. The complex `adapt_native_form_data` method (lines 5238\u20135297) sits in a dependency hub with fan-in 60 and fan-out 20."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/chart/schemas.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "c9a497e3f6"
+     },
+     "properties": {
+      "severity": 0.972,
+      "evidence": {
+       "fan_in": 60,
+       "fan_out": 20,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "chart/chart_utils.py is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/chart/chart_utils.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "f9eb0818f1"
+     },
+     "properties": {
+      "severity": 0.971,
+      "evidence": {
+       "fan_in": 30,
+       "fan_out": 24,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "models/dashboard.py is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/dashboard.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "7817da39dd"
+     },
+     "properties": {
+      "severity": 0.967,
+      "evidence": {
+       "fan_in": 91,
+       "fan_out": 18,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "models/slice.py is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/slice.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "50ba9394ff"
+     },
+     "properties": {
+      "severity": 0.962,
+      "evidence": {
+       "fan_in": 89,
+       "fan_out": 17,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "dashboard/schemas.py is a dependency hub. Prioritize `superset/mcp_service/dashboard/schemas.py`: it is 3,237 lines with 78 functions, and the file has high change activity (86 commits, including 44 bug fixes) and dependency counts above the reported hub thresholds. Its `redact_filter_state_data_model_metadata` function contains substantial branching and validation logic (`superset/mcp_service/dashboard/schemas.py`, lines 2360\u20132419)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/dashboard/schemas.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "05a68fe491"
+     },
+     "properties": {
+      "severity": 0.96,
+      "evidence": {
+       "fan_in": 22,
+       "fan_out": 23,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "semantic_layers/models.py is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/semantic_layers/models.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "efec1bc98f"
+     },
+     "properties": {
+      "severity": 0.957,
+      "evidence": {
+       "fan_in": 32,
+       "fan_out": 18,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "models/sql_lab.py is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/sql_lab.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "acd08735c5"
+     },
+     "properties": {
+      "severity": 0.954,
+      "evidence": {
+       "fan_in": 57,
+       "fan_out": 16,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "dashboard/types.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/dashboard/types.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "5b8a1e85c8"
+     },
+     "properties": {
+      "severity": 0.953,
+      "evidence": {
+       "fan_in": 148,
+       "fan_out": 15,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "chart/chart_helpers.py is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/chart/chart_helpers.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "76b0fef1a1"
+     },
+     "properties": {
+      "severity": 0.953,
+      "evidence": {
+       "fan_in": 24,
+       "fan_out": 19,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "mcp_service/auth.py is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/auth.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "2bcabb72e0"
+     },
+     "properties": {
+      "severity": 0.94,
+      "evidence": {
+       "fan_in": 21,
+       "fan_out": 17,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "daos/dataset.py is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/daos/dataset.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "0e09c3fa5a"
+     },
+     "properties": {
+      "severity": 0.939,
+      "evidence": {
+       "fan_in": 52,
+       "fan_out": 14,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "actions/sqlLab.ts is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/SqlLab/actions/sqlLab.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "6eadf347b4"
+     },
+     "properties": {
+      "severity": 0.939,
+      "evidence": {
+       "fan_in": 24,
+       "fan_out": 16,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "hub",
+     "level": "warning",
+     "message": {
+      "text": "superset/jinja_context.py is a dependency hub"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/jinja_context.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "imported by and importing many files"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "800f19e084"
+     },
+     "properties": {
+      "severity": 0.937,
+      "evidence": {
+       "fan_in": 14,
+       "fan_out": 20,
+       "thresholds": [
+        12.0,
+        14.0
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "chart/compile.py is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/chart/compile.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "866b6db8c2"
+     },
+     "properties": {
+      "severity": 0.774,
+      "evidence": {
+       "commits": 15,
+       "authors": 3,
+       "top_author_share": 0.87
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "sqla/partition_mapping.py is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/connectors/sqla/partition_mapping.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "b1dd013738"
+     },
+     "properties": {
+      "severity": 0.77,
+      "evidence": {
+       "commits": 11,
+       "authors": 2,
+       "top_author_share": 0.91
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "versioning/restore.py is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/versioning/restore.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "470f95e3d1"
+     },
+     "properties": {
+      "severity": 0.707,
+      "evidence": {
+       "commits": 11,
+       "authors": 2,
+       "top_author_share": 0.91
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "note",
+     "message": {
+      "text": "sqlLab/index.ts is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/core/sqlLab/index.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "92a87b0a17"
+     },
+     "properties": {
+      "severity": 0.698,
+      "evidence": {
+       "commits": 12,
+       "authors": 2,
+       "top_author_share": 0.83
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "note",
+     "message": {
+      "text": "pages/DashboardPage.ts is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/playwright/pages/DashboardPage.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "94ea5e9960"
+     },
+     "properties": {
+      "severity": 0.686,
+      "evidence": {
+       "commits": 12,
+       "authors": 2,
+       "top_author_share": 0.92
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "note",
+     "message": {
+      "text": "tool/update_chart_preview.py is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/mcp_service/chart/tool/update_chart_preview.py"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "e56a14a62f"
+     },
+     "properties": {
+      "severity": 0.488,
+      "evidence": {
+       "commits": 41,
+       "authors": 6,
+       "top_author_share": 0.83
+      }
+     }
+    },
+    {
+     "ruleId": "unstable_dependency",
+     "level": "note",
+     "message": {
+      "text": "Stable module src/types depends on less stable modules"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/types/Chart.ts"
+        },
+        "region": {
+         "startLine": 25,
+         "endLine": 25
+        }
+       },
+       "message": {
+        "text": "depends on less stable index.ts"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/types/DashboardContextForExplore.ts"
+        },
+        "region": {
+         "startLine": 24,
+         "endLine": 24
+        }
+       },
+       "message": {
+        "text": "depends on less stable types.ts"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset-frontend/src/types/bootstrapTypes.ts"
+        },
+        "region": {
+         "startLine": 21,
+         "endLine": 21
+        }
+       },
+       "message": {
+        "text": "depends on less stable LanguagePicker.tsx"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "ab312ed437"
+     },
+     "properties": {
+      "severity": 0.6,
+      "evidence": {
+       "instability": 0.294,
+       "unstable_targets": {
+        "superset-frontend/src/components": 0.594,
+        "superset-frontend/src/dashboard": 0.581,
+        "superset-frontend/src/features": 0.64
+       },
+       "dependents": 12
+      }
+     }
+    },
+    {
+     "ruleId": "violation",
+     "level": "note",
+     "message": {
+      "text": "DAOs depend on views/commands (8 imports)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/daos/chart.py"
+        },
+        "region": {
+         "startLine": 28,
+         "endLine": 28
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/daos/dashboard.py"
+        },
+        "region": {
+         "startLine": 35,
+         "endLine": 35
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/daos/database.py"
+        },
+        "region": {
+         "startLine": 39,
+         "endLine": 39
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/daos/dataset.py"
+        },
+        "region": {
+         "startLine": 41,
+         "endLine": 41
+        }
+       },
+       "message": {
+        "text": "imports base.py"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/daos/tag.py"
+        },
+        "region": {
+         "startLine": 23,
+         "endLine": 23
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "4890ef4c85"
+     },
+     "properties": {
+      "severity": 0.476,
+      "evidence": {
+       "rule": "DAOs depend on views/commands",
+       "violations": 8,
+       "examples": [
+        "superset/daos/chart.py -> superset/commands/chart/exceptions.py",
+        "superset/daos/dashboard.py -> superset/commands/dashboard/exceptions.py",
+        "superset/daos/database.py -> superset/commands/database/ssh_tunnel/exceptions.py",
+        "superset/daos/dataset.py -> superset/views/base.py",
+        "superset/daos/tag.py -> superset/commands/tag/exceptions.py",
+        "superset/daos/tag.py -> superset/commands/tag/utils.py",
+        "superset/daos/tag.py -> superset/commands/utils.py",
+        "superset/daos/tasks.py -> superset/commands/tasks/exceptions.py"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "violation",
+     "level": "note",
+     "message": {
+      "text": "Commands depend on views/API (6 imports)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/commands/chart/warm_up_cache.py"
+        },
+        "region": {
+         "startLine": 36,
+         "endLine": 36
+        }
+       },
+       "message": {
+        "text": "imports utils.py"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/commands/database/uploaders/base.py"
+        },
+        "region": {
+         "startLine": 46,
+         "endLine": 46
+        }
+       },
+       "message": {
+        "text": "imports validators.py"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/commands/explore/get.py"
+        },
+        "region": {
+         "startLine": 43,
+         "endLine": 43
+        }
+       },
+       "message": {
+        "text": "imports utils.py"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/commands/sql_lab/export.py"
+        },
+        "region": {
+         "startLine": 34,
+         "endLine": 34
+        }
+       },
+       "message": {
+        "text": "imports utils.py"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/commands/sql_lab/results.py"
+        },
+        "region": {
+         "startLine": 35,
+         "endLine": 35
+        }
+       },
+       "message": {
+        "text": "imports utils.py"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "886aca1f14"
+     },
+     "properties": {
+      "severity": 0.422,
+      "evidence": {
+       "rule": "Commands depend on views/API",
+       "violations": 6,
+       "examples": [
+        "superset/commands/chart/warm_up_cache.py -> superset/views/utils.py",
+        "superset/commands/database/uploaders/base.py -> superset/views/database/validators.py",
+        "superset/commands/explore/get.py -> superset/views/utils.py",
+        "superset/commands/sql_lab/export.py -> superset/views/utils.py",
+        "superset/commands/sql_lab/results.py -> superset/views/utils.py",
+        "superset/commands/tag/delete.py -> superset/views/base.py"
+       ]
+      }
+     }
+    },
+    {
+     "ruleId": "violation",
+     "level": "note",
+     "message": {
+      "text": "Models depend on views/API/commands (2 imports)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/core.py"
+        },
+        "region": {
+         "startLine": 67,
+         "endLine": 67
+        }
+       },
+       "message": {
+        "text": "imports exceptions.py"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "superset/models/core.py"
+        },
+        "region": {
+         "startLine": 97,
+         "endLine": 97
+        }
+       },
+       "message": {
+        "text": "imports base.py"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "cd60763b93"
+     },
+     "properties": {
+      "severity": 0.238,
+      "evidence": {
+       "rule": "Models depend on views/API/commands",
+       "violations": 2,
+       "examples": [
+        "superset/models/core.py -> superset/commands/database/exceptions.py",
+        "superset/models/core.py -> superset/views/base.py"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

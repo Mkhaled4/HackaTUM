@@ -1,0 +1,27 @@
+{
+ "repo": "artemis",
+ "url": "https://github.com/ls1intum/Artemis.git",
+ "head_sha": "1bb1f31906ab0134e5174f7f1700d5fef691504d",
+ "since": "2024-03-01",
+ "boundary_shas": {
+  "before_start": "57c79016dcf072c9687672150d07ae0752f02336",
+  "ai_cutoff": "93eba08f0530257383bf23c00d3a258b9a2b4e52",
+  "after_end": "98de384804a65c44ebe108db13d2d0f3dbd2f35d"
+ },
+ "commits": 4811,
+ "file_changes": 123797,
+ "schema_version": 1,
+ "web_url": "https://github.com/ls1intum/Artemis",
+ "files": 6974,
+ "modules": 71,
+ "finding_counts": {
+  "hotspot": 20,
+  "cycle": 22,
+  "hub": 18,
+  "god_file": 20,
+  "unstable_dependency": 3,
+  "hidden_coupling": 20,
+  "knowledge_risk": 20,
+  "violation": 3
+ }
+}
