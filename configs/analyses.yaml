@@ -1,8 +1,38 @@
 # Per repo: which Emerge runs exist and how to resolve their imports.
-# source = Emerge's source_directory, relative to the repo root.
+# source  = Emerge's source_directory, relative to the repo root
+# aliases = import prefix -> repo path (tsconfig "paths", Go module paths); '*' = wildcard
+# roots   = folders that bare imports are relative to (tsconfig baseUrl)
 irl:
   backend: {source: ".", lang: java}
 artemis:
   backend:  {source: src/main/java, lang: java}
   frontend: {source: src/main/webapp, lang: typescript, aliases: {"app/": "src/main/webapp/app/"}}
-  
+superset:
+  backend:  {source: superset, lang: python}
+  frontend:
+    source: superset-frontend
+    lang: typescript
+    roots: [superset-frontend]
+    aliases:
+      "@superset-ui/core": superset-frontend/packages/superset-ui-core/src
+      "@superset-ui/chart-controls": superset-frontend/packages/superset-ui-chart-controls/src
+      "@superset-ui/switchboard": superset-frontend/packages/superset-ui-switchboard/src
+      "@apache-superset/core": superset-frontend/packages/superset-core/src
+      "@superset-ui/plugin-chart-*": superset-frontend/plugins/plugin-chart-*/src
+      "@superset-ui/preset-chart-*": superset-frontend/plugins/preset-chart-*/src
+mattermost:
+  backend:
+    source: server
+    lang: go
+    aliases:
+      "github.com/mattermost/mattermost/server/v8": server
+      "github.com/mattermost/mattermost/server/public": server/public
+  frontend:
+    source: webapp
+    lang: typescript
+    roots: [webapp/channels/src]
+    aliases:
+      "mattermost-redux": webapp/channels/src/packages/mattermost-redux/src
+      "@mattermost/types": webapp/platform/types/src
+      "@mattermost/client": webapp/platform/client/src
+      "@mattermost/components": webapp/platform/components/src

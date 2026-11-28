@@ -1,0 +1,44 @@
+project_name: superset-frontend
+loglevel: error
+analyses:
+- analysis_name: frontend
+  source_directory: /home/mohamed/Desktop/HackaTUM/repo-judge/repos/superset/superset-frontend
+  only_permit_languages:
+  - typescript
+  only_permit_file_extensions:
+  - .ts
+  - .tsx
+  ignore_directories_containing:
+  - node_modules
+  - __pycache__
+  - __tests__
+  - __mocks__
+  - migrations
+  - mocks
+  - testdata
+  - spec
+  - test
+  - tests
+  - storybook
+  - cypress
+  - playwright
+  - i18n
+  - xtend-gen
+  - src-gen
+  ignore_files_containing:
+  - .spec.ts
+  - .test.ts
+  - .test.tsx
+  - .stories.tsx
+  - .d.ts
+  - _test.go
+  file_scan:
+  - number_of_methods
+  - source_lines_of_code
+  - dependency_graph
+  - fan_in_out
+  - louvain_modularity
+  export:
+  - directory: /home/mohamed/Desktop/HackaTUM/repo-judge/data/superset/emerge/frontend
+  - json
+  - d3

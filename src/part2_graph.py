@@ -1,5 +1,5 @@
 """Part 2: Emerge output -> data/<repo>/graph.json (internal file graph + metrics)"""
-import json, os, sys
+import json, os, re, sys
 from collections import defaultdict
 from pathlib import Path
 import yaml
@@ -28,16 +28,26 @@ def java_resolver(files):
         return None
     return resolve
 
-def ts_resolver(files, aliases):
-    fileset = set(files)
+def apply_aliases(target, aliases):
+    """tsconfig-style alias rewrite; longest key first; '*' in a key is a wildcard."""
+    out = []
+    for key in sorted(aliases, key=len, reverse=True):
+        repl = aliases[key]
+        if "*" in key:
+            m = re.match("^" + re.escape(key).replace(r"\*", "([^/]+)") + "(.*)$", target)
+            if m:
+                out.append(repl.replace("*", m.group(1)) + m.group(2))
+        elif target == key or target.startswith(key.rstrip("/") + "/"):
+            out.append(repl.rstrip("/") + target[len(key.rstrip("/")):])
+    return out
+
+def ts_resolver(files, cfg):
+    fileset, aliases, roots = set(files), cfg.get("aliases", {}), cfg.get("roots", [])
     def resolve(target, src):
-        cands = []
-        for prefix, repl in aliases.items():
-            if target.startswith(prefix):
-                cands.append(repl + target[len(prefix):])
+        cands = apply_aliases(target, aliases)
         if target.startswith("."):
             cands.append(os.path.normpath(os.path.join(os.path.dirname(src), target)))
-        cands.append(target)
+        cands += [os.path.join(r, target) for r in roots] + [target]
         for c in cands:
             for ext in ("", ".ts", ".tsx", "/index.ts", "/index.tsx"):
                 if c + ext in fileset:
@@ -45,8 +55,48 @@ def ts_resolver(files, aliases):
         return None
     return resolve
 
+def python_resolver(files, cfg):
+    fileset, source = set(files), cfg["source"]
+    def resolve(target, src):
+        mod = target.split("/", 1)[1] if "/" in target else target   # Emerge prefixes the source folder name
+        parts = mod.split("/")
+        for n in ([len(parts), len(parts) - 1] if len(parts) > 2 else [len(parts)]):  # 'from a.b import name' -> a/b
+            base = "/".join(parts[:n])
+            if not base:
+                continue
+            for root in ("", source):
+                for c in (os.path.join(root, base) + ".py", os.path.join(root, base, "__init__.py")):
+                    if os.path.normpath(c) in fileset:
+                        return os.path.normpath(c)
+        return None
+    return resolve
+
+def go_resolver(files, cfg):
+    """Go imports name a package (= a directory); edges point to the package directory."""
+    dirs, aliases = {os.path.dirname(f) for f in files}, cfg.get("aliases", {})
+    def resolve(target, src):
+        for c in apply_aliases(target, aliases):
+            c = os.path.normpath(c)
+            if c in dirs:
+                return c
+        return None
+    return resolve
+
 RESOLVERS = {"java": lambda files, cfg: java_resolver(files),
-             "typescript": lambda files, cfg: ts_resolver(files, cfg.get("aliases", {}))}
+             "typescript": ts_resolver, "python": python_resolver, "go": go_resolver}
+
+def collapse_to_packages(nodes, edges, files, part):
+    """Go depends on packages, not files: merge each directory's files into one package node."""
+    pkg_of = {f: os.path.dirname(f) for f in files}
+    for f in files:
+        n, pkg = nodes.pop(f), pkg_of[f]
+        p = nodes.setdefault(pkg, {"id": pkg, "kind": "package", "language": n["language"], "part": part,
+                                   "sloc": 0, "methods": 0, "files": 0, "cluster": n["cluster"]})
+        p["kind"], p["sloc"], p["methods"] = "package", p["sloc"] + n["sloc"], p["methods"] + n["methods"]
+        p["files"] = p.get("files", 0) + 1
+    new = {(pkg_of.get(s, s), pkg_of.get(t, t)) for s, t in edges}
+    edges.clear()
+    edges.update((s, t) for s, t in new if s != t)
 
 def main(name):
     analyses = yaml.safe_load(open(ROOT / "configs" / "analyses.yaml"))[name]
@@ -59,7 +109,7 @@ def main(name):
                 continue
             path = to_repo_path(n["id"], cfg["source"], name)
             id_map[n["id"]] = path
-            nodes[path] = {"id": path, "language": cfg["lang"], "part": part,
+            nodes[path] = {"id": path, "kind": "file", "language": cfg["lang"], "part": part,
                            "sloc": n.get("metric_sloc-in-file", 0),
                            "methods": n.get("metric_number-of-methods-in-file", 0),
                            "cluster": f"{part}-{n.get('metric_file_result_dependency_graph_louvain-modularity-in-file', -1)}"}
@@ -71,9 +121,14 @@ def main(name):
                 continue
             tgt = id_map.get(e["target"]) or resolve(e["target"], src)
             if tgt and tgt != src:
+                if tgt not in nodes:               # Go package directory -> package node
+                    nodes[tgt] = {"id": tgt, "kind": "package", "language": cfg["lang"], "part": part,
+                                  "sloc": 0, "methods": 0, "cluster": f"{part}-pkg"}
                 edges.add((src, tgt)); internal += 1
             else:
                 external[e["target"]] += 1
+        if cfg["lang"] == "go":
+            collapse_to_packages(nodes, edges, set(id_map.values()), part)
         stats[part] = {"files": len(id_map), "edges_total": len(d["edges"]), "internal": internal,
                        "external_top": sorted(external.items(), key=lambda x: -x[1])[:10]}
 
