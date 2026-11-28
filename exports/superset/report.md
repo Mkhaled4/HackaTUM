@@ -4,120 +4,120 @@ Analysed commit `7810ec116b`.
 ## Fix first
 
 ### 1. models/helpers.py: god file, hotspot, hub
-Dimensions: change_risk, structure · bug-fix commits: 126
+Dimensions: change_risk, structure · bug-fix commits: 125
 
-Prioritize `superset/models/helpers.py`: it is a 5,500-line file with 245 functions and is reported as a high-churn, complex dependency hub. Its `get_sqla_query` method has numerous arguments and branch-related complexity suppressions (`superset/models/helpers.py:6970-7006`).
+`superset/models/helpers.py` is a 5,500-line, 245-function file and a high-churn hotspot, with 180 commits, 125 bugfixes, and 8,814 lines of churn. It is also a dependency hub (fan-in 56, fan-out 32); its most complex method, `get_sqla_query`, spans lines 6970–8595 and has complexity-related lint suppressions at line 6970.
 
-**Why it matters:** The reported combination of frequent bug-fix changes, high complexity, and many incoming and outgoing dependencies makes this file a concentrated maintenance risk.
-**Suggested action:** Split `get_sqla_query` into focused query-building helpers, beginning with the logic in `superset/models/helpers.py:7012-7029`.
+**Why it matters:** Frequent bug-fix activity and many dependencies make changes in this complex file more consequential to maintain.
+**Suggested action:** Begin by extracting focused helper functions from `get_sqla_query` in `superset/models/helpers.py` (lines 6970–8595).
 
 Evidence:
 - `superset/models/helpers.py` lines 6970-8595: largest complexity in get_sqla_query
 - `superset/models/helpers.py` lines 1-1: imported by and importing many files
 
 ### 2. security/manager.py: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 102
+Dimensions: change_risk, structure · bug-fix commits: 100
 
-`security/manager.py` is a maintenance hotspot: it has 4,648 lines and 241 functions, and its history shows 163 commits, including 102 bug fixes. The `raise_for_access` method spans lines 5829–6616 and explicitly suppresses complexity-related lint checks at lines 5829–30.
+`superset/security/manager.py` is a maintenance hotspot: it has 4,648 NLOC and 241 functions, and its largest-complexity method, `raise_for_access`, spans many resource types and policy options (`superset/security/manager.py:5829-5888`). The method’s `C901` and multiple “too many” suppressions at lines 5829-5830 reinforce the complexity finding.
 
-**Why it matters:** Because this method raises access errors and contains many authorization paths, changing it is harder to review and maintain safely.
-**Suggested action:** Refactor `raise_for_access` into focused authorization helpers while preserving the documented strict and default access semantics at lines 5859–5888.
+**Why it matters:** Concentrating access checks for several resource types and policy options makes authorization changes harder to isolate and review.
+**Suggested action:** Extract the resource-specific access-check branches from `raise_for_access` into focused helper methods, starting with the branches handled by that method.
 
 Evidence:
 - `superset/security/manager.py` lines 5829-6616: largest complexity in raise_for_access
 
 ### 3. sql/parse.py: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 69
+Dimensions: change_risk, structure · bug-fix commits: 68
 
-Treat `superset/sql/parse.py` as a maintenance hotspot: it is 2,433 lines with 193 functions and has 110 commits, including 69 bug fixes. `tokenize_kql` is the largest-complexity function, with branching string-state logic at `superset/sql/parse.py:3264-3307`.
+`superset/sql/parse.py` is a 2,433-line file with 193 functions; its history shows 110 commits, 68 bugfixes, 6,324 lines of churn, and 34 authors. The code identifies `tokenize_kql` as the largest-complexity area, where string-state transitions, termination checks, and token emission are handled together (`superset/sql/parse.py:3254–3312`).
 
-**Why it matters:** The file’s size, change history, and complexity indicate that future fixes may be difficult to isolate and review.
-**Suggested action:** Extract `tokenize_kql` and its KQL-specific tokenization helpers into a dedicated module, preserving existing behavior.
+**Why it matters:** The file’s size, complexity, and change history make it a concentrated maintenance hotspot.
+**Suggested action:** Extract the KQL scanning logic from `tokenize_kql` into a dedicated module.
 
 Evidence:
 - `superset/sql/parse.py` lines 3254-3312: largest complexity in tokenize_kql
 
-### 4. sqla/models.py: god file, hotspot, hub
-Dimensions: change_risk, structure · bug-fix commits: 67
-
-`superset/connectors/sqla/models.py` is a large, frequently changed dependency hub: it has 2,527 lines and 153 functions, with 123 commits (67 bug fixes) and fan-in of 135. The file’s `data_for_slices` method is identified as its largest complexity hotspot; lines 957–1002 show it collecting metric and column references from slice form data.
-
-**Why it matters:** Changes in a complex, highly depended-on file may affect many callers, while its commit and bug-fix history indicates it is a recurring maintenance area.
-**Suggested action:** Extract the metric and column reference collection in `data_for_slices` (`superset/connectors/sqla/models.py:957–1002`) into a focused helper.
-
-Evidence:
-- `superset/connectors/sqla/models.py` lines 943-1082: largest complexity in data_for_slices
-- `superset/connectors/sqla/models.py` lines 1-1: imported by and importing many files
-
-### 5. chart/schemas.py: god file, hotspot, hub
+### 4. chart/schemas.py: god file, hotspot, hub
 Dimensions: change_risk, structure · bug-fix commits: 66
 
-`superset/mcp_service/chart/schemas.py` is a 6,243-line file with 157 functions, and its 130 commits, 66 bug-fix commits, and 10,772 lines of churn mark it as a substantial maintenance hotspot. The complex `adapt_native_form_data` method (lines 5238–5297) sits in a dependency hub with fan-in 60 and fan-out 20.
+`superset/mcp_service/chart/schemas.py` is a substantial maintenance hotspot: it has 6,243 lines, 157 functions, and the history analysis records 130 commits and 66 bug fixes. The supplied code shows `adapt_native_form_data` handling several kinds of normalization and validation in one method (`superset/mcp_service/chart/schemas.py:5238-5297`), while the dependency analysis identifies the file as a hub with fan-in 60 and fan-out 20.
 
-**Why it matters:** The file’s size, change history, complexity, and many dependencies make changes to it a concentrated maintenance risk.
-**Suggested action:** Extract `adapt_native_form_data` from `superset/mcp_service/chart/schemas.py` into a focused module while preserving its existing validation behavior.
+**Why it matters:** Changes to a large, frequently modified dependency hub may require careful regression testing because many parts of the repository depend on it.
+**Suggested action:** Extract the key-normalization loops at `superset/mcp_service/chart/schemas.py:5276-5297` into a focused helper and add or retain tests for their behavior.
 
 Evidence:
 - `superset/mcp_service/chart/schemas.py` lines 5238-5513: largest complexity in adapt_native_form_data
 - `superset/mcp_service/chart/schemas.py` lines 1-1: imported by and importing many files
 
+### 5. sqla/models.py: god file, hotspot, hub
+Dimensions: change_risk, structure · bug-fix commits: 66
+
+Treat `superset/connectors/sqla/models.py` as a high-priority maintainability target: the supplied analysis reports 2,527 lines, 153 functions, 123 commits, 66 bugfixes, and fan-in/fan-out of 135/24. Its `data_for_slices` method gathers metric and column dependencies across multiple form-data paths (`superset/connectors/sqla/models.py:943-1002`).
+
+**Why it matters:** The file’s reported dependency-hub status and change history make it a concentrated maintenance concern, while changes to it may affect many dependents.
+**Suggested action:** Refactor `data_for_slices` into focused helper methods, keeping its behavior covered by tests.
+
+Evidence:
+- `superset/connectors/sqla/models.py` lines 943-1082: largest complexity in data_for_slices
+- `superset/connectors/sqla/models.py` lines 1-1: imported by and importing many files
+
 ### 6. db_engine_specs/base.py: god file, hotspot, hub
 Dimensions: change_risk, structure · bug-fix commits: 66
 
-Static analysis identifies `superset/db_engine_specs/base.py` as a 2,117-line hotspot with 156 functions, frequent changes, and high dependency fan-in. Its `fetch_data` method combines cursor handling, row normalization, and exception mapping (`superset/db_engine_specs/base.py`, lines 1806–1849).
+`superset/db_engine_specs/base.py` is a 2,117-line file with 156 functions, and its history shows 128 commits, 66 bug fixes, and 3,058 lines of churn. `fetch_data` handles cursor setup, result-set checks, fetching, value normalization, and exception mapping in one method (lines 1806–1849).
 
-**Why it matters:** The file’s size, change history, and dependency-hub role make changes to shared database-engine behavior harder to isolate and maintain.
-**Suggested action:** Extract the row-normalization logic from `fetch_data` into a focused helper, preserving its current behavior.
+**Why it matters:** With 89 incoming dependencies and 20 outgoing dependencies, changes to this frequently modified file can affect many parts of the codebase.
+**Suggested action:** Extract the column-mutator normalization block from `fetch_data` (lines 1826–1845) into a separate helper.
 
 Evidence:
 - `superset/db_engine_specs/base.py` lines 1806-1849: largest complexity in fetch_data
 - `superset/db_engine_specs/base.py` lines 1-1: imported by and importing many files
 
 ### 7. dashboards/api.py: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 61
+Dimensions: change_risk, structure · bug-fix commits: 59
 
-Static analysis identifies `superset/dashboards/api.py` as a 2,127-line file with 53 functions and a hotspot history of 105 commits, including 61 bugfixes. The `cache_dashboard_screenshot` method is explicitly marked `noqa: C901` at `superset/dashboards/api.py:2398`.
+`superset/dashboards/api.py` is 2,127 lines with 53 functions; its history records 105 commits, 59 bugfixes, and 3,600 lines of churn. Its largest-complexity function, `cache_dashboard_screenshot`, spans lines 2398–2819 and is marked `noqa: C901`.
 
-**Why it matters:** The file’s size and change history, alongside a method flagged for complexity, make it a focused maintainability concern.
-**Suggested action:** Extract the screenshot-caching workflow from `cache_dashboard_screenshot` into a dedicated service or module, keeping the endpoint in `superset/dashboards/api.py`.
+**Why it matters:** The large, frequently changed module contains a 422-line high-complexity endpoint, concentrating maintenance risk in one file.
+**Suggested action:** Extract the screenshot-caching logic from `cache_dashboard_screenshot` (`superset/dashboards/api.py:2398–2819`) into a dedicated service module while preserving endpoint behavior.
 
 Evidence:
 - `superset/dashboards/api.py` lines 2398-2819: largest complexity in cache_dashboard_screenshot
 
-### 8. models/core.py: hotspot, hub
-Dimensions: change_risk, structure · bug-fix commits: 45
+### 8. Timeseries/transformProps.ts: god file, hotspot
+Dimensions: change_risk, structure · bug-fix commits: 58
 
-`superset/models/core.py` is a hotspot, with 103 commits, 45 bugfixes, and 3,012 lines of churn; it is also a dependency hub with fan-in 140 and fan-out 25. Its `_get_sqla_engine` function has complexity 20 and spans lines 1153–1348, including engine configuration and embedded-guest OAuth handling (lines 1162–1205).
+`superset-frontend/plugins/plugin-chart-echarts/src/Timeseries/transformProps.ts` is a large, complex hotspot: it has 1,819 lines and 90 functions, with 95 commits and 58 bug-fix commits. The main `transformProps` function spans lines 373–2278, and the analysis reports a maximum function complexity of 185.
 
-**Why it matters:** Changes to a highly changed dependency hub and a complex function have broad maintenance implications.
-**Suggested action:** Refactor `_get_sqla_engine` (lines 1153–1348) into smaller helpers, separating engine-parameter setup from embedded-guest OAuth handling.
+**Why it matters:** Its size and history of frequent changes make this file a concentrated maintenance concern.
+**Suggested action:** Extract cohesive parts of `transformProps` (lines 373–2278) into focused helper modules.
 
 Evidence:
-- `superset/models/core.py` lines 1153-1348: most complex function _get_sqla_engine (complexity 20)
-- `superset/models/core.py` lines 1-1: imported by and importing many files
+- `superset-frontend/plugins/plugin-chart-echarts/src/Timeseries/transformProps.ts` lines 373-2278: largest complexity in transformProps
 
 ### 9. dashboard/schemas.py: god file, hotspot, hub
 Dimensions: change_risk, structure · bug-fix commits: 44
 
-Prioritize `superset/mcp_service/dashboard/schemas.py`: it is 3,237 lines with 78 functions, and the file has high change activity (86 commits, including 44 bug fixes) and dependency counts above the reported hub thresholds. Its `redact_filter_state_data_model_metadata` function contains substantial branching and validation logic (`superset/mcp_service/dashboard/schemas.py`, lines 2360–2419).
+Static and history findings identify `superset/mcp_service/dashboard/schemas.py` as a 3,237-line, 78-function file with 86 commits, 44 bugfixes, and fan-in/fan-out of 22/23. The `redact_filter_state_data_model_metadata` function at lines 2360–2452 illustrates the file’s complexity, with multiple validation and filtering branches.
 
-**Why it matters:** The combination of frequent bug-fix changes and high fan-in/fan-out makes this complex schema file an important maintenance hotspot (`superset/mcp_service/dashboard/schemas.py`, lines 2360–2419).
-**Suggested action:** Extract `redact_filter_state_data_model_metadata` from `superset/mcp_service/dashboard/schemas.py` (lines 2360–2419) into a focused module.
+**Why it matters:** The file’s size, change history, and dependency counts make it a strong candidate for focused maintainability work.
+**Suggested action:** Extract `redact_filter_state_data_model_metadata` and its supporting logic from `superset/mcp_service/dashboard/schemas.py` into a dedicated module, preserving its existing interface.
 
 Evidence:
 - `superset/mcp_service/dashboard/schemas.py` lines 2360-2452: largest complexity in redact_filter_state_data_model_metadata
 - `superset/mcp_service/dashboard/schemas.py` lines 1-1: imported by and importing many files
 
-### 10. report/execute.py: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 43
+### 10. models/core.py: hotspot, hub
+Dimensions: change_risk, structure · bug-fix commits: 44
 
-Prioritize `superset/commands/report/execute.py`: it is a 2,404-line file with 79 functions, and its history shows 70 commits, including 43 bug fixes. Its complex `run()` method handles retry gating and cancellation alongside execution ownership and context setup (`superset/commands/report/execute.py:2901-2960`).
+`superset/models/core.py` is a high-churn, bugfix-heavy dependency hub (103 commits, 44 bugfixes, fan-in 140). Its most complex function, `_get_sqla_engine` (complexity 20), combines engine setup with embedded-guest and OAuth handling (`superset/models/core.py:1153-1205`).
 
-**Why it matters:** Concentrating frequently changed, complex execution logic in this file makes it a clear maintenance hotspot.
-**Suggested action:** Extract retry eligibility and cancellation handling from `run()` (`superset/commands/report/execute.py:2910-2939`) into a focused helper while preserving behavior.
+**Why it matters:** Changes in this central, frequently modified code can affect many dependents, so the function’s branching deserves focused review.
+**Suggested action:** Extract the embedded-guest/OAuth handling at `superset/models/core.py:1186-1205` into a dedicated helper.
 
 Evidence:
-- `superset/commands/report/execute.py` lines 2901-3098: largest complexity in run
+- `superset/models/core.py` lines 1153-1348: most complex function _get_sqla_engine (complexity 20)
+- `superset/models/core.py` lines 1-1: imported by and importing many files
 
 ## Quick wins
 
@@ -166,78 +166,77 @@ Evidence:
 
 | Module | Files | Bug fixes | Structure | Change risk | Knowledge | Rules |
 |---|---|---|---|---|---|---|
-| `superset/mcp_service` | 254 | 1118 | 10 | 5 | 2 | 0 |
-| `superset/commands` | 244 | 536 | 8 | 4 | 0 | 1 |
-| `superset-frontend/src/features` | 167 | 421 | 6 | 7 | 0 | 0 |
-| `superset/models` | 19 | 241 | 9 | 2 | 0 | 1 |
-| `superset` | 17 | 218 | 6 | 3 | 0 | 0 |
-| `superset-frontend/src/dashboard` | 335 | 648 | 5 | 2 | 0 | 0 |
-| `superset-frontend/src/components` | 179 | 345 | 6 | 1 | 0 | 0 |
-| `superset/db_engine_specs` | 76 | 328 | 6 | 1 | 0 | 0 |
-| `superset/utils` | 83 | 308 | 4 | 2 | 0 | 0 |
-| `superset-frontend/src/pages` | 46 | 247 | 5 | 1 | 0 | 0 |
-| `superset/connectors` | 6 | 91 | 4 | 1 | 1 | 0 |
+| `superset/mcp_service` | 254 | 1102 | 11 | 5 | 5 | 0 |
+| `superset/commands` | 244 | 527 | 8 | 4 | 0 | 1 |
+| `superset-frontend/src/features` | 167 | 399 | 6 | 7 | 0 | 0 |
+| `superset/models` | 19 | 234 | 9 | 2 | 0 | 1 |
+| `superset` | 17 | 209 | 6 | 3 | 0 | 0 |
+| `superset-frontend/src/dashboard` | 335 | 607 | 5 | 2 | 0 | 0 |
+| `superset-frontend/src/components` | 179 | 333 | 6 | 1 | 0 | 0 |
+| `superset/db_engine_specs` | 76 | 325 | 6 | 1 | 0 | 0 |
+| `superset/utils` | 83 | 302 | 4 | 2 | 0 | 0 |
+| `superset-frontend/src/pages` | 46 | 241 | 5 | 1 | 0 | 0 |
 | `superset/reports` | 21 | 53 | 1 | 5 | 0 | 0 |
-| `superset/views` | 54 | 155 | 3 | 2 | 0 | 0 |
-| `superset/dashboards` | 22 | 100 | 2 | 3 | 0 | 0 |
-| `superset/daos` | 24 | 76 | 4 | 0 | 0 | 1 |
-| `superset-frontend/src/views` | 12 | 49 | 4 | 1 | 0 | 0 |
-| `superset-frontend/src/explore` | 245 | 468 | 3 | 1 | 0 | 0 |
+| `superset/views` | 54 | 149 | 3 | 2 | 0 | 0 |
+| `superset/dashboards` | 22 | 97 | 2 | 3 | 0 | 0 |
+| `superset/connectors` | 6 | 90 | 4 | 1 | 0 | 0 |
+| `superset/daos` | 24 | 75 | 4 | 0 | 0 | 1 |
+| `superset-frontend/src/views` | 12 | 44 | 4 | 1 | 0 | 0 |
+| `superset-frontend/src/explore` | 245 | 437 | 3 | 1 | 0 | 0 |
 | `superset/charts` | 11 | 119 | 2 | 2 | 0 | 0 |
-| `superset/security` | 10 | 124 | 2 | 1 | 0 | 0 |
-| `superset/sql` | 20 | 124 | 2 | 1 | 0 | 0 |
+| `superset/sql` | 20 | 123 | 2 | 1 | 0 | 0 |
+| `superset/security` | 10 | 122 | 2 | 1 | 0 | 0 |
+| `superset/versioning` | 42 | 83 | 1 | 0 | 2 | 0 |
 | `superset-frontend/src/utils` | 43 | 63 | 3 | 0 | 0 | 0 |
 | `superset/queries` | 8 | 24 | 1 | 2 | 0 | 0 |
-| `superset-frontend/src/types` | 23 | 17 | 2 | 1 | 0 | 0 |
-| `superset-frontend/src/SqlLab` | 61 | 215 | 2 | 0 | 0 | 0 |
-| `superset-frontend/plugins/plugin-chart-table` | 27 | 128 | 0 | 2 | 0 | 0 |
+| `superset-frontend/src/types` | 23 | 16 | 2 | 1 | 0 | 0 |
+| `superset-frontend/plugins/plugin-chart-echarts` | 222 | 490 | 1 | 1 | 0 | 0 |
+| `superset-frontend/src/SqlLab` | 61 | 206 | 2 | 0 | 0 | 0 |
+| `superset-frontend/plugins/plugin-chart-table` | 27 | 121 | 0 | 2 | 0 | 0 |
 | `superset/semantic_layers` | 28 | 104 | 2 | 0 | 0 | 0 |
-| `superset-frontend/packages/superset-ui-chart-controls` | 78 | 95 | 0 | 2 | 0 | 0 |
-| `superset/versioning` | 42 | 83 | 1 | 0 | 1 | 0 |
-| `superset/tasks` | 31 | 71 | 1 | 1 | 0 | 0 |
-| `superset/databases` | 10 | 53 | 1 | 1 | 0 | 0 |
-| `superset/initialization` | 1 | 32 | 1 | 1 | 0 | 0 |
-| `superset/extensions` | 26 | 31 | 2 | 0 | 0 | 0 |
-| `superset/examples` | 9 | 17 | 2 | 0 | 0 | 0 |
-| `superset-frontend/src/core` | 24 | 16 | 1 | 0 | 1 | 0 |
-| `superset-frontend/src` | 7 | 12 | 1 | 1 | 0 | 0 |
-| `superset-frontend/src/setup` | 10 | 7 | 1 | 1 | 0 | 0 |
+| `superset-frontend/packages/superset-ui-chart-controls` | 78 | 92 | 0 | 2 | 0 | 0 |
+| `superset/tasks` | 31 | 66 | 1 | 1 | 0 | 0 |
+| `superset/databases` | 10 | 50 | 1 | 1 | 0 | 0 |
+| `superset/initialization` | 1 | 29 | 1 | 1 | 0 | 0 |
+| `superset/extensions` | 26 | 27 | 2 | 0 | 0 | 0 |
+| `superset-frontend/src` | 7 | 11 | 1 | 1 | 0 | 0 |
 | `superset/key_value` | 8 | 7 | 2 | 0 | 0 | 0 |
-| `superset-frontend/plugins/plugin-chart-echarts` | 222 | 497 | 0 | 1 | 0 | 0 |
-| `superset-frontend/packages/superset-ui-core` | 451 | 424 | 0 | 1 | 0 | 0 |
+| `superset-frontend/src/setup` | 10 | 6 | 1 | 1 | 0 | 0 |
+| `superset-frontend/packages/superset-ui-core` | 451 | 395 | 0 | 1 | 0 | 0 |
 | `superset/common` | 20 | 118 | 1 | 0 | 0 | 0 |
-| `superset-frontend/plugins/plugin-chart-ag-grid-table` | 82 | 103 | 0 | 1 | 0 | 0 |
+| `superset-frontend/plugins/plugin-chart-ag-grid-table` | 82 | 98 | 0 | 1 | 0 | 0 |
 | `superset-frontend/src/filters` | 35 | 50 | 1 | 0 | 0 | 0 |
-| `superset/datasets` | 9 | 50 | 1 | 0 | 0 | 0 |
+| `superset/datasets` | 9 | 49 | 1 | 0 | 0 | 0 |
 | `superset-frontend/src/visualizations` | 43 | 46 | 1 | 0 | 0 | 0 |
-| `superset-frontend/src/hooks` | 27 | 42 | 1 | 0 | 0 | 0 |
-| `superset/sqllab` | 17 | 37 | 1 | 0 | 0 | 0 |
-| `superset/datasource` | 3 | 18 | 1 | 0 | 0 | 0 |
-| `superset-frontend/src/theme` | 5 | 14 | 1 | 0 | 0 | 0 |
+| `superset-frontend/src/hooks` | 27 | 41 | 1 | 0 | 0 | 0 |
+| `superset/sqllab` | 17 | 35 | 1 | 0 | 0 | 0 |
+| `superset/datasource` | 3 | 17 | 1 | 0 | 0 | 0 |
+| `superset/examples` | 9 | 17 | 1 | 0 | 0 | 0 |
+| `superset-frontend/src/core` | 24 | 16 | 1 | 0 | 0 | 0 |
 | `superset/explore` | 13 | 14 | 1 | 0 | 0 | 0 |
-| `superset/tags` | 7 | 14 | 1 | 0 | 0 | 0 |
 | `superset-frontend/src/chartCustomizations` | 29 | 13 | 1 | 0 | 0 | 0 |
 | `superset-frontend/src/middleware` | 4 | 13 | 1 | 0 | 0 | 0 |
+| `superset-frontend/src/theme` | 5 | 13 | 1 | 0 | 0 | 0 |
+| `superset/tags` | 7 | 13 | 1 | 0 | 0 | 0 |
 | `superset/themes` | 6 | 12 | 1 | 0 | 0 | 0 |
-| `superset-frontend/src/dataMask` | 2 | 10 | 1 | 0 | 0 | 0 |
 | `superset-frontend/playwright/pages` | 11 | 9 | 0 | 0 | 1 | 0 |
+| `superset-frontend/src/dataMask` | 2 | 9 | 1 | 0 | 0 | 0 |
 | `superset/row_level_security` | 3 | 9 | 1 | 0 | 0 | 0 |
-| `superset/cli` | 14 | 8 | 1 | 0 | 0 | 0 |
-| `superset-frontend/src/extensions` | 7 | 6 | 1 | 0 | 0 | 0 |
+| `superset/cli` | 14 | 7 | 1 | 0 | 0 | 0 |
+| `superset-frontend/src/extensions` | 7 | 5 | 1 | 0 | 0 | 0 |
 | `superset/core` | 5 | 5 | 1 | 0 | 0 | 0 |
 | `superset/embedded` | 3 | 5 | 1 | 0 | 0 | 0 |
 | `superset/importexport` | 2 | 5 | 1 | 0 | 0 | 0 |
-| `superset/thumbnails` | 2 | 5 | 1 | 0 | 0 | 0 |
-| `superset/advanced_data_type` | 7 | 4 | 1 | 0 | 0 | 0 |
 | `superset/cachekeys` | 3 | 3 | 1 | 0 | 0 | 0 |
-| `superset/explorables` | 2 | 3 | 1 | 0 | 0 | 0 |
+| `superset/thumbnails` | 2 | 3 | 1 | 0 | 0 | 0 |
+| `superset/advanced_data_type` | 7 | 2 | 1 | 0 | 0 | 0 |
 | `superset/annotation_layers` | 8 | 2 | 1 | 0 | 0 | 0 |
 | `superset/coordination` | 5 | 2 | 1 | 0 | 0 | 0 |
 | `superset/css_templates` | 4 | 2 | 1 | 0 | 0 | 0 |
+| `superset/explorables` | 2 | 2 | 1 | 0 | 0 | 0 |
 | `superset/openapi` | 2 | 2 | 1 | 0 | 0 | 0 |
 | `superset/subjects` | 10 | 2 | 1 | 0 | 0 | 0 |
 | `superset/websocket` | 4 | 2 | 1 | 0 | 0 | 0 |
-| `superset-frontend/plugins/plugin-chart-world-map` | 11 | 1 | 1 | 0 | 0 | 0 |
 | `superset/distributed_lock` | 3 | 1 | 1 | 0 | 0 | 0 |
 | `superset/sql_validators` | 4 | 1 | 1 | 0 | 0 | 0 |
 | `superset/temporary_cache` | 4 | 1 | 1 | 0 | 0 | 0 |

@@ -11,13 +11,14 @@
  "commits": 860,
  "file_changes": 21691,
  "schema_version": 1,
+ "bugfix_share": 0.237,
  "web_url": "https://github.com/kieker-monitoring/instrumentation-languages",
  "files": 270,
  "modules": 22,
  "finding_counts": {
   "hotspot": 20,
   "hidden_coupling": 1,
-  "knowledge_risk": 16,
+  "knowledge_risk": 4,
   "untested_churn": 8
  }
 }

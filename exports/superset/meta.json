@@ -4,13 +4,14 @@
  "head_sha": "7810ec116b2be6b198b70a0c5b752711b03ee954",
  "since": "2024-03-01",
  "boundary_shas": {
-  "before_start": "ad6327db95ba8628e9890e2b2813ae088178d9c1",
+  "before_start": "7353055e452a417969c6e2a158ee342074579feb",
   "ai_cutoff": "d79f7b28c272634c48cf13aace45ea2e376ae15e",
   "after_end": "d31a2f96c99b6ee89b7e0caf90972d1e918df27c"
  },
- "commits": 9859,
- "file_changes": 65016,
+ "commits": 9858,
+ "file_changes": 65015,
  "schema_version": 1,
+ "bugfix_share": 0.395,
  "web_url": "https://github.com/apache/superset",
  "files": 3811,
  "modules": 117,
@@ -21,7 +22,7 @@
   "god_file": 20,
   "unstable_dependency": 1,
   "hidden_coupling": 20,
-  "knowledge_risk": 6,
+  "knowledge_risk": 8,
   "violation": 3
  }
 }

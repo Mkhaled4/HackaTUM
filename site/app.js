@@ -11,8 +11,8 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const short = (p, n = 2) => p.split("/").slice(-n).join("/");
 const dimTag = (d) => `<span class="dim ${d}">${({ structure: "Structure", change_risk: "Change risk", knowledge: "Knowledge", rules: "Rules" })[d]}</span>`;
 const LABELS = { nloc: "Lines of code", ccn_total: "Total complexity", ccn_max: "Highest function complexity",
-  churn: "Lines changed", bugfixes: "Bug-fix commits", commits: "Commits", fan_in: "Files depending on it",
-  fan_out: "Files it depends on", hotspot_score: "Hotspot score", long_functions: "Functions over 60 lines",
+  churn: "Lines changed", bugfixes: "Bug-fix commits", bugfix_share: "Share of commits fixing bugs", commits: "Commits", fan_in: "Files depending on it",
+  focused_commits: "Focused commits (≤30 files)", fan_out: "Files it depends on", hotspot_score: "Hotspot score", long_functions: "Functions over 60 lines",
   threshold: "Size threshold", imports_main_direction: "Imports one way", imports_back_direction: "Imports back (to cut)",
   changed_together: "Changed together", confidence: "Co-change confidence", static_dependency: "Import between them",
   top_author_share: "Share of top author", share_with_tests: "Share of commits with tests", dependents: "Modules depending on it",

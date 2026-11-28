@@ -1462,7 +1462,7 @@
      "ruleId": "god_file",
      "level": "warning",
      "message": {
-      "text": "app/post.go is very large (3629 lines). `server/channels/app/post.go` is a substantial maintenance hotspot: the findings report 3,629 lines, 156 functions, 109 commits, and 13 bugfixes. `CreatePost` is identified as its most complex function; lines 174\u2013233 already show several distinct checks and deduplication/cache handling."
+      "text": "app/post.go is very large (3629 lines). `server/channels/app/post.go` is a god file at 3,629 lines with 156 functions, and a hotspot with 109 commits, 4,708 lines of churn, and 12 bugfixes. `CreatePost` includes feature checks, deduplication, and pending-ID cleanup in the shown code (`server/channels/app/post.go:174\u2013233`)."
      },
      "locations": [
       {
@@ -3050,7 +3050,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "app/post.go changes often and is complex. `server/channels/app/post.go` is a substantial maintenance hotspot: the findings report 3,629 lines, 156 functions, 109 commits, and 13 bugfixes. `CreatePost` is identified as its most complex function; lines 174\u2013233 already show several distinct checks and deduplication/cache handling."
+      "text": "app/post.go changes often and is complex. `server/channels/app/post.go` is a god file at 3,629 lines with 156 functions, and a hotspot with 109 commits, 4,708 lines of churn, and 12 bugfixes. `CreatePost` includes feature checks, deduplication, and pending-ID cleanup in the shown code (`server/channels/app/post.go:174\u2013233`)."
      },
      "locations": [
       {
@@ -3076,7 +3076,7 @@
       "severity": 0.997,
       "evidence": {
        "commits": 109,
-       "bugfixes": 13,
+       "bugfixes": 12,
        "churn": 4708,
        "authors": 29,
        "ccn_total": 964,
@@ -3676,7 +3676,7 @@
       "severity": 0.986,
       "evidence": {
        "commits": 36,
-       "bugfixes": 4,
+       "bugfixes": 2,
        "churn": 1970,
        "authors": 12,
        "ccn_total": 748,
@@ -4513,46 +4513,12 @@
       "findingId": "fbba864260"
      },
      "properties": {
-      "severity": 0.859,
+      "severity": 0.899,
       "evidence": {
        "commits": 41,
+       "focused_commits": 36,
        "authors": 5,
-       "top_author_share": 0.9
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "warning",
-     "message": {
-      "text": "utils/dialog_conversion.ts is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "webapp/channels/src/utils/dialog_conversion.ts"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "fad598d8a4"
-     },
-     "properties": {
-      "severity": 0.775,
-      "evidence": {
-       "commits": 17,
-       "authors": 4,
-       "top_author_share": 0.82
+       "top_author_share": 0.94
       }
      }
     },
@@ -4583,25 +4549,26 @@
       "findingId": "e38205cb94"
      },
      "properties": {
-      "severity": 0.773,
+      "severity": 0.843,
       "evidence": {
        "commits": 12,
+       "focused_commits": 10,
        "authors": 2,
-       "top_author_share": 0.92
+       "top_author_share": 1.0
       }
      }
     },
     {
      "ruleId": "knowledge_risk",
-     "level": "note",
+     "level": "warning",
      "message": {
-      "text": "data_spillage_report/data_spillage_report.tsx is mostly maintained by one person"
+      "text": "api4/content_flagging.go is mostly maintained by one person"
      },
      "locations": [
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "webapp/channels/src/components/post_view/data_spillage_report/data_spillage_report.tsx"
+         "uri": "server/channels/api4/content_flagging.go"
         },
         "region": {
          "startLine": 1,
@@ -4615,28 +4582,29 @@
      ],
      "relatedLocations": [],
      "partialFingerprints": {
-      "findingId": "9f85039ae4"
+      "findingId": "cee6c316ed"
      },
      "properties": {
-      "severity": 0.651,
+      "severity": 0.822,
       "evidence": {
-       "commits": 12,
-       "authors": 2,
-       "top_author_share": 0.92
+       "commits": 19,
+       "focused_commits": 10,
+       "authors": 6,
+       "top_author_share": 0.9
       }
      }
     },
     {
      "ruleId": "knowledge_risk",
-     "level": "note",
+     "level": "warning",
      "message": {
-      "text": "apps_form_field/apps_form_field.tsx is mostly maintained by one person"
+      "text": "channel_settings_modal/channel_settings_access_rules_tab.tsx is mostly maintained by one person"
      },
      "locations": [
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx"
+         "uri": "webapp/channels/src/components/channel_settings_modal/channel_settings_access_rules_tab.tsx"
         },
         "region": {
          "startLine": 1,
@@ -4650,14 +4618,87 @@
      ],
      "relatedLocations": [],
      "partialFingerprints": {
-      "findingId": "e1640f2274"
+      "findingId": "ffea696b22"
      },
      "properties": {
-      "severity": 0.64,
+      "severity": 0.804,
       "evidence": {
-       "commits": 12,
-       "authors": 3,
-       "top_author_share": 0.83
+       "commits": 27,
+       "focused_commits": 13,
+       "authors": 8,
+       "top_author_share": 0.85
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "global_attributes/global_attributes_table.tsx is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/admin_console/global_attributes/global_attributes_table.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "669e1dd88b"
+     },
+     "properties": {
+      "severity": 0.796,
+      "evidence": {
+       "commits": 23,
+       "focused_commits": 15,
+       "authors": 7,
+       "top_author_share": 0.87
+      }
+     }
+    },
+    {
+     "ruleId": "knowledge_risk",
+     "level": "warning",
+     "message": {
+      "text": "src/apps.ts is mostly maintained by one person"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/platform/types/src/apps.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "single maintainer"
+       }
+      }
+     ],
+     "relatedLocations": [],
+     "partialFingerprints": {
+      "findingId": "cf53853655"
+     },
+     "properties": {
+      "severity": 0.757,
+      "evidence": {
+       "commits": 17,
+       "focused_commits": 11,
+       "authors": 5,
+       "top_author_share": 0.82
       }
      }
     },

@@ -1945,7 +1945,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "service/ExamService.java is very large (1258 lines). `src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java` is a 1,258-line, 65-function file and a hotspot, with 65 commits, 11 bug fixes, and 2,273 churn. Its `getStatsForChecklist` method contains substantial counting and aggregation logic (lines 1405\u20131528)."
+      "text": "service/ExamService.java is very large (1258 lines). `ExamService.java` is a 1,258-line file with 65 functions and is a change hotspot: it has 65 commits, 2,273 churn, and 18 authors. In `getStatsForChecklist` (`src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java:1405-1453`), the method gathers multiple categories of statistics through per-exercise repository calls, illustrating the service\u2019s broad responsibilities."
      },
      "locations": [
       {
@@ -1981,7 +1981,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "base-chatbot/iris-base-chatbot.component.ts is very large (1216 lines). `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts` is a god file at 1,216 lines and 191 functions, and its history shows 65 commits with 3,348 lines of churn. The message-handling effect alone contains branching for draft finalization, anchoring, scrolling, and animation (`iris-base-chatbot.component.ts:580-647`)."
+      "text": "base-chatbot/iris-base-chatbot.component.ts is very large (1216 lines). `iris-base-chatbot.component.ts` is a high-priority maintainability hotspot: it has 1,216 lines and 191 functions, with 65 commits, 3,348 lines of churn, 17 authors, and total CCN 451. Its effect at `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:580-627` coordinates draft finalization, anchoring, scrolling, and timer cleanup through multiple branches."
      },
      "locations": [
       {
@@ -2089,7 +2089,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "service/QuizExerciseService.java is very large (1039 lines). `QuizExerciseService.java` is a 1,039-line file with 54 functions and is a hotspot with 42 commits, 2,118 churn, and total CCN of 236. Its `applyShortAnswerSolutionsFromDTOs` method combines validation, removal, and addition of solutions while tracking recalculation at lines 364\u2013423."
+      "text": "service/QuizExerciseService.java is very large (1039 lines). Prioritize `QuizExerciseService.java`: it is a 1,039-line file with 54 functions, and history shows 42 commits, 2,118 lines of churn, and 4 bug fixes. Its `applyShortAnswerSolutionsFromDTOs` method (lines 364\u2013423) combines input validation, solution matching, mutation, and recalculation tracking."
      },
      "locations": [
       {
@@ -2125,7 +2125,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "services/iris-chat.service.ts is very large (1038 lines). `src/main/webapp/app/iris/overview/services/iris-chat.service.ts` is a 1,038-line file with 140 functions, 53 commits, and 1,895 lines of churn; it is also a dependency hub with fan-in 19 and fan-out 29. Its `next` callback contains several validation and outcome branches (lines 1299\u20131325), consistent with the reported complexity hotspot."
+      "text": "services/iris-chat.service.ts is very large (1038 lines). Static and history analysis identifies `iris-chat.service.ts` as a 1,038-line, 140-function hotspot with 53 commits and high dependency fan-in and fan-out. The point-out handling at `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` combines version checks, acknowledgments, alerts, and navigation."
      },
      "locations": [
       {
@@ -2197,7 +2197,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "exam-participation/exam-participation.component.ts is very large (1002 lines). `src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts` is a 1,002-line file with 140 functions, exceeding the 800-line threshold. It is also a hotspot: 43 commits, 1,297 lines of churn, and five bug fixes; `examStarted` handles layout, dates, submission state, and programming subscriptions (lines 518\u2013575)."
+      "text": "exam-participation/exam-participation.component.ts is very large (1002 lines). `src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts` is a refactoring priority: it has 1,002 lines and 140 functions, and its history shows 43 commits with 1,297 lines of churn. The `examStarted` method illustrates the concentration of setup work, including date initialization, submission-state handling, and programming-exercise subscriptions (lines 518\u2013577)."
      },
      "locations": [
       {
@@ -2233,7 +2233,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "web/ExamResource.java is very large (999 lines). `src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java` is a 999-line file with 58 functions and a hotspot history of 61 commits, 1,318 churn, and 15 authors. Its `updateExam` method spans validation, persistence, auditing, and follow-up work (lines 305\u2013364), illustrating the responsibilities concentrated in the resource."
+      "text": "web/ExamResource.java is very large (999 lines). `src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java` is a 999-line file with 58 functions, and history shows 61 commits, 1,318 churn, and 15 authors. Its `updateExam` method (lines 305\u2013364) combines validation, persistence, audit logging, and follow-up scheduling work, making it a concrete candidate for decomposition."
      },
      "locations": [
       {
@@ -2341,7 +2341,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "participation/quiz-participation.component.ts is very large (919 lines). `src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts` is a refactoring candidate: it has 919 lines and 104 functions, and its history shows 41 commits and 1,262 lines of churn. The nested conditions in `updateLiveHeaderInfo` illustrate decision logic concentrated in the component (`src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts:1229-1253`)."
+      "text": "participation/quiz-participation.component.ts is very large (919 lines). `quiz-participation.component.ts` is a hotspot: it has 919 lines of code and 104 functions, with 1,262 churn across 41 commits by 14 authors. The live-header logic at lines 1229\u20131252 also contains several nested conditions, illustrating some of the component\u2019s decision complexity."
      },
      "locations": [
       {
@@ -2377,7 +2377,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts is very large (914 lines). `code-editor-instructor-and-editor-container.component.ts` is a 914-line component with 103 functions; it has also seen 41 commits and 4,929 lines of churn. Its `navigateToLocation` method handles multiple location types and repository-switch cases (lines 978\u20131037), adding to the case for focused refactoring."
+      "text": "instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts is very large (914 lines)"
      },
      "locations": [
       {
@@ -2413,7 +2413,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "navbar/navbar.component.ts is very large (904 lines)"
+      "text": "navbar/navbar.component.ts is very large (904 lines). `src/main/webapp/app/core/navbar/navbar.component.ts` is a substantial hotspot: it has 904 lines and 62 functions, with 1,179 lines of churn across 60 commits by 20 authors. Its breadcrumb handler contains multiple route-specific branches (`src/main/webapp/app/core/navbar/navbar.component.ts:565-624`), consistent with the reported complexity."
      },
      "locations": [
       {
@@ -3597,7 +3597,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "base-chatbot/iris-base-chatbot.component.ts changes often and is complex. `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts` is a god file at 1,216 lines and 191 functions, and its history shows 65 commits with 3,348 lines of churn. The message-handling effect alone contains branching for draft finalization, anchoring, scrolling, and animation (`iris-base-chatbot.component.ts:580-647`)."
+      "text": "base-chatbot/iris-base-chatbot.component.ts changes often and is complex. `iris-base-chatbot.component.ts` is a high-priority maintainability hotspot: it has 1,216 lines and 191 functions, with 65 commits, 3,348 lines of churn, 17 authors, and total CCN 451. Its effect at `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:580-627` coordinates draft finalization, anchoring, scrolling, and timer cleanup through multiple branches."
      },
      "locations": [
       {
@@ -3623,7 +3623,7 @@
       "severity": 0.999,
       "evidence": {
        "commits": 65,
-       "bugfixes": 5,
+       "bugfixes": 4,
        "churn": 3348,
        "authors": 17,
        "ccn_total": 451,
@@ -3637,7 +3637,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "service/ExamService.java changes often and is complex. `src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java` is a 1,258-line, 65-function file and a hotspot, with 65 commits, 11 bug fixes, and 2,273 churn. Its `getStatsForChecklist` method contains substantial counting and aggregation logic (lines 1405\u20131528)."
+      "text": "service/ExamService.java changes often and is complex. `ExamService.java` is a 1,258-line file with 65 functions and is a change hotspot: it has 65 commits, 2,273 churn, and 18 authors. In `getStatsForChecklist` (`src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java:1405-1453`), the method gathers multiple categories of statistics through per-exercise repository calls, illustrating the service\u2019s broad responsibilities."
      },
      "locations": [
       {
@@ -3663,7 +3663,7 @@
       "severity": 0.998,
       "evidence": {
        "commits": 65,
-       "bugfixes": 11,
+       "bugfixes": 9,
        "churn": 2273,
        "authors": 18,
        "ccn_total": 299,
@@ -3677,7 +3677,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "services/iris-chat.service.ts changes often and is complex. `src/main/webapp/app/iris/overview/services/iris-chat.service.ts` is a 1,038-line file with 140 functions, 53 commits, and 1,895 lines of churn; it is also a dependency hub with fan-in 19 and fan-out 29. Its `next` callback contains several validation and outcome branches (lines 1299\u20131325), consistent with the reported complexity hotspot."
+      "text": "services/iris-chat.service.ts changes often and is complex. Static and history analysis identifies `iris-chat.service.ts` as a 1,038-line, 140-function hotspot with 53 commits and high dependency fan-in and fan-out. The point-out handling at `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` combines version checks, acknowledgments, alerts, and navigation."
      },
      "locations": [
       {
@@ -3703,7 +3703,7 @@
       "severity": 0.997,
       "evidence": {
        "commits": 53,
-       "bugfixes": 5,
+       "bugfixes": 4,
        "churn": 1895,
        "authors": 15,
        "ccn_total": 326,
@@ -3743,7 +3743,7 @@
       "severity": 0.995,
       "evidence": {
        "commits": 49,
-       "bugfixes": 6,
+       "bugfixes": 5,
        "churn": 1428,
        "authors": 16,
        "ccn_total": 259,
@@ -3783,7 +3783,7 @@
       "severity": 0.994,
       "evidence": {
        "commits": 44,
-       "bugfixes": 8,
+       "bugfixes": 6,
        "churn": 1597,
        "authors": 12,
        "ccn_total": 290,
@@ -3797,7 +3797,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "exam-participation/exam-participation.component.ts changes often and is complex. `src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts` is a 1,002-line file with 140 functions, exceeding the 800-line threshold. It is also a hotspot: 43 commits, 1,297 lines of churn, and five bug fixes; `examStarted` handles layout, dates, submission state, and programming subscriptions (lines 518\u2013575)."
+      "text": "exam-participation/exam-participation.component.ts changes often and is complex. `src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts` is a refactoring priority: it has 1,002 lines and 140 functions, and its history shows 43 commits with 1,297 lines of churn. The `examStarted` method illustrates the concentration of setup work, including date initialization, submission-state handling, and programming-exercise subscriptions (lines 518\u2013577)."
      },
      "locations": [
       {
@@ -3823,7 +3823,7 @@
       "severity": 0.994,
       "evidence": {
        "commits": 43,
-       "bugfixes": 5,
+       "bugfixes": 3,
        "churn": 1297,
        "authors": 10,
        "ccn_total": 304,
@@ -3837,7 +3837,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts changes often and is complex. `code-editor-instructor-and-editor-container.component.ts` is a 914-line component with 103 functions; it has also seen 41 commits and 4,929 lines of churn. Its `navigateToLocation` method handles multiple location types and repository-switch cases (lines 978\u20131037), adding to the case for focused refactoring."
+      "text": "instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts changes often and is complex"
      },
      "locations": [
       {
@@ -3863,7 +3863,7 @@
       "severity": 0.993,
       "evidence": {
        "commits": 41,
-       "bugfixes": 2,
+       "bugfixes": 0,
        "churn": 4929,
        "authors": 11,
        "ccn_total": 299,
@@ -3877,7 +3877,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "participation/quiz-participation.component.ts changes often and is complex. `src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts` is a refactoring candidate: it has 919 lines and 104 functions, and its history shows 41 commits and 1,262 lines of churn. The nested conditions in `updateLiveHeaderInfo` illustrate decision logic concentrated in the component (`src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts:1229-1253`)."
+      "text": "participation/quiz-participation.component.ts changes often and is complex. `quiz-participation.component.ts` is a hotspot: it has 919 lines of code and 104 functions, with 1,262 churn across 41 commits by 14 authors. The live-header logic at lines 1229\u20131252 also contains several nested conditions, illustrating some of the component\u2019s decision complexity."
      },
      "locations": [
       {
@@ -3903,7 +3903,7 @@
       "severity": 0.992,
       "evidence": {
        "commits": 41,
-       "bugfixes": 5,
+       "bugfixes": 4,
        "churn": 1262,
        "authors": 14,
        "ccn_total": 281,
@@ -3917,7 +3917,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "service/QuizExerciseService.java changes often and is complex. `QuizExerciseService.java` is a 1,039-line file with 54 functions and is a hotspot with 42 commits, 2,118 churn, and total CCN of 236. Its `applyShortAnswerSolutionsFromDTOs` method combines validation, removal, and addition of solutions while tracking recalculation at lines 364\u2013423."
+      "text": "service/QuizExerciseService.java changes often and is complex. Prioritize `QuizExerciseService.java`: it is a 1,039-line file with 54 functions, and history shows 42 commits, 2,118 lines of churn, and 4 bug fixes. Its `applyShortAnswerSolutionsFromDTOs` method (lines 364\u2013423) combines input validation, solution matching, mutation, and recalculation tracking."
      },
      "locations": [
       {
@@ -3943,7 +3943,7 @@
       "severity": 0.992,
       "evidence": {
        "commits": 42,
-       "bugfixes": 6,
+       "bugfixes": 4,
        "churn": 2118,
        "authors": 11,
        "ccn_total": 236,
@@ -3957,7 +3957,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "navbar/navbar.component.ts changes often and is complex"
+      "text": "navbar/navbar.component.ts changes often and is complex. `src/main/webapp/app/core/navbar/navbar.component.ts` is a substantial hotspot: it has 904 lines and 62 functions, with 1,179 lines of churn across 60 commits by 20 authors. Its breadcrumb handler contains multiple route-specific branches (`src/main/webapp/app/core/navbar/navbar.component.ts:565-624`), consistent with the reported complexity."
      },
      "locations": [
       {
@@ -4037,7 +4037,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "web/ExamResource.java changes often and is complex. `src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java` is a 999-line file with 58 functions and a hotspot history of 61 commits, 1,318 churn, and 15 authors. Its `updateExam` method spans validation, persistence, auditing, and follow-up work (lines 305\u2013364), illustrating the responsibilities concentrated in the resource."
+      "text": "web/ExamResource.java changes often and is complex. `src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java` is a 999-line file with 58 functions, and history shows 61 commits, 1,318 churn, and 15 authors. Its `updateExam` method (lines 305\u2013364) combines validation, persistence, audit logging, and follow-up scheduling work, making it a concrete candidate for decomposition."
      },
      "locations": [
       {
@@ -4063,7 +4063,7 @@
       "severity": 0.989,
       "evidence": {
        "commits": 61,
-       "bugfixes": 5,
+       "bugfixes": 4,
        "churn": 1318,
        "authors": 15,
        "ccn_total": 162,
@@ -4103,7 +4103,7 @@
       "severity": 0.989,
       "evidence": {
        "commits": 43,
-       "bugfixes": 5,
+       "bugfixes": 3,
        "churn": 1340,
        "authors": 15,
        "ccn_total": 204,
@@ -4183,7 +4183,7 @@
       "severity": 0.988,
       "evidence": {
        "commits": 49,
-       "bugfixes": 9,
+       "bugfixes": 5,
        "churn": 2682,
        "authors": 6,
        "ccn_total": 172,
@@ -4223,7 +4223,7 @@
       "severity": 0.988,
       "evidence": {
        "commits": 42,
-       "bugfixes": 4,
+       "bugfixes": 3,
        "churn": 1106,
        "authors": 15,
        "ccn_total": 195,
@@ -4263,7 +4263,7 @@
       "severity": 0.986,
       "evidence": {
        "commits": 38,
-       "bugfixes": 4,
+       "bugfixes": 2,
        "churn": 1127,
        "authors": 10,
        "ccn_total": 198,
@@ -4303,7 +4303,7 @@
       "severity": 0.986,
       "evidence": {
        "commits": 36,
-       "bugfixes": 7,
+       "bugfixes": 6,
        "churn": 606,
        "authors": 11,
        "ccn_total": 228,
@@ -4343,7 +4343,7 @@
       "severity": 0.986,
       "evidence": {
        "commits": 34,
-       "bugfixes": 5,
+       "bugfixes": 3,
        "churn": 1241,
        "authors": 11,
        "ccn_total": 253,
@@ -4851,7 +4851,7 @@
      "ruleId": "hub",
      "level": "warning",
      "message": {
-      "text": "services/iris-chat.service.ts is a dependency hub. `src/main/webapp/app/iris/overview/services/iris-chat.service.ts` is a 1,038-line file with 140 functions, 53 commits, and 1,895 lines of churn; it is also a dependency hub with fan-in 19 and fan-out 29. Its `next` callback contains several validation and outcome branches (lines 1299\u20131325), consistent with the reported complexity hotspot."
+      "text": "services/iris-chat.service.ts is a dependency hub. Static and history analysis identifies `iris-chat.service.ts` as a 1,038-line, 140-function hotspot with 53 commits and high dependency fan-in and fan-out. The point-out handling at `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` combines version checks, acknowledgments, alerts, and navigation."
      },
      "locations": [
       {
@@ -5041,76 +5041,6 @@
      "ruleId": "knowledge_risk",
      "level": "warning",
      "message": {
-      "text": "service/LocalVCServletService.java is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "28cc5a2b20"
-     },
-     "properties": {
-      "severity": 0.88,
-      "evidence": {
-       "commits": 34,
-       "authors": 4,
-       "top_author_share": 0.91
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "warning",
-     "message": {
-      "text": "user/UserService.java is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/java/de/tum/cit/aet/artemis/account/service/user/UserService.java"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "fb29087dab"
-     },
-     "properties": {
-      "severity": 0.878,
-      "evidence": {
-       "commits": 26,
-       "authors": 3,
-       "top_author_share": 0.92
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "warning",
-     "message": {
       "text": "service/GitService.java is mostly maintained by one person"
      },
      "locations": [
@@ -5134,11 +5064,12 @@
       "findingId": "984941f817"
      },
      "properties": {
-      "severity": 0.852,
+      "severity": 0.863,
       "evidence": {
        "commits": 21,
+       "focused_commits": 12,
        "authors": 3,
-       "top_author_share": 0.9
+       "top_author_share": 0.92
       }
      }
     },
@@ -5146,13 +5077,13 @@
      "ruleId": "knowledge_risk",
      "level": "warning",
      "message": {
-      "text": "domain/Feedback.java is mostly maintained by one person"
+      "text": "service/LocalVCServletService.java is mostly maintained by one person"
      },
      "locations": [
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Feedback.java"
+         "uri": "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java"
         },
         "region": {
          "startLine": 1,
@@ -5166,82 +5097,13 @@
      ],
      "relatedLocations": [],
      "partialFingerprints": {
-      "findingId": "a712c4c6dd"
+      "findingId": "28cc5a2b20"
      },
      "properties": {
-      "severity": 0.831,
+      "severity": 0.827,
       "evidence": {
-       "commits": 15,
-       "authors": 2,
-       "top_author_share": 0.93
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "warning",
-     "message": {
-      "text": "services/programming-submission.service.ts is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/webapp/app/programming/shared/services/programming-submission.service.ts"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "8c8d8b441d"
-     },
-     "properties": {
-      "severity": 0.816,
-      "evidence": {
-       "commits": 25,
-       "authors": 5,
-       "top_author_share": 0.84
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "warning",
-     "message": {
-      "text": "domain/User.java is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/java/de/tum/cit/aet/artemis/account/domain/User.java"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "a2fbb7e2bb"
-     },
-     "properties": {
-      "severity": 0.795,
-      "evidence": {
-       "commits": 22,
+       "commits": 34,
+       "focused_commits": 14,
        "authors": 4,
        "top_author_share": 0.86
       }
@@ -5251,13 +5113,13 @@
      "ruleId": "knowledge_risk",
      "level": "warning",
      "message": {
-      "text": "update/user-management-update.component.ts is mostly maintained by one person"
+      "text": "service/ExamRoomService.java is mostly maintained by one person"
      },
      "locations": [
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "src/main/webapp/app/admin/user-management/update/user-management-update.component.ts"
+         "uri": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamRoomService.java"
         },
         "region": {
          "startLine": 1,
@@ -5271,469 +5133,15 @@
      ],
      "relatedLocations": [],
      "partialFingerprints": {
-      "findingId": "c3ae2695c0"
+      "findingId": "81d97974f8"
      },
      "properties": {
-      "severity": 0.78,
-      "evidence": {
-       "commits": 25,
-       "authors": 3,
-       "top_author_share": 0.84
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "warning",
-     "message": {
-      "text": "service/Lti13Service.java is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/java/de/tum/cit/aet/artemis/lti/service/Lti13Service.java"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "0e53c8fc79"
-     },
-     "properties": {
-      "severity": 0.776,
-      "evidence": {
-       "commits": 24,
-       "authors": 5,
-       "top_author_share": 0.83
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "warning",
-     "message": {
-      "text": "conversation-member-row/conversation-member-row.component.ts is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/webapp/app/communication/course-conversations-components/dialogs/conversation-detail-dialog/tabs/conversation-members/conversation-member-row/conversation-member-row.component.ts"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "19879e4adb"
-     },
-     "properties": {
-      "severity": 0.748,
-      "evidence": {
-       "commits": 19,
-       "authors": 4,
-       "top_author_share": 0.84
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "warning",
-     "message": {
-      "text": "admin/AdminUserResource.java is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/java/de/tum/cit/aet/artemis/account/web/admin/AdminUserResource.java"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "4da1d55973"
-     },
-     "properties": {
-      "severity": 0.744,
+      "severity": 0.733,
       "evidence": {
        "commits": 15,
-       "authors": 3,
-       "top_author_share": 0.87
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "warning",
-     "message": {
-      "text": "build-agent-details/build-agent-details.component.ts is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/webapp/app/localci/build-agent-details/build-agent-details.component.ts"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "55655a77e3"
-     },
-     "properties": {
-      "severity": 0.734,
-      "evidence": {
-       "commits": 20,
-       "authors": 3,
-       "top_author_share": 0.8
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "warning",
-     "message": {
-      "text": "build-job-detail/build-job-detail.component.ts is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/webapp/app/localci/build-queue/build-job-detail/build-job-detail.component.ts"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "0c8cbc25b0"
-     },
-     "properties": {
-      "severity": 0.728,
-      "evidence": {
-       "commits": 15,
+       "focused_commits": 11,
        "authors": 2,
-       "top_author_share": 0.8
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "note",
-     "message": {
-      "text": "updating-result/updating-result.component.ts is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/webapp/app/exercise/result/updating-result/updating-result.component.ts"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "637c7642ed"
-     },
-     "properties": {
-      "severity": 0.689,
-      "evidence": {
-       "commits": 15,
-       "authors": 4,
-       "top_author_share": 0.8
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "note",
-     "message": {
-      "text": "team-participate/team-students-online-list.component.ts is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/webapp/app/exercise/team/team-participate/team-students-online-list.component.ts"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "fd2ac2c5b6"
-     },
-     "properties": {
-      "severity": 0.678,
-      "evidence": {
-       "commits": 16,
-       "authors": 3,
-       "top_author_share": 0.81
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "note",
-     "message": {
-      "text": "web/ExerciseSharingResource.java is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/java/de/tum/cit/aet/artemis/programming/web/ExerciseSharingResource.java"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "86f13c28ca"
-     },
-     "properties": {
-      "severity": 0.67,
-      "evidence": {
-       "commits": 15,
-       "authors": 3,
-       "top_author_share": 0.87
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "note",
-     "message": {
-      "text": "web/ProgrammingExerciseRetrievalResource.java is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/java/de/tum/cit/aet/artemis/programming/web/ProgrammingExerciseRetrievalResource.java"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "7041fb4ffd"
-     },
-     "properties": {
-      "severity": 0.663,
-      "evidence": {
-       "commits": 19,
-       "authors": 4,
-       "top_author_share": 0.84
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "note",
-     "message": {
-      "text": "web/AccountResource.java is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/java/de/tum/cit/aet/artemis/account/web/AccountResource.java"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "6ebecf2ffd"
-     },
-     "properties": {
-      "severity": 0.653,
-      "evidence": {
-       "commits": 15,
-       "authors": 3,
-       "top_author_share": 0.87
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "note",
-     "message": {
-      "text": "conversation-header/conversation-header.component.ts is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/webapp/app/communication/course-conversations-components/layout/conversation-header/conversation-header.component.ts"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "6e56e8be71"
-     },
-     "properties": {
-      "severity": 0.638,
-      "evidence": {
-       "commits": 15,
-       "authors": 4,
-       "top_author_share": 0.8
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "note",
-     "message": {
-      "text": "service/FileUploadSubmissionService.java is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/java/de/tum/cit/aet/artemis/fileupload/service/FileUploadSubmissionService.java"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "ddf2ab03e2"
-     },
-     "properties": {
-      "severity": 0.637,
-      "evidence": {
-       "commits": 20,
-       "authors": 3,
-       "top_author_share": 0.8
-      }
-     }
-    },
-    {
-     "ruleId": "knowledge_risk",
-     "level": "note",
-     "message": {
-      "text": "service/ContinuousPlagiarismControlService.java is mostly maintained by one person"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/main/java/de/tum/cit/aet/artemis/plagiarism/service/ContinuousPlagiarismControlService.java"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "single maintainer"
-       }
-      }
-     ],
-     "relatedLocations": [],
-     "partialFingerprints": {
-      "findingId": "38c62d720d"
-     },
-     "properties": {
-      "severity": 0.612,
-      "evidence": {
-       "commits": 16,
-       "authors": 3,
-       "top_author_share": 0.81
+       "top_author_share": 0.82
       }
      }
     },

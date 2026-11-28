@@ -46,7 +46,7 @@
      ],
      "evidence": {
       "commits": 109,
-      "bugfixes": 13,
+      "bugfixes": 12,
       "churn": 4708,
       "authors": 29,
       "ccn_total": 964,
@@ -79,7 +79,7 @@
     "structure"
    ],
    "max_severity": 0.997,
-   "bugfixes": 13,
+   "bugfixes": 12,
    "locations": [
     {
      "path": "server/channels/app/post.go",
@@ -94,9 +94,9 @@
    ],
    "rank": 1,
    "explanation": {
-    "judgement": "`server/channels/app/post.go` is a substantial maintenance hotspot: the findings report 3,629 lines, 156 functions, 109 commits, and 13 bugfixes. `CreatePost` is identified as its most complex function; lines 174\u2013233 already show several distinct checks and deduplication/cache handling.",
-    "why_it_matters": "The file\u2019s size, complexity, and change history make it a priority for focused maintenance, though the supplied evidence does not establish a specific defect.",
-    "suggested_action": "Extract one cohesive responsibility from `CreatePost` (lines 174\u2013233) into a separately named helper and add or retain tests for that behavior.",
+    "judgement": "`server/channels/app/post.go` is a god file at 3,629 lines with 156 functions, and a hotspot with 109 commits, 4,708 lines of churn, and 12 bugfixes. `CreatePost` includes feature checks, deduplication, and pending-ID cleanup in the shown code (`server/channels/app/post.go:174\u2013233`).",
+    "why_it_matters": "The file\u2019s size and change history, alongside the responsibilities visible in `CreatePost`, make it a focused candidate for maintainability work.",
+    "suggested_action": "Extract the pending-post-ID cleanup and cache updates from `CreatePost` into a dedicated helper (`server/channels/app/post.go:201\u2013220`).",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1312,7 +1312,7 @@
    "finding_ids": [
     "065d355672"
    ],
-   "rank": 61,
+   "rank": 58,
    "explanation": {
     "judgement": "There is a dependency cycle between `src/utils` and `components/widgets`, with 21 imports in the main direction and one in the reverse direction. The identified back-edge is the type-only import at `webapp/channels/src/utils/notification_sounds.tsx:9` from `react_select_item.tsx`.",
     "why_it_matters": "The back-edge keeps the two areas coupled despite the imbalance in import counts.",
@@ -1322,89 +1322,6 @@
   }
  ],
  "all_items": [
-  {
-   "key": "server/channels/app/import_functions.go",
-   "title": "app/import_functions.go: god file, hotspot",
-   "findings": [
-    {
-     "id": "05fc30fdff",
-     "type": "god_file",
-     "title": "app/import_functions.go is very large (2732 lines)",
-     "severity": 0.686,
-     "files": [
-      "server/channels/app/import_functions.go"
-     ],
-     "modules": [
-      "server/channels/app"
-     ],
-     "evidence": {
-      "nloc": 2732,
-      "functions": 36,
-      "long_functions": 12,
-      "threshold": 1326
-     },
-     "locations": [
-      {
-       "path": "server/channels/app/import_functions.go",
-       "start": 367,
-       "end": 1063,
-       "why": "largest complexity in importUser"
-      }
-     ]
-    },
-    {
-     "id": "d6fb78e0a2",
-     "type": "hotspot",
-     "title": "app/import_functions.go changes often and is complex",
-     "severity": 0.986,
-     "files": [
-      "server/channels/app/import_functions.go"
-     ],
-     "modules": [
-      "server/channels/app"
-     ],
-     "evidence": {
-      "commits": 36,
-      "bugfixes": 4,
-      "churn": 1970,
-      "authors": 12,
-      "ccn_total": 748,
-      "ccn_max": 145,
-      "nloc": 2732,
-      "functions": 36
-     },
-     "locations": [
-      {
-       "path": "server/channels/app/import_functions.go",
-       "start": 367,
-       "end": 1063,
-       "why": "most complex function importUser (complexity 145)"
-      }
-     ]
-    }
-   ],
-   "files": [
-    "server/channels/app/import_functions.go"
-   ],
-   "modules": [
-    "server/channels/app"
-   ],
-   "types": [
-    "god_file",
-    "hotspot"
-   ],
-   "dimensions": [
-    "change_risk",
-    "structure"
-   ],
-   "max_severity": 0.986,
-   "bugfixes": 4,
-   "finding_ids": [
-    "05fc30fdff",
-    "d6fb78e0a2"
-   ],
-   "rank": 11
-  },
   {
    "key": "server/channels/api4/user.go",
    "title": "api4/user.go: god file, hotspot",
@@ -1486,7 +1403,7 @@
     "c017a6c834",
     "1cf288e407"
    ],
-   "rank": 12
+   "rank": 11
   },
   {
    "key": "server/channels/api4/channel.go",
@@ -1569,7 +1486,7 @@
     "ea546c400b",
     "20f10ea99a"
    ],
-   "rank": 13
+   "rank": 12
   },
   {
    "key": "server/channels/app/access_control.go",
@@ -1652,7 +1569,7 @@
     "02a7703d19",
     "951342257e"
    ],
-   "rank": 14
+   "rank": 13
   },
   {
    "key": "server/channels/store/sqlstore/user_store.go",
@@ -1734,6 +1651,89 @@
    "finding_ids": [
     "b640439bc1",
     "65c90d2c29"
+   ],
+   "rank": 14
+  },
+  {
+   "key": "server/channels/app/import_functions.go",
+   "title": "app/import_functions.go: god file, hotspot",
+   "findings": [
+    {
+     "id": "05fc30fdff",
+     "type": "god_file",
+     "title": "app/import_functions.go is very large (2732 lines)",
+     "severity": 0.686,
+     "files": [
+      "server/channels/app/import_functions.go"
+     ],
+     "modules": [
+      "server/channels/app"
+     ],
+     "evidence": {
+      "nloc": 2732,
+      "functions": 36,
+      "long_functions": 12,
+      "threshold": 1326
+     },
+     "locations": [
+      {
+       "path": "server/channels/app/import_functions.go",
+       "start": 367,
+       "end": 1063,
+       "why": "largest complexity in importUser"
+      }
+     ]
+    },
+    {
+     "id": "d6fb78e0a2",
+     "type": "hotspot",
+     "title": "app/import_functions.go changes often and is complex",
+     "severity": 0.986,
+     "files": [
+      "server/channels/app/import_functions.go"
+     ],
+     "modules": [
+      "server/channels/app"
+     ],
+     "evidence": {
+      "commits": 36,
+      "bugfixes": 2,
+      "churn": 1970,
+      "authors": 12,
+      "ccn_total": 748,
+      "ccn_max": 145,
+      "nloc": 2732,
+      "functions": 36
+     },
+     "locations": [
+      {
+       "path": "server/channels/app/import_functions.go",
+       "start": 367,
+       "end": 1063,
+       "why": "most complex function importUser (complexity 145)"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "server/channels/app/import_functions.go"
+   ],
+   "modules": [
+    "server/channels/app"
+   ],
+   "types": [
+    "god_file",
+    "hotspot"
+   ],
+   "dimensions": [
+    "change_risk",
+    "structure"
+   ],
+   "max_severity": 0.986,
+   "bugfixes": 2,
+   "finding_ids": [
+    "05fc30fdff",
+    "d6fb78e0a2"
    ],
    "rank": 15
   },
@@ -1844,6 +1844,124 @@
    "rank": 16
   },
   {
+   "key": "b97065adff",
+   "title": "model/config.go and src/config.ts change together without an import",
+   "findings": [
+    {
+     "id": "b97065adff",
+     "type": "hidden_coupling",
+     "title": "model/config.go and src/config.ts change together without an import",
+     "severity": 1.0,
+     "files": [
+      "server/public/model/config.go",
+      "webapp/platform/types/src/config.ts"
+     ],
+     "modules": [
+      "server/public/model",
+      "webapp/platform/types/src"
+     ],
+     "evidence": {
+      "changed_together": 60,
+      "confidence": 0.71,
+      "static_dependency": false
+     },
+     "locations": [
+      {
+       "path": "server/public/model/config.go",
+       "start": 1,
+       "end": 1,
+       "why": "co-changed 60 times"
+      },
+      {
+       "path": "webapp/platform/types/src/config.ts",
+       "start": 1,
+       "end": 1,
+       "why": "co-changed 60 times"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "server/public/model/config.go",
+    "webapp/platform/types/src/config.ts"
+   ],
+   "modules": [
+    "server/public/model",
+    "webapp/platform/types/src"
+   ],
+   "types": [
+    "hidden_coupling"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 1.0,
+   "bugfixes": 11,
+   "finding_ids": [
+    "b97065adff"
+   ],
+   "rank": 17
+  },
+  {
+   "key": "c21c48dc29",
+   "title": "model/integration_action.go and apps_form/apps_form_component.tsx change together without an import",
+   "findings": [
+    {
+     "id": "c21c48dc29",
+     "type": "hidden_coupling",
+     "title": "model/integration_action.go and apps_form/apps_form_component.tsx change together without an import",
+     "severity": 0.528,
+     "files": [
+      "server/public/model/integration_action.go",
+      "webapp/channels/src/components/apps_form/apps_form_component.tsx"
+     ],
+     "modules": [
+      "server/public/model",
+      "webapp/channels/src/components/apps_form"
+     ],
+     "evidence": {
+      "changed_together": 13,
+      "confidence": 0.81,
+      "static_dependency": false
+     },
+     "locations": [
+      {
+       "path": "server/public/model/integration_action.go",
+       "start": 1,
+       "end": 1,
+       "why": "co-changed 13 times"
+      },
+      {
+       "path": "webapp/channels/src/components/apps_form/apps_form_component.tsx",
+       "start": 1,
+       "end": 1,
+       "why": "co-changed 13 times"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "server/public/model/integration_action.go",
+    "webapp/channels/src/components/apps_form/apps_form_component.tsx"
+   ],
+   "modules": [
+    "server/public/model",
+    "webapp/channels/src/components/apps_form"
+   ],
+   "types": [
+    "hidden_coupling"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.528,
+   "bugfixes": 9,
+   "finding_ids": [
+    "c21c48dc29"
+   ],
+   "rank": 18
+  },
+  {
    "key": "97ccf9f003",
    "title": "src/utils and components/admin_console depend on each other",
    "findings": [
@@ -1919,70 +2037,11 @@
     "structure"
    ],
    "max_severity": 1.0,
-   "bugfixes": 11,
+   "bugfixes": 8,
    "finding_ids": [
     "97ccf9f003"
    ],
-   "rank": 17
-  },
-  {
-   "key": "b97065adff",
-   "title": "model/config.go and src/config.ts change together without an import",
-   "findings": [
-    {
-     "id": "b97065adff",
-     "type": "hidden_coupling",
-     "title": "model/config.go and src/config.ts change together without an import",
-     "severity": 1.0,
-     "files": [
-      "server/public/model/config.go",
-      "webapp/platform/types/src/config.ts"
-     ],
-     "modules": [
-      "server/public/model",
-      "webapp/platform/types/src"
-     ],
-     "evidence": {
-      "changed_together": 60,
-      "confidence": 0.71,
-      "static_dependency": false
-     },
-     "locations": [
-      {
-       "path": "server/public/model/config.go",
-       "start": 1,
-       "end": 1,
-       "why": "co-changed 60 times"
-      },
-      {
-       "path": "webapp/platform/types/src/config.ts",
-       "start": 1,
-       "end": 1,
-       "why": "co-changed 60 times"
-      }
-     ]
-    }
-   ],
-   "files": [
-    "server/public/model/config.go",
-    "webapp/platform/types/src/config.ts"
-   ],
-   "modules": [
-    "server/public/model",
-    "webapp/platform/types/src"
-   ],
-   "types": [
-    "hidden_coupling"
-   ],
-   "dimensions": [
-    "change_risk"
-   ],
-   "max_severity": 1.0,
-   "bugfixes": 11,
-   "finding_ids": [
-    "b97065adff"
-   ],
-   "rank": 18
+   "rank": 19
   },
   {
    "key": "d21d7fff2d",
@@ -2037,175 +2096,11 @@
     "change_risk"
    ],
    "max_severity": 0.848,
-   "bugfixes": 11,
+   "bugfixes": 8,
    "finding_ids": [
     "d21d7fff2d"
    ],
-   "rank": 19
-  },
-  {
-   "key": "webapp/channels/src/components/admin_console/admin_definition.tsx",
-   "title": "admin_console/admin_definition.tsx: god file",
-   "findings": [
-    {
-     "id": "cb6143d364",
-     "type": "god_file",
-     "title": "admin_console/admin_definition.tsx is very large (6582 lines)",
-     "severity": 1.0,
-     "files": [
-      "webapp/channels/src/components/admin_console/admin_definition.tsx"
-     ],
-     "modules": [
-      "webapp/channels/src/components/admin_console"
-     ],
-     "evidence": {
-      "nloc": 6582,
-      "functions": 112,
-      "long_functions": 0,
-      "threshold": 1326
-     },
-     "locations": [
-      {
-       "path": "webapp/channels/src/components/admin_console/admin_definition.tsx",
-       "start": 5583,
-       "end": 5616,
-       "why": "largest complexity in onConfigSave"
-      }
-     ]
-    }
-   ],
-   "files": [
-    "webapp/channels/src/components/admin_console/admin_definition.tsx"
-   ],
-   "modules": [
-    "webapp/channels/src/components/admin_console"
-   ],
-   "types": [
-    "god_file"
-   ],
-   "dimensions": [
-    "structure"
-   ],
-   "max_severity": 1.0,
-   "bugfixes": 10,
-   "finding_ids": [
-    "cb6143d364"
-   ],
    "rank": 20
-  },
-  {
-   "key": "cd217a8649",
-   "title": "src/selectors and components/admin_console depend on each other",
-   "findings": [
-    {
-     "id": "cd217a8649",
-     "type": "cycle",
-     "title": "src/selectors and components/admin_console depend on each other",
-     "severity": 0.565,
-     "files": [
-      "webapp/channels/src/components/admin_console/admin_definition.tsx",
-      "webapp/channels/src/selectors/admin_console.tsx"
-     ],
-     "modules": [
-      "webapp/channels/src/components/admin_console",
-      "webapp/channels/src/selectors"
-     ],
-     "evidence": {
-      "imports_main_direction": 19,
-      "imports_back_direction": 1,
-      "cut_these": [
-       "webapp/channels/src/selectors/admin_console.tsx -> webapp/channels/src/components/admin_console/admin_definition.tsx"
-      ]
-     },
-     "locations": [
-      {
-       "path": "webapp/channels/src/selectors/admin_console.tsx",
-       "start": 12,
-       "end": 12,
-       "why": "imports admin_definition.tsx, closing the cycle"
-      }
-     ]
-    }
-   ],
-   "files": [
-    "webapp/channels/src/components/admin_console/admin_definition.tsx",
-    "webapp/channels/src/selectors/admin_console.tsx"
-   ],
-   "modules": [
-    "webapp/channels/src/components/admin_console",
-    "webapp/channels/src/selectors"
-   ],
-   "types": [
-    "cycle"
-   ],
-   "dimensions": [
-    "structure"
-   ],
-   "max_severity": 0.565,
-   "bugfixes": 10,
-   "finding_ids": [
-    "cd217a8649"
-   ],
-   "rank": 21
-  },
-  {
-   "key": "c21c48dc29",
-   "title": "model/integration_action.go and apps_form/apps_form_component.tsx change together without an import",
-   "findings": [
-    {
-     "id": "c21c48dc29",
-     "type": "hidden_coupling",
-     "title": "model/integration_action.go and apps_form/apps_form_component.tsx change together without an import",
-     "severity": 0.528,
-     "files": [
-      "server/public/model/integration_action.go",
-      "webapp/channels/src/components/apps_form/apps_form_component.tsx"
-     ],
-     "modules": [
-      "server/public/model",
-      "webapp/channels/src/components/apps_form"
-     ],
-     "evidence": {
-      "changed_together": 13,
-      "confidence": 0.81,
-      "static_dependency": false
-     },
-     "locations": [
-      {
-       "path": "server/public/model/integration_action.go",
-       "start": 1,
-       "end": 1,
-       "why": "co-changed 13 times"
-      },
-      {
-       "path": "webapp/channels/src/components/apps_form/apps_form_component.tsx",
-       "start": 1,
-       "end": 1,
-       "why": "co-changed 13 times"
-      }
-     ]
-    }
-   ],
-   "files": [
-    "server/public/model/integration_action.go",
-    "webapp/channels/src/components/apps_form/apps_form_component.tsx"
-   ],
-   "modules": [
-    "server/public/model",
-    "webapp/channels/src/components/apps_form"
-   ],
-   "types": [
-    "hidden_coupling"
-   ],
-   "dimensions": [
-    "change_risk"
-   ],
-   "max_severity": 0.528,
-   "bugfixes": 9,
-   "finding_ids": [
-    "c21c48dc29"
-   ],
-   "rank": 22
   },
   {
    "key": "57333caeec",
@@ -2280,7 +2175,7 @@
    "finding_ids": [
     "57333caeec"
    ],
-   "rank": 23
+   "rank": 21
   },
   {
    "key": "5617c8c3bc",
@@ -2374,7 +2269,7 @@
    "finding_ids": [
     "5617c8c3bc"
    ],
-   "rank": 24
+   "rank": 22
   },
   {
    "key": "e717527236",
@@ -2433,7 +2328,7 @@
    "finding_ids": [
     "e717527236"
    ],
-   "rank": 25
+   "rank": 23
   },
   {
    "key": "e80e546066",
@@ -2491,6 +2386,111 @@
    "bugfixes": 8,
    "finding_ids": [
     "e80e546066"
+   ],
+   "rank": 24
+  },
+  {
+   "key": "webapp/channels/src/components/admin_console/admin_definition.tsx",
+   "title": "admin_console/admin_definition.tsx: god file",
+   "findings": [
+    {
+     "id": "cb6143d364",
+     "type": "god_file",
+     "title": "admin_console/admin_definition.tsx is very large (6582 lines)",
+     "severity": 1.0,
+     "files": [
+      "webapp/channels/src/components/admin_console/admin_definition.tsx"
+     ],
+     "modules": [
+      "webapp/channels/src/components/admin_console"
+     ],
+     "evidence": {
+      "nloc": 6582,
+      "functions": 112,
+      "long_functions": 0,
+      "threshold": 1326
+     },
+     "locations": [
+      {
+       "path": "webapp/channels/src/components/admin_console/admin_definition.tsx",
+       "start": 5583,
+       "end": 5616,
+       "why": "largest complexity in onConfigSave"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "webapp/channels/src/components/admin_console/admin_definition.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/admin_console"
+   ],
+   "types": [
+    "god_file"
+   ],
+   "dimensions": [
+    "structure"
+   ],
+   "max_severity": 1.0,
+   "bugfixes": 7,
+   "finding_ids": [
+    "cb6143d364"
+   ],
+   "rank": 25
+  },
+  {
+   "key": "cd217a8649",
+   "title": "src/selectors and components/admin_console depend on each other",
+   "findings": [
+    {
+     "id": "cd217a8649",
+     "type": "cycle",
+     "title": "src/selectors and components/admin_console depend on each other",
+     "severity": 0.565,
+     "files": [
+      "webapp/channels/src/components/admin_console/admin_definition.tsx",
+      "webapp/channels/src/selectors/admin_console.tsx"
+     ],
+     "modules": [
+      "webapp/channels/src/components/admin_console",
+      "webapp/channels/src/selectors"
+     ],
+     "evidence": {
+      "imports_main_direction": 19,
+      "imports_back_direction": 1,
+      "cut_these": [
+       "webapp/channels/src/selectors/admin_console.tsx -> webapp/channels/src/components/admin_console/admin_definition.tsx"
+      ]
+     },
+     "locations": [
+      {
+       "path": "webapp/channels/src/selectors/admin_console.tsx",
+       "start": 12,
+       "end": 12,
+       "why": "imports admin_definition.tsx, closing the cycle"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "webapp/channels/src/components/admin_console/admin_definition.tsx",
+    "webapp/channels/src/selectors/admin_console.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/admin_console",
+    "webapp/channels/src/selectors"
+   ],
+   "types": [
+    "cycle"
+   ],
+   "dimensions": [
+    "structure"
+   ],
+   "max_severity": 0.565,
+   "bugfixes": 7,
+   "finding_ids": [
+    "cd217a8649"
    ],
    "rank": 26
   },
@@ -2601,6 +2601,58 @@
    "rank": 28
   },
   {
+   "key": "webapp/channels/src/utils/post_utils.ts",
+   "title": "utils/post_utils.ts: hub",
+   "findings": [
+    {
+     "id": "82235587d6",
+     "type": "hub",
+     "title": "utils/post_utils.ts is a dependency hub",
+     "severity": 0.98,
+     "files": [
+      "webapp/channels/src/utils/post_utils.ts"
+     ],
+     "modules": [
+      "webapp/channels/src/utils"
+     ],
+     "evidence": {
+      "fan_in": 45,
+      "fan_out": 34,
+      "thresholds": [
+       14.75,
+       16.0
+      ]
+     },
+     "locations": [
+      {
+       "path": "webapp/channels/src/utils/post_utils.ts",
+       "start": 1,
+       "end": 1,
+       "why": "imported by and importing many files"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "webapp/channels/src/utils/post_utils.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/utils"
+   ],
+   "types": [
+    "hub"
+   ],
+   "dimensions": [
+    "structure"
+   ],
+   "max_severity": 0.98,
+   "bugfixes": 6,
+   "finding_ids": [
+    "82235587d6"
+   ],
+   "rank": 29
+  },
+  {
    "key": "webapp/channels/src/packages/mattermost-redux/src/actions/posts.ts",
    "title": "actions/posts.ts: hub",
    "findings": [
@@ -2650,7 +2702,84 @@
    "finding_ids": [
     "4c78c752b7"
    ],
-   "rank": 29
+   "rank": 30
+  },
+  {
+   "key": "65b6dfb320",
+   "title": "src/utils and src/selectors depend on each other",
+   "findings": [
+    {
+     "id": "65b6dfb320",
+     "type": "cycle",
+     "title": "src/utils and src/selectors depend on each other",
+     "severity": 0.591,
+     "files": [
+      "webapp/channels/src/selectors/emojis.ts",
+      "webapp/channels/src/selectors/i18n.ts",
+      "webapp/channels/src/selectors/products.ts",
+      "webapp/channels/src/utils/i18n.tsx",
+      "webapp/channels/src/utils/post_utils.ts",
+      "webapp/channels/src/utils/products.ts"
+     ],
+     "modules": [
+      "webapp/channels/src/selectors",
+      "webapp/channels/src/utils"
+     ],
+     "evidence": {
+      "imports_main_direction": 22,
+      "imports_back_direction": 3,
+      "cut_these": [
+       "webapp/channels/src/utils/i18n.tsx -> webapp/channels/src/selectors/i18n.ts",
+       "webapp/channels/src/utils/post_utils.ts -> webapp/channels/src/selectors/emojis.ts",
+       "webapp/channels/src/utils/products.ts -> webapp/channels/src/selectors/products.ts"
+      ]
+     },
+     "locations": [
+      {
+       "path": "webapp/channels/src/utils/i18n.tsx",
+       "start": 7,
+       "end": 7,
+       "why": "imports i18n.ts, closing the cycle"
+      },
+      {
+       "path": "webapp/channels/src/utils/post_utils.ts",
+       "start": 38,
+       "end": 38,
+       "why": "imports emojis.ts, closing the cycle"
+      },
+      {
+       "path": "webapp/channels/src/utils/products.ts",
+       "start": 8,
+       "end": 8,
+       "why": "imports products.ts, closing the cycle"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "webapp/channels/src/selectors/emojis.ts",
+    "webapp/channels/src/selectors/i18n.ts",
+    "webapp/channels/src/selectors/products.ts",
+    "webapp/channels/src/utils/i18n.tsx",
+    "webapp/channels/src/utils/post_utils.ts",
+    "webapp/channels/src/utils/products.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/selectors",
+    "webapp/channels/src/utils"
+   ],
+   "types": [
+    "cycle"
+   ],
+   "dimensions": [
+    "structure"
+   ],
+   "max_severity": 0.591,
+   "bugfixes": 6,
+   "finding_ids": [
+    "65b6dfb320"
+   ],
+   "rank": 31
   },
   {
    "key": "d66ceb5793",
@@ -2709,7 +2838,7 @@
    "finding_ids": [
     "d66ceb5793"
    ],
-   "rank": 30
+   "rank": 32
   },
   {
    "key": "d028250a40",
@@ -2793,7 +2922,7 @@
    "finding_ids": [
     "d028250a40"
    ],
-   "rank": 31
+   "rank": 33
   },
   {
    "key": "f42cf1d7b7",
@@ -2852,7 +2981,82 @@
    "finding_ids": [
     "f42cf1d7b7"
    ],
-   "rank": 32
+   "rank": 34
+  },
+  {
+   "key": "f449f9af05",
+   "title": "components/post_view and components/post depend on each other",
+   "findings": [
+    {
+     "id": "f449f9af05",
+     "type": "cycle",
+     "title": "components/post_view and components/post depend on each other",
+     "severity": 0.565,
+     "files": [
+      "webapp/channels/src/components/post/index.tsx",
+      "webapp/channels/src/components/post/post_header_translate_icon.tsx",
+      "webapp/channels/src/components/post_view/combined_user_activity_post/index.ts",
+      "webapp/channels/src/components/post_view/post_list_row/post_list_row.tsx",
+      "webapp/channels/src/components/post_view/post_message_preview/post_message_preview.tsx"
+     ],
+     "modules": [
+      "webapp/channels/src/components/post",
+      "webapp/channels/src/components/post_view"
+     ],
+     "evidence": {
+      "imports_main_direction": 19,
+      "imports_back_direction": 3,
+      "cut_these": [
+       "webapp/channels/src/components/post_view/combined_user_activity_post/index.ts -> webapp/channels/src/components/post/index.tsx",
+       "webapp/channels/src/components/post_view/post_list_row/post_list_row.tsx -> webapp/channels/src/components/post/index.tsx",
+       "webapp/channels/src/components/post_view/post_message_preview/post_message_preview.tsx -> webapp/channels/src/components/post/post_header_translate_icon.tsx"
+      ]
+     },
+     "locations": [
+      {
+       "path": "webapp/channels/src/components/post_view/combined_user_activity_post/index.ts",
+       "start": 6,
+       "end": 6,
+       "why": "imports index.tsx, closing the cycle"
+      },
+      {
+       "path": "webapp/channels/src/components/post_view/post_list_row/post_list_row.tsx",
+       "start": 8,
+       "end": 8,
+       "why": "imports index.tsx, closing the cycle"
+      },
+      {
+       "path": "webapp/channels/src/components/post_view/post_message_preview/post_message_preview.tsx",
+       "start": 16,
+       "end": 16,
+       "why": "imports post_header_translate_icon.tsx, closing the cycle"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "webapp/channels/src/components/post/index.tsx",
+    "webapp/channels/src/components/post/post_header_translate_icon.tsx",
+    "webapp/channels/src/components/post_view/combined_user_activity_post/index.ts",
+    "webapp/channels/src/components/post_view/post_list_row/post_list_row.tsx",
+    "webapp/channels/src/components/post_view/post_message_preview/post_message_preview.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/post",
+    "webapp/channels/src/components/post_view"
+   ],
+   "types": [
+    "cycle"
+   ],
+   "dimensions": [
+    "structure"
+   ],
+   "max_severity": 0.565,
+   "bugfixes": 5,
+   "finding_ids": [
+    "f449f9af05"
+   ],
+   "rank": 35
   },
   {
    "key": "d8a6f0ab0f",
@@ -2962,213 +3166,9 @@
     "structure"
    ],
    "max_severity": 0.436,
-   "bugfixes": 6,
+   "bugfixes": 5,
    "finding_ids": [
     "d8a6f0ab0f"
-   ],
-   "rank": 33
-  },
-  {
-   "key": "webapp/channels/src/utils/post_utils.ts",
-   "title": "utils/post_utils.ts: hub",
-   "findings": [
-    {
-     "id": "82235587d6",
-     "type": "hub",
-     "title": "utils/post_utils.ts is a dependency hub",
-     "severity": 0.98,
-     "files": [
-      "webapp/channels/src/utils/post_utils.ts"
-     ],
-     "modules": [
-      "webapp/channels/src/utils"
-     ],
-     "evidence": {
-      "fan_in": 45,
-      "fan_out": 34,
-      "thresholds": [
-       14.75,
-       16.0
-      ]
-     },
-     "locations": [
-      {
-       "path": "webapp/channels/src/utils/post_utils.ts",
-       "start": 1,
-       "end": 1,
-       "why": "imported by and importing many files"
-      }
-     ]
-    }
-   ],
-   "files": [
-    "webapp/channels/src/utils/post_utils.ts"
-   ],
-   "modules": [
-    "webapp/channels/src/utils"
-   ],
-   "types": [
-    "hub"
-   ],
-   "dimensions": [
-    "structure"
-   ],
-   "max_severity": 0.98,
-   "bugfixes": 5,
-   "finding_ids": [
-    "82235587d6"
-   ],
-   "rank": 34
-  },
-  {
-   "key": "65b6dfb320",
-   "title": "src/utils and src/selectors depend on each other",
-   "findings": [
-    {
-     "id": "65b6dfb320",
-     "type": "cycle",
-     "title": "src/utils and src/selectors depend on each other",
-     "severity": 0.591,
-     "files": [
-      "webapp/channels/src/selectors/emojis.ts",
-      "webapp/channels/src/selectors/i18n.ts",
-      "webapp/channels/src/selectors/products.ts",
-      "webapp/channels/src/utils/i18n.tsx",
-      "webapp/channels/src/utils/post_utils.ts",
-      "webapp/channels/src/utils/products.ts"
-     ],
-     "modules": [
-      "webapp/channels/src/selectors",
-      "webapp/channels/src/utils"
-     ],
-     "evidence": {
-      "imports_main_direction": 22,
-      "imports_back_direction": 3,
-      "cut_these": [
-       "webapp/channels/src/utils/i18n.tsx -> webapp/channels/src/selectors/i18n.ts",
-       "webapp/channels/src/utils/post_utils.ts -> webapp/channels/src/selectors/emojis.ts",
-       "webapp/channels/src/utils/products.ts -> webapp/channels/src/selectors/products.ts"
-      ]
-     },
-     "locations": [
-      {
-       "path": "webapp/channels/src/utils/i18n.tsx",
-       "start": 7,
-       "end": 7,
-       "why": "imports i18n.ts, closing the cycle"
-      },
-      {
-       "path": "webapp/channels/src/utils/post_utils.ts",
-       "start": 38,
-       "end": 38,
-       "why": "imports emojis.ts, closing the cycle"
-      },
-      {
-       "path": "webapp/channels/src/utils/products.ts",
-       "start": 8,
-       "end": 8,
-       "why": "imports products.ts, closing the cycle"
-      }
-     ]
-    }
-   ],
-   "files": [
-    "webapp/channels/src/selectors/emojis.ts",
-    "webapp/channels/src/selectors/i18n.ts",
-    "webapp/channels/src/selectors/products.ts",
-    "webapp/channels/src/utils/i18n.tsx",
-    "webapp/channels/src/utils/post_utils.ts",
-    "webapp/channels/src/utils/products.ts"
-   ],
-   "modules": [
-    "webapp/channels/src/selectors",
-    "webapp/channels/src/utils"
-   ],
-   "types": [
-    "cycle"
-   ],
-   "dimensions": [
-    "structure"
-   ],
-   "max_severity": 0.591,
-   "bugfixes": 5,
-   "finding_ids": [
-    "65b6dfb320"
-   ],
-   "rank": 35
-  },
-  {
-   "key": "f449f9af05",
-   "title": "components/post_view and components/post depend on each other",
-   "findings": [
-    {
-     "id": "f449f9af05",
-     "type": "cycle",
-     "title": "components/post_view and components/post depend on each other",
-     "severity": 0.565,
-     "files": [
-      "webapp/channels/src/components/post/index.tsx",
-      "webapp/channels/src/components/post/post_header_translate_icon.tsx",
-      "webapp/channels/src/components/post_view/combined_user_activity_post/index.ts",
-      "webapp/channels/src/components/post_view/post_list_row/post_list_row.tsx",
-      "webapp/channels/src/components/post_view/post_message_preview/post_message_preview.tsx"
-     ],
-     "modules": [
-      "webapp/channels/src/components/post",
-      "webapp/channels/src/components/post_view"
-     ],
-     "evidence": {
-      "imports_main_direction": 19,
-      "imports_back_direction": 3,
-      "cut_these": [
-       "webapp/channels/src/components/post_view/combined_user_activity_post/index.ts -> webapp/channels/src/components/post/index.tsx",
-       "webapp/channels/src/components/post_view/post_list_row/post_list_row.tsx -> webapp/channels/src/components/post/index.tsx",
-       "webapp/channels/src/components/post_view/post_message_preview/post_message_preview.tsx -> webapp/channels/src/components/post/post_header_translate_icon.tsx"
-      ]
-     },
-     "locations": [
-      {
-       "path": "webapp/channels/src/components/post_view/combined_user_activity_post/index.ts",
-       "start": 6,
-       "end": 6,
-       "why": "imports index.tsx, closing the cycle"
-      },
-      {
-       "path": "webapp/channels/src/components/post_view/post_list_row/post_list_row.tsx",
-       "start": 8,
-       "end": 8,
-       "why": "imports index.tsx, closing the cycle"
-      },
-      {
-       "path": "webapp/channels/src/components/post_view/post_message_preview/post_message_preview.tsx",
-       "start": 16,
-       "end": 16,
-       "why": "imports post_header_translate_icon.tsx, closing the cycle"
-      }
-     ]
-    }
-   ],
-   "files": [
-    "webapp/channels/src/components/post/index.tsx",
-    "webapp/channels/src/components/post/post_header_translate_icon.tsx",
-    "webapp/channels/src/components/post_view/combined_user_activity_post/index.ts",
-    "webapp/channels/src/components/post_view/post_list_row/post_list_row.tsx",
-    "webapp/channels/src/components/post_view/post_message_preview/post_message_preview.tsx"
-   ],
-   "modules": [
-    "webapp/channels/src/components/post",
-    "webapp/channels/src/components/post_view"
-   ],
-   "types": [
-    "cycle"
-   ],
-   "dimensions": [
-    "structure"
-   ],
-   "max_severity": 0.565,
-   "bugfixes": 5,
-   "finding_ids": [
-    "f449f9af05"
    ],
    "rank": 36
   },
@@ -4238,7 +4238,7 @@
      "id": "fbba864260",
      "type": "knowledge_risk",
      "title": "platform/support_packet.go is mostly maintained by one person",
-     "severity": 0.859,
+     "severity": 0.899,
      "files": [
       "server/channels/app/platform/support_packet.go"
      ],
@@ -4247,8 +4247,9 @@
      ],
      "evidence": {
       "commits": 41,
+      "focused_commits": 36,
       "authors": 5,
-      "top_author_share": 0.9
+      "top_author_share": 0.94
      },
      "locations": [
       {
@@ -4272,7 +4273,7 @@
    "dimensions": [
     "knowledge"
    ],
-   "max_severity": 0.859,
+   "max_severity": 0.899,
    "bugfixes": 2,
    "finding_ids": [
     "fbba864260"
@@ -4353,153 +4354,6 @@
    "rank": 57
   },
   {
-   "key": "webapp/channels/src/utils/dialog_conversion.ts",
-   "title": "utils/dialog_conversion.ts: knowledge risk",
-   "findings": [
-    {
-     "id": "fad598d8a4",
-     "type": "knowledge_risk",
-     "title": "utils/dialog_conversion.ts is mostly maintained by one person",
-     "severity": 0.775,
-     "files": [
-      "webapp/channels/src/utils/dialog_conversion.ts"
-     ],
-     "modules": [
-      "webapp/channels/src/utils"
-     ],
-     "evidence": {
-      "commits": 17,
-      "authors": 4,
-      "top_author_share": 0.82
-     },
-     "locations": [
-      {
-       "path": "webapp/channels/src/utils/dialog_conversion.ts",
-       "start": 1,
-       "end": 1,
-       "why": "single maintainer"
-      }
-     ]
-    }
-   ],
-   "files": [
-    "webapp/channels/src/utils/dialog_conversion.ts"
-   ],
-   "modules": [
-    "webapp/channels/src/utils"
-   ],
-   "types": [
-    "knowledge_risk"
-   ],
-   "dimensions": [
-    "knowledge"
-   ],
-   "max_severity": 0.775,
-   "bugfixes": 2,
-   "finding_ids": [
-    "fad598d8a4"
-   ],
-   "rank": 58
-  },
-  {
-   "key": "webapp/channels/src/components/post_view/data_spillage_report/data_spillage_report.tsx",
-   "title": "data_spillage_report/data_spillage_report.tsx: knowledge risk",
-   "findings": [
-    {
-     "id": "9f85039ae4",
-     "type": "knowledge_risk",
-     "title": "data_spillage_report/data_spillage_report.tsx is mostly maintained by one person",
-     "severity": 0.651,
-     "files": [
-      "webapp/channels/src/components/post_view/data_spillage_report/data_spillage_report.tsx"
-     ],
-     "modules": [
-      "webapp/channels/src/components/post_view"
-     ],
-     "evidence": {
-      "commits": 12,
-      "authors": 2,
-      "top_author_share": 0.92
-     },
-     "locations": [
-      {
-       "path": "webapp/channels/src/components/post_view/data_spillage_report/data_spillage_report.tsx",
-       "start": 1,
-       "end": 1,
-       "why": "single maintainer"
-      }
-     ]
-    }
-   ],
-   "files": [
-    "webapp/channels/src/components/post_view/data_spillage_report/data_spillage_report.tsx"
-   ],
-   "modules": [
-    "webapp/channels/src/components/post_view"
-   ],
-   "types": [
-    "knowledge_risk"
-   ],
-   "dimensions": [
-    "knowledge"
-   ],
-   "max_severity": 0.651,
-   "bugfixes": 2,
-   "finding_ids": [
-    "9f85039ae4"
-   ],
-   "rank": 59
-  },
-  {
-   "key": "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx",
-   "title": "apps_form_field/apps_form_field.tsx: knowledge risk",
-   "findings": [
-    {
-     "id": "e1640f2274",
-     "type": "knowledge_risk",
-     "title": "apps_form_field/apps_form_field.tsx is mostly maintained by one person",
-     "severity": 0.64,
-     "files": [
-      "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx"
-     ],
-     "modules": [
-      "webapp/channels/src/components/apps_form"
-     ],
-     "evidence": {
-      "commits": 12,
-      "authors": 3,
-      "top_author_share": 0.83
-     },
-     "locations": [
-      {
-       "path": "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx",
-       "start": 1,
-       "end": 1,
-       "why": "single maintainer"
-      }
-     ]
-    }
-   ],
-   "files": [
-    "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx"
-   ],
-   "modules": [
-    "webapp/channels/src/components/apps_form"
-   ],
-   "types": [
-    "knowledge_risk"
-   ],
-   "dimensions": [
-    "knowledge"
-   ],
-   "max_severity": 0.64,
-   "bugfixes": 2,
-   "finding_ids": [
-    "e1640f2274"
-   ],
-   "rank": 60
-  },
-  {
    "key": "065d355672",
    "title": "src/utils and components/widgets depend on each other",
    "findings": [
@@ -4552,7 +4406,7 @@
    "finding_ids": [
     "065d355672"
    ],
-   "rank": 61,
+   "rank": 58,
    "explanation": {
     "judgement": "There is a dependency cycle between `src/utils` and `components/widgets`, with 21 imports in the main direction and one in the reverse direction. The identified back-edge is the type-only import at `webapp/channels/src/utils/notification_sounds.tsx:9` from `react_select_item.tsx`.",
     "why_it_matters": "The back-edge keeps the two areas coupled despite the imbalance in import counts.",
@@ -4617,7 +4471,7 @@
    "finding_ids": [
     "9f56f29eb8"
    ],
-   "rank": 62
+   "rank": 59
   },
   {
    "key": "server/enterprise/elasticsearch/opensearch/opensearch.go",
@@ -4667,7 +4521,7 @@
    "finding_ids": [
     "ce2cb2f9a4"
    ],
-   "rank": 63
+   "rank": 60
   },
   {
    "key": "203ffb7f34",
@@ -4752,7 +4606,7 @@
    "finding_ids": [
     "203ffb7f34"
    ],
-   "rank": 64
+   "rank": 61
   },
   {
    "key": "server/channels/app/server.go",
@@ -4806,7 +4660,7 @@
    "finding_ids": [
     "043a92a973"
    ],
-   "rank": 65
+   "rank": 62
   },
   {
    "key": "webapp/channels/src/types/store/plugins.ts",
@@ -4858,7 +4712,7 @@
    "finding_ids": [
     "d8bdefab0a"
    ],
-   "rank": 66
+   "rank": 63
   },
   {
    "key": "webapp/channels/src/utils/channel_utils.tsx",
@@ -4910,7 +4764,7 @@
    "finding_ids": [
     "60d90a0c9d"
    ],
-   "rank": 67
+   "rank": 64
   },
   {
    "key": "webapp/channels/src/packages/mattermost-redux/src/actions/threads.ts",
@@ -4961,6 +4815,156 @@
    "bugfixes": 1,
    "finding_ids": [
     "7348b24615"
+   ],
+   "rank": 65
+  },
+  {
+   "key": "server/channels/api4/content_flagging.go",
+   "title": "api4/content_flagging.go: knowledge risk",
+   "findings": [
+    {
+     "id": "cee6c316ed",
+     "type": "knowledge_risk",
+     "title": "api4/content_flagging.go is mostly maintained by one person",
+     "severity": 0.822,
+     "files": [
+      "server/channels/api4/content_flagging.go"
+     ],
+     "modules": [
+      "server/channels/api4"
+     ],
+     "evidence": {
+      "commits": 19,
+      "focused_commits": 10,
+      "authors": 6,
+      "top_author_share": 0.9
+     },
+     "locations": [
+      {
+       "path": "server/channels/api4/content_flagging.go",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "server/channels/api4/content_flagging.go"
+   ],
+   "modules": [
+    "server/channels/api4"
+   ],
+   "types": [
+    "knowledge_risk"
+   ],
+   "dimensions": [
+    "knowledge"
+   ],
+   "max_severity": 0.822,
+   "bugfixes": 1,
+   "finding_ids": [
+    "cee6c316ed"
+   ],
+   "rank": 66
+  },
+  {
+   "key": "webapp/channels/src/components/admin_console/global_attributes/global_attributes_table.tsx",
+   "title": "global_attributes/global_attributes_table.tsx: knowledge risk",
+   "findings": [
+    {
+     "id": "669e1dd88b",
+     "type": "knowledge_risk",
+     "title": "global_attributes/global_attributes_table.tsx is mostly maintained by one person",
+     "severity": 0.796,
+     "files": [
+      "webapp/channels/src/components/admin_console/global_attributes/global_attributes_table.tsx"
+     ],
+     "modules": [
+      "webapp/channels/src/components/admin_console"
+     ],
+     "evidence": {
+      "commits": 23,
+      "focused_commits": 15,
+      "authors": 7,
+      "top_author_share": 0.87
+     },
+     "locations": [
+      {
+       "path": "webapp/channels/src/components/admin_console/global_attributes/global_attributes_table.tsx",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "webapp/channels/src/components/admin_console/global_attributes/global_attributes_table.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/admin_console"
+   ],
+   "types": [
+    "knowledge_risk"
+   ],
+   "dimensions": [
+    "knowledge"
+   ],
+   "max_severity": 0.796,
+   "bugfixes": 1,
+   "finding_ids": [
+    "669e1dd88b"
+   ],
+   "rank": 67
+  },
+  {
+   "key": "webapp/platform/types/src/apps.ts",
+   "title": "src/apps.ts: knowledge risk",
+   "findings": [
+    {
+     "id": "cf53853655",
+     "type": "knowledge_risk",
+     "title": "src/apps.ts is mostly maintained by one person",
+     "severity": 0.757,
+     "files": [
+      "webapp/platform/types/src/apps.ts"
+     ],
+     "modules": [
+      "webapp/platform/types/src"
+     ],
+     "evidence": {
+      "commits": 17,
+      "focused_commits": 11,
+      "authors": 5,
+      "top_author_share": 0.82
+     },
+     "locations": [
+      {
+       "path": "webapp/platform/types/src/apps.ts",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "webapp/platform/types/src/apps.ts"
+   ],
+   "modules": [
+    "webapp/platform/types/src"
+   ],
+   "types": [
+    "knowledge_risk"
+   ],
+   "dimensions": [
+    "knowledge"
+   ],
+   "max_severity": 0.757,
+   "bugfixes": 1,
+   "finding_ids": [
+    "cf53853655"
    ],
    "rank": 68
   },
@@ -5312,65 +5316,6 @@
    "rank": 74
   },
   {
-   "key": "b9203718f3",
-   "title": "model/permission.go and constants/permissions.ts change together without an import",
-   "findings": [
-    {
-     "id": "b9203718f3",
-     "type": "hidden_coupling",
-     "title": "model/permission.go and constants/permissions.ts change together without an import",
-     "severity": 0.45,
-     "files": [
-      "server/public/model/permission.go",
-      "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
-     ],
-     "modules": [
-      "server/public/model",
-      "webapp/channels/src/packages/mattermost-redux"
-     ],
-     "evidence": {
-      "changed_together": 9,
-      "confidence": 1.0,
-      "static_dependency": false
-     },
-     "locations": [
-      {
-       "path": "server/public/model/permission.go",
-       "start": 1,
-       "end": 1,
-       "why": "co-changed 9 times"
-      },
-      {
-       "path": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts",
-       "start": 1,
-       "end": 1,
-       "why": "co-changed 9 times"
-      }
-     ]
-    }
-   ],
-   "files": [
-    "server/public/model/permission.go",
-    "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
-   ],
-   "modules": [
-    "server/public/model",
-    "webapp/channels/src/packages/mattermost-redux"
-   ],
-   "types": [
-    "hidden_coupling"
-   ],
-   "dimensions": [
-    "change_risk"
-   ],
-   "max_severity": 0.45,
-   "bugfixes": 1,
-   "finding_ids": [
-    "b9203718f3"
-   ],
-   "rank": 75
-  },
-  {
    "key": "29e96d24fa",
    "title": "Stable module components/common depends on less stable modules",
    "findings": [
@@ -5459,7 +5404,7 @@
    "finding_ids": [
     "29e96d24fa"
    ],
-   "rank": 76
+   "rank": 75
   },
   {
    "key": "319899269b",
@@ -5528,7 +5473,7 @@
    "finding_ids": [
     "319899269b"
    ],
-   "rank": 77
+   "rank": 76
   },
   {
    "key": "bf65e552b7",
@@ -5961,7 +5906,7 @@
    "finding_ids": [
     "bf65e552b7"
    ],
-   "rank": 78
+   "rank": 77
   },
   {
    "key": "server/public/plugin/client_rpc_generated.go",
@@ -6011,7 +5956,7 @@
    "finding_ids": [
     "c9a49d90b7"
    ],
-   "rank": 79
+   "rank": 78
   },
   {
    "key": "webapp/channels/src/packages/mattermost-redux/src/action_types/index.ts",
@@ -6063,7 +6008,7 @@
    "finding_ids": [
     "702e6db30b"
    ],
-   "rank": 80
+   "rank": 79
   },
   {
    "key": "webapp/platform/types/src/store.ts",
@@ -6115,7 +6060,7 @@
    "finding_ids": [
     "87b1b78edb"
    ],
-   "rank": 81
+   "rank": 80
   },
   {
    "key": "webapp/channels/src/actions/global_actions.tsx",
@@ -6167,7 +6112,7 @@
    "finding_ids": [
     "090847189c"
    ],
-   "rank": 82
+   "rank": 81
   },
   {
    "key": "webapp/channels/src/actions/admin_actions.ts",
@@ -6219,7 +6164,7 @@
    "finding_ids": [
     "89a758ccaa"
    ],
-   "rank": 83
+   "rank": 82
   },
   {
    "key": "webapp/channels/src/packages/mattermost-redux/src/actions/teams.ts",
@@ -6271,7 +6216,7 @@
    "finding_ids": [
     "7f25788386"
    ],
-   "rank": 84
+   "rank": 83
   },
   {
    "key": "webapp/channels/src/actions/user_actions.ts",
@@ -6323,7 +6268,7 @@
    "finding_ids": [
     "409cf4a467"
    ],
-   "rank": 85
+   "rank": 84
   },
   {
    "key": "webapp/channels/src/packages/mattermost-redux/src/actions/admin.ts",
@@ -6374,6 +6319,56 @@
    "bugfixes": 0,
    "finding_ids": [
     "10a5e9b341"
+   ],
+   "rank": 85
+  },
+  {
+   "key": "webapp/channels/src/utils/desktop_api.ts",
+   "title": "utils/desktop_api.ts: knowledge risk",
+   "findings": [
+    {
+     "id": "e38205cb94",
+     "type": "knowledge_risk",
+     "title": "utils/desktop_api.ts is mostly maintained by one person",
+     "severity": 0.843,
+     "files": [
+      "webapp/channels/src/utils/desktop_api.ts"
+     ],
+     "modules": [
+      "webapp/channels/src/utils"
+     ],
+     "evidence": {
+      "commits": 12,
+      "focused_commits": 10,
+      "authors": 2,
+      "top_author_share": 1.0
+     },
+     "locations": [
+      {
+       "path": "webapp/channels/src/utils/desktop_api.ts",
+       "start": 1,
+       "end": 1,
+       "why": "single maintainer"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "webapp/channels/src/utils/desktop_api.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/utils"
+   ],
+   "types": [
+    "knowledge_risk"
+   ],
+   "dimensions": [
+    "knowledge"
+   ],
+   "max_severity": 0.843,
+   "bugfixes": 0,
+   "finding_ids": [
+    "e38205cb94"
    ],
    "rank": 86
   },
@@ -6439,28 +6434,29 @@
    }
   },
   {
-   "key": "webapp/channels/src/utils/desktop_api.ts",
-   "title": "utils/desktop_api.ts: knowledge risk",
+   "key": "webapp/channels/src/components/channel_settings_modal/channel_settings_access_rules_tab.tsx",
+   "title": "channel_settings_modal/channel_settings_access_rules_tab.tsx: knowledge risk",
    "findings": [
     {
-     "id": "e38205cb94",
+     "id": "ffea696b22",
      "type": "knowledge_risk",
-     "title": "utils/desktop_api.ts is mostly maintained by one person",
-     "severity": 0.773,
+     "title": "channel_settings_modal/channel_settings_access_rules_tab.tsx is mostly maintained by one person",
+     "severity": 0.804,
      "files": [
-      "webapp/channels/src/utils/desktop_api.ts"
+      "webapp/channels/src/components/channel_settings_modal/channel_settings_access_rules_tab.tsx"
      ],
      "modules": [
-      "webapp/channels/src/utils"
+      "webapp/channels/src/components/channel_settings_modal"
      ],
      "evidence": {
-      "commits": 12,
-      "authors": 2,
-      "top_author_share": 0.92
+      "commits": 27,
+      "focused_commits": 13,
+      "authors": 8,
+      "top_author_share": 0.85
      },
      "locations": [
       {
-       "path": "webapp/channels/src/utils/desktop_api.ts",
+       "path": "webapp/channels/src/components/channel_settings_modal/channel_settings_access_rules_tab.tsx",
        "start": 1,
        "end": 1,
        "why": "single maintainer"
@@ -6469,10 +6465,10 @@
     }
    ],
    "files": [
-    "webapp/channels/src/utils/desktop_api.ts"
+    "webapp/channels/src/components/channel_settings_modal/channel_settings_access_rules_tab.tsx"
    ],
    "modules": [
-    "webapp/channels/src/utils"
+    "webapp/channels/src/components/channel_settings_modal"
    ],
    "types": [
     "knowledge_risk"
@@ -6480,10 +6476,10 @@
    "dimensions": [
     "knowledge"
    ],
-   "max_severity": 0.773,
+   "max_severity": 0.804,
    "bugfixes": 0,
    "finding_ids": [
-    "e38205cb94"
+    "ffea696b22"
    ],
    "rank": 88
   },
@@ -6841,6 +6837,65 @@
    "rank": 94
   },
   {
+   "key": "b9203718f3",
+   "title": "model/permission.go and constants/permissions.ts change together without an import",
+   "findings": [
+    {
+     "id": "b9203718f3",
+     "type": "hidden_coupling",
+     "title": "model/permission.go and constants/permissions.ts change together without an import",
+     "severity": 0.45,
+     "files": [
+      "server/public/model/permission.go",
+      "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
+     ],
+     "modules": [
+      "server/public/model",
+      "webapp/channels/src/packages/mattermost-redux"
+     ],
+     "evidence": {
+      "changed_together": 9,
+      "confidence": 1.0,
+      "static_dependency": false
+     },
+     "locations": [
+      {
+       "path": "server/public/model/permission.go",
+       "start": 1,
+       "end": 1,
+       "why": "co-changed 9 times"
+      },
+      {
+       "path": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts",
+       "start": 1,
+       "end": 1,
+       "why": "co-changed 9 times"
+      }
+     ]
+    }
+   ],
+   "files": [
+    "server/public/model/permission.go",
+    "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
+   ],
+   "modules": [
+    "server/public/model",
+    "webapp/channels/src/packages/mattermost-redux"
+   ],
+   "types": [
+    "hidden_coupling"
+   ],
+   "dimensions": [
+    "change_risk"
+   ],
+   "max_severity": 0.45,
+   "bugfixes": 0,
+   "finding_ids": [
+    "b9203718f3"
+   ],
+   "rank": 95
+  },
+  {
    "key": "4ccca40545",
    "title": "properties/property_field.go and sqlstore/property_field_store.go change together without an import",
    "findings": [
@@ -6897,7 +6952,7 @@
    "finding_ids": [
     "4ccca40545"
    ],
-   "rank": 95
+   "rank": 96
   },
   {
    "key": "7543f65f9f",
@@ -6942,7 +6997,7 @@
    "finding_ids": [
     "7543f65f9f"
    ],
-   "rank": 96
+   "rank": 97
   },
   {
    "key": "d1e20ca072",
@@ -7002,7 +7057,7 @@
    "finding_ids": [
     "d1e20ca072"
    ],
-   "rank": 97
+   "rank": 98
   },
   {
    "key": "5471db1f3e",
@@ -7045,7 +7100,7 @@
    "finding_ids": [
     "5471db1f3e"
    ],
-   "rank": 98
+   "rank": 99
   }
  ],
  "sections": [
@@ -7054,7 +7109,7 @@
    "files": 366,
    "nloc": 93807,
    "commits": 2592,
-   "bugfixes": 206,
+   "bugfixes": 190,
    "instability": 0.556,
    "in_cycle": true,
    "dimensions": {
@@ -7124,21 +7179,20 @@
      "eee352f109"
     ],
     "knowledge": [
-     "fad598d8a4",
      "e38205cb94"
     ],
     "rules": []
    },
    "activity_before": 114,
    "activity_after": 116,
-   "flagged": 19
+   "flagged": 18
   },
   {
    "module": "webapp/channels/src/packages/mattermost-redux",
    "files": 226,
    "nloc": 30858,
    "commits": 727,
-   "bugfixes": 57,
+   "bugfixes": 56,
    "instability": 0.009,
    "in_cycle": false,
    "dimensions": {
@@ -7172,7 +7226,7 @@
    "files": 222,
    "nloc": 50022,
    "commits": 1354,
-   "bugfixes": 54,
+   "bugfixes": 50,
    "instability": 0.069,
    "in_cycle": true,
    "dimensions": {
@@ -7198,6 +7252,38 @@
    "activity_before": 313,
    "activity_after": 405,
    "flagged": 12
+  },
+  {
+   "module": "webapp/channels/src/components/admin_console",
+   "files": 601,
+   "nloc": 86201,
+   "commits": 2611,
+   "bugfixes": 132,
+   "instability": 0.779,
+   "in_cycle": true,
+   "dimensions": {
+    "structure": [
+     "97ccf9f003",
+     "bf65e552b7",
+     "ccbc64a6d1",
+     "cd217a8649",
+     "d93a4cadfc",
+     "e134477a74",
+     "99d8c55d4e",
+     "cb6143d364",
+     "2ade5eb207"
+    ],
+    "change_risk": [
+     "d21d7fff2d"
+    ],
+    "knowledge": [
+     "669e1dd88b"
+    ],
+    "rules": []
+   },
+   "activity_before": 391,
+   "activity_after": 588,
+   "flagged": 11
   },
   {
    "module": "server/channels/store",
@@ -7236,7 +7322,7 @@
    "files": 27,
    "nloc": 6927,
    "commits": 164,
-   "bugfixes": 16,
+   "bugfixes": 15,
    "instability": 0.222,
    "in_cycle": true,
    "dimensions": {
@@ -7263,41 +7349,11 @@
    "flagged": 11
   },
   {
-   "module": "webapp/channels/src/components/admin_console",
-   "files": 601,
-   "nloc": 86201,
-   "commits": 2611,
-   "bugfixes": 157,
-   "instability": 0.779,
-   "in_cycle": true,
-   "dimensions": {
-    "structure": [
-     "97ccf9f003",
-     "bf65e552b7",
-     "ccbc64a6d1",
-     "cd217a8649",
-     "d93a4cadfc",
-     "e134477a74",
-     "99d8c55d4e",
-     "cb6143d364",
-     "2ade5eb207"
-    ],
-    "change_risk": [
-     "d21d7fff2d"
-    ],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 391,
-   "activity_after": 588,
-   "flagged": 10
-  },
-  {
    "module": "server/channels/api4",
    "files": 102,
    "nloc": 32573,
    "commits": 1031,
-   "bugfixes": 84,
+   "bugfixes": 81,
    "instability": 0.882,
    "in_cycle": false,
    "dimensions": {
@@ -7310,12 +7366,41 @@
      "20f10ea99a",
      "06782f6d6b"
     ],
-    "knowledge": [],
+    "knowledge": [
+     "cee6c316ed"
+    ],
     "rules": []
    },
    "activity_before": 294,
    "activity_after": 344,
-   "flagged": 5
+   "flagged": 6
+  },
+  {
+   "module": "webapp/platform/types/src",
+   "files": 64,
+   "nloc": 5488,
+   "commits": 431,
+   "bugfixes": 10,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [
+     "87b1b78edb"
+    ],
+    "change_risk": [
+     "8ef126fddb",
+     "b97065adff",
+     "f42cf1d7b7",
+     "ad705293cf"
+    ],
+    "knowledge": [
+     "cf53853655"
+    ],
+    "rules": []
+   },
+   "activity_before": 97,
+   "activity_after": 125,
+   "flagged": 6
   },
   {
    "module": "webapp/platform/client/src",
@@ -7340,57 +7425,6 @@
    },
    "activity_before": 35,
    "activity_after": 70,
-   "flagged": 5
-  },
-  {
-   "module": "webapp/channels/src/components/apps_form",
-   "files": 18,
-   "nloc": 2456,
-   "commits": 76,
-   "bugfixes": 10,
-   "instability": 0.933,
-   "in_cycle": true,
-   "dimensions": {
-    "structure": [
-     "bf65e552b7"
-    ],
-    "change_risk": [
-     "c21c48dc29",
-     "470e962ab3",
-     "e80e546066"
-    ],
-    "knowledge": [
-     "e1640f2274"
-    ],
-    "rules": []
-   },
-   "activity_before": 8,
-   "activity_after": 25,
-   "flagged": 5
-  },
-  {
-   "module": "webapp/platform/types/src",
-   "files": 64,
-   "nloc": 5488,
-   "commits": 431,
-   "bugfixes": 10,
-   "instability": 0.0,
-   "in_cycle": false,
-   "dimensions": {
-    "structure": [
-     "87b1b78edb"
-    ],
-    "change_risk": [
-     "8ef126fddb",
-     "b97065adff",
-     "f42cf1d7b7",
-     "ad705293cf"
-    ],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 97,
-   "activity_after": 125,
    "flagged": 5
   },
   {
@@ -7443,35 +7477,11 @@
    "flagged": 5
   },
   {
-   "module": "webapp/channels/src/components/post_view",
-   "files": 106,
-   "nloc": 9138,
-   "commits": 360,
-   "bugfixes": 35,
-   "instability": 0.783,
-   "in_cycle": true,
-   "dimensions": {
-    "structure": [
-     "bf65e552b7",
-     "4ff70f17ab",
-     "f449f9af05"
-    ],
-    "change_risk": [],
-    "knowledge": [
-     "9f85039ae4"
-    ],
-    "rules": []
-   },
-   "activity_before": 104,
-   "activity_after": 92,
-   "flagged": 4
-  },
-  {
    "module": "webapp/channels/src/components/widgets",
    "files": 139,
    "nloc": 6166,
    "commits": 267,
-   "bugfixes": 29,
+   "bugfixes": 28,
    "instability": 0.137,
    "in_cycle": true,
    "dimensions": {
@@ -7487,6 +7497,30 @@
    },
    "activity_before": 71,
    "activity_after": 66,
+   "flagged": 4
+  },
+  {
+   "module": "webapp/channels/src/components/apps_form",
+   "files": 18,
+   "nloc": 2456,
+   "commits": 76,
+   "bugfixes": 10,
+   "instability": 0.933,
+   "in_cycle": true,
+   "dimensions": {
+    "structure": [
+     "bf65e552b7"
+    ],
+    "change_risk": [
+     "c21c48dc29",
+     "470e962ab3",
+     "e80e546066"
+    ],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 8,
+   "activity_after": 25,
    "flagged": 4
   },
   {
@@ -7513,11 +7547,33 @@
    "flagged": 4
   },
   {
+   "module": "webapp/channels/src/components/post_view",
+   "files": 106,
+   "nloc": 9138,
+   "commits": 360,
+   "bugfixes": 35,
+   "instability": 0.783,
+   "in_cycle": true,
+   "dimensions": {
+    "structure": [
+     "bf65e552b7",
+     "4ff70f17ab",
+     "f449f9af05"
+    ],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 104,
+   "activity_after": 92,
+   "flagged": 3
+  },
+  {
    "module": "webapp/channels/src/components",
    "files": 52,
    "nloc": 5001,
    "commits": 229,
-   "bugfixes": 21,
+   "bugfixes": 18,
    "instability": 0.229,
    "in_cycle": true,
    "dimensions": {
@@ -7532,6 +7588,29 @@
    },
    "activity_before": 61,
    "activity_after": 52,
+   "flagged": 3
+  },
+  {
+   "module": "webapp/channels/src/components/channel_settings_modal",
+   "files": 16,
+   "nloc": 4930,
+   "commits": 142,
+   "bugfixes": 13,
+   "instability": 0.857,
+   "in_cycle": true,
+   "dimensions": {
+    "structure": [
+     "bf65e552b7",
+     "99d8c55d4e"
+    ],
+    "change_risk": [],
+    "knowledge": [
+     "ffea696b22"
+    ],
+    "rules": []
+   },
+   "activity_before": 0,
+   "activity_after": 49,
    "flagged": 3
   },
   {
@@ -7582,7 +7661,7 @@
    "files": 59,
    "nloc": 7703,
    "commits": 187,
-   "bugfixes": 16,
+   "bugfixes": 11,
    "instability": 0.905,
    "in_cycle": true,
    "dimensions": {
@@ -7596,27 +7675,6 @@
    },
    "activity_before": 53,
    "activity_after": 35,
-   "flagged": 2
-  },
-  {
-   "module": "webapp/channels/src/components/channel_settings_modal",
-   "files": 16,
-   "nloc": 4930,
-   "commits": 142,
-   "bugfixes": 14,
-   "instability": 0.857,
-   "in_cycle": true,
-   "dimensions": {
-    "structure": [
-     "bf65e552b7",
-     "99d8c55d4e"
-    ],
-    "change_risk": [],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 0,
-   "activity_after": 49,
    "flagged": 2
   },
   {
@@ -7645,7 +7703,7 @@
    "files": 14,
    "nloc": 2831,
    "commits": 105,
-   "bugfixes": 6,
+   "bugfixes": 5,
    "instability": 0.5,
    "in_cycle": false,
    "dimensions": {
@@ -7659,27 +7717,6 @@
    },
    "activity_before": 24,
    "activity_after": 34,
-   "flagged": 2
-  },
-  {
-   "module": "server/public/plugin",
-   "files": 31,
-   "nloc": 16015,
-   "commits": 182,
-   "bugfixes": 6,
-   "instability": 0.333,
-   "in_cycle": true,
-   "dimensions": {
-    "structure": [
-     "5471db1f3e",
-     "c9a49d90b7"
-    ],
-    "change_risk": [],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 30,
-   "activity_after": 46,
    "flagged": 2
   },
   {
@@ -7702,6 +7739,27 @@
    },
    "activity_before": 0,
    "activity_after": 10,
+   "flagged": 2
+  },
+  {
+   "module": "server/public/plugin",
+   "files": 31,
+   "nloc": 16015,
+   "commits": 182,
+   "bugfixes": 4,
+   "instability": 0.333,
+   "in_cycle": true,
+   "dimensions": {
+    "structure": [
+     "5471db1f3e",
+     "c9a49d90b7"
+    ],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 30,
+   "activity_after": 46,
    "flagged": 2
   },
   {
@@ -7838,7 +7896,7 @@
    "files": 58,
    "nloc": 6915,
    "commits": 316,
-   "bugfixes": 50,
+   "bugfixes": 46,
    "instability": 0.902,
    "in_cycle": true,
    "dimensions": {
@@ -7898,7 +7956,7 @@
    "files": 39,
    "nloc": 2828,
    "commits": 166,
-   "bugfixes": 22,
+   "bugfixes": 20,
    "instability": 0.886,
    "in_cycle": true,
    "dimensions": {
@@ -7918,7 +7976,7 @@
    "files": 61,
    "nloc": 10734,
    "commits": 329,
-   "bugfixes": 20,
+   "bugfixes": 19,
    "instability": 0.769,
    "in_cycle": true,
    "dimensions": {
@@ -7934,31 +7992,11 @@
    "flagged": 1
   },
   {
-   "module": "webapp/channels/src/components/new_search",
-   "files": 11,
-   "nloc": 1398,
-   "commits": 86,
-   "bugfixes": 18,
-   "instability": 0.846,
-   "in_cycle": true,
-   "dimensions": {
-    "structure": [
-     "bf65e552b7"
-    ],
-    "change_risk": [],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 28,
-   "activity_after": 34,
-   "flagged": 1
-  },
-  {
    "module": "webapp/channels/src/components/suggestion",
    "files": 33,
    "nloc": 6438,
    "commits": 168,
-   "bugfixes": 18,
+   "bugfixes": 17,
    "instability": 0.516,
    "in_cycle": true,
    "dimensions": {
@@ -7974,11 +8012,31 @@
    "flagged": 1
   },
   {
+   "module": "webapp/channels/src/components/new_search",
+   "files": 11,
+   "nloc": 1398,
+   "commits": 86,
+   "bugfixes": 16,
+   "instability": 0.846,
+   "in_cycle": true,
+   "dimensions": {
+    "structure": [
+     "bf65e552b7"
+    ],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 28,
+   "activity_after": 34,
+   "flagged": 1
+  },
+  {
    "module": "server/enterprise/elasticsearch",
    "files": 25,
    "nloc": 8229,
    "commits": 139,
-   "bugfixes": 16,
+   "bugfixes": 15,
    "instability": 0.9,
    "in_cycle": false,
    "dimensions": {
@@ -7994,31 +8052,11 @@
    "flagged": 1
   },
   {
-   "module": "webapp/channels/src/components/drafts",
-   "files": 28,
-   "nloc": 2207,
-   "commits": 112,
-   "bugfixes": 14,
-   "instability": 0.917,
-   "in_cycle": true,
-   "dimensions": {
-    "structure": [
-     "bf65e552b7"
-    ],
-    "change_risk": [],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 41,
-   "activity_after": 31,
-   "flagged": 1
-  },
-  {
    "module": "webapp/channels/src/components/team_settings",
    "files": 19,
    "nloc": 2611,
    "commits": 74,
-   "bugfixes": 14,
+   "bugfixes": 13,
    "instability": 0.938,
    "in_cycle": true,
    "dimensions": {
@@ -8034,12 +8072,12 @@
    "flagged": 1
   },
   {
-   "module": "webapp/channels/src/components/invitation_modal",
-   "files": 10,
-   "nloc": 1675,
-   "commits": 80,
+   "module": "webapp/channels/src/components/drafts",
+   "files": 28,
+   "nloc": 2207,
+   "commits": 112,
    "bugfixes": 12,
-   "instability": 0.571,
+   "instability": 0.917,
    "in_cycle": true,
    "dimensions": {
     "structure": [
@@ -8049,8 +8087,8 @@
     "knowledge": [],
     "rules": []
    },
-   "activity_before": 22,
-   "activity_after": 22,
+   "activity_before": 41,
+   "activity_after": 31,
    "flagged": 1
   },
   {
@@ -8071,6 +8109,26 @@
    },
    "activity_before": 0,
    "activity_after": 0,
+   "flagged": 1
+  },
+  {
+   "module": "webapp/channels/src/components/invitation_modal",
+   "files": 10,
+   "nloc": 1675,
+   "commits": 80,
+   "bugfixes": 11,
+   "instability": 0.571,
+   "in_cycle": true,
+   "dimensions": {
+    "structure": [
+     "bf65e552b7"
+    ],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 22,
+   "activity_after": 22,
    "flagged": 1
   },
   {
@@ -8514,26 +8572,6 @@
    "flagged": 1
   },
   {
-   "module": "webapp/channels/src/components/new_channel_modal",
-   "files": 1,
-   "nloc": 617,
-   "commits": 24,
-   "bugfixes": 4,
-   "instability": 0.842,
-   "in_cycle": true,
-   "dimensions": {
-    "structure": [
-     "bf65e552b7"
-    ],
-    "change_risk": [],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 4,
-   "activity_after": 1,
-   "flagged": 1
-  },
-  {
    "module": "webapp/channels/src/components/onboarding_tasks",
    "files": 6,
    "nloc": 425,
@@ -8571,26 +8609,6 @@
    },
    "activity_before": 10,
    "activity_after": 9,
-   "flagged": 1
-  },
-  {
-   "module": "webapp/channels/src/components/search_results",
-   "files": 11,
-   "nloc": 1222,
-   "commits": 58,
-   "bugfixes": 4,
-   "instability": 0.905,
-   "in_cycle": true,
-   "dimensions": {
-    "structure": [
-     "bf65e552b7"
-    ],
-    "change_risk": [],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 17,
-   "activity_after": 15,
    "flagged": 1
   },
   {
@@ -8831,6 +8849,46 @@
    },
    "activity_before": 4,
    "activity_after": 1,
+   "flagged": 1
+  },
+  {
+   "module": "webapp/channels/src/components/new_channel_modal",
+   "files": 1,
+   "nloc": 617,
+   "commits": 24,
+   "bugfixes": 3,
+   "instability": 0.842,
+   "in_cycle": true,
+   "dimensions": {
+    "structure": [
+     "bf65e552b7"
+    ],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 4,
+   "activity_after": 1,
+   "flagged": 1
+  },
+  {
+   "module": "webapp/channels/src/components/search_results",
+   "files": 11,
+   "nloc": 1222,
+   "commits": 58,
+   "bugfixes": 3,
+   "instability": 0.905,
+   "in_cycle": true,
+   "dimensions": {
+    "structure": [
+     "bf65e552b7"
+    ],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 17,
+   "activity_after": 15,
    "flagged": 1
   },
   {
@@ -9154,26 +9212,6 @@
    "flagged": 1
   },
   {
-   "module": "webapp/channels/src/components/keyboard_shortcuts",
-   "files": 4,
-   "nloc": 782,
-   "commits": 17,
-   "bugfixes": 2,
-   "instability": 0.333,
-   "in_cycle": true,
-   "dimensions": {
-    "structure": [
-     "bf65e552b7"
-    ],
-    "change_risk": [],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 7,
-   "activity_after": 1,
-   "flagged": 1
-  },
-  {
    "module": "webapp/channels/src/components/msg_typing",
    "files": 3,
    "nloc": 151,
@@ -9394,26 +9432,6 @@
    "flagged": 1
   },
   {
-   "module": "webapp/channels/src/components/update_user_group_modal",
-   "files": 2,
-   "nloc": 226,
-   "commits": 9,
-   "bugfixes": 2,
-   "instability": 0.889,
-   "in_cycle": true,
-   "dimensions": {
-    "structure": [
-     "bf65e552b7"
-    ],
-    "change_risk": [],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 4,
-   "activity_after": 0,
-   "flagged": 1
-  },
-  {
    "module": "webapp/channels/src/components/user_account_menu",
    "files": 13,
    "nloc": 975,
@@ -9591,26 +9609,6 @@
    },
    "activity_before": 7,
    "activity_after": 0,
-   "flagged": 1
-  },
-  {
-   "module": "webapp/channels/src/components/audit_table",
-   "files": 10,
-   "nloc": 955,
-   "commits": 14,
-   "bugfixes": 1,
-   "instability": 0.667,
-   "in_cycle": true,
-   "dimensions": {
-    "structure": [
-     "bf65e552b7"
-    ],
-    "change_risk": [],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 0,
-   "activity_after": 2,
    "flagged": 1
   },
   {
@@ -9814,12 +9812,12 @@
    "flagged": 1
   },
   {
-   "module": "webapp/channels/src/components/latex_block",
-   "files": 2,
-   "nloc": 59,
-   "commits": 6,
+   "module": "webapp/channels/src/components/keyboard_shortcuts",
+   "files": 4,
+   "nloc": 782,
+   "commits": 17,
    "bugfixes": 1,
-   "instability": 0.75,
+   "instability": 0.333,
    "in_cycle": true,
    "dimensions": {
     "structure": [
@@ -9829,8 +9827,8 @@
     "knowledge": [],
     "rules": []
    },
-   "activity_before": 2,
-   "activity_after": 2,
+   "activity_before": 7,
+   "activity_after": 1,
    "flagged": 1
   },
   {
@@ -9890,26 +9888,6 @@
     "rules": []
    },
    "activity_before": 1,
-   "activity_after": 0,
-   "flagged": 1
-  },
-  {
-   "module": "webapp/channels/src/components/no_results_indicator",
-   "files": 3,
-   "nloc": 203,
-   "commits": 7,
-   "bugfixes": 1,
-   "instability": 0.1,
-   "in_cycle": true,
-   "dimensions": {
-    "structure": [
-     "bf65e552b7"
-    ],
-    "change_risk": [],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 2,
    "activity_after": 0,
    "flagged": 1
   },
@@ -10194,6 +10172,26 @@
    "flagged": 1
   },
   {
+   "module": "webapp/channels/src/components/update_user_group_modal",
+   "files": 2,
+   "nloc": 226,
+   "commits": 9,
+   "bugfixes": 1,
+   "instability": 0.889,
+   "in_cycle": true,
+   "dimensions": {
+    "structure": [
+     "bf65e552b7"
+    ],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 4,
+   "activity_after": 0,
+   "flagged": 1
+  },
+  {
    "module": "webapp/channels/src/plugins/channel_header_plug",
    "files": 2,
    "nloc": 316,
@@ -10251,6 +10249,26 @@
    },
    "activity_before": 0,
    "activity_after": 0,
+   "flagged": 1
+  },
+  {
+   "module": "webapp/channels/src/components/audit_table",
+   "files": 10,
+   "nloc": 955,
+   "commits": 14,
+   "bugfixes": 0,
+   "instability": 0.667,
+   "in_cycle": true,
+   "dimensions": {
+    "structure": [
+     "bf65e552b7"
+    ],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 0,
+   "activity_after": 2,
    "flagged": 1
   },
   {
@@ -10774,6 +10792,26 @@
    "flagged": 1
   },
   {
+   "module": "webapp/channels/src/components/latex_block",
+   "files": 2,
+   "nloc": 59,
+   "commits": 6,
+   "bugfixes": 0,
+   "instability": 0.75,
+   "in_cycle": true,
+   "dimensions": {
+    "structure": [
+     "bf65e552b7"
+    ],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 2,
+   "activity_after": 2,
+   "flagged": 1
+  },
+  {
    "module": "webapp/channels/src/components/learn_more_trial_modal",
    "files": 3,
    "nloc": 205,
@@ -10911,6 +10949,26 @@
    },
    "activity_before": 1,
    "activity_after": 1,
+   "flagged": 1
+  },
+  {
+   "module": "webapp/channels/src/components/no_results_indicator",
+   "files": 3,
+   "nloc": 203,
+   "commits": 7,
+   "bugfixes": 0,
+   "instability": 0.1,
+   "in_cycle": true,
+   "dimensions": {
+    "structure": [
+     "bf65e552b7"
+    ],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 2,
+   "activity_after": 0,
    "flagged": 1
   },
   {
@@ -11516,7 +11574,7 @@
    "files": 65,
    "nloc": 13864,
    "commits": 233,
-   "bugfixes": 25,
+   "bugfixes": 21,
    "instability": 1.0,
    "in_cycle": false,
    "dimensions": {
@@ -11534,7 +11592,7 @@
    "files": 13,
    "nloc": 3048,
    "commits": 137,
-   "bugfixes": 12,
+   "bugfixes": 10,
    "instability": 0.667,
    "in_cycle": false,
    "dimensions": {
@@ -11545,24 +11603,6 @@
    },
    "activity_before": 41,
    "activity_after": 48,
-   "flagged": 0
-  },
-  {
-   "module": "webapp/channels",
-   "files": 5,
-   "nloc": 573,
-   "commits": 46,
-   "bugfixes": 8,
-   "instability": 0.0,
-   "in_cycle": false,
-   "dimensions": {
-    "structure": [],
-    "change_risk": [],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 12,
-   "activity_after": 19,
    "flagged": 0
   },
   {
@@ -11602,11 +11642,29 @@
    "flagged": 0
   },
   {
+   "module": "webapp/channels/src/components/create_recap_modal",
+   "files": 7,
+   "nloc": 858,
+   "commits": 25,
+   "bugfixes": 6,
+   "instability": 0.9,
+   "in_cycle": true,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 0,
+   "activity_after": 5,
+   "flagged": 0
+  },
+  {
    "module": "server/channels/utils",
    "files": 23,
    "nloc": 2364,
    "commits": 46,
-   "bugfixes": 6,
+   "bugfixes": 5,
    "instability": 0.2,
    "in_cycle": false,
    "dimensions": {
@@ -11624,7 +11682,7 @@
    "files": 15,
    "nloc": 1392,
    "commits": 30,
-   "bugfixes": 6,
+   "bugfixes": 5,
    "instability": 1.0,
    "in_cycle": false,
    "dimensions": {
@@ -11638,21 +11696,21 @@
    "flagged": 0
   },
   {
-   "module": "webapp/channels/src/components/create_recap_modal",
-   "files": 7,
-   "nloc": 858,
-   "commits": 25,
-   "bugfixes": 6,
-   "instability": 0.9,
-   "in_cycle": true,
+   "module": "webapp/channels",
+   "files": 5,
+   "nloc": 573,
+   "commits": 46,
+   "bugfixes": 5,
+   "instability": 0.0,
+   "in_cycle": false,
    "dimensions": {
     "structure": [],
     "change_risk": [],
     "knowledge": [],
     "rules": []
    },
-   "activity_before": 0,
-   "activity_after": 5,
+   "activity_before": 12,
+   "activity_after": 19,
    "flagged": 0
   },
   {
@@ -11944,24 +12002,6 @@
    "flagged": 0
   },
   {
-   "module": "webapp/channels/src/components/help",
-   "files": 11,
-   "nloc": 1200,
-   "commits": 23,
-   "bugfixes": 2,
-   "instability": 0.8,
-   "in_cycle": false,
-   "dimensions": {
-    "structure": [],
-    "change_risk": [],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 0,
-   "activity_after": 11,
-   "flagged": 0
-  },
-  {
    "module": "webapp/channels/src/components/quick_input",
    "files": 3,
    "nloc": 149,
@@ -12052,24 +12092,6 @@
    "flagged": 0
   },
   {
-   "module": "webapp/platform/components",
-   "files": 4,
-   "nloc": 149,
-   "commits": 10,
-   "bugfixes": 2,
-   "instability": 0.0,
-   "in_cycle": false,
-   "dimensions": {
-    "structure": [],
-    "change_risk": [],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 2,
-   "activity_after": 4,
-   "flagged": 0
-  },
-  {
    "module": "server/channels/manualtesting",
    "files": 2,
    "nloc": 206,
@@ -12085,24 +12107,6 @@
    },
    "activity_before": 4,
    "activity_after": 1,
-   "flagged": 0
-  },
-  {
-   "module": "server/scripts",
-   "files": 1,
-   "nloc": 194,
-   "commits": 6,
-   "bugfixes": 1,
-   "instability": 0.0,
-   "in_cycle": false,
-   "dimensions": {
-    "structure": [],
-    "change_risk": [],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 0,
-   "activity_after": 0,
    "flagged": 0
   },
   {
@@ -12322,6 +12326,24 @@
    "flagged": 0
   },
   {
+   "module": "webapp/channels/src/components/help",
+   "files": 11,
+   "nloc": 1200,
+   "commits": 23,
+   "bugfixes": 1,
+   "instability": 0.8,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 0,
+   "activity_after": 11,
+   "flagged": 0
+  },
+  {
    "module": "webapp/channels/src/components/initial_loading_screen",
    "files": 2,
    "nloc": 107,
@@ -12336,24 +12358,6 @@
     "rules": []
    },
    "activity_before": 4,
-   "activity_after": 2,
-   "flagged": 0
-  },
-  {
-   "module": "webapp/channels/src/components/latex_inline",
-   "files": 2,
-   "nloc": 55,
-   "commits": 5,
-   "bugfixes": 1,
-   "instability": 0.667,
-   "in_cycle": false,
-   "dimensions": {
-    "structure": [],
-    "change_risk": [],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 1,
    "activity_after": 2,
    "flagged": 0
   },
@@ -12610,6 +12614,24 @@
    "flagged": 0
   },
   {
+   "module": "webapp/platform/components",
+   "files": 4,
+   "nloc": 149,
+   "commits": 10,
+   "bugfixes": 1,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 2,
+   "activity_after": 4,
+   "flagged": 0
+  },
+  {
    "module": "webapp/platform/components/src",
    "files": 2,
    "nloc": 22,
@@ -12794,6 +12816,24 @@
    "files": 1,
    "nloc": 3,
    "commits": 1,
+   "bugfixes": 0,
+   "instability": 0.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 0,
+   "activity_after": 0,
+   "flagged": 0
+  },
+  {
+   "module": "server/scripts",
+   "files": 1,
+   "nloc": 194,
+   "commits": 6,
    "bugfixes": 0,
    "instability": 0.0,
    "in_cycle": false,
@@ -13327,6 +13367,24 @@
    },
    "activity_before": 0,
    "activity_after": 1,
+   "flagged": 0
+  },
+  {
+   "module": "webapp/channels/src/components/latex_inline",
+   "files": 2,
+   "nloc": 55,
+   "commits": 5,
+   "bugfixes": 0,
+   "instability": 0.667,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 1,
+   "activity_after": 2,
    "flagged": 0
   },
   {
@@ -14165,7 +14223,7 @@
   "god_file": 20,
   "unstable_dependency": 4,
   "hidden_coupling": 20,
-  "knowledge_risk": 5,
+  "knowledge_risk": 6,
   "violation": 1
  }
 }

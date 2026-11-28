@@ -4,12 +4,12 @@ Analysed commit `bb89977228`.
 ## Fix first
 
 ### 1. app/post.go: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 13
+Dimensions: change_risk, structure · bug-fix commits: 12
 
-`server/channels/app/post.go` is a substantial maintenance hotspot: the findings report 3,629 lines, 156 functions, 109 commits, and 13 bugfixes. `CreatePost` is identified as its most complex function; lines 174–233 already show several distinct checks and deduplication/cache handling.
+`server/channels/app/post.go` is a god file at 3,629 lines with 156 functions, and a hotspot with 109 commits, 4,708 lines of churn, and 12 bugfixes. `CreatePost` includes feature checks, deduplication, and pending-ID cleanup in the shown code (`server/channels/app/post.go:174–233`).
 
-**Why it matters:** The file’s size, complexity, and change history make it a priority for focused maintenance, though the supplied evidence does not establish a specific defect.
-**Suggested action:** Extract one cohesive responsibility from `CreatePost` (lines 174–233) into a separately named helper and add or retain tests for that behavior.
+**Why it matters:** The file’s size and change history, alongside the responsibilities visible in `CreatePost`, make it a focused candidate for maintainability work.
+**Suggested action:** Extract the pending-post-ID cleanup and cache updates from `CreatePost` into a dedicated helper (`server/channels/app/post.go:201–220`).
 
 Evidence:
 - `server/channels/app/post.go` lines 174-622: largest complexity in CreatePost
@@ -159,49 +159,49 @@ Evidence:
 
 | Module | Files | Bug fixes | Structure | Change risk | Knowledge | Rules |
 |---|---|---|---|---|---|---|
-| `server/channels/app` | 366 | 206 | 9 | 13 | 1 | 0 |
-| `webapp/channels/src/utils` | 90 | 33 | 13 | 4 | 2 | 0 |
-| `webapp/channels/src/packages/mattermost-redux` | 226 | 57 | 8 | 6 | 0 | 0 |
-| `server/public/model` | 222 | 54 | 3 | 9 | 0 | 0 |
+| `server/channels/app` | 366 | 190 | 9 | 13 | 1 | 0 |
+| `webapp/channels/src/utils` | 90 | 33 | 13 | 4 | 1 | 0 |
+| `webapp/channels/src/packages/mattermost-redux` | 226 | 56 | 8 | 6 | 0 | 0 |
+| `server/public/model` | 222 | 50 | 3 | 9 | 0 | 0 |
+| `webapp/channels/src/components/admin_console` | 601 | 132 | 9 | 1 | 1 | 0 |
 | `server/channels/store` | 120 | 58 | 6 | 4 | 0 | 1 |
-| `webapp/channels/src/actions` | 27 | 16 | 9 | 2 | 0 | 0 |
-| `webapp/channels/src/components/admin_console` | 601 | 157 | 9 | 1 | 0 | 0 |
-| `server/channels/api4` | 102 | 84 | 2 | 3 | 0 | 0 |
+| `webapp/channels/src/actions` | 27 | 15 | 9 | 2 | 0 | 0 |
+| `server/channels/api4` | 102 | 81 | 2 | 3 | 1 | 0 |
+| `webapp/platform/types/src` | 64 | 10 | 1 | 4 | 1 | 0 |
 | `webapp/platform/client/src` | 8 | 12 | 1 | 4 | 0 | 0 |
-| `webapp/channels/src/components/apps_form` | 18 | 10 | 1 | 3 | 1 | 0 |
-| `webapp/platform/types/src` | 64 | 10 | 1 | 4 | 0 | 0 |
 | `webapp/channels/src/actions/views` | 23 | 9 | 5 | 0 | 0 | 0 |
 | `webapp/channels/src/types/store` | 8 | 2 | 4 | 1 | 0 | 0 |
-| `webapp/channels/src/components/post_view` | 106 | 35 | 3 | 0 | 1 | 0 |
-| `webapp/channels/src/components/widgets` | 139 | 29 | 4 | 0 | 0 | 0 |
+| `webapp/channels/src/components/widgets` | 139 | 28 | 4 | 0 | 0 | 0 |
+| `webapp/channels/src/components/apps_form` | 18 | 10 | 1 | 3 | 0 | 0 |
 | `webapp/channels/src/selectors` | 22 | 8 | 4 | 0 | 0 | 0 |
-| `webapp/channels/src/components` | 52 | 21 | 3 | 0 | 0 | 0 |
+| `webapp/channels/src/components/post_view` | 106 | 35 | 3 | 0 | 0 | 0 |
+| `webapp/channels/src/components` | 52 | 18 | 3 | 0 | 0 | 0 |
+| `webapp/channels/src/components/channel_settings_modal` | 16 | 13 | 2 | 0 | 1 | 0 |
 | `webapp/channels/src/components/common` | 136 | 7 | 3 | 0 | 0 | 0 |
 | `server/channels/jobs` | 60 | 16 | 2 | 0 | 0 | 0 |
-| `webapp/channels/src/components/integrations` | 59 | 16 | 2 | 0 | 0 | 0 |
-| `webapp/channels/src/components/channel_settings_modal` | 16 | 14 | 2 | 0 | 0 | 0 |
+| `webapp/channels/src/components/integrations` | 59 | 11 | 2 | 0 | 0 | 0 |
 | `webapp/channels/src/components/post` | 7 | 10 | 2 | 0 | 0 | 0 |
-| `server/config` | 14 | 6 | 0 | 2 | 0 | 0 |
-| `server/public/plugin` | 31 | 6 | 2 | 0 | 0 | 0 |
+| `server/config` | 14 | 5 | 0 | 2 | 0 | 0 |
 | `webapp/channels/src/components/dialog_router` | 3 | 5 | 1 | 1 | 0 | 0 |
+| `server/public/plugin` | 31 | 4 | 2 | 0 | 0 | 0 |
 | `webapp/channels/src/components/property_fields` | 24 | 4 | 2 | 0 | 0 | 0 |
 | `server/enterprise/metrics` | 3 | 2 | 1 | 1 | 0 | 0 |
 | `webapp/channels/src/components/backstage` | 8 | 2 | 2 | 0 | 0 | 0 |
 | `webapp/channels/src/plugins` | 15 | 2 | 1 | 1 | 0 | 0 |
 | `webapp/channels/src/reducers/plugins` | 1 | 1 | 1 | 1 | 0 | 0 |
 | `webapp/channels/src/hooks` | 13 | 0 | 2 | 0 | 0 | 0 |
-| `webapp/channels/src/components/advanced_text_editor` | 58 | 50 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/advanced_text_editor` | 58 | 46 | 1 | 0 | 0 | 0 |
 | `server/platform/services` | 49 | 26 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/sidebar` | 48 | 23 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/threading` | 39 | 22 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/user_settings` | 61 | 20 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/new_search` | 11 | 18 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/suggestion` | 33 | 18 | 1 | 0 | 0 | 0 |
-| `server/enterprise/elasticsearch` | 25 | 16 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/drafts` | 28 | 14 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/team_settings` | 19 | 14 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/invitation_modal` | 10 | 12 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/threading` | 39 | 20 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/user_settings` | 61 | 19 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/suggestion` | 33 | 17 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/new_search` | 11 | 16 | 1 | 0 | 0 | 0 |
+| `server/enterprise/elasticsearch` | 25 | 15 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/team_settings` | 19 | 13 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/drafts` | 28 | 12 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/channel_attributes` | 15 | 11 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/invitation_modal` | 10 | 11 | 1 | 0 | 0 | 0 |
 | `server/public/shared` | 36 | 10 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/view_user_group_modal` | 8 | 9 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/channel_bookmarks` | 20 | 8 | 1 | 0 | 0 | 0 |
@@ -224,10 +224,8 @@ Evidence:
 | `webapp/channels/src/components/file_attachment` | 5 | 4 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/markdown` | 2 | 4 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/more_direct_channels` | 9 | 4 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/new_channel_modal` | 1 | 4 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/onboarding_tasks` | 6 | 4 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/search` | 3 | 4 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/search_results` | 11 | 4 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/team_sidebar` | 4 | 4 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/unreads_status_handler` | 2 | 4 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/user_group_popover` | 6 | 4 | 1 | 0 | 0 | 0 |
@@ -240,6 +238,8 @@ Evidence:
 | `webapp/channels/src/components/file_search_results` | 2 | 3 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/forward_post_modal` | 4 | 3 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/move_thread_modal` | 2 | 3 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/new_channel_modal` | 1 | 3 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/search_results` | 11 | 3 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/team_members_modal` | 2 | 3 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/utils/popouts` | 6 | 3 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src` | 3 | 2 | 1 | 0 | 0 | 0 |
@@ -256,7 +256,6 @@ Evidence:
 | `webapp/channels/src/components/delete_channel_modal` | 2 | 2 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/file_preview` | 3 | 2 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/file_upload` | 2 | 2 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/keyboard_shortcuts` | 4 | 2 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/msg_typing` | 3 | 2 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/multiselect` | 2 | 2 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/permalink_view` | 3 | 2 | 1 | 0 | 0 | 0 |
@@ -268,7 +267,6 @@ Evidence:
 | `webapp/channels/src/components/settings_sidebar` | 2 | 2 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/start_trial_form_modal` | 3 | 2 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/unarchive_channel_modal` | 2 | 2 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/update_user_group_modal` | 2 | 2 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/user_account_menu` | 13 | 2 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/youtube_video` | 2 | 2 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/plugins/call_button` | 2 | 2 | 1 | 0 | 0 | 0 |
@@ -278,7 +276,6 @@ Evidence:
 | `webapp/channels/src/components/add_user_to_group_multiselect` | 3 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/add_users_to_team_modal` | 2 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/at_mention` | 3 | 1 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/audit_table` | 10 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/channel_name_form_field` | 1 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/commercial_support_modal` | 2 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/custom_status` | 6 | 1 | 1 | 0 | 0 | 0 |
@@ -289,11 +286,10 @@ Evidence:
 | `webapp/channels/src/components/edit_channel_header_modal` | 2 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/edit_channel_purpose_modal` | 2 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/edit_scheduled_post` | 3 | 1 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/latex_block` | 2 | 1 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/keyboard_shortcuts` | 4 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/leave_team_modal` | 2 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/markdown_image` | 2 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/member_list_team` | 2 | 1 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/no_results_indicator` | 3 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/plugin_link_tooltip` | 1 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/plugin_marketplace` | 8 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/reset_status_modal` | 2 | 1 | 1 | 0 | 0 | 0 |
@@ -308,9 +304,11 @@ Evidence:
 | `webapp/channels/src/components/team_settings_modal` | 2 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/toast_wrapper` | 2 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/tours` | 14 | 1 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/update_user_group_modal` | 2 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/plugins/channel_header_plug` | 2 | 1 | 1 | 0 | 0 | 0 |
 | `server/public/utils` | 7 | 0 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/audio_video_preview` | 2 | 0 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/audit_table` | 10 | 0 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/block_renderer` | 20 | 0 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/burn_on_read` | 5 | 0 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/burn_on_read_confirmation_modal` | 2 | 0 | 1 | 0 | 0 | 0 |
@@ -337,6 +335,7 @@ Evidence:
 | `webapp/channels/src/components/hint-toast` | 1 | 0 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/inline_action_button` | 1 | 0 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/inline_entity_link` | 4 | 0 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/latex_block` | 2 | 0 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/learn_more_trial_modal` | 3 | 0 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/leave_channel_modal` | 2 | 0 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/markdown_image_expand` | 2 | 0 | 1 | 0 | 0 | 0 |
@@ -344,6 +343,7 @@ Evidence:
 | `webapp/channels/src/components/markdown_view_toggle` | 3 | 0 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/modal_controller` | 2 | 0 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/new_replies_banner` | 2 | 0 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/no_results_indicator` | 3 | 0 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/notify_admin_cta` | 1 | 0 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/payment_form` | 2 | 0 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/permissions_gates` | 5 | 0 | 1 | 0 | 0 | 0 |

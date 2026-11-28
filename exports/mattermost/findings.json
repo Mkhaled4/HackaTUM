@@ -9,7 +9,7 @@
   "god_file": 20,
   "unstable_dependency": 4,
   "hidden_coupling": 20,
-  "knowledge_risk": 5,
+  "knowledge_risk": 6,
   "violation": 1
  },
  "findings": [
@@ -1340,9 +1340,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`server/channels/app/post.go` is a substantial maintenance hotspot: the findings report 3,629 lines, 156 functions, 109 commits, and 13 bugfixes. `CreatePost` is identified as its most complex function; lines 174\u2013233 already show several distinct checks and deduplication/cache handling.",
-    "why_it_matters": "The file\u2019s size, complexity, and change history make it a priority for focused maintenance, though the supplied evidence does not establish a specific defect.",
-    "suggested_action": "Extract one cohesive responsibility from `CreatePost` (lines 174\u2013233) into a separately named helper and add or retain tests for that behavior.",
+    "judgement": "`server/channels/app/post.go` is a god file at 3,629 lines with 156 functions, and a hotspot with 109 commits, 4,708 lines of churn, and 12 bugfixes. `CreatePost` includes feature checks, deduplication, and pending-ID cleanup in the shown code (`server/channels/app/post.go:174\u2013233`).",
+    "why_it_matters": "The file\u2019s size and change history, alongside the responsibilities visible in `CreatePost`, make it a focused candidate for maintainability work.",
+    "suggested_action": "Extract the pending-post-ID cleanup and cache updates from `CreatePost` into a dedicated helper (`server/channels/app/post.go:201\u2013220`).",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2463,7 +2463,7 @@
    ],
    "evidence": {
     "commits": 109,
-    "bugfixes": 13,
+    "bugfixes": 12,
     "churn": 4708,
     "authors": 29,
     "ccn_total": 964,
@@ -2480,9 +2480,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`server/channels/app/post.go` is a substantial maintenance hotspot: the findings report 3,629 lines, 156 functions, 109 commits, and 13 bugfixes. `CreatePost` is identified as its most complex function; lines 174\u2013233 already show several distinct checks and deduplication/cache handling.",
-    "why_it_matters": "The file\u2019s size, complexity, and change history make it a priority for focused maintenance, though the supplied evidence does not establish a specific defect.",
-    "suggested_action": "Extract one cohesive responsibility from `CreatePost` (lines 174\u2013233) into a separately named helper and add or retain tests for that behavior.",
+    "judgement": "`server/channels/app/post.go` is a god file at 3,629 lines with 156 functions, and a hotspot with 109 commits, 4,708 lines of churn, and 12 bugfixes. `CreatePost` includes feature checks, deduplication, and pending-ID cleanup in the shown code (`server/channels/app/post.go:174\u2013233`).",
+    "why_it_matters": "The file\u2019s size and change history, alongside the responsibilities visible in `CreatePost`, make it a focused candidate for maintainability work.",
+    "suggested_action": "Extract the pending-post-ID cleanup and cache updates from `CreatePost` into a dedicated helper (`server/channels/app/post.go:201\u2013220`).",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2955,7 +2955,7 @@
    ],
    "evidence": {
     "commits": 36,
-    "bugfixes": 4,
+    "bugfixes": 2,
     "churn": 1970,
     "authors": 12,
     "ccn_total": 748,
@@ -3566,7 +3566,7 @@
    "id": "fbba864260",
    "type": "knowledge_risk",
    "title": "platform/support_packet.go is mostly maintained by one person",
-   "severity": 0.859,
+   "severity": 0.899,
    "files": [
     "server/channels/app/platform/support_packet.go"
    ],
@@ -3575,8 +3575,9 @@
    ],
    "evidence": {
     "commits": 41,
+    "focused_commits": 36,
     "authors": 5,
-    "top_author_share": 0.9
+    "top_author_share": 0.94
    },
    "locations": [
     {
@@ -3588,35 +3589,10 @@
    ]
   },
   {
-   "id": "fad598d8a4",
-   "type": "knowledge_risk",
-   "title": "utils/dialog_conversion.ts is mostly maintained by one person",
-   "severity": 0.775,
-   "files": [
-    "webapp/channels/src/utils/dialog_conversion.ts"
-   ],
-   "modules": [
-    "webapp/channels/src/utils"
-   ],
-   "evidence": {
-    "commits": 17,
-    "authors": 4,
-    "top_author_share": 0.82
-   },
-   "locations": [
-    {
-     "path": "webapp/channels/src/utils/dialog_conversion.ts",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
    "id": "e38205cb94",
    "type": "knowledge_risk",
    "title": "utils/desktop_api.ts is mostly maintained by one person",
-   "severity": 0.773,
+   "severity": 0.843,
    "files": [
     "webapp/channels/src/utils/desktop_api.ts"
    ],
@@ -3625,8 +3601,9 @@
    ],
    "evidence": {
     "commits": 12,
+    "focused_commits": 10,
     "authors": 2,
-    "top_author_share": 0.92
+    "top_author_share": 1.0
    },
    "locations": [
     {
@@ -3638,24 +3615,25 @@
    ]
   },
   {
-   "id": "9f85039ae4",
+   "id": "cee6c316ed",
    "type": "knowledge_risk",
-   "title": "data_spillage_report/data_spillage_report.tsx is mostly maintained by one person",
-   "severity": 0.651,
+   "title": "api4/content_flagging.go is mostly maintained by one person",
+   "severity": 0.822,
    "files": [
-    "webapp/channels/src/components/post_view/data_spillage_report/data_spillage_report.tsx"
+    "server/channels/api4/content_flagging.go"
    ],
    "modules": [
-    "webapp/channels/src/components/post_view"
+    "server/channels/api4"
    ],
    "evidence": {
-    "commits": 12,
-    "authors": 2,
-    "top_author_share": 0.92
+    "commits": 19,
+    "focused_commits": 10,
+    "authors": 6,
+    "top_author_share": 0.9
    },
    "locations": [
     {
-     "path": "webapp/channels/src/components/post_view/data_spillage_report/data_spillage_report.tsx",
+     "path": "server/channels/api4/content_flagging.go",
      "start": 1,
      "end": 1,
      "why": "single maintainer"
@@ -3663,24 +3641,77 @@
    ]
   },
   {
-   "id": "e1640f2274",
+   "id": "ffea696b22",
    "type": "knowledge_risk",
-   "title": "apps_form_field/apps_form_field.tsx is mostly maintained by one person",
-   "severity": 0.64,
+   "title": "channel_settings_modal/channel_settings_access_rules_tab.tsx is mostly maintained by one person",
+   "severity": 0.804,
    "files": [
-    "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx"
+    "webapp/channels/src/components/channel_settings_modal/channel_settings_access_rules_tab.tsx"
    ],
    "modules": [
-    "webapp/channels/src/components/apps_form"
+    "webapp/channels/src/components/channel_settings_modal"
    ],
    "evidence": {
-    "commits": 12,
-    "authors": 3,
-    "top_author_share": 0.83
+    "commits": 27,
+    "focused_commits": 13,
+    "authors": 8,
+    "top_author_share": 0.85
    },
    "locations": [
     {
-     "path": "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx",
+     "path": "webapp/channels/src/components/channel_settings_modal/channel_settings_access_rules_tab.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ]
+  },
+  {
+   "id": "669e1dd88b",
+   "type": "knowledge_risk",
+   "title": "global_attributes/global_attributes_table.tsx is mostly maintained by one person",
+   "severity": 0.796,
+   "files": [
+    "webapp/channels/src/components/admin_console/global_attributes/global_attributes_table.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/admin_console"
+   ],
+   "evidence": {
+    "commits": 23,
+    "focused_commits": 15,
+    "authors": 7,
+    "top_author_share": 0.87
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/admin_console/global_attributes/global_attributes_table.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "single maintainer"
+    }
+   ]
+  },
+  {
+   "id": "cf53853655",
+   "type": "knowledge_risk",
+   "title": "src/apps.ts is mostly maintained by one person",
+   "severity": 0.757,
+   "files": [
+    "webapp/platform/types/src/apps.ts"
+   ],
+   "modules": [
+    "webapp/platform/types/src"
+   ],
+   "evidence": {
+    "commits": 17,
+    "focused_commits": 11,
+    "authors": 5,
+    "top_author_share": 0.82
+   },
+   "locations": [
+    {
+     "path": "webapp/platform/types/src/apps.ts",
      "start": 1,
      "end": 1,
      "why": "single maintainer"

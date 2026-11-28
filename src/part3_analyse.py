@@ -120,12 +120,16 @@ def main(name):
     sha_has_test = c.groupby("sha")["is_test"].any()
     c["with_test"] = c["sha"].map(sha_has_test)
     g = c.groupby("path")
+    files_per_sha = c.groupby("sha")["path"].transform("size")
+    focused = c[files_per_sha <= MAX_COMMIT_FILES]          # bulk refactors/moves say little about who knows a file
+    gf = focused.groupby("path")
     hist = pd.DataFrame({
         "commits": g["sha"].nunique(),
         "bugfixes": c[c["is_bugfix"]].groupby("path")["sha"].nunique(),
         "churn": g["churn"].sum(),
         "authors": g["author"].nunique(),
-        "top_author_share": g["author"].agg(lambda a: a.value_counts(normalize=True).iloc[0]),
+        "focused_commits": gf["sha"].nunique(),
+        "top_author_share": gf["author"].agg(lambda a: a.value_counts(normalize=True).iloc[0]),
         "test_cochange": g["with_test"].mean(),
         "last_change": g["date"].max(),
         "commits_before": c[c["window"] == "before"].groupby("path")["sha"].nunique(),
@@ -142,13 +146,15 @@ def main(name):
                      "fan_in": G.nodes[n]["fan_in"] if n else 0, "fan_out": G.nodes[n]["fan_out"] if n else 0,
                      "instability": G.nodes[n]["instability"] if n else 0, **l})
     m = pd.DataFrame(rows).set_index("path").join(hist, how="left")
-    for col in ("commits", "bugfixes", "churn", "authors", "commits_before", "commits_after", "nloc",
+    m["top_author_share"] = m["top_author_share"].fillna(0)
+    for col in ("commits", "focused_commits", "bugfixes", "churn", "authors", "commits_before", "commits_after", "nloc",
                 "functions", "ccn_total", "ccn_max", "long_fns"):
         m[col] = m[col].fillna(0).astype(int)
     active = m["commits"] > 0
     m["hotspot_score"] = 0.0
     m.loc[active, "hotspot_score"] = (pct_rank(m.loc[active, "commits"]) *
                                       pct_rank(m.loc[active, "ccn_total"])).round(3)
+    m["bugfix_share"] = (m["bugfixes"] / m["commits"].where(m["commits"] > 0)).fillna(0).round(3)
     m.to_csv(data / "metrics.csv")
 
     # ---- module graph + module table
@@ -162,6 +168,7 @@ def main(name):
             examples[(a, b)].append((s, t))
     mods = m.groupby("module").agg(files=("nloc", "size"), nloc=("nloc", "sum"), commits=("commits", "sum"),
                                    bugfixes=("bugfixes", "sum"), ccn_total=("ccn_total", "sum"))
+    mods["bugfix_share"] = (mods["bugfixes"] / mods["commits"].where(mods["commits"] > 0)).fillna(0).round(3)
     mods["fan_in"] = [M.in_degree(x) if x in M else 0 for x in mods.index]
     mods["fan_out"] = [M.out_degree(x) if x in M else 0 for x in mods.index]
     tot = mods["fan_in"] + mods["fan_out"]
@@ -278,11 +285,11 @@ def main(name):
             [module_of(a), module_of(b)])
 
     # 7. knowledge risk: hotspot-ish files mostly changed by one person
-    kr = m[(m["commits"] >= 10) & (m["top_author_share"] >= 0.8) & (m["hotspot_score"] >= 0.5)]
+    kr = m[(m["focused_commits"] >= 10) & (m["top_author_share"] >= 0.8) & (m["hotspot_score"] >= 0.5)]
     for p, r in kr.sort_values("commits", ascending=False).head(TOP_N).iterrows():
         add("knowledge_risk", f"{short(p)} is mostly maintained by one person", [p],
             r["top_author_share"] * r["hotspot_score"],
-            {"commits": int(r["commits"]), "authors": int(r["authors"]),
+            {"commits": int(r["commits"]), "focused_commits": int(r["focused_commits"]), "authors": int(r["authors"]),
              "top_author_share": round(r["top_author_share"], 2)},
             [{"path": p, "start": 1, "end": 1, "why": "single maintainer"}], [r["module"]])
 

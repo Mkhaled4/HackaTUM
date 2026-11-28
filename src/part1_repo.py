@@ -7,7 +7,21 @@ import yaml
 
 SINCE = "2024-03-01"   # override: python src/part1_repo.py irl --all
 BOUNDARIES = {"before_start": "2024-03-01", "ai_cutoff": "2025-03-01", "after_end": "2026-03-01"}
-BUGFIX = re.compile(r"\b(?:fix|fixes|fixed|fixing|bug|bugs|bugfix|hotfix)\b", re.I)
+BUG = re.compile(r"\b(?:fix|fixes|fixed|fixing|bug|bugs|bugfix|hotfix|crash(?:es|ed)?)\b", re.I)
+# unambiguous non-bug words: exclude wherever they appear
+NOT_BUG_ANY = re.compile(r"\b(?:typos?|lint(?:er|ing)?|eslint|prettier|ruff|checkstyle|sonar(?:cloud)?|spotless|"
+                         r"spelling|dependabot|renovate|bump(?:s|ed)?|flaky|javadoc|changelog|merge conflicts?)\b", re.I)
+# ambiguous words (also used as product features): exclude only right after "fix"
+NOT_BUG_NEAR = re.compile(r"\bfix(?:es|ed|ing)?\s+(?:\w+\s+){0,2}?(?:tests?|build|ci|pipeline|workflows?|format(?:ting)?|"
+                          r"code ?style|docs|documentation|readme|comments?|translations?|i18n|deps|dependenc(?:y|ies)|"
+                          r"vulnerabilit(?:y|ies)|warnings?|whitespace|imports?)\b", re.I)
+CONV_NOT_BUG = re.compile(r"^(?:chore|docs|style|test|tests|ci|build|refactor|perf|feat)(?:\(.*?\))?!?:", re.I)
+
+def is_bugfix(subject):
+    s = str(subject)
+    if CONV_NOT_BUG.match(s) or NOT_BUG_ANY.search(s) or NOT_BUG_NEAR.search(s):
+        return False
+    return bool(BUG.search(s))
 LANG = {".java": "java", ".kt": "kotlin", ".ts": "typescript", ".tsx": "typescript", ".js": "javascript",
         ".jsx": "javascript", ".py": "python", ".go": "go", ".xtend": "xtend", ".xtext": "xtext",
         ".html": "html", ".scss": "css", ".css": "css", ".sql": "sql", ".sh": "shell",
@@ -37,18 +51,40 @@ def new_path(p):
 
 def parse_log(repo, since):
     out = git(repo, "log", "--no-merges", "-M", "--numstat", f"--since={since}",
-              "--format=@@@%H%x1f%aI%x1f%ae%x1f%s")
+              "--format=@@@%H%x1f%aI%x1f%aE%x1f%aN%x1f%s")
     rows, cur = [], None
     for line in out.splitlines():
         if line.startswith("@@@"):
-            sha, date, author, subject = line[3:].split("\x1f", 3)
-            cur = dict(sha=sha, date=date, author=author, subject=subject)
+            sha, date, author, name, subject = line[3:].split("\x1f", 4)
+            cur = dict(sha=sha, date=date, author=author, author_name=name, subject=subject)
         elif line.strip() and cur:
             added, deleted, path = line.split("\t", 2)
             rows.append({**cur, "path": new_path(path),
                          "added": int(added) if added != "-" else 0,
                          "deleted": int(deleted) if deleted != "-" else 0})
     return pd.DataFrame(rows)
+def merge_authors(df):
+    """One id per person: identities sharing a name OR an email are merged (union-find).
+    GitHub noreply addresses (123+user@users.noreply.github.com) are reduced to the user name."""
+    parent = {}
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]; x = parent[x]
+        return x
+    def norm_email(e):
+        e = str(e).lower().strip()
+        return "gh:" + e.split("@")[0].split("+")[-1] if e.endswith("users.noreply.github.com") else "mail:" + e
+    pairs = df[["author_name", "author"]].drop_duplicates()
+    for n, e in pairs.itertuples(index=False):
+        a, b = "name:" + " ".join(str(n).lower().split()), norm_email(e)
+        parent[find(a)] = find(b)
+    groups = {}
+    for n, e in pairs.itertuples(index=False):
+        root = find(norm_email(e))
+        groups.setdefault(root, set()).add(str(e).lower())
+    canon = {root: sorted(es)[0] for root, es in groups.items()}       # deterministic id: first email
+    return df["author"].map(lambda e: canon[find(norm_email(e))])
 
 def window(d):
     if d < BOUNDARIES["ai_cutoff"]: return "before"
@@ -65,10 +101,13 @@ def main(name, since=SINCE):
         rules["common"][k] = rules["common"][k] + rules["repo"].pop(k, [])
 
     df = parse_log(repo, since)
+    before = df["author"].nunique()
+    df["author"] = merge_authors(df)
+    print(f"authors: {before} identities -> {df['author'].nunique()} people")
     df["language"] = df["path"].map(lambda p: LANG.get(Path(p).suffix.lower(), "other"))
     df["layer"] = df["path"].map(lambda p: layer_of(p, rules))
     df["is_test"] = df["layer"] == "test"
-    df["is_bugfix"] = df["subject"].str.contains(BUGFIX)
+    df["is_bugfix"] = df["subject"].map(is_bugfix)
     df["window"] = df["date"].str[:10].map(window)
     df.to_csv(out / "commits.csv", index=False)
 
@@ -76,7 +115,8 @@ def main(name, since=SINCE):
             "head_sha": git(repo, "rev-parse", "HEAD").strip(), "since": since,
             "boundary_shas": {k: git(repo, "rev-list", "-1", f"--before={v}", "HEAD").strip()
                               for k, v in BOUNDARIES.items()},
-            "commits": int(df["sha"].nunique()), "file_changes": len(df), "schema_version": 1}
+            "commits": int(df["sha"].nunique()), "file_changes": len(df), "schema_version": 1,
+            "bugfix_share": round(float(df.drop_duplicates("sha")["is_bugfix"].mean()), 3)}
     json.dump(meta, open(out / "meta.json", "w"), indent=2)
 
     print(f"{name}: {meta['commits']} commits, {len(df)} file changes")

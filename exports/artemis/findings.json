@@ -9,7 +9,7 @@
   "god_file": 20,
   "unstable_dependency": 3,
   "hidden_coupling": 20,
-  "knowledge_risk": 20,
+  "knowledge_risk": 3,
   "violation": 3
  },
  "findings": [
@@ -1542,9 +1542,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java` is a 1,258-line, 65-function file and a hotspot, with 65 commits, 11 bug fixes, and 2,273 churn. Its `getStatsForChecklist` method contains substantial counting and aggregation logic (lines 1405\u20131528).",
-    "why_it_matters": "The file\u2019s size, complexity, and change history concentrate maintenance work in one service.",
-    "suggested_action": "Extract per-exercise statistics collection from `getStatsForChecklist` into a focused method or service.",
+    "judgement": "`ExamService.java` is a 1,258-line file with 65 functions and is a change hotspot: it has 65 commits, 2,273 churn, and 18 authors. In `getStatsForChecklist` (`src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java:1405-1453`), the method gathers multiple categories of statistics through per-exercise repository calls, illustrating the service\u2019s broad responsibilities.",
+    "why_it_matters": "A large, frequently changed, complex service concentrates maintenance effort and makes changes more likely to interact with existing responsibilities.",
+    "suggested_action": "Extract checklist-statistics collection from `ExamService` into a dedicated service, keeping `getStatsForChecklist` as a delegating entry point.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1574,9 +1574,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts` is a god file at 1,216 lines and 191 functions, and its history shows 65 commits with 3,348 lines of churn. The message-handling effect alone contains branching for draft finalization, anchoring, scrolling, and animation (`iris-base-chatbot.component.ts:580-647`).",
-    "why_it_matters": "The file\u2019s size, complexity, and repeated changes make this concentrated area difficult to maintain and a likely focus for future fixes.",
-    "suggested_action": "Extract the message-handling effect at `iris-base-chatbot.component.ts:580-647` into a focused unit and test its draft-finalization and scroll branches.",
+    "judgement": "`iris-base-chatbot.component.ts` is a high-priority maintainability hotspot: it has 1,216 lines and 191 functions, with 65 commits, 3,348 lines of churn, 17 authors, and total CCN 451. Its effect at `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:580-627` coordinates draft finalization, anchoring, scrolling, and timer cleanup through multiple branches.",
+    "why_it_matters": "Frequently changing, complex behavior concentrated in this large component is harder to isolate and review.",
+    "suggested_action": "Extract the message-finalization and scroll-handling logic in `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:580-627` into a dedicated helper while preserving its existing behavior.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1658,9 +1658,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`QuizExerciseService.java` is a 1,039-line file with 54 functions and is a hotspot with 42 commits, 2,118 churn, and total CCN of 236. Its `applyShortAnswerSolutionsFromDTOs` method combines validation, removal, and addition of solutions while tracking recalculation at lines 364\u2013423.",
-    "why_it_matters": "The file\u2019s size and change history, alongside this method\u2019s multiple responsibilities, make it a clear candidate for focused maintenance.",
-    "suggested_action": "Extract the solution DTO validation and solution-update logic from `applyShortAnswerSolutionsFromDTOs` (lines 364\u2013423) into a dedicated helper or service.",
+    "judgement": "Prioritize `QuizExerciseService.java`: it is a 1,039-line file with 54 functions, and history shows 42 commits, 2,118 lines of churn, and 4 bug fixes. Its `applyShortAnswerSolutionsFromDTOs` method (lines 364\u2013423) combines input validation, solution matching, mutation, and recalculation tracking.",
+    "why_it_matters": "The file\u2019s size, complexity, and change history make it a concentrated maintenance hotspot.",
+    "suggested_action": "Extract short-answer solution validation and update logic from `applyShortAnswerSolutionsFromDTOs` into a focused service or helper.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1690,9 +1690,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`src/main/webapp/app/iris/overview/services/iris-chat.service.ts` is a 1,038-line file with 140 functions, 53 commits, and 1,895 lines of churn; it is also a dependency hub with fan-in 19 and fan-out 29. Its `next` callback contains several validation and outcome branches (lines 1299\u20131325), consistent with the reported complexity hotspot.",
-    "why_it_matters": "The file\u2019s size, change history, complexity, and dependency connections make it a concentrated maintenance hotspot.",
-    "suggested_action": "Extract the point-out version validation and outcome handling from the `next` callback at lines 1299\u20131325 into a focused helper.",
+    "judgement": "Static and history analysis identifies `iris-chat.service.ts` as a 1,038-line, 140-function hotspot with 53 commits and high dependency fan-in and fan-out. The point-out handling at `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` combines version checks, acknowledgments, alerts, and navigation.",
+    "why_it_matters": "Concentrating frequently changed behavior in a large dependency hub makes changes harder to isolate and maintain.",
+    "suggested_action": "Extract point-out version validation and rejection handling from `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` into a dedicated service.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1748,9 +1748,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts` is a 1,002-line file with 140 functions, exceeding the 800-line threshold. It is also a hotspot: 43 commits, 1,297 lines of churn, and five bug fixes; `examStarted` handles layout, dates, submission state, and programming subscriptions (lines 518\u2013575).",
-    "why_it_matters": "The file\u2019s size and change history make it a concentrated maintenance area, and `examStarted` combines several initialization tasks in one method.",
-    "suggested_action": "Extract submission initialization and programming-subscription setup from `examStarted` (lines 543\u2013575) into a focused helper, preserving the `resumedFromFailedSave` behavior.",
+    "judgement": "`src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts` is a refactoring priority: it has 1,002 lines and 140 functions, and its history shows 43 commits with 1,297 lines of churn. The `examStarted` method illustrates the concentration of setup work, including date initialization, submission-state handling, and programming-exercise subscriptions (lines 518\u2013577).",
+    "why_it_matters": "High size, complexity, and change activity make this component a concentrated maintenance hotspot.",
+    "suggested_action": "Extract the submission initialization and programming-subscription setup from `examStarted` (lines 544\u2013575) into a focused method or service.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1780,9 +1780,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java` is a 999-line file with 58 functions and a hotspot history of 61 commits, 1,318 churn, and 15 authors. Its `updateExam` method spans validation, persistence, auditing, and follow-up work (lines 305\u2013364), illustrating the responsibilities concentrated in the resource.",
-    "why_it_matters": "The file\u2019s size, complexity, and frequent changes make it a clear maintenance hotspot.",
-    "suggested_action": "Extract the post-save audit and exam follow-up work from `updateExam` (lines 345\u2013364) into a focused service method.",
+    "judgement": "`src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java` is a 999-line file with 58 functions, and history shows 61 commits, 1,318 churn, and 15 authors. Its `updateExam` method (lines 305\u2013364) combines validation, persistence, audit logging, and follow-up scheduling work, making it a concrete candidate for decomposition.",
+    "why_it_matters": "The file\u2019s size, complexity, and change history indicate that modifications may be difficult to isolate and review.",
+    "suggested_action": "Extract the post-save audit and follow-up scheduling logic from `updateExam` (lines 345\u2013364) into a focused service method.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1864,9 +1864,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts` is a refactoring candidate: it has 919 lines and 104 functions, and its history shows 41 commits and 1,262 lines of churn. The nested conditions in `updateLiveHeaderInfo` illustrate decision logic concentrated in the component (`src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts:1229-1253`).",
-    "why_it_matters": "Its size, complexity, and change history make this component a concentrated maintenance hotspot.",
-    "suggested_action": "Extract the live-header decision logic from `updateLiveHeaderInfo` into a focused helper.",
+    "judgement": "`quiz-participation.component.ts` is a hotspot: it has 919 lines of code and 104 functions, with 1,262 churn across 41 commits by 14 authors. The live-header logic at lines 1229\u20131252 also contains several nested conditions, illustrating some of the component\u2019s decision complexity.",
+    "why_it_matters": "The file\u2019s size and change history indicate that changes are concentrated in a large, complex component.",
+    "suggested_action": "Extract the live-header decision logic from `updateLiveHeaderInfo` (lines 1229\u20131252) into a focused helper.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1894,13 +1894,7 @@
      "end": 1053,
      "why": "largest complexity in navigateToLocation"
     }
-   ],
-   "explanation": {
-    "judgement": "`code-editor-instructor-and-editor-container.component.ts` is a 914-line component with 103 functions; it has also seen 41 commits and 4,929 lines of churn. Its `navigateToLocation` method handles multiple location types and repository-switch cases (lines 978\u20131037), adding to the case for focused refactoring.",
-    "why_it_matters": "The component combines substantial size and complexity with frequent changes, making it a high-priority place to reduce maintenance burden.",
-    "suggested_action": "Extract the location-specific navigation and repository-switch logic from `navigateToLocation` into a dedicated service or helper.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "8f1ea17057",
@@ -1926,7 +1920,13 @@
      "end": 642,
      "why": "largest complexity in addBreadcrumbForUrlSegment"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "`src/main/webapp/app/core/navbar/navbar.component.ts` is a substantial hotspot: it has 904 lines and 62 functions, with 1,179 lines of churn across 60 commits by 20 authors. Its breadcrumb handler contains multiple route-specific branches (`src/main/webapp/app/core/navbar/navbar.component.ts:565-624`), consistent with the reported complexity.",
+    "why_it_matters": "Frequent changes in a large, complex component make this area a focused maintainability concern.",
+    "suggested_action": "Extract `addBreadcrumbForUrlSegment` and its route-specific cases into a dedicated breadcrumb service.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "bfde1d7262",
@@ -2715,7 +2715,7 @@
    ],
    "evidence": {
     "commits": 65,
-    "bugfixes": 5,
+    "bugfixes": 4,
     "churn": 3348,
     "authors": 17,
     "ccn_total": 451,
@@ -2732,9 +2732,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts` is a god file at 1,216 lines and 191 functions, and its history shows 65 commits with 3,348 lines of churn. The message-handling effect alone contains branching for draft finalization, anchoring, scrolling, and animation (`iris-base-chatbot.component.ts:580-647`).",
-    "why_it_matters": "The file\u2019s size, complexity, and repeated changes make this concentrated area difficult to maintain and a likely focus for future fixes.",
-    "suggested_action": "Extract the message-handling effect at `iris-base-chatbot.component.ts:580-647` into a focused unit and test its draft-finalization and scroll branches.",
+    "judgement": "`iris-base-chatbot.component.ts` is a high-priority maintainability hotspot: it has 1,216 lines and 191 functions, with 65 commits, 3,348 lines of churn, 17 authors, and total CCN 451. Its effect at `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:580-627` coordinates draft finalization, anchoring, scrolling, and timer cleanup through multiple branches.",
+    "why_it_matters": "Frequently changing, complex behavior concentrated in this large component is harder to isolate and review.",
+    "suggested_action": "Extract the message-finalization and scroll-handling logic in `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:580-627` into a dedicated helper while preserving its existing behavior.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2751,7 +2751,7 @@
    ],
    "evidence": {
     "commits": 65,
-    "bugfixes": 11,
+    "bugfixes": 9,
     "churn": 2273,
     "authors": 18,
     "ccn_total": 299,
@@ -2768,9 +2768,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java` is a 1,258-line, 65-function file and a hotspot, with 65 commits, 11 bug fixes, and 2,273 churn. Its `getStatsForChecklist` method contains substantial counting and aggregation logic (lines 1405\u20131528).",
-    "why_it_matters": "The file\u2019s size, complexity, and change history concentrate maintenance work in one service.",
-    "suggested_action": "Extract per-exercise statistics collection from `getStatsForChecklist` into a focused method or service.",
+    "judgement": "`ExamService.java` is a 1,258-line file with 65 functions and is a change hotspot: it has 65 commits, 2,273 churn, and 18 authors. In `getStatsForChecklist` (`src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java:1405-1453`), the method gathers multiple categories of statistics through per-exercise repository calls, illustrating the service\u2019s broad responsibilities.",
+    "why_it_matters": "A large, frequently changed, complex service concentrates maintenance effort and makes changes more likely to interact with existing responsibilities.",
+    "suggested_action": "Extract checklist-statistics collection from `ExamService` into a dedicated service, keeping `getStatsForChecklist` as a delegating entry point.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2787,7 +2787,7 @@
    ],
    "evidence": {
     "commits": 53,
-    "bugfixes": 5,
+    "bugfixes": 4,
     "churn": 1895,
     "authors": 15,
     "ccn_total": 326,
@@ -2804,9 +2804,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`src/main/webapp/app/iris/overview/services/iris-chat.service.ts` is a 1,038-line file with 140 functions, 53 commits, and 1,895 lines of churn; it is also a dependency hub with fan-in 19 and fan-out 29. Its `next` callback contains several validation and outcome branches (lines 1299\u20131325), consistent with the reported complexity hotspot.",
-    "why_it_matters": "The file\u2019s size, change history, complexity, and dependency connections make it a concentrated maintenance hotspot.",
-    "suggested_action": "Extract the point-out version validation and outcome handling from the `next` callback at lines 1299\u20131325 into a focused helper.",
+    "judgement": "Static and history analysis identifies `iris-chat.service.ts` as a 1,038-line, 140-function hotspot with 53 commits and high dependency fan-in and fan-out. The point-out handling at `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` combines version checks, acknowledgments, alerts, and navigation.",
+    "why_it_matters": "Concentrating frequently changed behavior in a large dependency hub makes changes harder to isolate and maintain.",
+    "suggested_action": "Extract point-out version validation and rejection handling from `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` into a dedicated service.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2823,7 +2823,7 @@
    ],
    "evidence": {
     "commits": 49,
-    "bugfixes": 6,
+    "bugfixes": 5,
     "churn": 1428,
     "authors": 16,
     "ccn_total": 259,
@@ -2853,7 +2853,7 @@
    ],
    "evidence": {
     "commits": 44,
-    "bugfixes": 8,
+    "bugfixes": 6,
     "churn": 1597,
     "authors": 12,
     "ccn_total": 290,
@@ -2883,7 +2883,7 @@
    ],
    "evidence": {
     "commits": 43,
-    "bugfixes": 5,
+    "bugfixes": 3,
     "churn": 1297,
     "authors": 10,
     "ccn_total": 304,
@@ -2900,9 +2900,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts` is a 1,002-line file with 140 functions, exceeding the 800-line threshold. It is also a hotspot: 43 commits, 1,297 lines of churn, and five bug fixes; `examStarted` handles layout, dates, submission state, and programming subscriptions (lines 518\u2013575).",
-    "why_it_matters": "The file\u2019s size and change history make it a concentrated maintenance area, and `examStarted` combines several initialization tasks in one method.",
-    "suggested_action": "Extract submission initialization and programming-subscription setup from `examStarted` (lines 543\u2013575) into a focused helper, preserving the `resumedFromFailedSave` behavior.",
+    "judgement": "`src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts` is a refactoring priority: it has 1,002 lines and 140 functions, and its history shows 43 commits with 1,297 lines of churn. The `examStarted` method illustrates the concentration of setup work, including date initialization, submission-state handling, and programming-exercise subscriptions (lines 518\u2013577).",
+    "why_it_matters": "High size, complexity, and change activity make this component a concentrated maintenance hotspot.",
+    "suggested_action": "Extract the submission initialization and programming-subscription setup from `examStarted` (lines 544\u2013575) into a focused method or service.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2919,7 +2919,7 @@
    ],
    "evidence": {
     "commits": 41,
-    "bugfixes": 2,
+    "bugfixes": 0,
     "churn": 4929,
     "authors": 11,
     "ccn_total": 299,
@@ -2934,13 +2934,7 @@
      "end": 1053,
      "why": "most complex function navigateToLocation (complexity 21)"
     }
-   ],
-   "explanation": {
-    "judgement": "`code-editor-instructor-and-editor-container.component.ts` is a 914-line component with 103 functions; it has also seen 41 commits and 4,929 lines of churn. Its `navigateToLocation` method handles multiple location types and repository-switch cases (lines 978\u20131037), adding to the case for focused refactoring.",
-    "why_it_matters": "The component combines substantial size and complexity with frequent changes, making it a high-priority place to reduce maintenance burden.",
-    "suggested_action": "Extract the location-specific navigation and repository-switch logic from `navigateToLocation` into a dedicated service or helper.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "21b658eb9d",
@@ -2955,7 +2949,7 @@
    ],
    "evidence": {
     "commits": 41,
-    "bugfixes": 5,
+    "bugfixes": 4,
     "churn": 1262,
     "authors": 14,
     "ccn_total": 281,
@@ -2972,9 +2966,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts` is a refactoring candidate: it has 919 lines and 104 functions, and its history shows 41 commits and 1,262 lines of churn. The nested conditions in `updateLiveHeaderInfo` illustrate decision logic concentrated in the component (`src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts:1229-1253`).",
-    "why_it_matters": "Its size, complexity, and change history make this component a concentrated maintenance hotspot.",
-    "suggested_action": "Extract the live-header decision logic from `updateLiveHeaderInfo` into a focused helper.",
+    "judgement": "`quiz-participation.component.ts` is a hotspot: it has 919 lines of code and 104 functions, with 1,262 churn across 41 commits by 14 authors. The live-header logic at lines 1229\u20131252 also contains several nested conditions, illustrating some of the component\u2019s decision complexity.",
+    "why_it_matters": "The file\u2019s size and change history indicate that changes are concentrated in a large, complex component.",
+    "suggested_action": "Extract the live-header decision logic from `updateLiveHeaderInfo` (lines 1229\u20131252) into a focused helper.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2991,7 +2985,7 @@
    ],
    "evidence": {
     "commits": 42,
-    "bugfixes": 6,
+    "bugfixes": 4,
     "churn": 2118,
     "authors": 11,
     "ccn_total": 236,
@@ -3008,9 +3002,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`QuizExerciseService.java` is a 1,039-line file with 54 functions and is a hotspot with 42 commits, 2,118 churn, and total CCN of 236. Its `applyShortAnswerSolutionsFromDTOs` method combines validation, removal, and addition of solutions while tracking recalculation at lines 364\u2013423.",
-    "why_it_matters": "The file\u2019s size and change history, alongside this method\u2019s multiple responsibilities, make it a clear candidate for focused maintenance.",
-    "suggested_action": "Extract the solution DTO validation and solution-update logic from `applyShortAnswerSolutionsFromDTOs` (lines 364\u2013423) into a dedicated helper or service.",
+    "judgement": "Prioritize `QuizExerciseService.java`: it is a 1,039-line file with 54 functions, and history shows 42 commits, 2,118 lines of churn, and 4 bug fixes. Its `applyShortAnswerSolutionsFromDTOs` method (lines 364\u2013423) combines input validation, solution matching, mutation, and recalculation tracking.",
+    "why_it_matters": "The file\u2019s size, complexity, and change history make it a concentrated maintenance hotspot.",
+    "suggested_action": "Extract short-answer solution validation and update logic from `applyShortAnswerSolutionsFromDTOs` into a focused service or helper.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -3042,7 +3036,13 @@
      "end": 642,
      "why": "most complex function addBreadcrumbForUrlSegment (complexity 34)"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "`src/main/webapp/app/core/navbar/navbar.component.ts` is a substantial hotspot: it has 904 lines and 62 functions, with 1,179 lines of churn across 60 commits by 20 authors. Its breadcrumb handler contains multiple route-specific branches (`src/main/webapp/app/core/navbar/navbar.component.ts:565-624`), consistent with the reported complexity.",
+    "why_it_matters": "Frequent changes in a large, complex component make this area a focused maintainability concern.",
+    "suggested_action": "Extract `addBreadcrumbForUrlSegment` and its route-specific cases into a dedicated breadcrumb service.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "6c115f0219",
@@ -3093,7 +3093,7 @@
    ],
    "evidence": {
     "commits": 61,
-    "bugfixes": 5,
+    "bugfixes": 4,
     "churn": 1318,
     "authors": 15,
     "ccn_total": 162,
@@ -3110,9 +3110,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java` is a 999-line file with 58 functions and a hotspot history of 61 commits, 1,318 churn, and 15 authors. Its `updateExam` method spans validation, persistence, auditing, and follow-up work (lines 305\u2013364), illustrating the responsibilities concentrated in the resource.",
-    "why_it_matters": "The file\u2019s size, complexity, and frequent changes make it a clear maintenance hotspot.",
-    "suggested_action": "Extract the post-save audit and exam follow-up work from `updateExam` (lines 345\u2013364) into a focused service method.",
+    "judgement": "`src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java` is a 999-line file with 58 functions, and history shows 61 commits, 1,318 churn, and 15 authors. Its `updateExam` method (lines 305\u2013364) combines validation, persistence, audit logging, and follow-up scheduling work, making it a concrete candidate for decomposition.",
+    "why_it_matters": "The file\u2019s size, complexity, and change history indicate that modifications may be difficult to isolate and review.",
+    "suggested_action": "Extract the post-save audit and follow-up scheduling logic from `updateExam` (lines 345\u2013364) into a focused service method.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -3129,7 +3129,7 @@
    ],
    "evidence": {
     "commits": 43,
-    "bugfixes": 5,
+    "bugfixes": 3,
     "churn": 1340,
     "authors": 15,
     "ccn_total": 204,
@@ -3189,7 +3189,7 @@
    ],
    "evidence": {
     "commits": 49,
-    "bugfixes": 9,
+    "bugfixes": 5,
     "churn": 2682,
     "authors": 6,
     "ccn_total": 172,
@@ -3219,7 +3219,7 @@
    ],
    "evidence": {
     "commits": 42,
-    "bugfixes": 4,
+    "bugfixes": 3,
     "churn": 1106,
     "authors": 15,
     "ccn_total": 195,
@@ -3249,7 +3249,7 @@
    ],
    "evidence": {
     "commits": 38,
-    "bugfixes": 4,
+    "bugfixes": 2,
     "churn": 1127,
     "authors": 10,
     "ccn_total": 198,
@@ -3279,7 +3279,7 @@
    ],
    "evidence": {
     "commits": 36,
-    "bugfixes": 7,
+    "bugfixes": 6,
     "churn": 606,
     "authors": 11,
     "ccn_total": 228,
@@ -3309,7 +3309,7 @@
    ],
    "evidence": {
     "commits": 34,
-    "bugfixes": 5,
+    "bugfixes": 3,
     "churn": 1241,
     "authors": 11,
     "ccn_total": 253,
@@ -3724,9 +3724,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`src/main/webapp/app/iris/overview/services/iris-chat.service.ts` is a 1,038-line file with 140 functions, 53 commits, and 1,895 lines of churn; it is also a dependency hub with fan-in 19 and fan-out 29. Its `next` callback contains several validation and outcome branches (lines 1299\u20131325), consistent with the reported complexity hotspot.",
-    "why_it_matters": "The file\u2019s size, change history, complexity, and dependency connections make it a concentrated maintenance hotspot.",
-    "suggested_action": "Extract the point-out version validation and outcome handling from the `next` callback at lines 1299\u20131325 into a focused helper.",
+    "judgement": "Static and history analysis identifies `iris-chat.service.ts` as a 1,038-line, 140-function hotspot with 53 commits and high dependency fan-in and fan-out. The point-out handling at `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` combines version checks, acknowledgments, alerts, and navigation.",
+    "why_it_matters": "Concentrating frequently changed behavior in a large dependency hub makes changes harder to isolate and maintain.",
+    "suggested_action": "Extract point-out version validation and rejection handling from `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` into a dedicated service.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -3843,60 +3843,10 @@
    ]
   },
   {
-   "id": "28cc5a2b20",
-   "type": "knowledge_risk",
-   "title": "service/LocalVCServletService.java is mostly maintained by one person",
-   "severity": 0.88,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/localvc"
-   ],
-   "evidence": {
-    "commits": 34,
-    "authors": 4,
-    "top_author_share": 0.91
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "fb29087dab",
-   "type": "knowledge_risk",
-   "title": "user/UserService.java is mostly maintained by one person",
-   "severity": 0.878,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/account/service/user/UserService.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/account"
-   ],
-   "evidence": {
-    "commits": 26,
-    "authors": 3,
-    "top_author_share": 0.92
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/account/service/user/UserService.java",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
    "id": "984941f817",
    "type": "knowledge_risk",
    "title": "service/GitService.java is mostly maintained by one person",
-   "severity": 0.852,
+   "severity": 0.863,
    "files": [
     "src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java"
    ],
@@ -3905,8 +3855,9 @@
    ],
    "evidence": {
     "commits": 21,
+    "focused_commits": 12,
     "authors": 3,
-    "top_author_share": 0.9
+    "top_author_share": 0.92
    },
    "locations": [
     {
@@ -3918,74 +3869,25 @@
    ]
   },
   {
-   "id": "a712c4c6dd",
+   "id": "28cc5a2b20",
    "type": "knowledge_risk",
-   "title": "domain/Feedback.java is mostly maintained by one person",
-   "severity": 0.831,
+   "title": "service/LocalVCServletService.java is mostly maintained by one person",
+   "severity": 0.827,
    "files": [
-    "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Feedback.java"
+    "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java"
    ],
    "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/assessment"
+    "src/main/java/de/tum/cit/aet/artemis/localvc"
    ],
    "evidence": {
-    "commits": 15,
-    "authors": 2,
-    "top_author_share": 0.93
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Feedback.java",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "8c8d8b441d",
-   "type": "knowledge_risk",
-   "title": "services/programming-submission.service.ts is mostly maintained by one person",
-   "severity": 0.816,
-   "files": [
-    "src/main/webapp/app/programming/shared/services/programming-submission.service.ts"
-   ],
-   "modules": [
-    "src/main/webapp/app/programming"
-   ],
-   "evidence": {
-    "commits": 25,
-    "authors": 5,
-    "top_author_share": 0.84
-   },
-   "locations": [
-    {
-     "path": "src/main/webapp/app/programming/shared/services/programming-submission.service.ts",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "a2fbb7e2bb",
-   "type": "knowledge_risk",
-   "title": "domain/User.java is mostly maintained by one person",
-   "severity": 0.795,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/account/domain/User.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/account"
-   ],
-   "evidence": {
-    "commits": 22,
+    "commits": 34,
+    "focused_commits": 14,
     "authors": 4,
     "top_author_share": 0.86
    },
    "locations": [
     {
-     "path": "src/main/java/de/tum/cit/aet/artemis/account/domain/User.java",
+     "path": "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java",
      "start": 1,
      "end": 1,
      "why": "single maintainer"
@@ -3993,349 +3895,25 @@
    ]
   },
   {
-   "id": "c3ae2695c0",
+   "id": "81d97974f8",
    "type": "knowledge_risk",
-   "title": "update/user-management-update.component.ts is mostly maintained by one person",
-   "severity": 0.78,
+   "title": "service/ExamRoomService.java is mostly maintained by one person",
+   "severity": 0.733,
    "files": [
-    "src/main/webapp/app/admin/user-management/update/user-management-update.component.ts"
+    "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamRoomService.java"
    ],
    "modules": [
-    "src/main/webapp/app/admin"
-   ],
-   "evidence": {
-    "commits": 25,
-    "authors": 3,
-    "top_author_share": 0.84
-   },
-   "locations": [
-    {
-     "path": "src/main/webapp/app/admin/user-management/update/user-management-update.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "0e53c8fc79",
-   "type": "knowledge_risk",
-   "title": "service/Lti13Service.java is mostly maintained by one person",
-   "severity": 0.776,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/lti/service/Lti13Service.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/lti"
-   ],
-   "evidence": {
-    "commits": 24,
-    "authors": 5,
-    "top_author_share": 0.83
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/lti/service/Lti13Service.java",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "19879e4adb",
-   "type": "knowledge_risk",
-   "title": "conversation-member-row/conversation-member-row.component.ts is mostly maintained by one person",
-   "severity": 0.748,
-   "files": [
-    "src/main/webapp/app/communication/course-conversations-components/dialogs/conversation-detail-dialog/tabs/conversation-members/conversation-member-row/conversation-member-row.component.ts"
-   ],
-   "modules": [
-    "src/main/webapp/app/communication"
-   ],
-   "evidence": {
-    "commits": 19,
-    "authors": 4,
-    "top_author_share": 0.84
-   },
-   "locations": [
-    {
-     "path": "src/main/webapp/app/communication/course-conversations-components/dialogs/conversation-detail-dialog/tabs/conversation-members/conversation-member-row/conversation-member-row.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "4da1d55973",
-   "type": "knowledge_risk",
-   "title": "admin/AdminUserResource.java is mostly maintained by one person",
-   "severity": 0.744,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/account/web/admin/AdminUserResource.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/account"
+    "src/main/java/de/tum/cit/aet/artemis/exam"
    ],
    "evidence": {
     "commits": 15,
-    "authors": 3,
-    "top_author_share": 0.87
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/account/web/admin/AdminUserResource.java",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "55655a77e3",
-   "type": "knowledge_risk",
-   "title": "build-agent-details/build-agent-details.component.ts is mostly maintained by one person",
-   "severity": 0.734,
-   "files": [
-    "src/main/webapp/app/localci/build-agent-details/build-agent-details.component.ts"
-   ],
-   "modules": [
-    "src/main/webapp/app/localci"
-   ],
-   "evidence": {
-    "commits": 20,
-    "authors": 3,
-    "top_author_share": 0.8
-   },
-   "locations": [
-    {
-     "path": "src/main/webapp/app/localci/build-agent-details/build-agent-details.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "0c8cbc25b0",
-   "type": "knowledge_risk",
-   "title": "build-job-detail/build-job-detail.component.ts is mostly maintained by one person",
-   "severity": 0.728,
-   "files": [
-    "src/main/webapp/app/localci/build-queue/build-job-detail/build-job-detail.component.ts"
-   ],
-   "modules": [
-    "src/main/webapp/app/localci"
-   ],
-   "evidence": {
-    "commits": 15,
+    "focused_commits": 11,
     "authors": 2,
-    "top_author_share": 0.8
+    "top_author_share": 0.82
    },
    "locations": [
     {
-     "path": "src/main/webapp/app/localci/build-queue/build-job-detail/build-job-detail.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "637c7642ed",
-   "type": "knowledge_risk",
-   "title": "updating-result/updating-result.component.ts is mostly maintained by one person",
-   "severity": 0.689,
-   "files": [
-    "src/main/webapp/app/exercise/result/updating-result/updating-result.component.ts"
-   ],
-   "modules": [
-    "src/main/webapp/app/exercise"
-   ],
-   "evidence": {
-    "commits": 15,
-    "authors": 4,
-    "top_author_share": 0.8
-   },
-   "locations": [
-    {
-     "path": "src/main/webapp/app/exercise/result/updating-result/updating-result.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "fd2ac2c5b6",
-   "type": "knowledge_risk",
-   "title": "team-participate/team-students-online-list.component.ts is mostly maintained by one person",
-   "severity": 0.678,
-   "files": [
-    "src/main/webapp/app/exercise/team/team-participate/team-students-online-list.component.ts"
-   ],
-   "modules": [
-    "src/main/webapp/app/exercise"
-   ],
-   "evidence": {
-    "commits": 16,
-    "authors": 3,
-    "top_author_share": 0.81
-   },
-   "locations": [
-    {
-     "path": "src/main/webapp/app/exercise/team/team-participate/team-students-online-list.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "86f13c28ca",
-   "type": "knowledge_risk",
-   "title": "web/ExerciseSharingResource.java is mostly maintained by one person",
-   "severity": 0.67,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/programming/web/ExerciseSharingResource.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/programming"
-   ],
-   "evidence": {
-    "commits": 15,
-    "authors": 3,
-    "top_author_share": 0.87
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/programming/web/ExerciseSharingResource.java",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "7041fb4ffd",
-   "type": "knowledge_risk",
-   "title": "web/ProgrammingExerciseRetrievalResource.java is mostly maintained by one person",
-   "severity": 0.663,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/programming/web/ProgrammingExerciseRetrievalResource.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/programming"
-   ],
-   "evidence": {
-    "commits": 19,
-    "authors": 4,
-    "top_author_share": 0.84
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/programming/web/ProgrammingExerciseRetrievalResource.java",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "6ebecf2ffd",
-   "type": "knowledge_risk",
-   "title": "web/AccountResource.java is mostly maintained by one person",
-   "severity": 0.653,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/account/web/AccountResource.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/account"
-   ],
-   "evidence": {
-    "commits": 15,
-    "authors": 3,
-    "top_author_share": 0.87
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/account/web/AccountResource.java",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "6e56e8be71",
-   "type": "knowledge_risk",
-   "title": "conversation-header/conversation-header.component.ts is mostly maintained by one person",
-   "severity": 0.638,
-   "files": [
-    "src/main/webapp/app/communication/course-conversations-components/layout/conversation-header/conversation-header.component.ts"
-   ],
-   "modules": [
-    "src/main/webapp/app/communication"
-   ],
-   "evidence": {
-    "commits": 15,
-    "authors": 4,
-    "top_author_share": 0.8
-   },
-   "locations": [
-    {
-     "path": "src/main/webapp/app/communication/course-conversations-components/layout/conversation-header/conversation-header.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "ddf2ab03e2",
-   "type": "knowledge_risk",
-   "title": "service/FileUploadSubmissionService.java is mostly maintained by one person",
-   "severity": 0.637,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/fileupload/service/FileUploadSubmissionService.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/fileupload"
-   ],
-   "evidence": {
-    "commits": 20,
-    "authors": 3,
-    "top_author_share": 0.8
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/fileupload/service/FileUploadSubmissionService.java",
-     "start": 1,
-     "end": 1,
-     "why": "single maintainer"
-    }
-   ]
-  },
-  {
-   "id": "38c62d720d",
-   "type": "knowledge_risk",
-   "title": "service/ContinuousPlagiarismControlService.java is mostly maintained by one person",
-   "severity": 0.612,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/plagiarism/service/ContinuousPlagiarismControlService.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/plagiarism"
-   ],
-   "evidence": {
-    "commits": 16,
-    "authors": 3,
-    "top_author_share": 0.81
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/plagiarism/service/ContinuousPlagiarismControlService.java",
+     "path": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamRoomService.java",
      "start": 1,
      "end": 1,
      "why": "single maintainer"
