@@ -1,0 +1,21 @@
+# Layer rules: first matching pattern wins (fnmatch on the repo-relative path)
+common:
+  generated: ["*/xtend-gen/*", "*/src-gen/*", "*/model-gen/*", "*/generated/*", "*/node_modules/*", "*/vendor/*", "*.min.js", "*package-lock.json", "*pnpm-lock.yaml", "*yarn.lock", "*go.sum"]
+  test: ["*/test/*", "*/tests/*", "*/__tests__/*", "*_test.go", "*.spec.ts", "*.test.ts", "*.test.tsx", "*/test_*.py", "*/e2e*/*", "*/cypress/*"]
+  infra: [".github/*", "*Dockerfile*", "docker/*", "*docker-compose*", "*Jenkinsfile*", "*.gradle", "*pom.xml", "*Makefile", "helm/*", "k8s/*"]
+  docs: ["docs/*", "doc/*", "*.md", "*.rst", "*.adoc"]
+repos:
+  irl:
+    backend: ["*"]
+  artemis:
+    generated: ["src/main/resources/config/liquibase/*"]
+    frontend: ["src/main/webapp/*"]
+    backend: ["src/main/java/*", "src/main/resources/*"]
+  superset:
+    generated: ["superset/migrations/*"]
+    frontend: ["superset-frontend/*", "superset-websocket/*"]
+    backend: ["superset/*"]
+  mattermost:
+    generated: [ "server/channels/store/retrylayer/*", "server/channels/store/timerlayer/*", "server/channels/store/opentracinglayer/*", "*/mocks/*" ]
+    frontend: [ "webapp/*" ]
+    backend: [ "server/*" ]

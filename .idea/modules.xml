@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/apache-superset-core.iml" filepath="$PROJECT_DIR$/.idea/apache-superset-core.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/apache-superset-extensions-cli.iml" filepath="$PROJECT_DIR$/.idea/apache-superset-extensions-cli.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/apache_superset.iml" filepath="$PROJECT_DIR$/.idea/apache_superset.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/repo-judge.iml" filepath="$PROJECT_DIR$/.idea/repo-judge.iml" />
+    </modules>
+  </component>
+</project>
