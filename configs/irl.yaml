@@ -1,0 +1,33 @@
+---
+project_name: irl
+loglevel: info
+analyses:
+- analysis_name: full java check
+  source_directory: /home/mohamed/Desktop/HackaTUM/repo-judge/repos/irl
+  only_permit_languages:
+  - java
+  only_permit_file_extensions:
+  - .java
+  file_scan:
+  - number_of_methods
+  - source_lines_of_code
+  - dependency_graph
+  - fan_in_out
+  - louvain_modularity
+  - tfidf
+  entity_scan:
+  - dependency_graph
+  - inheritance_graph
+  - complete_graph
+  - source_lines_of_code
+  - number_of_methods
+  - fan_in_out
+  - louvain_modularity
+  - tfidf
+  export:
+  - directory: /home/mohamed/Desktop/HackaTUM/repo-judge/data/irl/emerge
+  - graphml
+  - json
+  - tabular_file
+  - tabular_console_overall
+  - d3
