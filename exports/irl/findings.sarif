@@ -73,56 +73,6 @@
    ],
    "results": [
     {
-     "ruleId": "hidden_coupling",
-     "level": "note",
-     "message": {
-      "text": "preferences/AbstractFieldEditorOverlayPage.java and generator/RecordLangGenerator.xtend change together without an import"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "kieker.develop.rl.ui/src/kieker/develop/rl/ui/preferences/AbstractFieldEditorOverlayPage.java"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 6 times"
-       }
-      }
-     ],
-     "relatedLocations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 6 times"
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "findingId": "e89161ebb2"
-     },
-     "properties": {
-      "severity": 0.2,
-      "evidence": {
-       "changed_together": 6,
-       "confidence": 0.67,
-       "static_dependency": false
-      }
-     }
-    },
-    {
      "ruleId": "hotspot",
      "level": "warning",
      "message": {

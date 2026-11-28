@@ -38,7 +38,9 @@
        "path": "kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend",
        "start": 328,
        "end": 363,
-       "why": "most complex function JarModelResource::createAttributes (complexity 12)"
+       "why": "most complex function JarModelResource::createAttributes (complexity 12)",
+       "action": "Split JarModelResource::createAttributes into smaller functions and add tests before the next change",
+       "code": "def void createAttributes(EventType result, IType type) {"
       }
      ]
     }
@@ -62,7 +64,9 @@
      "path": "kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend",
      "start": 328,
      "end": 363,
-     "why": "most complex function JarModelResource::createAttributes (complexity 12)"
+     "why": "most complex function JarModelResource::createAttributes (complexity 12)",
+     "action": "Split JarModelResource::createAttributes into smaller functions and add tests before the next change",
+     "code": "def void createAttributes(EventType result, IType type) {"
     }
    ],
    "finding_ids": [
@@ -180,7 +184,9 @@
        "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend",
        "start": 441,
        "end": 476,
-       "why": "most complex function KiekerArchitectureExecutionDiagramSynthesis::createLinkInterComponentDataflowStorage (complexity 8)"
+       "why": "most complex function KiekerArchitectureExecutionDiagramSynthesis::createLinkInterComponentDataflowStorage (complexity 8)",
+       "action": "Split KiekerArchitectureExecutionDiagramSynthesis::createLinkInterComponentDataflowStorage into smaller functions and add tests before the next change",
+       "code": "def createLinkInterComponentDataflowStorage(Component component, Collection<StorageDataflow> dataflows) {"
       }
      ]
     },
@@ -206,7 +212,8 @@
        "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend",
        "start": 1,
        "end": 1,
-       "why": "single maintainer"
+       "why": "single maintainer",
+       "action": "Have a second person review or pair on the next changes to this file"
       }
      ]
     },
@@ -230,7 +237,9 @@
        "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend",
        "start": 441,
        "end": 476,
-       "why": "complex code changed without test changes"
+       "why": "complex code changed without test changes",
+       "action": "Add tests that cover KiekerArchitectureExecutionDiagramSynthesis::createLinkInterComponentDataflowStorage before changing it again",
+       "code": "def createLinkInterComponentDataflowStorage(Component component, Collection<StorageDataflow> dataflows) {"
       }
      ]
     }
@@ -257,13 +266,16 @@
      "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend",
      "start": 441,
      "end": 476,
-     "why": "most complex function KiekerArchitectureExecutionDiagramSynthesis::createLinkInterComponentDataflowStorage (complexity 8)"
+     "why": "most complex function KiekerArchitectureExecutionDiagramSynthesis::createLinkInterComponentDataflowStorage (complexity 8)",
+     "action": "Split KiekerArchitectureExecutionDiagramSynthesis::createLinkInterComponentDataflowStorage into smaller functions and add tests before the next change",
+     "code": "def createLinkInterComponentDataflowStorage(Component component, Collection<StorageDataflow> dataflows) {"
     },
     {
      "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ],
    "finding_ids": [
@@ -428,7 +440,9 @@
        "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend",
        "start": 234,
        "end": 251,
-       "why": "most complex function EventTypeGenerator::createSizeConstant (complexity 11)"
+       "why": "most complex function EventTypeGenerator::createSizeConstant (complexity 11)",
+       "action": "Split EventTypeGenerator::createSizeConstant into smaller functions and add tests before the next change",
+       "code": "private def createSizeConstant(Property property, EventType type, boolean last) {"
       }
      ]
     },
@@ -454,7 +468,8 @@
        "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend",
        "start": 1,
        "end": 1,
-       "why": "single maintainer"
+       "why": "single maintainer",
+       "action": "Have a second person review or pair on the next changes to this file"
       }
      ]
     },
@@ -478,7 +493,9 @@
        "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend",
        "start": 234,
        "end": 251,
-       "why": "complex code changed without test changes"
+       "why": "complex code changed without test changes",
+       "action": "Add tests that cover EventTypeGenerator::createSizeConstant before changing it again",
+       "code": "private def createSizeConstant(Property property, EventType type, boolean last) {"
       }
      ]
     }
@@ -505,13 +522,16 @@
      "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend",
      "start": 234,
      "end": 251,
-     "why": "most complex function EventTypeGenerator::createSizeConstant (complexity 11)"
+     "why": "most complex function EventTypeGenerator::createSizeConstant (complexity 11)",
+     "action": "Split EventTypeGenerator::createSizeConstant into smaller functions and add tests before the next change",
+     "code": "private def createSizeConstant(Property property, EventType type, boolean last) {"
     },
     {
      "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ],
    "finding_ids": [
@@ -667,7 +687,9 @@
        "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend",
        "start": 432,
        "end": 453,
-       "why": "most complex function AbstractKiekerArchitectureDiagramSynthesis::lookupColor (complexity 11)"
+       "why": "most complex function AbstractKiekerArchitectureDiagramSynthesis::lookupColor (complexity 11)",
+       "action": "Split AbstractKiekerArchitectureDiagramSynthesis::lookupColor into smaller functions and add tests before the next change",
+       "code": "private def String lookupColor(String kind, EObject object, boolean odd, String oddDefaultColor, String evenDefaultColor) {"
       }
      ]
     },
@@ -693,7 +715,8 @@
        "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend",
        "start": 1,
        "end": 1,
-       "why": "single maintainer"
+       "why": "single maintainer",
+       "action": "Have a second person review or pair on the next changes to this file"
       }
      ]
     },
@@ -717,7 +740,9 @@
        "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend",
        "start": 432,
        "end": 453,
-       "why": "complex code changed without test changes"
+       "why": "complex code changed without test changes",
+       "action": "Add tests that cover AbstractKiekerArchitectureDiagramSynthesis::lookupColor before changing it again",
+       "code": "private def String lookupColor(String kind, EObject object, boolean odd, String oddDefaultColor, String evenDefaultColor) {"
       }
      ]
     }
@@ -744,13 +769,16 @@
      "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend",
      "start": 432,
      "end": 453,
-     "why": "most complex function AbstractKiekerArchitectureDiagramSynthesis::lookupColor (complexity 11)"
+     "why": "most complex function AbstractKiekerArchitectureDiagramSynthesis::lookupColor (complexity 11)",
+     "action": "Split AbstractKiekerArchitectureDiagramSynthesis::lookupColor into smaller functions and add tests before the next change",
+     "code": "private def String lookupColor(String kind, EObject object, boolean odd, String oddDefaultColor, String evenDefaultColor) {"
     },
     {
      "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ],
    "finding_ids": [
@@ -896,7 +924,9 @@
        "path": "kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend",
        "start": 105,
        "end": 122,
-       "why": "most complex function EventTypeGenerator::valueSerializerName (complexity 10)"
+       "why": "most complex function EventTypeGenerator::valueSerializerName (complexity 10)",
+       "action": "Split EventTypeGenerator::valueSerializerName into smaller functions and add tests before the next change",
+       "code": "private def valueSerializerName(Classifier classifier) throws InternalErrorException {"
       }
      ]
     },
@@ -920,7 +950,9 @@
        "path": "kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend",
        "start": 105,
        "end": 122,
-       "why": "complex code changed without test changes"
+       "why": "complex code changed without test changes",
+       "action": "Add tests that cover EventTypeGenerator::valueSerializerName before changing it again",
+       "code": "private def valueSerializerName(Classifier classifier) throws InternalErrorException {"
       }
      ]
     }
@@ -945,7 +977,9 @@
      "path": "kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend",
      "start": 105,
      "end": 122,
-     "why": "most complex function EventTypeGenerator::valueSerializerName (complexity 10)"
+     "why": "most complex function EventTypeGenerator::valueSerializerName (complexity 10)",
+     "action": "Split EventTypeGenerator::valueSerializerName into smaller functions and add tests before the next change",
+     "code": "private def valueSerializerName(Classifier classifier) throws InternalErrorException {"
     }
    ],
    "finding_ids": [
@@ -1044,7 +1078,9 @@
        "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/display/DisplayModelComponentCreator.xtend",
        "start": 145,
        "end": 176,
-       "why": "most complex function DisplayModelComponentCreator::createProvidedPorts4Operation2OperationDataflows (complexity 8)"
+       "why": "most complex function DisplayModelComponentCreator::createProvidedPorts4Operation2OperationDataflows (complexity 8)",
+       "action": "Split DisplayModelComponentCreator::createProvidedPorts4Operation2OperationDataflows into smaller functions and add tests before the next change",
+       "code": "private def void createProvidedPorts4Operation2OperationDataflows(Component component, AssemblyComponent assemblyComponent,"
       }
      ]
     }
@@ -1068,7 +1104,9 @@
      "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/display/DisplayModelComponentCreator.xtend",
      "start": 145,
      "end": 176,
-     "why": "most complex function DisplayModelComponentCreator::createProvidedPorts4Operation2OperationDataflows (complexity 8)"
+     "why": "most complex function DisplayModelComponentCreator::createProvidedPorts4Operation2OperationDataflows (complexity 8)",
+     "action": "Split DisplayModelComponentCreator::createProvidedPorts4Operation2OperationDataflows into smaller functions and add tests before the next change",
+     "code": "private def void createProvidedPorts4Operation2OperationDataflows(Component component, AssemblyComponent assemblyComponent,"
     }
    ],
    "finding_ids": [
@@ -1158,7 +1196,9 @@
        "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/GenericDeserializationConstructorTemplate.xtend",
        "start": 158,
        "end": 173,
-       "why": "most complex function GenericDeserializationConstructorTemplate::createDefaultValue (complexity 10)"
+       "why": "most complex function GenericDeserializationConstructorTemplate::createDefaultValue (complexity 10)",
+       "action": "Split GenericDeserializationConstructorTemplate::createDefaultValue into smaller functions and add tests before the next change",
+       "code": "private static def createDefaultValue(Type type) {"
       }
      ]
     }
@@ -1182,7 +1222,9 @@
      "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/GenericDeserializationConstructorTemplate.xtend",
      "start": 158,
      "end": 173,
-     "why": "most complex function GenericDeserializationConstructorTemplate::createDefaultValue (complexity 10)"
+     "why": "most complex function GenericDeserializationConstructorTemplate::createDefaultValue (complexity 10)",
+     "action": "Split GenericDeserializationConstructorTemplate::createDefaultValue into smaller functions and add tests before the next change",
+     "code": "private static def createDefaultValue(Type type) {"
     }
    ],
    "finding_ids": [
@@ -1271,7 +1313,9 @@
        "path": "kieker.develop.rl/src/kieker/develop/rl/typing/PropertyResolution.xtend",
        "start": 200,
        "end": 206,
-       "why": "most complex function PropertyResolution::containsProperty (complexity 4)"
+       "why": "most complex function PropertyResolution::containsProperty (complexity 4)",
+       "action": "Split PropertyResolution::containsProperty into smaller functions and add tests before the next change",
+       "code": "def static boolean containsProperty (List<Property> list, Property item) {"
       }
      ]
     }
@@ -1295,7 +1339,9 @@
      "path": "kieker.develop.rl/src/kieker/develop/rl/typing/PropertyResolution.xtend",
      "start": 200,
      "end": 206,
-     "why": "most complex function PropertyResolution::containsProperty (complexity 4)"
+     "why": "most complex function PropertyResolution::containsProperty (complexity 4)",
+     "action": "Split PropertyResolution::containsProperty into smaller functions and add tests before the next change",
+     "code": "def static boolean containsProperty (List<Property> list, Property item) {"
     }
    ],
    "finding_ids": [
@@ -1374,7 +1420,9 @@
        "path": "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend",
        "start": 66,
        "end": 108,
-       "why": "most complex function RecordLangGenerator::runGenerators (complexity 5)"
+       "why": "most complex function RecordLangGenerator::runGenerators (complexity 5)",
+       "action": "Split RecordLangGenerator::runGenerators into smaller functions and add tests before the next change",
+       "code": "private def runGenerators(Resource resource, IEclipsePreferences preferenceStore, TypeProvider typeProvider, IFileSystemAccess2 fsa) {"
       }
      ]
     }
@@ -1398,7 +1446,9 @@
      "path": "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend",
      "start": 66,
      "end": 108,
-     "why": "most complex function RecordLangGenerator::runGenerators (complexity 5)"
+     "why": "most complex function RecordLangGenerator::runGenerators (complexity 5)",
+     "action": "Split RecordLangGenerator::runGenerators into smaller functions and add tests before the next change",
+     "code": "private def runGenerators(Resource resource, IEclipsePreferences preferenceStore, TypeProvider typeProvider, IFileSystemAccess2 fsa) {"
     }
    ],
    "finding_ids": [
@@ -1497,7 +1547,9 @@
        "path": "kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend",
        "start": 53,
        "end": 87,
-       "why": "most complex function AbstractTypeGenerator::isSupported (complexity 8)"
+       "why": "most complex function AbstractTypeGenerator::isSupported (complexity 8)",
+       "action": "Split AbstractTypeGenerator::isSupported into smaller functions and add tests before the next change",
+       "code": "def boolean isSupported(String range) {"
       }
      ]
     }
@@ -1521,7 +1573,9 @@
      "path": "kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend",
      "start": 53,
      "end": 87,
-     "why": "most complex function AbstractTypeGenerator::isSupported (complexity 8)"
+     "why": "most complex function AbstractTypeGenerator::isSupported (complexity 8)",
+     "action": "Split AbstractTypeGenerator::isSupported into smaller functions and add tests before the next change",
+     "code": "def boolean isSupported(String range) {"
     }
    ],
    "finding_ids": [
@@ -1613,7 +1667,9 @@
        "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/junit/EventTypeGenerator.xtend",
        "start": 49,
        "end": 54,
-       "why": "most complex function EventTypeGenerator::accepts (complexity 3)"
+       "why": "most complex function EventTypeGenerator::accepts (complexity 3)",
+       "action": "Split EventTypeGenerator::accepts into smaller functions and add tests before the next change",
+       "code": "override accepts(ComplexType type) {"
       }
      ]
     }
@@ -1683,7 +1739,9 @@
        "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/ConstantConstructionTemplates.xtend",
        "start": 53,
        "end": 66,
-       "why": "most complex function ConstantConstructionTemplates::createDefaultConstants (complexity 4)"
+       "why": "most complex function ConstantConstructionTemplates::createDefaultConstants (complexity 4)",
+       "action": "Split ConstantConstructionTemplates::createDefaultConstants into smaller functions and add tests before the next change",
+       "code": "static def createDefaultConstants (List<Property> properties) {"
       }
      ]
     }
@@ -1753,7 +1811,9 @@
        "path": "kieker.develop.rl/src/kieker/develop/rl/validation/RecordLangValidator.xtend",
        "start": 289,
        "end": 336,
-       "why": "most complex function RecordLangValidator::checkTypeEquivalenceSet (complexity 23)"
+       "why": "most complex function RecordLangValidator::checkTypeEquivalenceSet (complexity 23)",
+       "action": "Split RecordLangValidator::checkTypeEquivalenceSet into smaller functions and add tests before the next change",
+       "code": "private def checkTypeEquivalenceSet(Classifier left, Classifier right, Literal literal) {"
       }
      ]
     }
@@ -1823,7 +1883,9 @@
        "path": "kieker.develop.rl.generator.python/src/kieker/develop/rl/generator/python/EventTypeGenerator.xtend",
        "start": 47,
        "end": 80,
-       "why": "most complex function EventTypeGenerator::createOutputModel (complexity 3)"
+       "why": "most complex function EventTypeGenerator::createOutputModel (complexity 3)",
+       "action": "Split EventTypeGenerator::createOutputModel into smaller functions and add tests before the next change",
+       "code": "protected override createOutputModel(EventType type, Version targetVersion, String header, String author, String version) {"
       }
      ]
     },
@@ -1847,7 +1909,9 @@
        "path": "kieker.develop.rl.generator.python/src/kieker/develop/rl/generator/python/EventTypeGenerator.xtend",
        "start": 47,
        "end": 80,
-       "why": "complex code changed without test changes"
+       "why": "complex code changed without test changes",
+       "action": "Add tests that cover EventTypeGenerator::createOutputModel before changing it again",
+       "code": "protected override createOutputModel(EventType type, Version targetVersion, String header, String author, String version) {"
       }
      ]
     }
@@ -1919,7 +1983,9 @@
        "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/BinaryConstructorTemplate.xtend",
        "start": 134,
        "end": 150,
-       "why": "most complex function BinaryConstructorTemplate::createPropertyPrimitiveTypeDeserialization (complexity 10)"
+       "why": "most complex function BinaryConstructorTemplate::createPropertyPrimitiveTypeDeserialization (complexity 10)",
+       "action": "Split BinaryConstructorTemplate::createPropertyPrimitiveTypeDeserialization into smaller functions and add tests before the next change",
+       "code": "private static def createPropertyPrimitiveTypeDeserialization(Type type) {"
       }
      ]
     }
@@ -1988,7 +2054,9 @@
        "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/uid/ComputeUID.java",
        "start": 57,
        "end": 91,
-       "why": "most complex function ComputeUID::getClassSignature (complexity 12)"
+       "why": "most complex function ComputeUID::getClassSignature (complexity 12)",
+       "action": "Split ComputeUID::getClassSignature into smaller functions and add tests before the next change",
+       "code": "static String getClassSignature(final Classifier type) {"
       }
      ]
     }
@@ -2057,7 +2125,9 @@
        "path": "kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend",
        "start": 77,
        "end": 108,
-       "why": "most complex function AspectLangGenerator::runGenerators (complexity 6)"
+       "why": "most complex function AspectLangGenerator::runGenerators (complexity 6)",
+       "action": "Split AspectLangGenerator::runGenerators into smaller functions and add tests before the next change",
+       "code": "private def void runGenerators(Resource resource, IEclipsePreferences preferenceStore, IFileSystemAccess2 fsa) {"
       }
      ]
     },
@@ -2081,7 +2151,9 @@
        "path": "kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend",
        "start": 77,
        "end": 108,
-       "why": "complex code changed without test changes"
+       "why": "complex code changed without test changes",
+       "action": "Add tests that cover AspectLangGenerator::runGenerators before changing it again",
+       "code": "private def void runGenerators(Resource resource, IEclipsePreferences preferenceStore, IFileSystemAccess2 fsa) {"
       }
      ]
     }
@@ -2152,7 +2224,9 @@
        "path": "kieker.develop.rl.cli/src/kieker/develop/rl/cli/CompilerMain.java",
        "start": 123,
        "end": 180,
-       "why": "most complex function CompilerMain::start (complexity 12)"
+       "why": "most complex function CompilerMain::start (complexity 12)",
+       "action": "Split CompilerMain::start into smaller functions and add tests before the next change",
+       "code": "public Object start(final IApplicationContext context) throws Exception {"
       }
      ]
     }
@@ -2187,77 +2261,6 @@
    "rank": 18
   },
   {
-   "key": "e89161ebb2",
-   "title": "preferences/AbstractFieldEditorOverlayPage.java and generator/RecordLangGenerator.xtend change together without an import",
-   "findings": [
-    {
-     "id": "e89161ebb2",
-     "type": "hidden_coupling",
-     "title": "preferences/AbstractFieldEditorOverlayPage.java and generator/RecordLangGenerator.xtend change together without an import",
-     "severity": 0.2,
-     "files": [
-      "kieker.develop.rl.ui/src/kieker/develop/rl/ui/preferences/AbstractFieldEditorOverlayPage.java",
-      "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend"
-     ],
-     "modules": [
-      "kieker.develop.rl",
-      "kieker.develop.rl.ui"
-     ],
-     "evidence": {
-      "changed_together": 6,
-      "confidence": 0.67,
-      "static_dependency": false
-     },
-     "locations": [
-      {
-       "path": "kieker.develop.rl.ui/src/kieker/develop/rl/ui/preferences/AbstractFieldEditorOverlayPage.java",
-       "start": 1,
-       "end": 1,
-       "why": "co-changed 6 times"
-      },
-      {
-       "path": "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend",
-       "start": 1,
-       "end": 1,
-       "why": "co-changed 6 times"
-      }
-     ]
-    }
-   ],
-   "files": [
-    "kieker.develop.rl.ui/src/kieker/develop/rl/ui/preferences/AbstractFieldEditorOverlayPage.java",
-    "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend"
-   ],
-   "modules": [
-    "kieker.develop.rl",
-    "kieker.develop.rl.ui"
-   ],
-   "types": [
-    "hidden_coupling"
-   ],
-   "dimensions": [
-    "change_risk"
-   ],
-   "max_severity": 0.2,
-   "bugfixes": 4,
-   "finding_ids": [
-    "e89161ebb2"
-   ],
-   "bug_types": {
-    "data": 1,
-    "ui": 1,
-    "other": 3
-   },
-   "high_impact_bugs": 1,
-   "high_impact_total": 1,
-   "worst_file": "kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend",
-   "structural": false,
-   "hard_to_fix": true,
-   "tier": "P3",
-   "p1_bar": 3,
-   "rank": 19
-  },
-  {
    "key": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeAPITemplates.xtend",
    "title": "record/EventTypeAPITemplates.xtend: knowledge risk",
    "findings": [
@@ -2283,7 +2286,8 @@
        "path": "kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeAPITemplates.xtend",
        "start": 1,
        "end": 1,
-       "why": "single maintainer"
+       "why": "single maintainer",
+       "action": "Have a second person review or pair on the next changes to this file"
       }
      ]
     }
@@ -2316,7 +2320,7 @@
    "hard_to_fix": true,
    "tier": "P3",
    "p1_bar": 3,
-   "rank": 20
+   "rank": 19
   },
   {
    "key": "kieker.develop.rl.ui/src/kieker/develop/rl/ui/preferences/AbstractFieldEditorOverlayPage.java",
@@ -2342,7 +2346,9 @@
        "path": "kieker.develop.rl.ui/src/kieker/develop/rl/ui/preferences/AbstractFieldEditorOverlayPage.java",
        "start": 105,
        "end": 121,
-       "why": "complex code changed without test changes"
+       "why": "complex code changed without test changes",
+       "action": "Add tests that cover AbstractFieldEditorOverlayPage::createFieldEditors before changing it again",
+       "code": "protected void createFieldEditors() {"
       }
      ]
     }
@@ -2374,7 +2380,7 @@
    "hard_to_fix": true,
    "tier": "P3",
    "p1_bar": 3,
-   "rank": 21
+   "rank": 20
   },
   {
    "key": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureAssemblyDiagramSynthesis.xtend",
@@ -2409,7 +2415,9 @@
        "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureAssemblyDiagramSynthesis.xtend",
        "start": 150,
        "end": 196,
-       "why": "most complex function KiekerArchitectureAssemblyDiagramSynthesis::createAssemblyComponent (complexity 8)"
+       "why": "most complex function KiekerArchitectureAssemblyDiagramSynthesis::createAssemblyComponent (complexity 8)",
+       "action": "Split KiekerArchitectureAssemblyDiagramSynthesis::createAssemblyComponent into smaller functions and add tests before the next change",
+       "code": "def KNode createAssemblyComponent(AssemblyComponent component, boolean odd) {"
       }
      ]
     },
@@ -2433,7 +2441,9 @@
        "path": "kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureAssemblyDiagramSynthesis.xtend",
        "start": 150,
        "end": 196,
-       "why": "complex code changed without test changes"
+       "why": "complex code changed without test changes",
+       "action": "Add tests that cover KiekerArchitectureAssemblyDiagramSynthesis::createAssemblyComponent before changing it again",
+       "code": "def KNode createAssemblyComponent(AssemblyComponent component, boolean odd) {"
       }
      ]
     }
@@ -2465,7 +2475,7 @@
    "hard_to_fix": true,
    "tier": "P3",
    "p1_bar": 3,
-   "rank": 22
+   "rank": 21
   },
   {
    "key": "kieker.develop.al/src/kieker/develop/al/modelhandling/ForeignModelResource.xtend",
@@ -2500,7 +2510,9 @@
        "path": "kieker.develop.al/src/kieker/develop/al/modelhandling/ForeignModelResource.xtend",
        "start": 66,
        "end": 77,
-       "why": "most complex function ForeignModelResource::getEObject (complexity 5)"
+       "why": "most complex function ForeignModelResource::getEObject (complexity 5)",
+       "action": "Split ForeignModelResource::getEObject into smaller functions and add tests before the next change",
+       "code": "override EObject getEObject(String uriFragment) {"
       }
      ]
     }
@@ -2530,7 +2542,7 @@
    "hard_to_fix": false,
    "tier": "P3",
    "p1_bar": 3,
-   "rank": 23
+   "rank": 22
   }
  ],
  "sections": [
@@ -2603,7 +2615,6 @@
    "dimensions": {
     "structure": [],
     "change_risk": [
-     "e89161ebb2",
      "4808939b9d",
      "102a151989",
      "2b79485003",
@@ -2615,7 +2626,7 @@
    },
    "activity_before": 239,
    "activity_after": 0,
-   "flagged": 6
+   "flagged": 5
   },
   {
    "module": "kieker.develop.al",
@@ -2661,27 +2672,6 @@
    "flagged": 2
   },
   {
-   "module": "kieker.develop.rl.ui",
-   "files": 27,
-   "nloc": 1762,
-   "commits": 51,
-   "bugfixes": 6,
-   "instability": 1.0,
-   "in_cycle": false,
-   "dimensions": {
-    "structure": [],
-    "change_risk": [
-     "e89161ebb2",
-     "99ae350e15"
-    ],
-    "knowledge": [],
-    "rules": []
-   },
-   "activity_before": 51,
-   "activity_after": 0,
-   "flagged": 2
-  },
-  {
    "module": "kieker.develop.rl.generator.python",
    "files": 9,
    "nloc": 358,
@@ -2701,6 +2691,26 @@
    "activity_before": 18,
    "activity_after": 0,
    "flagged": 2
+  },
+  {
+   "module": "kieker.develop.rl.ui",
+   "files": 27,
+   "nloc": 1762,
+   "commits": 51,
+   "bugfixes": 6,
+   "instability": 1.0,
+   "in_cycle": false,
+   "dimensions": {
+    "structure": [],
+    "change_risk": [
+     "99ae350e15"
+    ],
+    "knowledge": [],
+    "rules": []
+   },
+   "activity_before": 51,
+   "activity_after": 0,
+   "flagged": 1
   },
   {
    "module": "kieker.develop.rl.cli",
@@ -2977,14 +2987,13 @@
  ],
  "counts": {
   "hotspot": 20,
-  "hidden_coupling": 1,
   "knowledge_risk": 4,
   "untested_churn": 8
  },
  "tiers": {
   "P1": 0,
   "P2": 18,
-  "P3": 5
+  "P3": 4
  },
  "tier_rules": {
   "p1_min_high_impact_bugs": 3,

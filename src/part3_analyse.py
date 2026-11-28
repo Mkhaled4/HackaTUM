@@ -1,5 +1,5 @@
 """Part 3: graph.json + commits.csv -> metrics.csv, modules.csv, findings.json"""
-import hashlib, itertools, json, math, os, subprocess, sys
+import re, hashlib, itertools, json, math, os, subprocess, sys
 from collections import Counter, defaultdict
 from fnmatch import fnmatch
 from multiprocessing import Pool
@@ -44,28 +44,82 @@ def lizard_file(args):
                   "long_fns": sum(1 for f in fns if f.nloc > 60)}
 
 class Lines:
-    """Finds the line where `src` imports `tgt` (for traceability)."""
+    """Reads source files to point at exact lines: the import to remove, the code that uses it, a function."""
+    COMMENT = re.compile(r"^\s*(?:\*|//|#|/\*)")
+    IMPORT = re.compile(r"^\s*(?:import|from|export .* from|package|#include)\b|\brequire\(")
+
     def __init__(self, repo):
         self.repo, self.cache = repo, {}
-    def import_line(self, src, tgt):
+
+    def text(self, src):
         if src not in self.cache:
             try:
-                self.cache[src] = (self.repo / src).read_text(errors="ignore").splitlines()[:400]
+                self.cache[src] = (self.repo / src).read_text(errors="ignore").splitlines()
             except OSError:
                 self.cache[src] = []
+        return self.cache[src]
+
+    def code(self, src, line):
+        t = self.text(src)
+        return t[line - 1].strip()[:160] if 0 < line <= len(t) else ""
+
+    def import_line(self, src, tgt):
+        t = self.text(src)[:600]
         stem = Path(tgt).stem if Path(tgt).suffix else Path(tgt).name
         if stem in ("index", "__init__"):
             stem = Path(tgt).parent.name
-        hits = [i for i, l in enumerate(self.cache[src], 1) if stem in l]
-        imp = [i for i in hits if any(k in self.cache[src][i - 1] for k in ("import", "from", "require"))]
+        hits = [i for i, l in enumerate(t, 1) if stem in l]
+        imp = [i for i in hits if any(k in t[i - 1] for k in ("import", "from", "require"))]
         return (imp or hits or [1])[0]
+
+    def imported_names(self, line_text, tgt):
+        """Names the import brings in: {A, B} (TS), last segment (Java), 'import a, b' (Python), package (Go)."""
+        m = re.search(r"\{([^}]*)\}", line_text)
+        if m:
+            return [n.split(" as ")[-1].strip() for n in m.group(1).split(",") if n.strip()]
+        m = re.search(r"\.(\w+)\s*;", line_text)                                    # Java
+        if m and m.group(1) != "*":
+            return [m.group(1)]
+        m = re.search(r"\bimport\s+([\w ,]+)$", line_text)                          # Python
+        if m and "from" in line_text:
+            return [n.split(" as ")[-1].strip() for n in m.group(1).split(",") if n.strip()]
+        m = re.search(r'(?:(\w+)\s+)?"[^"]*/(\w+)"', line_text)                       # Go
+        if m:
+            return [m.group(1) or m.group(2)]
+        m = re.search(r"import\s+(\w+)\s+from", line_text)                            # default import
+        if m:
+            return [m.group(1)]
+        return [Path(tgt).stem]
+
+    def uses(self, src, tgt, imp_line, limit=6):
+        """Lines in src (outside the import block) that use what the import brings in."""
+        t = self.text(src)
+        names = [n for n in self.imported_names(self.code(src, imp_line), tgt) if len(n) > 1]
+        if not names:
+            return []
+        rx = re.compile(r"\b(?:" + "|".join(map(re.escape, names)) + r")\b")
+        return [i for i, l in enumerate(t, 1) if i != imp_line and not self.IMPORT.search(l) and not self.COMMENT.match(l) and rx.search(l)][:limit]
+
+    BARREL_NAMES = {"index.ts", "index.tsx", "index.js", "index.jsx", "__init__.py"}
+    REEXPORT = re.compile(r"^\s*(?:export\s+(?:\*|\{|type\s*\{).*from|import\b|from\s+\S+\s+import|__all__)")
+
+    def is_barrel(self, src):
+        """index.ts / __init__.py that only re-exports: a doorway, not a real hub."""
+        if Path(src).name not in self.BARREL_NAMES:
+            return False
+        code = [l for l in self.text(src) if l.strip() and not self.COMMENT.match(l)]
+        return not code or sum(bool(self.REEXPORT.match(l)) for l in code) / len(code) >= 0.8
+
+    def import_block(self, src):
+        rows = [i for i, l in enumerate(self.text(src)[:600], 1) if self.IMPORT.search(l)]
+        return (rows[0], rows[-1]) if rows else (1, 1)
 
 
 # ---------------------------------------------------------------- main
 def main(name):
     repo, data = ROOT / "repos" / name, ROOT / "data" / name
-    analyses = yaml.safe_load(open(ROOT / "configs" / "analyses.yaml"))[name]
-    rules = yaml.safe_load(open(ROOT / "configs" / "rules.yaml")).get(name) or []
+    analyses = yaml.safe_load(open(ROOT / "configs" / "analyses.yaml"))[name.split("@")[0]]
+    rules = yaml.safe_load(open(ROOT / "configs" / "rules.yaml")).get(name.split("@")[0]) or []
     graph = json.load(open(data / "graph.json"))
     meta = json.load(open(data / "meta.json"))
     commits = pd.read_csv(data / "commits.csv")
@@ -195,6 +249,16 @@ def main(name):
                          "files": sorted(files), "modules": sorted(modules),
                          "evidence": evidence, "locations": locations})
 
+    def edge_loc(s, t, why, action):
+        """An import to remove: its line, its code, and the lines that use it (to rewrite)."""
+        ln = lines.import_line(s, t)
+        return {"path": s, "start": ln, "end": ln, "why": why, "action": action,
+                "code": lines.code(s, ln), "uses": lines.uses(s, t, ln)}
+
+    def fn_loc(p, r, why, action):
+        a, b = int(r["worst_fn_start"]), int(r["worst_fn_end"])
+        return {"path": p, "start": a, "end": b, "why": why, "action": action, "code": lines.code(p, a)}
+
     # 1. hotspots: changed often AND complex
     hs = m[active & (m["ccn_total"] > 0)].sort_values("hotspot_score", ascending=False).head(TOP_N)
     for p, r in hs.iterrows():
@@ -202,8 +266,8 @@ def main(name):
             {k: (r[k].item() if hasattr(r[k], "item") else r[k]) for k in
              ("commits", "bugfixes", "bugfix_share", "high_impact_bugs", "churn", "authors", "ccn_total", "ccn_max", "nloc", "functions")}
             | {"bug_types": {t: int(r["bugs_" + t]) for t in BUG_TYPES if r["bugs_" + t] > 0}},
-            [{"path": p, "start": int(r["worst_fn_start"]), "end": int(r["worst_fn_end"]),
-              "why": f"most complex function {r['worst_fn']} (complexity {int(r['ccn_max'])})"}],
+            [fn_loc(p, r, f"most complex function {r['worst_fn']} (complexity {int(r['ccn_max'])})",
+                    f"Split {r['worst_fn']} into smaller functions and add tests before the next change")],
             [r["module"]])
 
     # 2. cycles between modules: one finding per mutual pair, weakest direction = what to cut
@@ -222,8 +286,9 @@ def main(name):
             files, min(1, math.log1p(strong) / math.log1p(200)) * (1 if weak <= 5 else 0.8),
             {"imports_main_direction": strong, "imports_back_direction": weak,
              "cut_these": [f"{s} -> {t}" for s, t in back[:10]]},
-            [{"path": s, "start": lines.import_line(s, t), "end": lines.import_line(s, t),
-              "why": f"imports {Path(t).name}, closing the cycle"} for s, t in back[:5]],
+            [edge_loc(s, t, f"imports {Path(t).name}, closing the cycle",
+                      f"Remove this import so {short(fa)} no longer depends on {short(fb)}; "
+                      f"move what it needs into {short(fa)} or a shared module") for s, t in back[:10]],
             [fa, fb])
     for i, s in enumerate(sorted(sccs, key=len, reverse=True)[:3]):
         if len(s) > 2:
@@ -236,11 +301,19 @@ def main(name):
     if len(nodes):
         fi_t, fo_t = max(10, nodes["fan_in"].quantile(.95)), max(10, nodes["fan_out"].quantile(.95))
         hubs = nodes[(nodes["fan_in"] >= fi_t) & (nodes["fan_out"] >= fo_t)].copy()
+        barrels = hubs["id"].map(lines.is_barrel)
+        if barrels.any():
+            print(f"  skipped {int(barrels.sum())} barrel files (re-export only) as hubs:",
+                  [short(x) for x in hubs[barrels]["id"][:5]])
+        hubs = hubs[~barrels]
         hubs["s"] = pct_rank(nodes["fan_in"])[hubs.index] * pct_rank(nodes["fan_out"])[hubs.index]
         for _, r in hubs.sort_values("s", ascending=False).head(TOP_N).iterrows():
             add("hub", f"{short(r['id'])} is a dependency hub", [r["id"]], r["s"],
                 {"fan_in": int(r["fan_in"]), "fan_out": int(r["fan_out"]), "thresholds": [fi_t, fo_t]},
-                [{"path": r["id"], "start": 1, "end": 1, "why": "imported by and importing many files"}],
+                [(lambda a, b: {"path": r["id"], "start": a, "end": b, "why": "imported by and importing many files",
+                                "action": f"{int(r['fan_in'])} files import it and it imports {int(r['fan_out'])}: split it by "
+                                          "responsibility, starting with the imports that are only used by one part",
+                                "code": lines.code(r["id"], a)})(*lines.import_block(r["id"]))],
                 [module_of(r["id"])])
 
     # 4. god files: very large and many functions
@@ -250,8 +323,9 @@ def main(name):
             min(1, r["nloc"] / (3 * big_t)),
             {"nloc": int(r["nloc"]), "functions": int(r["functions"]), "long_functions": int(r["long_fns"]),
              "threshold": int(big_t)},
-            [{"path": p, "start": int(r["worst_fn_start"]), "end": int(r["worst_fn_end"]),
-              "why": f"largest complexity in {r['worst_fn']}"}], [r["module"]])
+            [fn_loc(p, r, f"largest complexity in {r['worst_fn']}",
+                    f"Split the file by responsibility; start by moving {r['worst_fn']} into its own class or module")],
+            [r["module"]])
 
     # 5. unstable dependencies: a stable module depends on clearly less stable modules
     ud = []
@@ -265,14 +339,20 @@ def main(name):
             sorted({s for s, _ in ex})[:20], share,
             {"instability": inst.get(a), "unstable_targets": {b: inst.get(b) for b in deps[:10]},
              "dependents": M.in_degree(a)},
-            [{"path": s, "start": lines.import_line(s, t), "end": lines.import_line(s, t),
-              "why": f"depends on less stable {Path(t).name}"} for s, t in ex[:5]], [a])
+            [edge_loc(s, t, f"depends on less stable {Path(t).name}",
+                      f"Depend on an interface owned by {short(a)} instead of importing {Path(t).name} directly")
+             for s, t in ex[:10]], [a])
 
     # 6. hidden coupling: files changing together across modules without any import between them
     code = c[c["path"].isin(m.index)]
     per_sha = code.groupby("sha")["path"].apply(lambda x: sorted(set(x)))
     per_sha = per_sha[per_sha.map(len).between(2, MAX_COMMIT_FILES)]
     pairs = Counter(pr for files in per_sha for pr in itertools.combinations(files, 2))
+    # weighted: a pair in a 2-file commit counts 1, in a 30-file commit 1/29 (evidence of a real link vs. a bulk change)
+    wpairs = Counter()
+    for files in per_sha:
+        for pr in itertools.combinations(files, 2):
+            wpairs[pr] += 1 / (len(files) - 1)
     n_changes = Counter(p for files in per_sha for p in files)
     hc = []
     for (a, b), co in pairs.items():
@@ -284,13 +364,18 @@ def main(name):
         na, nb = node_of(a), node_of(b)
         if na and nb and (G.has_edge(na, nb) or G.has_edge(nb, na) or na == nb):
             continue
-        hc.append((co * conf, co, conf, a, b))
-    for score, co, conf, a, b in sorted(hc, reverse=True)[:TOP_N]:
+        w = wpairs[(a, b)]
+        if w < 1:                                      # mostly bulk commits: not a real coupling
+            continue
+        hc.append((w * conf, co, conf, a, b, w))
+    for score, co, conf, a, b, w in sorted(hc, reverse=True)[:TOP_N]:
         add("hidden_coupling", f"{short(a)} and {short(b)} change together without an import",
-            [a, b], min(1, score / 20),
-            {"changed_together": co, "confidence": round(conf, 2), "static_dependency": False},
-            [{"path": a, "start": 1, "end": 1, "why": f"co-changed {co} times"},
-             {"path": b, "start": 1, "end": 1, "why": f"co-changed {co} times"}],
+            [a, b], min(1, score / 8),
+            {"changed_together": co, "weighted_changed_together": round(w, 1), "confidence": round(conf, 2),
+             "static_dependency": False},
+            [{"path": x, "start": 1, "end": 1, "why": f"co-changed {co} times",
+              "action": f"Changed together {co} times without importing each other: look for duplicated logic "
+                        f"or an implicit contract with {Path(y).name} and extract it"} for x, y in ((a, b), (b, a))],
             [module_of(a), module_of(b)])
 
     # 7. knowledge risk: hotspot-ish files mostly changed by one person
@@ -300,7 +385,8 @@ def main(name):
             r["top_author_share"] * r["hotspot_score"],
             {"commits": int(r["commits"]), "focused_commits": int(r["focused_commits"]), "authors": int(r["authors"]),
              "top_author_share": round(r["top_author_share"], 2)},
-            [{"path": p, "start": 1, "end": 1, "why": "single maintainer"}], [r["module"]])
+            [{"path": p, "start": 1, "end": 1, "why": "single maintainer",
+              "action": "Have a second person review or pair on the next changes to this file"}], [r["module"]])
 
     # 8. untested churn: hotspots that usually change without tests
     ut = m[(m["hotspot_score"] >= 0.6) & (m["commits"] >= 10) & (m["test_cochange"] < 0.2)]
@@ -308,8 +394,8 @@ def main(name):
         add("untested_churn", f"{short(p)} changes often without its tests", [p],
             r["hotspot_score"] * (1 - r["test_cochange"]),
             {"commits": int(r["commits"]), "share_with_tests": round(r["test_cochange"], 2)},
-            [{"path": p, "start": int(r["worst_fn_start"]), "end": int(r["worst_fn_end"]),
-              "why": "complex code changed without test changes"}], [r["module"]])
+            [fn_loc(p, r, "complex code changed without test changes",
+                    f"Add tests that cover {r['worst_fn']} before changing it again")], [r["module"]])
 
     # 9. architecture rule violations
     for rule in rules:
@@ -318,8 +404,9 @@ def main(name):
             add("violation", f"{rule['name']} ({len(bad)} imports)", sorted({s for s, _ in bad})[:20],
                 min(1, math.log1p(len(bad)) / math.log1p(100)),
                 {"rule": rule["name"], "violations": len(bad), "examples": [f"{s} -> {t}" for s, t in bad[:10]]},
-                [{"path": s, "start": lines.import_line(s, t), "end": lines.import_line(s, t),
-                  "why": f"imports {Path(t).name}"} for s, t in bad[:5]],
+                [edge_loc(s, t, f"imports {Path(t).name}",
+                          f"Breaks '{rule['name']}': remove this import or move the code to an allowed layer")
+                 for s, t in bad[:10]],
                 sorted({module_of(s) for s, _ in bad})[:10])
 
     out = {"repo": name, "head_sha": meta["head_sha"], "schema_version": 1,

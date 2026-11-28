@@ -46,7 +46,6 @@
  "modules": 22,
  "finding_counts": {
   "hotspot": 20,
-  "hidden_coupling": 1,
   "knowledge_risk": 4,
   "untested_churn": 8
  }

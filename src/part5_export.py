@@ -61,6 +61,8 @@ def main(name):
     json.dump(findings, open(out / "findings.json", "w"), indent=1)
     json.dump(report, open(out / "report.json", "w"), indent=1)
     for f in ("metrics.csv", "modules.csv", "report.md"):
+        if (data / "progress.json").exists():
+            shutil.copy(data / "progress.json", out / "progress.json")
         shutil.copy(data / f, out / f)
 
     # flat CSV of findings

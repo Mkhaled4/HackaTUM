@@ -107,3 +107,17 @@ td:last-child { font-variant-numeric: tabular-nums; }
 .bc .bct em { margin-left: auto; font-style: normal; color: var(--faint); font-weight: 400; }
 .bc .bcs { color: var(--ink); font-size: 12.5px; }
 .bc .bcr { color: var(--muted); font-size: 12px; font-style: italic; }
+/* progress tab */
+.since { color: var(--faint); } .since.new { color: var(--select); font-weight: 500; }
+.plus { color: #1F8A5B; font-weight: 500; } .minus { color: var(--cut); font-weight: 500; }
+.chart { width: 100%; height: auto; margin: 10px 0 14px; }
+.chart .grid { stroke: var(--rule); } .chart .ai { stroke: var(--select); stroke-dasharray: 4 4; }
+.chart .ax { font: 11px var(--sans); fill: var(--muted); } .chart .lbl { font: 600 12px var(--sans); }
+code { font: 12px var(--mono); background: var(--paper); padding: 1px 4px; border-radius: 4px; }
+/* what to change */
+.chg { border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; margin: 6px 0; background: #fff; }
+.chg .where { font: 12px var(--mono); color: var(--ink); text-decoration: none; } .chg .where:hover { color: var(--select); }
+.chg .where b { color: var(--cut); font-weight: 600; }
+.chg code.line { display: block; margin: 6px 0; padding: 4px 6px; white-space: pre-wrap; word-break: break-all; border-left: 3px solid var(--cut); }
+.chg p { margin: 4px 0 0; font-size: 13px; } .chg .uses { color: var(--muted); font-size: 12px; }
+.chg .uses a { font-family: var(--mono); color: var(--select); }

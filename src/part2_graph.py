@@ -82,6 +82,27 @@ def go_resolver(files, cfg):
         return None
     return resolve
 
+JAVA_NOISE = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"', re.S)
+
+def same_package_edges(repo, files):
+    """Java classes in the same package use each other WITHOUT an import: find them by class name."""
+    by_pkg = defaultdict(dict)
+    for f in files:
+        if f.endswith((".java", ".kt")):
+            by_pkg[os.path.dirname(f)][Path(f).stem] = f
+    found = set()
+    for classes in by_pkg.values():
+        if len(classes) < 2:
+            continue
+        rx = re.compile(r"\b(" + "|".join(map(re.escape, classes)) + r")\b")
+        for name, f in classes.items():
+            try:
+                text = JAVA_NOISE.sub("", (repo / f).read_text(errors="ignore"))   # ignore comments and strings
+            except OSError:
+                continue
+            found.update((f, classes[m]) for m in set(rx.findall(text)) if m != name)
+    return found
+
 RESOLVERS = {"java": lambda files, cfg: java_resolver(files),
              "typescript": ts_resolver, "python": python_resolver, "go": go_resolver}
 
@@ -99,7 +120,7 @@ def collapse_to_packages(nodes, edges, files, part):
     edges.update((s, t) for s, t in new if s != t)
 
 def main(name):
-    analyses = yaml.safe_load(open(ROOT / "configs" / "analyses.yaml"))[name]
+    analyses = yaml.safe_load(open(ROOT / "configs" / "analyses.yaml"))[name.split("@")[0]]
     nodes, edges, stats = {}, set(), {}
     for part, cfg in analyses.items():
         d = json.load(open(ROOT / "data" / name / "emerge" / part / "emerge-file_result_dependency_graph-data.json"))
@@ -127,6 +148,11 @@ def main(name):
                 edges.add((src, tgt)); internal += 1
             else:
                 external[e["target"]] += 1
+
+        if cfg["lang"] in ("java", "kotlin"):
+            extra = same_package_edges(ROOT / "repos" / name, list(id_map.values())) - edges
+            edges.update(extra); internal += len(extra)
+            print(f"{part}: +{len(extra)} same-package edges (no import needed in Java)")
         if cfg["lang"] == "go":
             collapse_to_packages(nodes, edges, set(id_map.values()), part)
         stats[part] = {"files": len(id_map), "edges_total": len(d["edges"]), "internal": internal,

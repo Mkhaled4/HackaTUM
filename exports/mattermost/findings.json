@@ -44,25 +44,47 @@
      "path": "webapp/channels/src/utils/admin_console_index.tsx",
      "start": 10,
      "end": 10,
-     "why": "imports admin_definition.tsx, closing the cycle"
+     "why": "imports admin_definition.tsx, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on components/admin_console; move what it needs into src/utils or a shared module",
+     "code": "import type AdminDefinition from 'components/admin_console/admin_definition';",
+     "uses": []
     },
     {
      "path": "webapp/channels/src/utils/admin_console_index.tsx",
      "start": 8,
      "end": 8,
-     "why": "imports types.ts, closing the cycle"
+     "why": "imports types.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on components/admin_console; move what it needs into src/utils or a shared module",
+     "code": "import type {PluginRedux} from '@mattermost/types/plugins';",
+     "uses": [
+      130
+     ]
     },
     {
      "path": "webapp/channels/src/utils/admin_console_plugin_index.ts",
      "start": 8,
      "end": 8,
-     "why": "imports enable_plugin_setting.ts, closing the cycle"
+     "why": "imports enable_plugin_setting.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on components/admin_console; move what it needs into src/utils or a shared module",
+     "code": "import getEnablePluginSetting from 'components/admin_console/custom_plugin_settings/enable_plugin_setting';",
+     "uses": [
+      14
+     ]
     },
     {
      "path": "webapp/channels/src/utils/admin_console_plugin_index.ts",
      "start": 6,
      "end": 6,
-     "why": "imports types.ts, closing the cycle"
+     "why": "imports types.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on components/admin_console; move what it needs into src/utils or a shared module",
+     "code": "import type {PluginRedux, PluginSetting} from '@mattermost/types/plugins';",
+     "uses": [
+      13,
+      43,
+      57,
+      85,
+      94
+     ]
     }
    ]
   },
@@ -304,7 +326,12 @@
      "path": "webapp/channels/src/utils/message_html_to_component.tsx",
      "start": 22,
      "end": 22,
-     "why": "imports index.ts, closing the cycle"
+     "why": "imports index.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on components/post_view; move what it needs into src/utils or a shared module",
+     "code": "import PostEditedIndicator from 'components/post_view/post_edited_indicator';",
+     "uses": [
+      108
+     ]
     }
    ],
    "explanation": {
@@ -343,19 +370,36 @@
      "path": "webapp/channels/src/components/common/hooks/useChannelClassificationBanner.ts",
      "start": 27,
      "end": 27,
-     "why": "imports index.ts, closing the cycle"
+     "why": "imports index.ts, closing the cycle",
+     "action": "Remove this import so components/common no longer depends on components/admin_console; move what it needs into components/common or a shared module",
+     "code": "import {CLASSIFICATIONS_CHANNEL_FIELD_NAME, CLASSIFICATIONS_CHANNEL_OBJECT_TYPE} from 'components/admin_console/classification_markings/utils';",
+     "uses": [
+      196,
+      227,
+      277,
+      280
+     ]
     },
     {
      "path": "webapp/channels/src/components/common/hooks/useClassificationMarkings.ts",
      "start": 21,
      "end": 21,
-     "why": "imports index.ts, closing the cycle"
+     "why": "imports index.ts, closing the cycle",
+     "action": "Remove this import so components/common no longer depends on components/admin_console; move what it needs into components/common or a shared module",
+     "code": "} from 'components/admin_console/classification_markings/utils';",
+     "uses": []
     },
     {
      "path": "webapp/channels/src/components/common/hooks/useClassificationMarkings.ts",
      "start": 22,
      "end": 22,
-     "why": "imports presets.ts, closing the cycle"
+     "why": "imports presets.ts, closing the cycle",
+     "action": "Remove this import so components/common no longer depends on components/admin_console; move what it needs into components/common or a shared module",
+     "code": "import type {ClassificationLevel} from 'components/admin_console/classification_markings/utils/presets';",
+     "uses": [
+      39,
+      74
+     ]
     }
    ]
   },
@@ -389,19 +433,35 @@
      "path": "webapp/channels/src/utils/burn_on_read_expiration_scheduler.ts",
      "start": 4,
      "end": 4,
-     "why": "imports burn_on_read_deletion.ts, closing the cycle"
+     "why": "imports burn_on_read_deletion.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on src/actions; move what it needs into src/utils or a shared module",
+     "code": "import {handlePostExpired} from 'actions/burn_on_read_deletion';",
+     "uses": [
+      189,
+      230
+     ]
     },
     {
      "path": "webapp/channels/src/utils/utils.tsx",
      "start": 50,
      "end": 50,
-     "why": "imports post_actions.ts, closing the cycle"
+     "why": "imports post_actions.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on src/actions; move what it needs into src/utils or a shared module",
+     "code": "import {searchForTerm} from 'actions/post_actions';",
+     "uses": [
+      1278
+     ]
     },
     {
      "path": "webapp/channels/src/utils/utils.tsx",
      "start": 51,
      "end": 51,
-     "why": "imports team_actions.ts, closing the cycle"
+     "why": "imports team_actions.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on src/actions; move what it needs into src/utils or a shared module",
+     "code": "import {addUserToTeam} from 'actions/team_actions';",
+     "uses": [
+      1341
+     ]
     }
    ]
   },
@@ -430,7 +490,12 @@
      "path": "webapp/channels/src/utils/channel_utils.tsx",
      "start": 15,
      "end": 15,
-     "why": "imports modals.ts, closing the cycle"
+     "why": "imports modals.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on actions/views; move what it needs into src/utils or a shared module",
+     "code": "import {openModal} from 'actions/views/modals';",
+     "uses": [
+      178
+     ]
     }
    ],
    "explanation": {
@@ -465,7 +530,10 @@
      "path": "server/channels/jobs/import_process",
      "start": 1,
      "end": 1,
-     "why": "imports imports, closing the cycle"
+     "why": "imports imports, closing the cycle",
+     "action": "Remove this import so channels/jobs no longer depends on channels/app; move what it needs into channels/jobs or a shared module",
+     "code": "",
+     "uses": []
     }
    ],
    "explanation": {
@@ -500,7 +568,12 @@
      "path": "webapp/channels/src/types/store/plugins.ts",
      "start": 23,
      "end": 23,
-     "why": "imports new_post.ts, closing the cycle"
+     "why": "imports new_post.ts, closing the cycle",
+     "action": "Remove this import so types/store no longer depends on src/actions; move what it needs into types/store or a shared module",
+     "code": "import type {NewPostMessageProps} from 'actions/new_post';",
+     "uses": [
+      296
+     ]
     }
    ],
    "explanation": {
@@ -538,13 +611,24 @@
      "path": "webapp/channels/src/utils/channel_utils.tsx",
      "start": 18,
      "end": 18,
-     "why": "imports join_private_channel_modal.tsx, closing the cycle"
+     "why": "imports join_private_channel_modal.tsx, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on src/components; move what it needs into src/utils or a shared module",
+     "code": "import JoinPrivateChannelModal from 'components/join_private_channel_modal';",
+     "uses": [
+      148
+     ]
     },
     {
      "path": "webapp/channels/src/utils/message_html_to_component.tsx",
      "start": 18,
      "end": 18,
-     "why": "imports markdown_list_ordered.tsx, closing the cycle"
+     "why": "imports markdown_list_ordered.tsx, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on src/components; move what it needs into src/utils or a shared module",
+     "code": "import MarkdownListOrdered from 'components/markdown_list_ordered';",
+     "uses": [
+      121,
+      127
+     ]
     }
    ]
   },
@@ -579,19 +663,40 @@
      "path": "webapp/channels/src/utils/i18n.tsx",
      "start": 7,
      "end": 7,
-     "why": "imports i18n.ts, closing the cycle"
+     "why": "imports i18n.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on src/selectors; move what it needs into src/utils or a shared module",
+     "code": "import {isMessageDescriptor} from '@mattermost/shared/utils/i18n';",
+     "uses": [
+      12,
+      58,
+      66
+     ]
     },
     {
      "path": "webapp/channels/src/utils/post_utils.ts",
      "start": 38,
      "end": 38,
-     "why": "imports emojis.ts, closing the cycle"
+     "why": "imports emojis.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on src/selectors; move what it needs into src/utils or a shared module",
+     "code": "import {getEmojiMap} from 'selectors/emojis';",
+     "uses": [
+      502,
+      773,
+      798
+     ]
     },
     {
      "path": "webapp/channels/src/utils/products.ts",
      "start": 8,
      "end": 8,
-     "why": "imports products.ts, closing the cycle"
+     "why": "imports products.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on src/selectors; move what it needs into src/utils or a shared module",
+     "code": "import type {ProductIdentifier, ProductScope} from '@mattermost/types/products';",
+     "uses": [
+      34,
+      62,
+      72
+     ]
     }
    ]
   },
@@ -620,7 +725,13 @@
      "path": "webapp/channels/src/utils/notification_sounds.tsx",
      "start": 9,
      "end": 9,
-     "why": "imports react_select_item.tsx, closing the cycle"
+     "why": "imports react_select_item.tsx, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on components/widgets; move what it needs into src/utils or a shared module",
+     "code": "import type {SelectOption} from 'components/widgets/modals/components/react_select_item';",
+     "uses": [
+      44,
+      119
+     ]
     }
    ],
    "explanation": {
@@ -655,7 +766,13 @@
      "path": "webapp/channels/src/selectors/admin_console.tsx",
      "start": 12,
      "end": 12,
-     "why": "imports admin_definition.tsx, closing the cycle"
+     "why": "imports admin_definition.tsx, closing the cycle",
+     "action": "Remove this import so src/selectors no longer depends on components/admin_console; move what it needs into src/selectors or a shared module",
+     "code": "import AdminDefinition from 'components/admin_console/admin_definition';",
+     "uses": [
+      20,
+      23
+     ]
     }
    ]
   },
@@ -689,19 +806,34 @@
      "path": "webapp/channels/src/components/post_view/combined_user_activity_post/index.ts",
      "start": 6,
      "end": 6,
-     "why": "imports index.tsx, closing the cycle"
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so components/post_view no longer depends on components/post; move what it needs into components/post_view or a shared module",
+     "code": "import {makeGenerateCombinedPost} from 'mattermost-redux/utils/post_list';",
+     "uses": [
+      21
+     ]
     },
     {
      "path": "webapp/channels/src/components/post_view/post_list_row/post_list_row.tsx",
      "start": 8,
      "end": 8,
-     "why": "imports index.tsx, closing the cycle"
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so components/post_view no longer depends on components/post; move what it needs into components/post_view or a shared module",
+     "code": "import type {Post} from '@mattermost/types/posts';",
+     "uses": [
+      36
+     ]
     },
     {
      "path": "webapp/channels/src/components/post_view/post_message_preview/post_message_preview.tsx",
      "start": 16,
      "end": 16,
-     "why": "imports post_header_translate_icon.tsx, closing the cycle"
+     "why": "imports post_header_translate_icon.tsx, closing the cycle",
+     "action": "Remove this import so components/post_view no longer depends on components/post; move what it needs into components/post_view or a shared module",
+     "code": "import PostHeaderTranslateIcon from 'components/post/post_header_translate_icon';",
+     "uses": [
+      201
+     ]
     }
    ]
   },
@@ -732,13 +864,23 @@
      "path": "webapp/channels/src/types/store/draft.ts",
      "start": 8,
      "end": 8,
-     "why": "imports constants.tsx, closing the cycle"
+     "why": "imports constants.tsx, closing the cycle",
+     "action": "Remove this import so types/store no longer depends on src/utils; move what it needs into types/store or a shared module",
+     "code": "import {PostTypes} from 'utils/constants';",
+     "uses": [
+      52
+     ]
     },
     {
      "path": "webapp/channels/src/types/store/rhs.ts",
      "start": 9,
      "end": 9,
-     "why": "imports constants.tsx, closing the cycle"
+     "why": "imports constants.tsx, closing the cycle",
+     "action": "Remove this import so types/store no longer depends on src/utils; move what it needs into types/store or a shared module",
+     "code": "import type {SidebarSize} from 'components/resizable_sidebar/constants';",
+     "uses": [
+      78
+     ]
     }
    ]
   },
@@ -767,7 +909,13 @@
      "path": "webapp/channels/src/hooks/useEnabledSessionAttributeFields.ts",
      "start": 13,
      "end": 13,
-     "why": "imports utils.ts, closing the cycle"
+     "why": "imports utils.ts, closing the cycle",
+     "action": "Remove this import so src/hooks no longer depends on components/admin_console; move what it needs into src/hooks or a shared module",
+     "code": "import {getSessionAttrs, SESSION_ATTRIBUTES_TARGET_TYPE} from 'components/admin_console/session_attributes/utils';",
+     "uses": [
+      34,
+      52
+     ]
     }
    ]
   },
@@ -798,13 +946,19 @@
      "path": "server/channels/store/sqlstore",
      "start": 1,
      "end": 1,
-     "why": "imports hashers, closing the cycle"
+     "why": "imports hashers, closing the cycle",
+     "action": "Remove this import so channels/store no longer depends on channels/app; move what it needs into channels/store or a shared module",
+     "code": "",
+     "uses": []
     },
     {
      "path": "server/channels/store/storetest",
      "start": 1,
      "end": 1,
-     "why": "imports hashers, closing the cycle"
+     "why": "imports hashers, closing the cycle",
+     "action": "Remove this import so channels/store no longer depends on channels/app; move what it needs into channels/store or a shared module",
+     "code": "",
+     "uses": []
     }
    ]
   },
@@ -840,25 +994,49 @@
      "path": "webapp/channels/src/components/widgets/inputs/channels_input.tsx",
      "start": 22,
      "end": 22,
-     "why": "imports formatted_markdown_message.tsx, closing the cycle"
+     "why": "imports formatted_markdown_message.tsx, closing the cycle",
+     "action": "Remove this import so components/widgets no longer depends on src/components; move what it needs into components/widgets or a shared module",
+     "code": "import FormattedMarkdownMessage from 'components/formatted_markdown_message';",
+     "uses": [
+      123
+     ]
     },
     {
      "path": "webapp/channels/src/components/widgets/inputs/users_emails_input.tsx",
      "start": 19,
      "end": 19,
-     "why": "imports formatted_markdown_message.tsx, closing the cycle"
+     "why": "imports formatted_markdown_message.tsx, closing the cycle",
+     "action": "Remove this import so components/widgets no longer depends on src/components; move what it needs into components/widgets or a shared module",
+     "code": "import FormattedMarkdownMessage from 'components/formatted_markdown_message';",
+     "uses": [
+      246,
+      291,
+      635
+     ]
     },
     {
      "path": "webapp/channels/src/components/widgets/menu/menu_items/menu_item_toggle_modal_redux.tsx",
      "start": 7,
      "end": 7,
-     "why": "imports toggle_modal_button.tsx, closing the cycle"
+     "why": "imports toggle_modal_button.tsx, closing the cycle",
+     "action": "Remove this import so components/widgets no longer depends on src/components; move what it needs into components/widgets or a shared module",
+     "code": "import ToggleModalButton from 'components/toggle_modal_button';",
+     "uses": [
+      28,
+      46
+     ]
     },
     {
      "path": "webapp/channels/src/components/widgets/menu/menu_items/restricted_indicator.tsx",
      "start": 12,
      "end": 12,
-     "why": "imports toggle_modal_button.tsx, closing the cycle"
+     "why": "imports toggle_modal_button.tsx, closing the cycle",
+     "action": "Remove this import so components/widgets no longer depends on src/components; move what it needs into components/widgets or a shared module",
+     "code": "import ToggleModalButton from 'components/toggle_modal_button';",
+     "uses": [
+      108,
+      128
+     ]
     }
    ]
   },
@@ -887,7 +1065,12 @@
      "path": "webapp/channels/src/components/property_fields/attribute_combobox/attribute_combobox.tsx",
      "start": 16,
      "end": 16,
-     "why": "imports rank_badge.tsx, closing the cycle"
+     "why": "imports rank_badge.tsx, closing the cycle",
+     "action": "Remove this import so components/property_fields no longer depends on components/admin_console; move what it needs into components/property_fields or a shared module",
+     "code": "import RankBadge from 'components/admin_console/system_properties/rank_badge';",
+     "uses": [
+      127
+     ]
     }
    ]
   },
@@ -916,7 +1099,12 @@
      "path": "webapp/channels/src/components/admin_console/team_channel_settings/channel/details/channel_details.tsx",
      "start": 24,
      "end": 24,
-     "why": "imports channel_access_rules_confirm_modal.tsx, closing the cycle"
+     "why": "imports channel_access_rules_confirm_modal.tsx, closing the cycle",
+     "action": "Remove this import so components/admin_console no longer depends on components/channel_settings_modal; move what it needs into components/admin_console or a shared module",
+     "code": "import ChannelAccessRulesConfirmModal from 'components/channel_settings_modal/channel_access_rules_confirm_modal';",
+     "uses": [
+      1440
+     ]
     }
    ]
   },
@@ -967,31 +1155,121 @@
      "path": "webapp/channels/src/components/integrations/abstract_command.tsx",
      "start": 14,
      "end": 14,
-     "why": "imports backstage_header.tsx, closing the cycle"
+     "why": "imports backstage_header.tsx, closing the cycle",
+     "action": "Remove this import so components/integrations no longer depends on components/backstage; move what it needs into components/integrations or a shared module",
+     "code": "import BackstageHeader from 'components/backstage/components/backstage_header';",
+     "uses": [
+      394,
+      402
+     ]
     },
     {
      "path": "webapp/channels/src/components/integrations/abstract_incoming_webhook.tsx",
      "start": 15,
      "end": 15,
-     "why": "imports backstage_header.tsx, closing the cycle"
+     "why": "imports backstage_header.tsx, closing the cycle",
+     "action": "Remove this import so components/integrations no longer depends on components/backstage; move what it needs into components/integrations or a shared module",
+     "code": "import BackstageHeader from 'components/backstage/components/backstage_header';",
+     "uses": [
+      207,
+      218
+     ]
     },
     {
      "path": "webapp/channels/src/components/integrations/abstract_oauth_app.tsx",
      "start": 17,
      "end": 17,
-     "why": "imports backstage_header.tsx, closing the cycle"
+     "why": "imports backstage_header.tsx, closing the cycle",
+     "action": "Remove this import so components/integrations no longer depends on components/backstage; move what it needs into components/integrations or a shared module",
+     "code": "import BackstageHeader from 'components/backstage/components/backstage_header';",
+     "uses": [
+      372,
+      383
+     ]
     },
     {
      "path": "webapp/channels/src/components/integrations/abstract_outgoing_webhook.tsx",
      "start": 14,
      "end": 14,
-     "why": "imports backstage_header.tsx, closing the cycle"
+     "why": "imports backstage_header.tsx, closing the cycle",
+     "action": "Remove this import so components/integrations no longer depends on components/backstage; move what it needs into components/integrations or a shared module",
+     "code": "import BackstageHeader from 'components/backstage/components/backstage_header';",
+     "uses": [
+      287,
+      298
+     ]
     },
     {
      "path": "webapp/channels/src/components/integrations/bots/add_bot/add_bot.tsx",
      "start": 20,
      "end": 20,
-     "why": "imports backstage_header.tsx, closing the cycle"
+     "why": "imports backstage_header.tsx, closing the cycle",
+     "action": "Remove this import so components/integrations no longer depends on components/backstage; move what it needs into components/integrations or a shared module",
+     "code": "import BackstageHeader from 'components/backstage/components/backstage_header';",
+     "uses": [
+      565,
+      573
+     ]
+    },
+    {
+     "path": "webapp/channels/src/components/integrations/bots/bots.tsx",
+     "start": 16,
+     "end": 16,
+     "why": "imports backstage_list.tsx, closing the cycle",
+     "action": "Remove this import so components/integrations no longer depends on components/backstage; move what it needs into components/integrations or a shared module",
+     "code": "import BackstageList from 'components/backstage/components/backstage_list';",
+     "uses": [
+      321,
+      385
+     ]
+    },
+    {
+     "path": "webapp/channels/src/components/integrations/confirm_integration/confirm_integration.tsx",
+     "start": 14,
+     "end": 14,
+     "why": "imports backstage_header.tsx, closing the cycle",
+     "action": "Remove this import so components/integrations no longer depends on components/backstage; move what it needs into components/integrations or a shared module",
+     "code": "import BackstageHeader from 'components/backstage/components/backstage_header';",
+     "uses": [
+      504,
+      512
+     ]
+    },
+    {
+     "path": "webapp/channels/src/components/integrations/installed_commands/installed_commands.tsx",
+     "start": 14,
+     "end": 14,
+     "why": "imports backstage_list.tsx, closing the cycle",
+     "action": "Remove this import so components/integrations no longer depends on components/backstage; move what it needs into components/integrations or a shared module",
+     "code": "import BackstageList from 'components/backstage/components/backstage_list';",
+     "uses": [
+      87,
+      155
+     ]
+    },
+    {
+     "path": "webapp/channels/src/components/integrations/installed_incoming_webhooks/installed_incoming_webhooks.tsx",
+     "start": 15,
+     "end": 15,
+     "why": "imports backstage_list.tsx, closing the cycle",
+     "action": "Remove this import so components/integrations no longer depends on components/backstage; move what it needs into components/integrations or a shared module",
+     "code": "import BackstageList from 'components/backstage/components/backstage_list';",
+     "uses": [
+      132,
+      205
+     ]
+    },
+    {
+     "path": "webapp/channels/src/components/integrations/installed_oauth_apps/installed_oauth_apps.tsx",
+     "start": 12,
+     "end": 12,
+     "why": "imports backstage_list.tsx, closing the cycle",
+     "action": "Remove this import so components/integrations no longer depends on components/backstage; move what it needs into components/integrations or a shared module",
+     "code": "import BackstageList from 'components/backstage/components/backstage_list';",
+     "uses": [
+      141,
+      204
+     ]
     }
    ]
   },
@@ -1037,31 +1315,91 @@
      "path": "webapp/channels/src/actions/views/channel.ts",
      "start": 48,
      "end": 48,
-     "why": "imports channel_actions.ts, closing the cycle"
+     "why": "imports channel_actions.ts, closing the cycle",
+     "action": "Remove this import so actions/views no longer depends on src/actions; move what it needs into actions/views or a shared module",
+     "code": "import {openDirectChannelToUserId} from 'actions/channel_actions';",
+     "uses": [
+      125
+     ]
     },
     {
      "path": "webapp/channels/src/actions/views/channel.ts",
      "start": 49,
      "end": 49,
-     "why": "imports emoji_actions.ts, closing the cycle"
+     "why": "imports emoji_actions.ts, closing the cycle",
+     "action": "Remove this import so actions/views no longer depends on src/actions; move what it needs into actions/views or a shared module",
+     "code": "import {loadCustomStatusEmojisForPostList} from 'actions/emoji_actions';",
+     "uses": [
+      284,
+      418
+     ]
     },
     {
      "path": "webapp/channels/src/actions/views/create_comment.tsx",
      "start": 26,
      "end": 26,
-     "why": "imports command.ts, closing the cycle"
+     "why": "imports command.ts, closing the cycle",
+     "action": "Remove this import so actions/views no longer depends on src/actions; move what it needs into actions/views or a shared module",
+     "code": "import type {ExecuteCommandReturnType} from 'actions/command';",
+     "uses": [
+      130
+     ]
     },
     {
      "path": "webapp/channels/src/actions/views/create_comment.tsx",
      "start": 28,
      "end": 28,
-     "why": "imports hooks.ts, closing the cycle"
+     "why": "imports hooks.ts, closing the cycle",
+     "action": "Remove this import so actions/views no longer depends on src/actions; move what it needs into actions/views or a shared module",
+     "code": "import {runMessageWillBePostedHooks, runSlashCommandWillBePostedHooks} from 'actions/hooks';",
+     "uses": [
+      97,
+      146
+     ]
     },
     {
      "path": "webapp/channels/src/actions/views/create_comment.tsx",
      "start": 29,
      "end": 29,
-     "why": "imports post_actions.ts, closing the cycle"
+     "why": "imports post_actions.ts, closing the cycle",
+     "action": "Remove this import so actions/views no longer depends on src/actions; move what it needs into actions/views or a shared module",
+     "code": "import * as PostActions from 'actions/post_actions';",
+     "uses": []
+    },
+    {
+     "path": "webapp/channels/src/actions/views/drafts.ts",
+     "start": 16,
+     "end": 16,
+     "why": "imports storage.ts, closing the cycle",
+     "action": "Remove this import so actions/views no longer depends on src/actions; move what it needs into actions/views or a shared module",
+     "code": "import {setGlobalItem} from 'actions/storage';",
+     "uses": [
+      62,
+      74,
+      141
+     ]
+    },
+    {
+     "path": "webapp/channels/src/actions/views/onboarding_tasks.ts",
+     "start": 7,
+     "end": 7,
+     "why": "imports global_actions.tsx, closing the cycle",
+     "action": "Remove this import so actions/views no longer depends on src/actions; move what it needs into actions/views or a shared module",
+     "code": "import {getTeamRedirectChannelIfIsAccesible} from 'actions/global_actions';",
+     "uses": [
+      31
+     ]
+    },
+    {
+     "path": "webapp/channels/src/actions/views/posts.ts",
+     "start": 26,
+     "end": 26,
+     "why": "imports hooks.ts, closing the cycle",
+     "action": "Remove this import so actions/views no longer depends on src/actions; move what it needs into actions/views or a shared module",
+     "code": "import {runMessageWillBePostedHooks} from '../hooks';",
+     "uses": [
+      85
+     ]
     }
    ]
   },
@@ -1124,7 +1462,9 @@
      "path": "server/public/model/config.go",
      "start": 549,
      "end": 1127,
-     "why": "largest complexity in SetDefaults"
+     "why": "largest complexity in SetDefaults",
+     "action": "Split the file by responsibility; start by moving SetDefaults into its own class or module",
+     "code": "func (s *ServiceSettings) SetDefaults(isUpdate bool) {"
     }
    ],
    "explanation": {
@@ -1156,7 +1496,9 @@
      "path": "server/public/model/client4.go",
      "start": 2088,
      "end": 2139,
-     "why": "largest complexity in GetUsersForReporting"
+     "why": "largest complexity in GetUsersForReporting",
+     "action": "Split the file by responsibility; start by moving GetUsersForReporting into its own class or module",
+     "code": "func (c *Client4) GetUsersForReporting(ctx context.Context, options *UserReportOptions) ([]*UserReport, *Response, error) {"
     }
    ]
   },
@@ -1182,7 +1524,9 @@
      "path": "webapp/platform/client/src/client4.ts",
      "start": 4996,
      "end": 5060,
-     "why": "largest complexity in async"
+     "why": "largest complexity in async",
+     "action": "Split the file by responsibility; start by moving async into its own class or module",
+     "code": "private doFetchWithResponse = async <ClientDataResponse>(url: string, options: Options): Promise<ClientResponse<ClientDataResponse>> => {"
     }
    ]
   },
@@ -1208,7 +1552,9 @@
      "path": "server/channels/store/sqlstore/channel_store.go",
      "start": 3778,
      "end": 3910,
-     "why": "largest complexity in channelSearchQuery"
+     "why": "largest complexity in channelSearchQuery",
+     "action": "Split the file by responsibility; start by moving channelSearchQuery into its own class or module",
+     "code": "func (s SqlChannelStore) channelSearchQuery(opts *store.ChannelSearchOpts) sq.SelectBuilder {"
     }
    ],
    "explanation": {
@@ -1240,7 +1586,9 @@
      "path": "server/public/plugin/client_rpc_generated.go",
      "start": 29,
      "end": 38,
-     "why": "largest complexity in OnDeactivate"
+     "why": "largest complexity in OnDeactivate",
+     "action": "Split the file by responsibility; start by moving OnDeactivate into its own class or module",
+     "code": "func (g *hooksRPCClient) OnDeactivate() error {"
     }
    ]
   },
@@ -1266,7 +1614,9 @@
      "path": "webapp/channels/src/components/admin_console/admin_definition.tsx",
      "start": 5583,
      "end": 5616,
-     "why": "largest complexity in onConfigSave"
+     "why": "largest complexity in onConfigSave",
+     "action": "Split the file by responsibility; start by moving onConfigSave into its own class or module",
+     "code": "onConfigSave: (config) => {"
     }
    ]
   },
@@ -1292,7 +1642,9 @@
      "path": "server/channels/app/channel.go",
      "start": 4992,
      "end": 5191,
-     "why": "largest complexity in SetChannelMembers"
+     "why": "largest complexity in SetChannelMembers",
+     "action": "Split the file by responsibility; start by moving SetChannelMembers into its own class or module",
+     "code": "func (a *App) SetChannelMembers(rctx request.CTX, channel *model.Channel, desiredUserIDs []string, adminSet map[string]struct{}, requestorUserID string, batchSi"
     }
    ],
    "explanation": {
@@ -1324,7 +1676,9 @@
      "path": "server/channels/app/post.go",
      "start": 174,
      "end": 622,
-     "why": "largest complexity in CreatePost"
+     "why": "largest complexity in CreatePost",
+     "action": "Split the file by responsibility; start by moving CreatePost into its own class or module",
+     "code": "func (a *App) CreatePost(rctx request.CTX, post *model.Post, channel *model.Channel, flags model.CreatePostFlags) (savedPost *model.Post, isMemberForPreviews bo"
     }
    ],
    "explanation": {
@@ -1356,7 +1710,9 @@
      "path": "server/channels/api4/user.go",
      "start": 852,
      "end": 1184,
-     "why": "largest complexity in getUsers"
+     "why": "largest complexity in getUsers",
+     "action": "Split the file by responsibility; start by moving getUsers into its own class or module",
+     "code": "func getUsers(c *Context, w http.ResponseWriter, r *http.Request) {"
     }
    ],
    "explanation": {
@@ -1388,7 +1744,9 @@
      "path": "server/channels/store/sqlstore/post_store.go",
      "start": 188,
      "end": 368,
-     "why": "largest complexity in SaveMultiple"
+     "why": "largest complexity in SaveMultiple",
+     "action": "Split the file by responsibility; start by moving SaveMultiple into its own class or module",
+     "code": "func (s *SqlPostStore) SaveMultiple(rctx request.CTX, posts []*model.Post) ([]*model.Post, int, error) {"
     }
    ],
    "explanation": {
@@ -1420,7 +1778,9 @@
      "path": "server/channels/api4/channel.go",
      "start": 550,
      "end": 750,
-     "why": "largest complexity in patchChannel"
+     "why": "largest complexity in patchChannel",
+     "action": "Split the file by responsibility; start by moving patchChannel into its own class or module",
+     "code": "func patchChannel(c *Context, w http.ResponseWriter, r *http.Request) {"
     }
    ],
    "explanation": {
@@ -1452,7 +1812,9 @@
      "path": "server/channels/app/user.go",
      "start": 1566,
      "end": 1707,
-     "why": "largest complexity in UpdateUser"
+     "why": "largest complexity in UpdateUser",
+     "action": "Split the file by responsibility; start by moving UpdateUser into its own class or module",
+     "code": "func (a *App) UpdateUser(rctx request.CTX, user *model.User, sendNotifications bool) (*model.User, *model.AppError) {"
     }
    ],
    "explanation": {
@@ -1484,7 +1846,9 @@
      "path": "server/channels/app/import_functions.go",
      "start": 367,
      "end": 1063,
-     "why": "largest complexity in importUser"
+     "why": "largest complexity in importUser",
+     "action": "Split the file by responsibility; start by moving importUser into its own class or module",
+     "code": "func (a *App) importUser(rctx request.CTX, data *imports.UserImportData, dryRun bool, deactivateMissingUsers bool, importedUsers model.ImportedUsersPosture, rep"
     }
    ]
   },
@@ -1510,7 +1874,9 @@
      "path": "webapp/channels/src/actions/websocket_actions.ts",
      "start": 461,
      "end": 827,
-     "why": "largest complexity in handleEvent"
+     "why": "largest complexity in handleEvent",
+     "action": "Split the file by responsibility; start by moving handleEvent into its own class or module",
+     "code": "export function handleEvent(msg: WebSocketMessage) {"
     }
    ]
   },
@@ -1536,7 +1902,9 @@
      "path": "server/channels/store/searchtest/post_layer.go",
      "start": 472,
      "end": 481,
-     "why": "largest complexity in anonymous__0"
+     "why": "largest complexity in anonymous__0",
+     "action": "Split the file by responsibility; start by moving anonymous__0 into its own class or module",
+     "code": "t.Run(tc.name, func(t *testing.T) {"
     }
    ]
   },
@@ -1562,7 +1930,9 @@
      "path": "server/enterprise/metrics/metrics.go",
      "start": 1809,
      "end": 1913,
-     "why": "largest complexity in IncrementWebSocketBroadcast"
+     "why": "largest complexity in IncrementWebSocketBroadcast",
+     "action": "Split the file by responsibility; start by moving IncrementWebSocketBroadcast into its own class or module",
+     "code": "func (mi *MetricsInterfaceImpl) IncrementWebSocketBroadcast(eventType model.WebsocketEventType) {"
     }
    ]
   },
@@ -1588,7 +1958,9 @@
      "path": "server/channels/store/sqlstore/user_store.go",
      "start": 730,
      "end": 777,
-     "why": "largest complexity in applyMultiRoleFilters"
+     "why": "largest complexity in applyMultiRoleFilters",
+     "action": "Split the file by responsibility; start by moving applyMultiRoleFilters into its own class or module",
+     "code": "func applyMultiRoleFilters(query sq.SelectBuilder, systemRoles []string, teamRoles []string, channelRoles []string) sq.SelectBuilder {"
     }
    ]
   },
@@ -1614,7 +1986,9 @@
      "path": "server/channels/app/access_control.go",
      "start": 342,
      "end": 464,
-     "why": "largest complexity in mergeStoredPolicyExpressions"
+     "why": "largest complexity in mergeStoredPolicyExpressions",
+     "action": "Split the file by responsibility; start by moving mergeStoredPolicyExpressions into its own class or module",
+     "code": "func (a *App) mergeStoredPolicyExpressions(rctx request.CTX, policy *model.AccessControlPolicy, resolver model.MaskingFieldResolver) (bool, *model.AppError) {"
     }
    ]
   },
@@ -1640,7 +2014,9 @@
      "path": "server/enterprise/elasticsearch/opensearch/opensearch.go",
      "start": 430,
      "end": 822,
-     "why": "largest complexity in SearchPosts"
+     "why": "largest complexity in SearchPosts",
+     "action": "Split the file by responsibility; start by moving SearchPosts into its own class or module",
+     "code": "func (os *OpensearchInterfaceImpl) SearchPosts(channels model.ChannelList, searchParams []*model.SearchParams, page, perPage int) ([]string, model.PostSearchMat"
     }
    ]
   },
@@ -1666,40 +2042,9 @@
      "path": "server/channels/app/team.go",
      "start": 1264,
      "end": 1381,
-     "why": "largest complexity in leaveTeam"
-    }
-   ]
-  },
-  {
-   "id": "8ef126fddb",
-   "type": "hidden_coupling",
-   "title": "config/client.go and src/config.ts change together without an import",
-   "severity": 1.0,
-   "files": [
-    "server/config/client.go",
-    "webapp/platform/types/src/config.ts"
-   ],
-   "modules": [
-    "server/config",
-    "webapp/platform/types/src"
-   ],
-   "evidence": {
-    "changed_together": 31,
-    "confidence": 0.72,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "server/config/client.go",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 31 times"
-    },
-    {
-     "path": "webapp/platform/types/src/config.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 31 times"
+     "why": "largest complexity in leaveTeam",
+     "action": "Split the file by responsibility; start by moving leaveTeam into its own class or module",
+     "code": "func (a *App) leaveTeam(rctx request.CTX, team *model.Team, user *model.User, requestorId string, syncCtx *accessControlSyncContext) *model.AppError {"
     }
    ]
   },
@@ -1707,7 +2052,7 @@
    "id": "b97065adff",
    "type": "hidden_coupling",
    "title": "model/config.go and src/config.ts change together without an import",
-   "severity": 1.0,
+   "severity": 0.986,
    "files": [
     "server/public/model/config.go",
     "webapp/platform/types/src/config.ts"
@@ -1718,6 +2063,7 @@
    ],
    "evidence": {
     "changed_together": 60,
+    "weighted_changed_together": 11.0,
     "confidence": 0.71,
     "static_dependency": false
    },
@@ -1726,27 +2072,65 @@
      "path": "server/public/model/config.go",
      "start": 1,
      "end": 1,
-     "why": "co-changed 60 times"
+     "why": "co-changed 60 times",
+     "action": "Changed together 60 times without importing each other: look for duplicated logic or an implicit contract with config.ts and extract it"
     },
     {
      "path": "webapp/platform/types/src/config.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 60 times"
+     "why": "co-changed 60 times",
+     "action": "Changed together 60 times without importing each other: look for duplicated logic or an implicit contract with config.go and extract it"
     }
    ],
    "explanation": {
-    "judgement": "`server/public/model/config.go` and `webapp/platform/types/src/config.ts` co-changed 60 times, with 0.71 confidence, despite no detected static dependency. The supplied excerpts show only copyright headers at line 1, so they do not establish what shared contract, if any, needs coordination.",
-    "why_it_matters": "If these files encode the same configuration contract, changes may need to stay synchronized even though the code has no import connecting them.",
-    "suggested_action": "Review the full files and their paired change history, then add a contract-parity test if they define matching configuration fields.",
+    "judgement": "Git history reports that `server/public/model/config.go` and `webapp/platform/types/src/config.ts` changed together 60 times. Static analysis found no dependency between them, and the provided excerpts contain only copyright headers (both at line 1), so they do not show what links the changes.",
+    "why_it_matters": "Repeated coordinated changes without a detected dependency may indicate a relationship that is not explicit in the code.",
+    "suggested_action": "Review representative commits that changed both files to identify and document the shared contract, if one exists.",
     "source": "llm:gpt-6-luna"
    }
+  },
+  {
+   "id": "8ef126fddb",
+   "type": "hidden_coupling",
+   "title": "config/client.go and src/config.ts change together without an import",
+   "severity": 0.461,
+   "files": [
+    "server/config/client.go",
+    "webapp/platform/types/src/config.ts"
+   ],
+   "modules": [
+    "server/config",
+    "webapp/platform/types/src"
+   ],
+   "evidence": {
+    "changed_together": 31,
+    "weighted_changed_together": 5.1,
+    "confidence": 0.72,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/config/client.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 31 times",
+     "action": "Changed together 31 times without importing each other: look for duplicated logic or an implicit contract with config.ts and extract it"
+    },
+    {
+     "path": "webapp/platform/types/src/config.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 31 times",
+     "action": "Changed together 31 times without importing each other: look for duplicated logic or an implicit contract with client.go and extract it"
+    }
+   ]
   },
   {
    "id": "d21d7fff2d",
    "type": "hidden_coupling",
    "title": "config/client.go and admin_console/admin_definition.tsx change together without an import",
-   "severity": 0.848,
+   "severity": 0.43,
    "files": [
     "server/config/client.go",
     "webapp/channels/src/components/admin_console/admin_definition.tsx"
@@ -1757,6 +2141,7 @@
    ],
    "evidence": {
     "changed_together": 27,
+    "weighted_changed_together": 5.5,
     "confidence": 0.63,
     "static_dependency": false
    },
@@ -1765,13 +2150,15 @@
      "path": "server/config/client.go",
      "start": 1,
      "end": 1,
-     "why": "co-changed 27 times"
+     "why": "co-changed 27 times",
+     "action": "Changed together 27 times without importing each other: look for duplicated logic or an implicit contract with admin_definition.tsx and extract it"
     },
     {
      "path": "webapp/channels/src/components/admin_console/admin_definition.tsx",
      "start": 1,
      "end": 1,
-     "why": "co-changed 27 times"
+     "why": "co-changed 27 times",
+     "action": "Changed together 27 times without importing each other: look for duplicated logic or an implicit contract with client.go and extract it"
     }
    ]
   },
@@ -1779,7 +2166,7 @@
    "id": "5ef7269a36",
    "type": "hidden_coupling",
    "title": "app/metrics.go and metrics/metrics.go change together without an import",
-   "severity": 0.604,
+   "severity": 0.409,
    "files": [
     "server/channels/app/metrics.go",
     "server/enterprise/metrics/metrics.go"
@@ -1790,6 +2177,7 @@
    ],
    "evidence": {
     "changed_together": 13,
+    "weighted_changed_together": 3.5,
     "confidence": 0.93,
     "static_dependency": false
    },
@@ -1798,112 +2186,15 @@
      "path": "server/channels/app/metrics.go",
      "start": 1,
      "end": 1,
-     "why": "co-changed 13 times"
+     "why": "co-changed 13 times",
+     "action": "Changed together 13 times without importing each other: look for duplicated logic or an implicit contract with metrics.go and extract it"
     },
     {
      "path": "server/enterprise/metrics/metrics.go",
      "start": 1,
      "end": 1,
-     "why": "co-changed 13 times"
-    }
-   ]
-  },
-  {
-   "id": "d66ceb5793",
-   "type": "hidden_coupling",
-   "title": "model/integration_action.go and utils/dialog_conversion.ts change together without an import",
-   "severity": 0.563,
-   "files": [
-    "server/public/model/integration_action.go",
-    "webapp/channels/src/utils/dialog_conversion.ts"
-   ],
-   "modules": [
-    "server/public/model",
-    "webapp/channels/src/utils"
-   ],
-   "evidence": {
-    "changed_together": 13,
-    "confidence": 0.87,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "server/public/model/integration_action.go",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 13 times"
-    },
-    {
-     "path": "webapp/channels/src/utils/dialog_conversion.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 13 times"
-    }
-   ]
-  },
-  {
-   "id": "9f56f29eb8",
-   "type": "hidden_coupling",
-   "title": "plugins/registry.ts and plugins/index.ts change together without an import",
-   "severity": 0.554,
-   "files": [
-    "webapp/channels/src/plugins/registry.ts",
-    "webapp/channels/src/reducers/plugins/index.ts"
-   ],
-   "modules": [
-    "webapp/channels/src/plugins",
-    "webapp/channels/src/reducers/plugins"
-   ],
-   "evidence": {
-    "changed_together": 12,
-    "confidence": 0.92,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "webapp/channels/src/plugins/registry.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 12 times"
-    },
-    {
-     "path": "webapp/channels/src/reducers/plugins/index.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 12 times"
-    }
-   ]
-  },
-  {
-   "id": "c21c48dc29",
-   "type": "hidden_coupling",
-   "title": "model/integration_action.go and apps_form/apps_form_component.tsx change together without an import",
-   "severity": 0.528,
-   "files": [
-    "server/public/model/integration_action.go",
-    "webapp/channels/src/components/apps_form/apps_form_component.tsx"
-   ],
-   "modules": [
-    "server/public/model",
-    "webapp/channels/src/components/apps_form"
-   ],
-   "evidence": {
-    "changed_together": 13,
-    "confidence": 0.81,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "server/public/model/integration_action.go",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 13 times"
-    },
-    {
-     "path": "webapp/channels/src/components/apps_form/apps_form_component.tsx",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 13 times"
+     "why": "co-changed 13 times",
+     "action": "Changed together 13 times without importing each other: look for duplicated logic or an implicit contract with metrics.go and extract it"
     }
    ]
   },
@@ -1911,7 +2202,7 @@
    "id": "e717527236",
    "type": "hidden_coupling",
    "title": "actions/websocket_actions.ts and src/websocket_messages.ts change together without an import",
-   "severity": 0.504,
+   "severity": 0.318,
    "files": [
     "webapp/channels/src/actions/websocket_actions.ts",
     "webapp/platform/client/src/websocket_messages.ts"
@@ -1922,6 +2213,7 @@
    ],
    "evidence": {
     "changed_together": 11,
+    "weighted_changed_together": 2.8,
     "confidence": 0.92,
     "static_dependency": false
    },
@@ -1930,178 +2222,87 @@
      "path": "webapp/channels/src/actions/websocket_actions.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 11 times"
+     "why": "co-changed 11 times",
+     "action": "Changed together 11 times without importing each other: look for duplicated logic or an implicit contract with websocket_messages.ts and extract it"
     },
     {
      "path": "webapp/platform/client/src/websocket_messages.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 11 times"
+     "why": "co-changed 11 times",
+     "action": "Changed together 11 times without importing each other: look for duplicated logic or an implicit contract with websocket_actions.ts and extract it"
     }
    ]
   },
   {
-   "id": "f42cf1d7b7",
+   "id": "9f56f29eb8",
    "type": "hidden_coupling",
-   "title": "model/integration_action.go and src/integrations.ts change together without an import",
-   "severity": 0.467,
+   "title": "plugins/registry.ts and plugins/index.ts change together without an import",
+   "severity": 0.244,
    "files": [
-    "server/public/model/integration_action.go",
-    "webapp/platform/types/src/integrations.ts"
+    "webapp/channels/src/plugins/registry.ts",
+    "webapp/channels/src/reducers/plugins/index.ts"
+   ],
+   "modules": [
+    "webapp/channels/src/plugins",
+    "webapp/channels/src/reducers/plugins"
+   ],
+   "evidence": {
+    "changed_together": 12,
+    "weighted_changed_together": 2.1,
+    "confidence": 0.92,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/plugins/registry.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 12 times",
+     "action": "Changed together 12 times without importing each other: look for duplicated logic or an implicit contract with index.ts and extract it"
+    },
+    {
+     "path": "webapp/channels/src/reducers/plugins/index.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 12 times",
+     "action": "Changed together 12 times without importing each other: look for duplicated logic or an implicit contract with registry.ts and extract it"
+    }
+   ]
+  },
+  {
+   "id": "367b9292a4",
+   "type": "hidden_coupling",
+   "title": "model/metrics.go and performance_telemetry/reporter.ts change together without an import",
+   "severity": 0.217,
+   "files": [
+    "server/public/model/metrics.go",
+    "webapp/channels/src/utils/performance_telemetry/reporter.ts"
    ],
    "modules": [
     "server/public/model",
-    "webapp/platform/types/src"
+    "webapp/channels/src/utils/performance_telemetry"
    ],
    "evidence": {
-    "changed_together": 14,
-    "confidence": 0.67,
+    "changed_together": 7,
+    "weighted_changed_together": 2.2,
+    "confidence": 0.78,
     "static_dependency": false
    },
    "locations": [
     {
-     "path": "server/public/model/integration_action.go",
+     "path": "server/public/model/metrics.go",
      "start": 1,
      "end": 1,
-     "why": "co-changed 14 times"
+     "why": "co-changed 7 times",
+     "action": "Changed together 7 times without importing each other: look for duplicated logic or an implicit contract with reporter.ts and extract it"
     },
     {
-     "path": "webapp/platform/types/src/integrations.ts",
+     "path": "webapp/channels/src/utils/performance_telemetry/reporter.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 14 times"
-    }
-   ]
-  },
-  {
-   "id": "018e7bf0b1",
-   "type": "hidden_coupling",
-   "title": "app/permissions_migrations.go and constants/permissions.ts change together without an import",
-   "severity": 0.45,
-   "files": [
-    "server/channels/app/permissions_migrations.go",
-    "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
-   ],
-   "modules": [
-    "server/channels/app",
-    "webapp/channels/src/packages/mattermost-redux"
-   ],
-   "evidence": {
-    "changed_together": 9,
-    "confidence": 1.0,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "server/channels/app/permissions_migrations.go",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 9 times"
-    },
-    {
-     "path": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 9 times"
-    }
-   ]
-  },
-  {
-   "id": "330ddeb929",
-   "type": "hidden_coupling",
-   "title": "model/migration.go and constants/permissions.ts change together without an import",
-   "severity": 0.45,
-   "files": [
-    "server/public/model/migration.go",
-    "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
-   ],
-   "modules": [
-    "server/public/model",
-    "webapp/channels/src/packages/mattermost-redux"
-   ],
-   "evidence": {
-    "changed_together": 9,
-    "confidence": 1.0,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "server/public/model/migration.go",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 9 times"
-    },
-    {
-     "path": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 9 times"
-    }
-   ]
-  },
-  {
-   "id": "b9203718f3",
-   "type": "hidden_coupling",
-   "title": "model/permission.go and constants/permissions.ts change together without an import",
-   "severity": 0.45,
-   "files": [
-    "server/public/model/permission.go",
-    "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
-   ],
-   "modules": [
-    "server/public/model",
-    "webapp/channels/src/packages/mattermost-redux"
-   ],
-   "evidence": {
-    "changed_together": 9,
-    "confidence": 1.0,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "server/public/model/permission.go",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 9 times"
-    },
-    {
-     "path": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 9 times"
-    }
-   ]
-  },
-  {
-   "id": "ad705293cf",
-   "type": "hidden_coupling",
-   "title": "model/integration_action.go and src/apps.ts change together without an import",
-   "severity": 0.432,
-   "files": [
-    "server/public/model/integration_action.go",
-    "webapp/platform/types/src/apps.ts"
-   ],
-   "modules": [
-    "server/public/model",
-    "webapp/platform/types/src"
-   ],
-   "evidence": {
-    "changed_together": 11,
-    "confidence": 0.79,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "server/public/model/integration_action.go",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 11 times"
-    },
-    {
-     "path": "webapp/platform/types/src/apps.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 11 times"
+     "why": "co-changed 7 times",
+     "action": "Changed together 7 times without importing each other: look for duplicated logic or an implicit contract with metrics.go and extract it"
     }
    ]
   },
@@ -2109,7 +2310,7 @@
    "id": "4ccca40545",
    "type": "hidden_coupling",
    "title": "properties/property_field.go and sqlstore/property_field_store.go change together without an import",
-   "severity": 0.423,
+   "severity": 0.165,
    "files": [
     "server/channels/app/properties/property_field.go",
     "server/channels/store/sqlstore/property_field_store.go"
@@ -2120,6 +2321,7 @@
    ],
    "evidence": {
     "changed_together": 13,
+    "weighted_changed_together": 2.0,
     "confidence": 0.65,
     "static_dependency": false
    },
@@ -2128,211 +2330,447 @@
      "path": "server/channels/app/properties/property_field.go",
      "start": 1,
      "end": 1,
-     "why": "co-changed 13 times"
+     "why": "co-changed 13 times",
+     "action": "Changed together 13 times without importing each other: look for duplicated logic or an implicit contract with property_field_store.go and extract it"
     },
     {
      "path": "server/channels/store/sqlstore/property_field_store.go",
      "start": 1,
      "end": 1,
-     "why": "co-changed 13 times"
+     "why": "co-changed 13 times",
+     "action": "Changed together 13 times without importing each other: look for duplicated logic or an implicit contract with property_field.go and extract it"
     }
    ]
   },
   {
-   "id": "470e962ab3",
+   "id": "76c1452af5",
    "type": "hidden_coupling",
-   "title": "apps_form_field/apps_form_field.tsx and utils/dialog_conversion.ts change together without an import",
-   "severity": 0.368,
+   "title": "permissions_tree/permissions_tree.tsx and utils/constants.tsx change together without an import",
+   "severity": 0.155,
    "files": [
-    "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx",
-    "webapp/channels/src/utils/dialog_conversion.ts"
+    "webapp/channels/src/components/admin_console/permission_schemes_settings/permissions_tree/permissions_tree.tsx",
+    "webapp/channels/src/utils/constants.tsx"
    ],
    "modules": [
-    "webapp/channels/src/components/apps_form",
+    "webapp/channels/src/components/admin_console",
     "webapp/channels/src/utils"
    ],
    "evidence": {
-    "changed_together": 9,
-    "confidence": 0.82,
+    "changed_together": 8,
+    "weighted_changed_together": 1.5,
+    "confidence": 0.8,
     "static_dependency": false
    },
    "locations": [
     {
-     "path": "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx",
+     "path": "webapp/channels/src/components/admin_console/permission_schemes_settings/permissions_tree/permissions_tree.tsx",
      "start": 1,
      "end": 1,
-     "why": "co-changed 9 times"
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with constants.tsx and extract it"
+    },
+    {
+     "path": "webapp/channels/src/utils/constants.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with permissions_tree.tsx and extract it"
+    }
+   ]
+  },
+  {
+   "id": "d66ceb5793",
+   "type": "hidden_coupling",
+   "title": "model/integration_action.go and utils/dialog_conversion.ts change together without an import",
+   "severity": 0.155,
+   "files": [
+    "server/public/model/integration_action.go",
+    "webapp/channels/src/utils/dialog_conversion.ts"
+   ],
+   "modules": [
+    "server/public/model",
+    "webapp/channels/src/utils"
+   ],
+   "evidence": {
+    "changed_together": 13,
+    "weighted_changed_together": 1.4,
+    "confidence": 0.87,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/public/model/integration_action.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 13 times",
+     "action": "Changed together 13 times without importing each other: look for duplicated logic or an implicit contract with dialog_conversion.ts and extract it"
     },
     {
      "path": "webapp/channels/src/utils/dialog_conversion.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 9 times"
+     "why": "co-changed 13 times",
+     "action": "Changed together 13 times without importing each other: look for duplicated logic or an implicit contract with integration_action.go and extract it"
     }
    ]
   },
   {
-   "id": "73eacec1ba",
+   "id": "2903264c27",
    "type": "hidden_coupling",
-   "title": "store/views.ts and utils/constants.tsx change together without an import",
-   "severity": 0.368,
+   "title": "policy_details/policy_details.tsx and team_access_policies_tab/team_policy_editor.tsx change together without an import",
+   "severity": 0.148,
    "files": [
-    "webapp/channels/src/types/store/views.ts",
-    "webapp/channels/src/utils/constants.tsx"
+    "webapp/channels/src/components/admin_console/access_control/policy_details/policy_details.tsx",
+    "webapp/channels/src/components/team_settings/team_access_policies_tab/team_policy_editor.tsx"
    ],
    "modules": [
-    "webapp/channels/src/types/store",
-    "webapp/channels/src/utils"
+    "webapp/channels/src/components/admin_console",
+    "webapp/channels/src/components/team_settings"
    ],
    "evidence": {
-    "changed_together": 9,
-    "confidence": 0.82,
+    "changed_together": 5,
+    "weighted_changed_together": 1.2,
+    "confidence": 1.0,
     "static_dependency": false
    },
    "locations": [
     {
-     "path": "webapp/channels/src/types/store/views.ts",
+     "path": "webapp/channels/src/components/admin_console/access_control/policy_details/policy_details.tsx",
      "start": 1,
      "end": 1,
-     "why": "co-changed 9 times"
+     "why": "co-changed 5 times",
+     "action": "Changed together 5 times without importing each other: look for duplicated logic or an implicit contract with team_policy_editor.tsx and extract it"
     },
     {
-     "path": "webapp/channels/src/utils/constants.tsx",
+     "path": "webapp/channels/src/components/team_settings/team_access_policies_tab/team_policy_editor.tsx",
      "start": 1,
      "end": 1,
-     "why": "co-changed 9 times"
+     "why": "co-changed 5 times",
+     "action": "Changed together 5 times without importing each other: look for duplicated logic or an implicit contract with policy_details.tsx and extract it"
     }
    ]
   },
   {
-   "id": "e0a22100c4",
+   "id": "e6ae5f2441",
    "type": "hidden_coupling",
-   "title": "actions/admin.ts and src/client4.ts change together without an import",
-   "severity": 0.368,
+   "title": "login/login.tsx and signup/signup.tsx change together without an import",
+   "severity": 0.143,
    "files": [
-    "webapp/channels/src/packages/mattermost-redux/src/actions/admin.ts",
-    "webapp/platform/client/src/client4.ts"
+    "webapp/channels/src/components/login/login.tsx",
+    "webapp/channels/src/components/signup/signup.tsx"
    ],
    "modules": [
-    "webapp/channels/src/packages/mattermost-redux",
-    "webapp/platform/client/src"
+    "webapp/channels/src/components/login",
+    "webapp/channels/src/components/signup"
    ],
    "evidence": {
-    "changed_together": 9,
-    "confidence": 0.82,
+    "changed_together": 6,
+    "weighted_changed_together": 2.1,
+    "confidence": 0.55,
     "static_dependency": false
    },
    "locations": [
     {
-     "path": "webapp/channels/src/packages/mattermost-redux/src/actions/admin.ts",
+     "path": "webapp/channels/src/components/login/login.tsx",
      "start": 1,
      "end": 1,
-     "why": "co-changed 9 times"
+     "why": "co-changed 6 times",
+     "action": "Changed together 6 times without importing each other: look for duplicated logic or an implicit contract with signup.tsx and extract it"
     },
     {
-     "path": "webapp/platform/client/src/client4.ts",
+     "path": "webapp/channels/src/components/signup/signup.tsx",
      "start": 1,
      "end": 1,
-     "why": "co-changed 9 times"
+     "why": "co-changed 6 times",
+     "action": "Changed together 6 times without importing each other: look for duplicated logic or an implicit contract with login.tsx and extract it"
     }
    ]
   },
   {
-   "id": "e80e546066",
+   "id": "c5bbf667b7",
    "type": "hidden_coupling",
-   "title": "apps_form/apps_form_component.tsx and dialog_router/interactive_dialog_adapter.tsx change together without an import",
-   "severity": 0.368,
+   "title": "sqlstore/shared_channel_store.go and sharedchannel/sync_send.go change together without an import",
+   "severity": 0.135,
    "files": [
-    "webapp/channels/src/components/apps_form/apps_form_component.tsx",
-    "webapp/channels/src/components/dialog_router/interactive_dialog_adapter.tsx"
+    "server/channels/store/sqlstore/shared_channel_store.go",
+    "server/platform/services/sharedchannel/sync_send.go"
    ],
    "modules": [
-    "webapp/channels/src/components/apps_form",
-    "webapp/channels/src/components/dialog_router"
+    "server/channels/store",
+    "server/platform/services"
    ],
    "evidence": {
-    "changed_together": 9,
-    "confidence": 0.82,
+    "changed_together": 7,
+    "weighted_changed_together": 1.8,
+    "confidence": 0.58,
     "static_dependency": false
    },
    "locations": [
+    {
+     "path": "server/channels/store/sqlstore/shared_channel_store.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 7 times",
+     "action": "Changed together 7 times without importing each other: look for duplicated logic or an implicit contract with sync_send.go and extract it"
+    },
+    {
+     "path": "server/platform/services/sharedchannel/sync_send.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 7 times",
+     "action": "Changed together 7 times without importing each other: look for duplicated logic or an implicit contract with shared_channel_store.go and extract it"
+    }
+   ]
+  },
+  {
+   "id": "c21c48dc29",
+   "type": "hidden_coupling",
+   "title": "model/integration_action.go and apps_form/apps_form_component.tsx change together without an import",
+   "severity": 0.134,
+   "files": [
+    "server/public/model/integration_action.go",
+    "webapp/channels/src/components/apps_form/apps_form_component.tsx"
+   ],
+   "modules": [
+    "server/public/model",
+    "webapp/channels/src/components/apps_form"
+   ],
+   "evidence": {
+    "changed_together": 13,
+    "weighted_changed_together": 1.3,
+    "confidence": 0.81,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/public/model/integration_action.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 13 times",
+     "action": "Changed together 13 times without importing each other: look for duplicated logic or an implicit contract with apps_form_component.tsx and extract it"
+    },
     {
      "path": "webapp/channels/src/components/apps_form/apps_form_component.tsx",
      "start": 1,
      "end": 1,
-     "why": "co-changed 9 times"
-    },
-    {
-     "path": "webapp/channels/src/components/dialog_router/interactive_dialog_adapter.tsx",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 9 times"
+     "why": "co-changed 13 times",
+     "action": "Changed together 13 times without importing each other: look for duplicated logic or an implicit contract with integration_action.go and extract it"
     }
    ]
   },
   {
-   "id": "bf50976cd5",
+   "id": "c963fdbf70",
    "type": "hidden_coupling",
-   "title": "store/initial_state.ts and src/client4.ts change together without an import",
-   "severity": 0.356,
+   "title": "telemetry/telemetry.go and src/config.ts change together without an import",
+   "severity": 0.13,
    "files": [
-    "webapp/channels/src/packages/mattermost-redux/src/store/initial_state.ts",
-    "webapp/platform/client/src/client4.ts"
+    "server/platform/services/telemetry/telemetry.go",
+    "webapp/platform/types/src/config.ts"
    ],
    "modules": [
-    "webapp/channels/src/packages/mattermost-redux",
-    "webapp/platform/client/src"
+    "server/platform/services",
+    "webapp/platform/types/src"
    ],
    "evidence": {
-    "changed_together": 11,
-    "confidence": 0.65,
+    "changed_together": 14,
+    "weighted_changed_together": 2.1,
+    "confidence": 0.5,
     "static_dependency": false
    },
    "locations": [
     {
-     "path": "webapp/channels/src/packages/mattermost-redux/src/store/initial_state.ts",
+     "path": "server/platform/services/telemetry/telemetry.go",
      "start": 1,
      "end": 1,
-     "why": "co-changed 11 times"
+     "why": "co-changed 14 times",
+     "action": "Changed together 14 times without importing each other: look for duplicated logic or an implicit contract with config.ts and extract it"
     },
     {
-     "path": "webapp/platform/client/src/client4.ts",
+     "path": "webapp/platform/types/src/config.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 11 times"
+     "why": "co-changed 14 times",
+     "action": "Changed together 14 times without importing each other: look for duplicated logic or an implicit contract with telemetry.go and extract it"
     }
    ]
   },
   {
-   "id": "eee352f109",
+   "id": "415c5bce8f",
    "type": "hidden_coupling",
-   "title": "constants/permissions.ts and utils/constants.tsx change together without an import",
-   "severity": 0.356,
+   "title": "properties/property_value.go and sqlstore/property_value_store.go change together without an import",
+   "severity": 0.129,
    "files": [
-    "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts",
-    "webapp/channels/src/utils/constants.tsx"
+    "server/channels/app/properties/property_value.go",
+    "server/channels/store/sqlstore/property_value_store.go"
    ],
    "modules": [
-    "webapp/channels/src/packages/mattermost-redux",
-    "webapp/channels/src/utils"
+    "server/channels/app",
+    "server/channels/store"
    ],
    "evidence": {
     "changed_together": 8,
-    "confidence": 0.89,
+    "weighted_changed_together": 1.7,
+    "confidence": 0.62,
     "static_dependency": false
    },
    "locations": [
     {
-     "path": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts",
+     "path": "server/channels/app/properties/property_value.go",
      "start": 1,
      "end": 1,
-     "why": "co-changed 8 times"
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with property_value_store.go and extract it"
     },
     {
-     "path": "webapp/channels/src/utils/constants.tsx",
+     "path": "server/channels/store/sqlstore/property_value_store.go",
      "start": 1,
      "end": 1,
-     "why": "co-changed 8 times"
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with property_value.go and extract it"
+    }
+   ]
+  },
+  {
+   "id": "72830a2ee2",
+   "type": "hidden_coupling",
+   "title": "model/manifest.go and src/plugins.ts change together without an import",
+   "severity": 0.125,
+   "files": [
+    "server/public/model/manifest.go",
+    "webapp/platform/types/src/plugins.ts"
+   ],
+   "modules": [
+    "server/public/model",
+    "webapp/platform/types/src"
+   ],
+   "evidence": {
+    "changed_together": 5,
+    "weighted_changed_together": 1.4,
+    "confidence": 0.71,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/public/model/manifest.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 5 times",
+     "action": "Changed together 5 times without importing each other: look for duplicated logic or an implicit contract with plugins.ts and extract it"
+    },
+    {
+     "path": "webapp/platform/types/src/plugins.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 5 times",
+     "action": "Changed together 5 times without importing each other: look for duplicated logic or an implicit contract with manifest.go and extract it"
+    }
+   ]
+  },
+  {
+   "id": "f42cf1d7b7",
+   "type": "hidden_coupling",
+   "title": "model/integration_action.go and src/integrations.ts change together without an import",
+   "severity": 0.124,
+   "files": [
+    "server/public/model/integration_action.go",
+    "webapp/platform/types/src/integrations.ts"
+   ],
+   "modules": [
+    "server/public/model",
+    "webapp/platform/types/src"
+   ],
+   "evidence": {
+    "changed_together": 14,
+    "weighted_changed_together": 1.5,
+    "confidence": 0.67,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/public/model/integration_action.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 14 times",
+     "action": "Changed together 14 times without importing each other: look for duplicated logic or an implicit contract with integrations.ts and extract it"
+    },
+    {
+     "path": "webapp/platform/types/src/integrations.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 14 times",
+     "action": "Changed together 14 times without importing each other: look for duplicated logic or an implicit contract with integration_action.go and extract it"
+    }
+   ]
+  },
+  {
+   "id": "f0565a7378",
+   "type": "hidden_coupling",
+   "title": "profile_popover/profile_popover_custom_attributes.tsx and general/user_settings_general.tsx change together without an import",
+   "severity": 0.117,
+   "files": [
+    "webapp/channels/src/components/profile_popover/profile_popover_custom_attributes.tsx",
+    "webapp/channels/src/components/user_settings/general/user_settings_general.tsx"
+   ],
+   "modules": [
+    "webapp/channels/src/components/profile_popover",
+    "webapp/channels/src/components/user_settings"
+   ],
+   "evidence": {
+    "changed_together": 7,
+    "weighted_changed_together": 1.5,
+    "confidence": 0.64,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "webapp/channels/src/components/profile_popover/profile_popover_custom_attributes.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 7 times",
+     "action": "Changed together 7 times without importing each other: look for duplicated logic or an implicit contract with user_settings_general.tsx and extract it"
+    },
+    {
+     "path": "webapp/channels/src/components/user_settings/general/user_settings_general.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 7 times",
+     "action": "Changed together 7 times without importing each other: look for duplicated logic or an implicit contract with profile_popover_custom_attributes.tsx and extract it"
+    }
+   ]
+  },
+  {
+   "id": "ad705293cf",
+   "type": "hidden_coupling",
+   "title": "model/integration_action.go and src/apps.ts change together without an import",
+   "severity": 0.115,
+   "files": [
+    "server/public/model/integration_action.go",
+    "webapp/platform/types/src/apps.ts"
+   ],
+   "modules": [
+    "server/public/model",
+    "webapp/platform/types/src"
+   ],
+   "evidence": {
+    "changed_together": 11,
+    "weighted_changed_together": 1.2,
+    "confidence": 0.79,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "server/public/model/integration_action.go",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 11 times",
+     "action": "Changed together 11 times without importing each other: look for duplicated logic or an implicit contract with apps.ts and extract it"
+    },
+    {
+     "path": "webapp/platform/types/src/apps.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 11 times",
+     "action": "Changed together 11 times without importing each other: look for duplicated logic or an implicit contract with integration_action.go and extract it"
     }
    ]
   },
@@ -2367,7 +2805,9 @@
      "path": "server/public/model/client4.go",
      "start": 2088,
      "end": 2139,
-     "why": "most complex function GetUsersForReporting (complexity 16)"
+     "why": "most complex function GetUsersForReporting (complexity 16)",
+     "action": "Split GetUsersForReporting into smaller functions and add tests before the next change",
+     "code": "func (c *Client4) GetUsersForReporting(ctx context.Context, options *UserReportOptions) ([]*UserReport, *Response, error) {"
     }
    ]
   },
@@ -2404,7 +2844,9 @@
      "path": "server/public/model/config.go",
      "start": 549,
      "end": 1127,
-     "why": "most complex function SetDefaults (complexity 147)"
+     "why": "most complex function SetDefaults (complexity 147)",
+     "action": "Split SetDefaults into smaller functions and add tests before the next change",
+     "code": "func (s *ServiceSettings) SetDefaults(isUpdate bool) {"
     }
    ],
    "explanation": {
@@ -2447,7 +2889,9 @@
      "path": "webapp/platform/client/src/client4.ts",
      "start": 4996,
      "end": 5060,
-     "why": "most complex function async (complexity 18)"
+     "why": "most complex function async (complexity 18)",
+     "action": "Split async into smaller functions and add tests before the next change",
+     "code": "private doFetchWithResponse = async <ClientDataResponse>(url: string, options: Options): Promise<ClientResponse<ClientDataResponse>> => {"
     }
    ]
   },
@@ -2486,7 +2930,9 @@
      "path": "server/channels/app/post.go",
      "start": 174,
      "end": 622,
-     "why": "most complex function CreatePost (complexity 90)"
+     "why": "most complex function CreatePost (complexity 90)",
+     "action": "Split CreatePost into smaller functions and add tests before the next change",
+     "code": "func (a *App) CreatePost(rctx request.CTX, post *model.Post, channel *model.Channel, flags model.CreatePostFlags) (savedPost *model.Post, isMemberForPreviews bo"
     }
    ],
    "explanation": {
@@ -2528,7 +2974,9 @@
      "path": "server/channels/api4/user.go",
      "start": 852,
      "end": 1184,
-     "why": "most complex function getUsers (complexity 90)"
+     "why": "most complex function getUsers (complexity 90)",
+     "action": "Split getUsers into smaller functions and add tests before the next change",
+     "code": "func getUsers(c *Context, w http.ResponseWriter, r *http.Request) {"
     }
    ],
    "explanation": {
@@ -2571,7 +3019,9 @@
      "path": "server/channels/app/channel.go",
      "start": 4992,
      "end": 5191,
-     "why": "most complex function SetChannelMembers (complexity 52)"
+     "why": "most complex function SetChannelMembers (complexity 52)",
+     "action": "Split SetChannelMembers into smaller functions and add tests before the next change",
+     "code": "func (a *App) SetChannelMembers(rctx request.CTX, channel *model.Channel, desiredUserIDs []string, adminSet map[string]struct{}, requestorUserID string, batchSi"
     }
    ],
    "explanation": {
@@ -2613,7 +3063,9 @@
      "path": "server/channels/api4/channel.go",
      "start": 550,
      "end": 750,
-     "why": "most complex function patchChannel (complexity 76)"
+     "why": "most complex function patchChannel (complexity 76)",
+     "action": "Split patchChannel into smaller functions and add tests before the next change",
+     "code": "func patchChannel(c *Context, w http.ResponseWriter, r *http.Request) {"
     }
    ],
    "explanation": {
@@ -2656,7 +3108,9 @@
      "path": "server/channels/app/user.go",
      "start": 1566,
      "end": 1707,
-     "why": "most complex function UpdateUser (complexity 38)"
+     "why": "most complex function UpdateUser (complexity 38)",
+     "action": "Split UpdateUser into smaller functions and add tests before the next change",
+     "code": "func (a *App) UpdateUser(rctx request.CTX, user *model.User, sendNotifications bool) (*model.User, *model.AppError) {"
     }
    ],
    "explanation": {
@@ -2698,7 +3152,9 @@
      "path": "server/channels/store/sqlstore/channel_store.go",
      "start": 3778,
      "end": 3910,
-     "why": "most complex function channelSearchQuery (complexity 29)"
+     "why": "most complex function channelSearchQuery (complexity 29)",
+     "action": "Split channelSearchQuery into smaller functions and add tests before the next change",
+     "code": "func (s SqlChannelStore) channelSearchQuery(opts *store.ChannelSearchOpts) sq.SelectBuilder {"
     }
    ],
    "explanation": {
@@ -2740,7 +3196,9 @@
      "path": "server/channels/app/plugin_api.go",
      "start": 1252,
      "end": 1274,
-     "why": "most complex function HasPermissionToFileAction (complexity 12)"
+     "why": "most complex function HasPermissionToFileAction (complexity 12)",
+     "action": "Split HasPermissionToFileAction into smaller functions and add tests before the next change",
+     "code": "func (api *PluginAPI) HasPermissionToFileAction(sessionID, fileID, action string) bool {"
     }
    ]
   },
@@ -2775,7 +3233,9 @@
      "path": "server/channels/app/server.go",
      "start": 230,
      "end": 748,
-     "why": "most complex function NewServer (complexity 50)"
+     "why": "most complex function NewServer (complexity 50)",
+     "action": "Split NewServer into smaller functions and add tests before the next change",
+     "code": "func NewServer(options ...Option) (*Server, error) {"
     }
    ]
   },
@@ -2811,7 +3271,9 @@
      "path": "server/channels/store/sqlstore/post_store.go",
      "start": 188,
      "end": 368,
-     "why": "most complex function SaveMultiple (complexity 41)"
+     "why": "most complex function SaveMultiple (complexity 41)",
+     "action": "Split SaveMultiple into smaller functions and add tests before the next change",
+     "code": "func (s *SqlPostStore) SaveMultiple(rctx request.CTX, posts []*model.Post) ([]*model.Post, int, error) {"
     }
    ],
    "explanation": {
@@ -2853,7 +3315,9 @@
      "path": "server/channels/app/access_control.go",
      "start": 342,
      "end": 464,
-     "why": "most complex function mergeStoredPolicyExpressions (complexity 27)"
+     "why": "most complex function mergeStoredPolicyExpressions (complexity 27)",
+     "action": "Split mergeStoredPolicyExpressions into smaller functions and add tests before the next change",
+     "code": "func (a *App) mergeStoredPolicyExpressions(rctx request.CTX, policy *model.AccessControlPolicy, resolver model.MaskingFieldResolver) (bool, *model.AppError) {"
     }
    ]
   },
@@ -2890,7 +3354,9 @@
      "path": "server/channels/api4/post.go",
      "start": 905,
      "end": 1061,
-     "why": "most complex function getPostThread (complexity 36)"
+     "why": "most complex function getPostThread (complexity 36)",
+     "action": "Split getPostThread into smaller functions and add tests before the next change",
+     "code": "func getPostThread(c *Context, w http.ResponseWriter, r *http.Request) {"
     }
    ],
    "explanation": {
@@ -2931,7 +3397,9 @@
      "path": "server/channels/app/team.go",
      "start": 1264,
      "end": 1381,
-     "why": "most complex function leaveTeam (complexity 24)"
+     "why": "most complex function leaveTeam (complexity 24)",
+     "action": "Split leaveTeam into smaller functions and add tests before the next change",
+     "code": "func (a *App) leaveTeam(rctx request.CTX, team *model.Team, user *model.User, requestorId string, syncCtx *accessControlSyncContext) *model.AppError {"
     }
    ]
   },
@@ -2967,7 +3435,9 @@
      "path": "server/channels/store/sqlstore/user_store.go",
      "start": 730,
      "end": 777,
-     "why": "most complex function applyMultiRoleFilters (complexity 19)"
+     "why": "most complex function applyMultiRoleFilters (complexity 19)",
+     "action": "Split applyMultiRoleFilters into smaller functions and add tests before the next change",
+     "code": "func applyMultiRoleFilters(query sq.SelectBuilder, systemRoles []string, teamRoles []string, channelRoles []string) sq.SelectBuilder {"
     }
    ]
   },
@@ -3005,7 +3475,9 @@
      "path": "webapp/channels/src/actions/websocket_actions.ts",
      "start": 461,
      "end": 827,
-     "why": "most complex function handleEvent (complexity 97)"
+     "why": "most complex function handleEvent (complexity 97)",
+     "action": "Split handleEvent into smaller functions and add tests before the next change",
+     "code": "export function handleEvent(msg: WebSocketMessage) {"
     }
    ]
   },
@@ -3041,7 +3513,9 @@
      "path": "server/channels/app/notification.go",
      "start": 45,
      "end": 932,
-     "why": "most complex function SendNotifications (complexity 125)"
+     "why": "most complex function SendNotifications (complexity 125)",
+     "action": "Split SendNotifications into smaller functions and add tests before the next change",
+     "code": "func (a *App) SendNotifications(rctx request.CTX, post *model.Post, team *model.Team, channel *model.Channel, sender *model.User, parentPostList *model.PostList"
     }
    ]
   },
@@ -3077,7 +3551,9 @@
      "path": "server/channels/app/import_functions.go",
      "start": 367,
      "end": 1063,
-     "why": "most complex function importUser (complexity 145)"
+     "why": "most complex function importUser (complexity 145)",
+     "action": "Split importUser into smaller functions and add tests before the next change",
+     "code": "func (a *App) importUser(rctx request.CTX, data *imports.UserImportData, dryRun bool, deactivateMissingUsers bool, importedUsers model.ImportedUsersPosture, rep"
     }
    ]
   },
@@ -3112,7 +3588,9 @@
      "path": "server/channels/app/file.go",
      "start": 785,
      "end": 883,
-     "why": "most complex function UploadFileX (complexity 20)"
+     "why": "most complex function UploadFileX (complexity 20)",
+     "action": "Split UploadFileX into smaller functions and add tests before the next change",
+     "code": "func (a *App) UploadFileX(rctx request.CTX, channelID, name string, input io.Reader,"
     }
    ]
   },
@@ -3138,9 +3616,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/utils/utils.tsx",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 65,
+     "why": "imported by and importing many files",
+     "action": "200 files import it and it imports 31: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import {getName} from 'country-list';"
     }
    ]
   },
@@ -3166,9 +3646,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/packages/mattermost-redux/src/action_types/index.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 40,
+     "why": "imported by and importing many files",
+     "action": "132 files import it and it imports 35: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import type {AnyAction} from 'redux';"
     }
    ]
   },
@@ -3194,9 +3676,11 @@
    "locations": [
     {
      "path": "webapp/platform/types/src/store.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 40,
+     "why": "imported by and importing many files",
+     "action": "147 files import it and it imports 32: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import type {AdminState} from './admin';"
     }
    ]
   },
@@ -3222,9 +3706,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/utils/post_utils.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 50,
+     "why": "imported by and importing many files",
+     "action": "45 files import it and it imports 34: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import {useMemo} from 'react';"
     }
    ]
   },
@@ -3250,9 +3736,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/actions/global_actions.tsx",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 54,
+     "why": "imported by and importing many files",
+     "action": "36 files import it and it imports 38: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import {batchActions} from 'redux-batched-actions';"
     }
    ]
   },
@@ -3278,9 +3766,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/packages/mattermost-redux/src/selectors/entities/channels.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 76,
+     "why": "imported by and importing many files",
+     "action": "198 files import it and it imports 21: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import max from 'lodash/max';"
     }
    ]
   },
@@ -3306,9 +3796,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/packages/mattermost-redux/src/actions/posts.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 44,
+     "why": "imported by and importing many files",
+     "action": "36 files import it and it imports 33: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import type {AnyAction} from 'redux';"
     }
    ]
   },
@@ -3334,9 +3826,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/packages/mattermost-redux/src/actions/channels.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 51,
+     "why": "imported by and importing many files",
+     "action": "92 files import it and it imports 22: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import type {AnyAction} from 'redux';"
     }
    ]
   },
@@ -3362,9 +3856,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/actions/post_actions.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 62,
+     "why": "imported by and importing many files",
+     "action": "28 files import it and it imports 37: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import type {AnyAction} from 'redux';"
     }
    ]
   },
@@ -3390,9 +3886,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/actions/views/channel.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 65,
+     "why": "imported by and importing many files",
+     "action": "29 files import it and it imports 31: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import type {AnyAction} from 'redux';"
     }
    ]
   },
@@ -3418,9 +3916,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/actions/views/rhs.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 49,
+     "why": "imported by and importing many files",
+     "action": "61 files import it and it imports 21: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import debounce from 'lodash/debounce';"
     }
    ]
   },
@@ -3446,9 +3946,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/components/admin_console/schema_admin_settings.tsx",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 56,
+     "why": "imported by and importing many files",
+     "action": "20 files import it and it imports 38: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import React, {type JSX} from 'react';"
     }
    ]
   },
@@ -3474,9 +3976,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/actions/admin_actions.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 26,
+     "why": "imported by and importing many files",
+     "action": "43 files import it and it imports 19: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import type {ClusterInfo} from '@mattermost/types/admin';"
     }
    ]
   },
@@ -3502,9 +4006,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/packages/mattermost-redux/src/selectors/entities/posts.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 39,
+     "why": "imported by and importing many files",
+     "action": "63 files import it and it imports 18: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import type {Channel} from '@mattermost/types/channels';"
     }
    ]
   },
@@ -3530,9 +4036,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/packages/mattermost-redux/src/actions/teams.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 26,
+     "why": "imported by and importing many files",
+     "action": "55 files import it and it imports 18: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import type {AnyAction} from 'redux';"
     }
    ]
   },
@@ -3558,9 +4066,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/actions/user_actions.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 39,
+     "why": "imported by and importing many files",
+     "action": "22 files import it and it imports 23: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import {batchActions} from 'redux-batched-actions';"
     }
    ]
   },
@@ -3586,9 +4096,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/types/store/plugins.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 28,
+     "why": "imported by and importing many files",
+     "action": "74 files import it and it imports 17: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import type React from 'react';"
     }
    ]
   },
@@ -3614,9 +4126,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/packages/mattermost-redux/src/actions/admin.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 36,
+     "why": "imported by and importing many files",
+     "action": "38 files import it and it imports 17: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import {batchActions} from 'redux-batched-actions';"
     }
    ]
   },
@@ -3642,9 +4156,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/utils/channel_utils.tsx",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 26,
+     "why": "imported by and importing many files",
+     "action": "27 files import it and it imports 16: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import {ArchiveLockOutlineIcon, ArchiveOutlineIcon, GlobeIcon, LockOutlineIcon} from '@mattermost/compass-icons/components';"
     }
    ]
   },
@@ -3670,9 +4186,11 @@
    "locations": [
     {
      "path": "webapp/channels/src/packages/mattermost-redux/src/actions/threads.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 4,
+     "end": 26,
+     "why": "imported by and importing many files",
+     "action": "15 files import it and it imports 18: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import uniq from 'lodash/uniq';"
     }
    ]
   },
@@ -3698,7 +4216,8 @@
      "path": "server/channels/app/platform/support_packet.go",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -3724,7 +4243,8 @@
      "path": "webapp/channels/src/utils/desktop_api.ts",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -3750,7 +4270,8 @@
      "path": "server/channels/api4/content_flagging.go",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -3776,7 +4297,8 @@
      "path": "webapp/channels/src/components/channel_settings_modal/channel_settings_access_rules_tab.tsx",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -3802,7 +4324,8 @@
      "path": "webapp/channels/src/components/admin_console/global_attributes/global_attributes_table.tsx",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -3828,7 +4351,8 @@
      "path": "webapp/platform/types/src/apps.ts",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -3869,31 +4393,112 @@
      "path": "webapp/channels/src/utils/admin_console_index.tsx",
      "start": 10,
      "end": 10,
-     "why": "depends on less stable admin_definition.tsx"
+     "why": "depends on less stable admin_definition.tsx",
+     "action": "Depend on an interface owned by src/utils instead of importing admin_definition.tsx directly",
+     "code": "import type AdminDefinition from 'components/admin_console/admin_definition';",
+     "uses": []
     },
     {
      "path": "webapp/channels/src/utils/browser_history.tsx",
      "start": 9,
      "end": 9,
-     "why": "depends on less stable module_registry.ts"
+     "why": "depends on less stable module_registry.ts",
+     "action": "Depend on an interface owned by src/utils instead of importing module_registry.ts directly",
+     "code": "import {getModule} from 'module_registry';",
+     "uses": [
+      39
+     ]
     },
     {
      "path": "webapp/channels/src/utils/message_html_to_component.tsx",
      "start": 10,
      "end": 10,
-     "why": "depends on less stable index.tsx"
+     "why": "depends on less stable index.tsx",
+     "action": "Depend on an interface owned by src/utils instead of importing index.tsx directly",
+     "code": "import AtMention from 'components/at_mention';",
+     "uses": [
+      250,
+      258
+     ]
     },
     {
      "path": "webapp/channels/src/utils/message_html_to_component.tsx",
      "start": 11,
      "end": 11,
-     "why": "depends on less stable code_block.tsx"
+     "why": "depends on less stable code_block.tsx",
+     "action": "Depend on an interface owned by src/utils instead of importing code_block.tsx directly",
+     "code": "import CodeBlock from 'components/code_block/code_block';",
+     "uses": [
+      346
+     ]
     },
     {
      "path": "webapp/channels/src/utils/message_html_to_component.tsx",
      "start": 12,
      "end": 12,
-     "why": "depends on less stable entity_mention.tsx"
+     "why": "depends on less stable entity_mention.tsx",
+     "action": "Depend on an interface owned by src/utils instead of importing entity_mention.tsx directly",
+     "code": "import EntityMention from 'components/entity_mention/entity_mention';",
+     "uses": [
+      224,
+      235
+     ]
+    },
+    {
+     "path": "webapp/channels/src/utils/message_html_to_component.tsx",
+     "start": 13,
+     "end": 13,
+     "why": "depends on less stable index.tsx",
+     "action": "Depend on an interface owned by src/utils instead of importing index.tsx directly",
+     "code": "import InlineActionButton from 'components/inline_action_button';",
+     "uses": [
+      192,
+      200
+     ]
+    },
+    {
+     "path": "webapp/channels/src/utils/message_html_to_component.tsx",
+     "start": 14,
+     "end": 14,
+     "why": "depends on less stable index.tsx",
+     "action": "Depend on an interface owned by src/utils instead of importing index.tsx directly",
+     "code": "import InlineEntityLink from 'components/inline_entity_link';",
+     "uses": [
+      151
+     ]
+    },
+    {
+     "path": "webapp/channels/src/utils/message_html_to_component.tsx",
+     "start": 15,
+     "end": 15,
+     "why": "depends on less stable index.ts",
+     "action": "Depend on an interface owned by src/utils instead of importing index.ts directly",
+     "code": "import LatexBlock from 'components/latex_block';",
+     "uses": [
+      319
+     ]
+    },
+    {
+     "path": "webapp/channels/src/utils/message_html_to_component.tsx",
+     "start": 16,
+     "end": 16,
+     "why": "depends on less stable index.ts",
+     "action": "Depend on an interface owned by src/utils instead of importing index.ts directly",
+     "code": "import LatexInline from 'components/latex_inline';",
+     "uses": [
+      334
+     ]
+    },
+    {
+     "path": "webapp/channels/src/utils/message_html_to_component.tsx",
+     "start": 17,
+     "end": 17,
+     "why": "depends on less stable index.ts",
+     "action": "Depend on an interface owned by src/utils instead of importing index.ts directly",
+     "code": "import MarkdownImage from 'components/markdown_image';",
+     "uses": [
+      299
+     ]
     }
    ]
   },
@@ -3931,31 +4536,84 @@
      "path": "webapp/channels/src/components/common/chip/chip.tsx",
      "start": 9,
      "end": 9,
-     "why": "depends on less stable render_emoji.tsx"
+     "why": "depends on less stable render_emoji.tsx",
+     "action": "Depend on an interface owned by components/common instead of importing render_emoji.tsx directly",
+     "code": "import RenderEmoji from 'components/emoji/render_emoji';",
+     "uses": [
+      78
+     ]
     },
     {
      "path": "webapp/channels/src/components/common/hooks/useChannelClassificationBanner.ts",
      "start": 27,
      "end": 27,
-     "why": "depends on less stable index.ts"
+     "why": "depends on less stable index.ts",
+     "action": "Depend on an interface owned by components/common instead of importing index.ts directly",
+     "code": "import {CLASSIFICATIONS_CHANNEL_FIELD_NAME, CLASSIFICATIONS_CHANNEL_OBJECT_TYPE} from 'components/admin_console/classification_markings/utils';",
+     "uses": [
+      196,
+      227,
+      277,
+      280
+     ]
     },
     {
      "path": "webapp/channels/src/components/common/hooks/useChannelClassificationBanner.ts",
      "start": 28,
      "end": 28,
-     "why": "depends on less stable banner_template.ts"
+     "why": "depends on less stable banner_template.ts",
+     "action": "Depend on an interface owned by components/common instead of importing banner_template.ts directly",
+     "code": "import {hasAttributeToken, renderBannerTemplate} from 'components/channel_attributes/banner_template';",
+     "uses": [
+      258,
+      280,
+      326
+     ]
     },
     {
      "path": "webapp/channels/src/components/common/hooks/useGraphAttributeNames.ts",
      "start": 11,
      "end": 11,
-     "why": "depends on less stable assignment_prefetch.ts"
+     "why": "depends on less stable assignment_prefetch.ts",
+     "action": "Depend on an interface owned by components/common instead of importing assignment_prefetch.ts directly",
+     "code": "import {assignmentFallbackLabels} from 'components/property_fields/graph/assignment_prefetch';",
+     "uses": [
+      61
+     ]
     },
     {
      "path": "webapp/channels/src/components/common/hooks/useOpenInvitePeopleModal.ts",
      "start": 9,
      "end": 9,
-     "why": "depends on less stable index.tsx"
+     "why": "depends on less stable index.tsx",
+     "action": "Depend on an interface owned by components/common instead of importing index.tsx directly",
+     "code": "import InvitationModal from 'components/invitation_modal';",
+     "uses": [
+      18
+     ]
+    },
+    {
+     "path": "webapp/channels/src/components/common/hooks/useOpenStartTrialFormModal.ts",
+     "start": 9,
+     "end": 9,
+     "why": "depends on less stable index.tsx",
+     "action": "Depend on an interface owned by components/common instead of importing index.tsx directly",
+     "code": "import StartTrialFormModal from 'components/start_trial_form_modal';",
+     "uses": [
+      18
+     ]
+    },
+    {
+     "path": "webapp/channels/src/components/common/hooks/use_search_results_actions.ts",
+     "start": 14,
+     "end": 14,
+     "why": "depends on less stable types.ts",
+     "action": "Depend on an interface owned by components/common instead of importing types.ts directly",
+     "code": "import type {SearchFilterType} from 'components/search/types';",
+     "uses": [
+      33,
+      50
+     ]
     }
    ]
   },
@@ -3986,19 +4644,37 @@
      "path": "webapp/channels/src/selectors/admin_console.tsx",
      "start": 12,
      "end": 12,
-     "why": "depends on less stable admin_definition.tsx"
+     "why": "depends on less stable admin_definition.tsx",
+     "action": "Depend on an interface owned by src/selectors instead of importing admin_definition.tsx directly",
+     "code": "import AdminDefinition from 'components/admin_console/admin_definition';",
+     "uses": [
+      20,
+      23
+     ]
     },
     {
      "path": "webapp/channels/src/selectors/lhs.ts",
      "start": 11,
      "end": 11,
-     "why": "depends on less stable constants.ts"
+     "why": "depends on less stable constants.ts",
+     "action": "Depend on an interface owned by src/selectors instead of importing constants.ts directly",
+     "code": "import type {SidebarSize} from 'components/resizable_sidebar/constants';",
+     "uses": [
+      21
+     ]
     },
     {
      "path": "webapp/channels/src/selectors/onboarding.ts",
      "start": 10,
      "end": 10,
-     "why": "depends on less stable index.ts"
+     "why": "depends on less stable index.ts",
+     "action": "Depend on an interface owned by src/selectors instead of importing index.ts directly",
+     "code": "import {OnboardingTaskCategory, OnboardingTaskList} from 'components/onboarding_tasks';",
+     "uses": [
+      82,
+      114,
+      120
+     ]
     }
    ]
   },
@@ -4032,31 +4708,57 @@
      "path": "webapp/channels/src/components/widgets/advanced_textbox/advanced_textbox.tsx",
      "start": 8,
      "end": 8,
-     "why": "depends on less stable show_formatting.tsx"
+     "why": "depends on less stable show_formatting.tsx",
+     "action": "Depend on an interface owned by components/widgets instead of importing show_formatting.tsx directly",
+     "code": "import ShowFormat from 'components/advanced_text_editor/show_formatting/show_formatting';",
+     "uses": [
+      143
+     ]
     },
     {
      "path": "webapp/channels/src/components/widgets/advanced_textbox/advanced_textbox.tsx",
      "start": 9,
      "end": 9,
-     "why": "depends on less stable index.ts"
+     "why": "depends on less stable index.ts",
+     "action": "Depend on an interface owned by components/widgets instead of importing index.ts directly",
+     "code": "import Textbox from 'components/textbox';",
+     "uses": [
+      124
+     ]
     },
     {
      "path": "webapp/channels/src/components/widgets/menu/menu_items/menu_cloud_trial.tsx",
      "start": 16,
      "end": 16,
-     "why": "depends on less stable trial_benefits_modal.tsx"
+     "why": "depends on less stable trial_benefits_modal.tsx",
+     "action": "Depend on an interface owned by components/widgets instead of importing trial_benefits_modal.tsx directly",
+     "code": "import TrialBenefitsModal from 'components/trial_benefits_modal/trial_benefits_modal';",
+     "uses": [
+      39
+     ]
     },
     {
      "path": "webapp/channels/src/components/widgets/menu/menu_items/restricted_indicator.tsx",
      "start": 11,
      "end": 11,
-     "why": "depends on less stable feature_restricted_modal.tsx"
+     "why": "depends on less stable feature_restricted_modal.tsx",
+     "action": "Depend on an interface owned by components/widgets instead of importing feature_restricted_modal.tsx directly",
+     "code": "import FeatureRestrictedModal from 'components/feature_restricted_modal/feature_restricted_modal';",
+     "uses": [
+      112
+     ]
     },
     {
      "path": "webapp/channels/src/components/widgets/users/avatars/avatars.tsx",
      "start": 17,
      "end": 17,
-     "why": "depends on less stable index.ts"
+     "why": "depends on less stable index.ts",
+     "action": "Depend on an interface owned by components/widgets instead of importing index.ts directly",
+     "code": "import ProfilePopover from 'components/profile_popover';",
+     "uses": [
+      65,
+      81
+     ]
     }
    ]
   },
@@ -4085,13 +4787,19 @@
      "path": "server/channels/store/sqlstore",
      "start": 1,
      "end": 1,
-     "why": "imports hashers"
+     "why": "imports hashers",
+     "action": "Breaks 'Store layer depends on app/API layer': remove this import or move the code to an allowed layer",
+     "code": "",
+     "uses": []
     },
     {
      "path": "server/channels/store/storetest",
      "start": 1,
      "end": 1,
-     "why": "imports hashers"
+     "why": "imports hashers",
+     "action": "Breaks 'Store layer depends on app/API layer': remove this import or move the code to an allowed layer",
+     "code": "",
+     "uses": []
     }
    ]
   }

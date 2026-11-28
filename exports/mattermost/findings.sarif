@@ -1930,6 +1930,57 @@
      "ruleId": "hidden_coupling",
      "level": "warning",
      "message": {
+      "text": "model/config.go and src/config.ts change together without an import. Git history reports that `server/public/model/config.go` and `webapp/platform/types/src/config.ts` changed together 60 times. Static analysis found no dependency between them, and the provided excerpts contain only copyright headers (both at line 1), so they do not show what links the changes."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/config.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 60 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/platform/types/src/config.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 60 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "b97065adff"
+     },
+     "properties": {
+      "severity": 0.986,
+      "evidence": {
+       "changed_together": 60,
+       "weighted_changed_together": 11.0,
+       "confidence": 0.71,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
       "text": "config/client.go and src/config.ts change together without an import"
      },
      "locations": [
@@ -1968,9 +2019,10 @@
       "findingId": "8ef126fddb"
      },
      "properties": {
-      "severity": 1.0,
+      "severity": 0.461,
       "evidence": {
        "changed_together": 31,
+       "weighted_changed_together": 5.1,
        "confidence": 0.72,
        "static_dependency": false
       }
@@ -1978,57 +2030,7 @@
     },
     {
      "ruleId": "hidden_coupling",
-     "level": "warning",
-     "message": {
-      "text": "model/config.go and src/config.ts change together without an import. `server/public/model/config.go` and `webapp/platform/types/src/config.ts` co-changed 60 times, with 0.71 confidence, despite no detected static dependency. The supplied excerpts show only copyright headers at line 1, so they do not establish what shared contract, if any, needs coordination."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "server/public/model/config.go"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 60 times"
-       }
-      }
-     ],
-     "relatedLocations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "webapp/platform/types/src/config.ts"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 60 times"
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "findingId": "b97065adff"
-     },
-     "properties": {
-      "severity": 1.0,
-      "evidence": {
-       "changed_together": 60,
-       "confidence": 0.71,
-       "static_dependency": false
-      }
-     }
-    },
-    {
-     "ruleId": "hidden_coupling",
-     "level": "warning",
+     "level": "note",
      "message": {
       "text": "config/client.go and admin_console/admin_definition.tsx change together without an import"
      },
@@ -2068,9 +2070,10 @@
       "findingId": "d21d7fff2d"
      },
      "properties": {
-      "severity": 0.848,
+      "severity": 0.43,
       "evidence": {
        "changed_together": 27,
+       "weighted_changed_together": 5.5,
        "confidence": 0.63,
        "static_dependency": false
       }
@@ -2118,160 +2121,11 @@
       "findingId": "5ef7269a36"
      },
      "properties": {
-      "severity": 0.604,
+      "severity": 0.409,
       "evidence": {
        "changed_together": 13,
+       "weighted_changed_together": 3.5,
        "confidence": 0.93,
-       "static_dependency": false
-      }
-     }
-    },
-    {
-     "ruleId": "hidden_coupling",
-     "level": "note",
-     "message": {
-      "text": "model/integration_action.go and utils/dialog_conversion.ts change together without an import"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "server/public/model/integration_action.go"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 13 times"
-       }
-      }
-     ],
-     "relatedLocations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "webapp/channels/src/utils/dialog_conversion.ts"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 13 times"
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "findingId": "d66ceb5793"
-     },
-     "properties": {
-      "severity": 0.563,
-      "evidence": {
-       "changed_together": 13,
-       "confidence": 0.87,
-       "static_dependency": false
-      }
-     }
-    },
-    {
-     "ruleId": "hidden_coupling",
-     "level": "note",
-     "message": {
-      "text": "plugins/registry.ts and plugins/index.ts change together without an import"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "webapp/channels/src/plugins/registry.ts"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 12 times"
-       }
-      }
-     ],
-     "relatedLocations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "webapp/channels/src/reducers/plugins/index.ts"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 12 times"
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "findingId": "9f56f29eb8"
-     },
-     "properties": {
-      "severity": 0.554,
-      "evidence": {
-       "changed_together": 12,
-       "confidence": 0.92,
-       "static_dependency": false
-      }
-     }
-    },
-    {
-     "ruleId": "hidden_coupling",
-     "level": "note",
-     "message": {
-      "text": "model/integration_action.go and apps_form/apps_form_component.tsx change together without an import"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "server/public/model/integration_action.go"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 13 times"
-       }
-      }
-     ],
-     "relatedLocations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "webapp/channels/src/components/apps_form/apps_form_component.tsx"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 13 times"
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "findingId": "c21c48dc29"
-     },
-     "properties": {
-      "severity": 0.528,
-      "evidence": {
-       "changed_together": 13,
-       "confidence": 0.81,
        "static_dependency": false
       }
      }
@@ -2318,9 +2172,10 @@
       "findingId": "e717527236"
      },
      "properties": {
-      "severity": 0.504,
+      "severity": 0.318,
       "evidence": {
        "changed_together": 11,
+       "weighted_changed_together": 2.8,
        "confidence": 0.92,
        "static_dependency": false
       }
@@ -2330,13 +2185,13 @@
      "ruleId": "hidden_coupling",
      "level": "note",
      "message": {
-      "text": "model/integration_action.go and src/integrations.ts change together without an import"
+      "text": "plugins/registry.ts and plugins/index.ts change together without an import"
      },
      "locations": [
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "server/public/model/integration_action.go"
+         "uri": "webapp/channels/src/plugins/registry.ts"
         },
         "region": {
          "startLine": 1,
@@ -2344,7 +2199,7 @@
         }
        },
        "message": {
-        "text": "co-changed 14 times"
+        "text": "co-changed 12 times"
        }
       }
      ],
@@ -2352,7 +2207,7 @@
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "webapp/platform/types/src/integrations.ts"
+         "uri": "webapp/channels/src/reducers/plugins/index.ts"
         },
         "region": {
          "startLine": 1,
@@ -2360,18 +2215,19 @@
         }
        },
        "message": {
-        "text": "co-changed 14 times"
+        "text": "co-changed 12 times"
        }
       }
      ],
      "partialFingerprints": {
-      "findingId": "f42cf1d7b7"
+      "findingId": "9f56f29eb8"
      },
      "properties": {
-      "severity": 0.467,
+      "severity": 0.244,
       "evidence": {
-       "changed_together": 14,
-       "confidence": 0.67,
+       "changed_together": 12,
+       "weighted_changed_together": 2.1,
+       "confidence": 0.92,
        "static_dependency": false
       }
      }
@@ -2380,13 +2236,13 @@
      "ruleId": "hidden_coupling",
      "level": "note",
      "message": {
-      "text": "app/permissions_migrations.go and constants/permissions.ts change together without an import"
+      "text": "model/metrics.go and performance_telemetry/reporter.ts change together without an import"
      },
      "locations": [
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "server/channels/app/permissions_migrations.go"
+         "uri": "server/public/model/metrics.go"
         },
         "region": {
          "startLine": 1,
@@ -2394,7 +2250,7 @@
         }
        },
        "message": {
-        "text": "co-changed 9 times"
+        "text": "co-changed 7 times"
        }
       }
      ],
@@ -2402,7 +2258,7 @@
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
+         "uri": "webapp/channels/src/utils/performance_telemetry/reporter.ts"
         },
         "region": {
          "startLine": 1,
@@ -2410,168 +2266,19 @@
         }
        },
        "message": {
-        "text": "co-changed 9 times"
+        "text": "co-changed 7 times"
        }
       }
      ],
      "partialFingerprints": {
-      "findingId": "018e7bf0b1"
+      "findingId": "367b9292a4"
      },
      "properties": {
-      "severity": 0.45,
+      "severity": 0.217,
       "evidence": {
-       "changed_together": 9,
-       "confidence": 1.0,
-       "static_dependency": false
-      }
-     }
-    },
-    {
-     "ruleId": "hidden_coupling",
-     "level": "note",
-     "message": {
-      "text": "model/migration.go and constants/permissions.ts change together without an import"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "server/public/model/migration.go"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 9 times"
-       }
-      }
-     ],
-     "relatedLocations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 9 times"
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "findingId": "330ddeb929"
-     },
-     "properties": {
-      "severity": 0.45,
-      "evidence": {
-       "changed_together": 9,
-       "confidence": 1.0,
-       "static_dependency": false
-      }
-     }
-    },
-    {
-     "ruleId": "hidden_coupling",
-     "level": "note",
-     "message": {
-      "text": "model/permission.go and constants/permissions.ts change together without an import"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "server/public/model/permission.go"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 9 times"
-       }
-      }
-     ],
-     "relatedLocations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 9 times"
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "findingId": "b9203718f3"
-     },
-     "properties": {
-      "severity": 0.45,
-      "evidence": {
-       "changed_together": 9,
-       "confidence": 1.0,
-       "static_dependency": false
-      }
-     }
-    },
-    {
-     "ruleId": "hidden_coupling",
-     "level": "note",
-     "message": {
-      "text": "model/integration_action.go and src/apps.ts change together without an import"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "server/public/model/integration_action.go"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 11 times"
-       }
-      }
-     ],
-     "relatedLocations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "webapp/platform/types/src/apps.ts"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 11 times"
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "findingId": "ad705293cf"
-     },
-     "properties": {
-      "severity": 0.432,
-      "evidence": {
-       "changed_together": 11,
-       "confidence": 0.79,
+       "changed_together": 7,
+       "weighted_changed_together": 2.2,
+       "confidence": 0.78,
        "static_dependency": false
       }
      }
@@ -2618,9 +2325,10 @@
       "findingId": "4ccca40545"
      },
      "properties": {
-      "severity": 0.423,
+      "severity": 0.165,
       "evidence": {
        "changed_together": 13,
+       "weighted_changed_together": 2.0,
        "confidence": 0.65,
        "static_dependency": false
       }
@@ -2630,13 +2338,13 @@
      "ruleId": "hidden_coupling",
      "level": "note",
      "message": {
-      "text": "apps_form_field/apps_form_field.tsx and utils/dialog_conversion.ts change together without an import"
+      "text": "permissions_tree/permissions_tree.tsx and utils/constants.tsx change together without an import"
      },
      "locations": [
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "webapp/channels/src/components/apps_form/apps_form_field/apps_form_field.tsx"
+         "uri": "webapp/channels/src/components/admin_console/permission_schemes_settings/permissions_tree/permissions_tree.tsx"
         },
         "region": {
          "startLine": 1,
@@ -2644,7 +2352,58 @@
         }
        },
        "message": {
-        "text": "co-changed 9 times"
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/utils/constants.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 8 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "76c1452af5"
+     },
+     "properties": {
+      "severity": 0.155,
+      "evidence": {
+       "changed_together": 8,
+       "weighted_changed_together": 1.5,
+       "confidence": 0.8,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "model/integration_action.go and utils/dialog_conversion.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/integration_action.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 13 times"
        }
       }
      ],
@@ -2660,18 +2419,19 @@
         }
        },
        "message": {
-        "text": "co-changed 9 times"
+        "text": "co-changed 13 times"
        }
       }
      ],
      "partialFingerprints": {
-      "findingId": "470e962ab3"
+      "findingId": "d66ceb5793"
      },
      "properties": {
-      "severity": 0.368,
+      "severity": 0.155,
       "evidence": {
-       "changed_together": 9,
-       "confidence": 0.82,
+       "changed_together": 13,
+       "weighted_changed_together": 1.4,
+       "confidence": 0.87,
        "static_dependency": false
       }
      }
@@ -2680,13 +2440,13 @@
      "ruleId": "hidden_coupling",
      "level": "note",
      "message": {
-      "text": "store/views.ts and utils/constants.tsx change together without an import"
+      "text": "policy_details/policy_details.tsx and team_access_policies_tab/team_policy_editor.tsx change together without an import"
      },
      "locations": [
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "webapp/channels/src/types/store/views.ts"
+         "uri": "webapp/channels/src/components/admin_console/access_control/policy_details/policy_details.tsx"
         },
         "region": {
          "startLine": 1,
@@ -2694,7 +2454,7 @@
         }
        },
        "message": {
-        "text": "co-changed 9 times"
+        "text": "co-changed 5 times"
        }
       }
      ],
@@ -2702,7 +2462,7 @@
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "webapp/channels/src/utils/constants.tsx"
+         "uri": "webapp/channels/src/components/team_settings/team_access_policies_tab/team_policy_editor.tsx"
         },
         "region": {
          "startLine": 1,
@@ -2710,18 +2470,19 @@
         }
        },
        "message": {
-        "text": "co-changed 9 times"
+        "text": "co-changed 5 times"
        }
       }
      ],
      "partialFingerprints": {
-      "findingId": "73eacec1ba"
+      "findingId": "2903264c27"
      },
      "properties": {
-      "severity": 0.368,
+      "severity": 0.148,
       "evidence": {
-       "changed_together": 9,
-       "confidence": 0.82,
+       "changed_together": 5,
+       "weighted_changed_together": 1.2,
+       "confidence": 1.0,
        "static_dependency": false
       }
      }
@@ -2730,13 +2491,13 @@
      "ruleId": "hidden_coupling",
      "level": "note",
      "message": {
-      "text": "actions/admin.ts and src/client4.ts change together without an import"
+      "text": "login/login.tsx and signup/signup.tsx change together without an import"
      },
      "locations": [
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "webapp/channels/src/packages/mattermost-redux/src/actions/admin.ts"
+         "uri": "webapp/channels/src/components/login/login.tsx"
         },
         "region": {
          "startLine": 1,
@@ -2744,7 +2505,7 @@
         }
        },
        "message": {
-        "text": "co-changed 9 times"
+        "text": "co-changed 6 times"
        }
       }
      ],
@@ -2752,7 +2513,7 @@
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "webapp/platform/client/src/client4.ts"
+         "uri": "webapp/channels/src/components/signup/signup.tsx"
         },
         "region": {
          "startLine": 1,
@@ -2760,18 +2521,19 @@
         }
        },
        "message": {
-        "text": "co-changed 9 times"
+        "text": "co-changed 6 times"
        }
       }
      ],
      "partialFingerprints": {
-      "findingId": "e0a22100c4"
+      "findingId": "e6ae5f2441"
      },
      "properties": {
-      "severity": 0.368,
+      "severity": 0.143,
       "evidence": {
-       "changed_together": 9,
-       "confidence": 0.82,
+       "changed_together": 6,
+       "weighted_changed_together": 2.1,
+       "confidence": 0.55,
        "static_dependency": false
       }
      }
@@ -2780,9 +2542,76 @@
      "ruleId": "hidden_coupling",
      "level": "note",
      "message": {
-      "text": "apps_form/apps_form_component.tsx and dialog_router/interactive_dialog_adapter.tsx change together without an import"
+      "text": "sqlstore/shared_channel_store.go and sharedchannel/sync_send.go change together without an import"
      },
      "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/channels/store/sqlstore/shared_channel_store.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 7 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/platform/services/sharedchannel/sync_send.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 7 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "c5bbf667b7"
+     },
+     "properties": {
+      "severity": 0.135,
+      "evidence": {
+       "changed_together": 7,
+       "weighted_changed_together": 1.8,
+       "confidence": 0.58,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "model/integration_action.go and apps_form/apps_form_component.tsx change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/integration_action.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 13 times"
+       }
+      }
+     ],
+     "relatedLocations": [
       {
        "physicalLocation": {
         "artifactLocation": {
@@ -2794,34 +2623,19 @@
         }
        },
        "message": {
-        "text": "co-changed 9 times"
-       }
-      }
-     ],
-     "relatedLocations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "webapp/channels/src/components/dialog_router/interactive_dialog_adapter.tsx"
-        },
-        "region": {
-         "startLine": 1,
-         "endLine": 1
-        }
-       },
-       "message": {
-        "text": "co-changed 9 times"
+        "text": "co-changed 13 times"
        }
       }
      ],
      "partialFingerprints": {
-      "findingId": "e80e546066"
+      "findingId": "c21c48dc29"
      },
      "properties": {
-      "severity": 0.368,
+      "severity": 0.134,
       "evidence": {
-       "changed_together": 9,
-       "confidence": 0.82,
+       "changed_together": 13,
+       "weighted_changed_together": 1.3,
+       "confidence": 0.81,
        "static_dependency": false
       }
      }
@@ -2830,13 +2644,13 @@
      "ruleId": "hidden_coupling",
      "level": "note",
      "message": {
-      "text": "store/initial_state.ts and src/client4.ts change together without an import"
+      "text": "telemetry/telemetry.go and src/config.ts change together without an import"
      },
      "locations": [
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "webapp/channels/src/packages/mattermost-redux/src/store/initial_state.ts"
+         "uri": "server/platform/services/telemetry/telemetry.go"
         },
         "region": {
          "startLine": 1,
@@ -2844,7 +2658,7 @@
         }
        },
        "message": {
-        "text": "co-changed 11 times"
+        "text": "co-changed 14 times"
        }
       }
      ],
@@ -2852,7 +2666,7 @@
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "webapp/platform/client/src/client4.ts"
+         "uri": "webapp/platform/types/src/config.ts"
         },
         "region": {
          "startLine": 1,
@@ -2860,18 +2674,19 @@
         }
        },
        "message": {
-        "text": "co-changed 11 times"
+        "text": "co-changed 14 times"
        }
       }
      ],
      "partialFingerprints": {
-      "findingId": "bf50976cd5"
+      "findingId": "c963fdbf70"
      },
      "properties": {
-      "severity": 0.356,
+      "severity": 0.13,
       "evidence": {
-       "changed_together": 11,
-       "confidence": 0.65,
+       "changed_together": 14,
+       "weighted_changed_together": 2.1,
+       "confidence": 0.5,
        "static_dependency": false
       }
      }
@@ -2880,13 +2695,13 @@
      "ruleId": "hidden_coupling",
      "level": "note",
      "message": {
-      "text": "constants/permissions.ts and utils/constants.tsx change together without an import"
+      "text": "properties/property_value.go and sqlstore/property_value_store.go change together without an import"
      },
      "locations": [
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "webapp/channels/src/packages/mattermost-redux/src/constants/permissions.ts"
+         "uri": "server/channels/app/properties/property_value.go"
         },
         "region": {
          "startLine": 1,
@@ -2902,7 +2717,7 @@
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "webapp/channels/src/utils/constants.tsx"
+         "uri": "server/channels/store/sqlstore/property_value_store.go"
         },
         "region": {
          "startLine": 1,
@@ -2915,13 +2730,218 @@
       }
      ],
      "partialFingerprints": {
-      "findingId": "eee352f109"
+      "findingId": "415c5bce8f"
      },
      "properties": {
-      "severity": 0.356,
+      "severity": 0.129,
       "evidence": {
        "changed_together": 8,
-       "confidence": 0.89,
+       "weighted_changed_together": 1.7,
+       "confidence": 0.62,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "model/manifest.go and src/plugins.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/manifest.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 5 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/platform/types/src/plugins.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 5 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "72830a2ee2"
+     },
+     "properties": {
+      "severity": 0.125,
+      "evidence": {
+       "changed_together": 5,
+       "weighted_changed_together": 1.4,
+       "confidence": 0.71,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "model/integration_action.go and src/integrations.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/integration_action.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 14 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/platform/types/src/integrations.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 14 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "f42cf1d7b7"
+     },
+     "properties": {
+      "severity": 0.124,
+      "evidence": {
+       "changed_together": 14,
+       "weighted_changed_together": 1.5,
+       "confidence": 0.67,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "profile_popover/profile_popover_custom_attributes.tsx and general/user_settings_general.tsx change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/profile_popover/profile_popover_custom_attributes.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 7 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/channels/src/components/user_settings/general/user_settings_general.tsx"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 7 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "f0565a7378"
+     },
+     "properties": {
+      "severity": 0.117,
+      "evidence": {
+       "changed_together": 7,
+       "weighted_changed_together": 1.5,
+       "confidence": 0.64,
+       "static_dependency": false
+      }
+     }
+    },
+    {
+     "ruleId": "hidden_coupling",
+     "level": "note",
+     "message": {
+      "text": "model/integration_action.go and src/apps.ts change together without an import"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server/public/model/integration_action.go"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "webapp/platform/types/src/apps.ts"
+        },
+        "region": {
+         "startLine": 1,
+         "endLine": 1
+        }
+       },
+       "message": {
+        "text": "co-changed 11 times"
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "findingId": "ad705293cf"
+     },
+     "properties": {
+      "severity": 0.115,
+      "evidence": {
+       "changed_together": 11,
+       "weighted_changed_together": 1.2,
+       "confidence": 0.79,
        "static_dependency": false
       }
      }
@@ -3865,8 +3885,8 @@
          "uri": "webapp/channels/src/utils/utils.tsx"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 65
         }
        },
        "message": {
@@ -3903,8 +3923,8 @@
          "uri": "webapp/channels/src/packages/mattermost-redux/src/action_types/index.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 40
         }
        },
        "message": {
@@ -3941,8 +3961,8 @@
          "uri": "webapp/platform/types/src/store.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 40
         }
        },
        "message": {
@@ -3979,8 +3999,8 @@
          "uri": "webapp/channels/src/utils/post_utils.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 50
         }
        },
        "message": {
@@ -4017,8 +4037,8 @@
          "uri": "webapp/channels/src/actions/global_actions.tsx"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 54
         }
        },
        "message": {
@@ -4055,8 +4075,8 @@
          "uri": "webapp/channels/src/packages/mattermost-redux/src/selectors/entities/channels.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 76
         }
        },
        "message": {
@@ -4093,8 +4113,8 @@
          "uri": "webapp/channels/src/packages/mattermost-redux/src/actions/posts.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 44
         }
        },
        "message": {
@@ -4131,8 +4151,8 @@
          "uri": "webapp/channels/src/packages/mattermost-redux/src/actions/channels.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 51
         }
        },
        "message": {
@@ -4169,8 +4189,8 @@
          "uri": "webapp/channels/src/actions/post_actions.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 62
         }
        },
        "message": {
@@ -4207,8 +4227,8 @@
          "uri": "webapp/channels/src/actions/views/channel.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 65
         }
        },
        "message": {
@@ -4245,8 +4265,8 @@
          "uri": "webapp/channels/src/actions/views/rhs.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 49
         }
        },
        "message": {
@@ -4283,8 +4303,8 @@
          "uri": "webapp/channels/src/components/admin_console/schema_admin_settings.tsx"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 56
         }
        },
        "message": {
@@ -4321,8 +4341,8 @@
          "uri": "webapp/channels/src/actions/admin_actions.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 26
         }
        },
        "message": {
@@ -4359,8 +4379,8 @@
          "uri": "webapp/channels/src/packages/mattermost-redux/src/selectors/entities/posts.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 39
         }
        },
        "message": {
@@ -4397,8 +4417,8 @@
          "uri": "webapp/channels/src/packages/mattermost-redux/src/actions/teams.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 26
         }
        },
        "message": {
@@ -4435,8 +4455,8 @@
          "uri": "webapp/channels/src/actions/user_actions.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 39
         }
        },
        "message": {
@@ -4473,8 +4493,8 @@
          "uri": "webapp/channels/src/types/store/plugins.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 28
         }
        },
        "message": {
@@ -4511,8 +4531,8 @@
          "uri": "webapp/channels/src/packages/mattermost-redux/src/actions/admin.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 36
         }
        },
        "message": {
@@ -4549,8 +4569,8 @@
          "uri": "webapp/channels/src/utils/channel_utils.tsx"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 26
         }
        },
        "message": {
@@ -4587,8 +4607,8 @@
          "uri": "webapp/channels/src/packages/mattermost-redux/src/actions/threads.ts"
         },
         "region": {
-         "startLine": 1,
-         "endLine": 1
+         "startLine": 4,
+         "endLine": 26
         }
        },
        "message": {

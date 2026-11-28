@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-SINCE = "2024-03-01"   # override: python src/part1_repo.py irl --all
+SINCE = "2024-03-01"   # override: python src/part1_repo.py irl --all   or   --since=2023-01-01
 BOUNDARIES = {"before_start": "2024-03-01", "ai_cutoff": "2025-03-01", "after_end": "2026-03-01"}
 BUG = re.compile(r"\b(?:fix|fixes|fixed|fixing|bug|bugs|bugfix|hotfix|crash(?:es|ed)?)\b", re.I)
 # unambiguous non-bug words: exclude wherever they appear
@@ -140,11 +140,13 @@ def main(name, since=SINCE):
     repo, out = root / "repos" / name, root / "data" / name
     out.mkdir(parents=True, exist_ok=True)
     cfg = yaml.safe_load(open(root / "configs" / "repos.yaml"))
-    rules = {"common": cfg["common"], "repo": cfg["repos"][name]}
+    rules = {"common": cfg["common"], "repo": cfg["repos"][name.split("@")[0]]}   # "artemis@2025-03" = snapshot
     for k in ("generated",):                                         # repo-specific generated paths
         rules["common"][k] = rules["common"][k] + rules["repo"].pop(k, [])
 
     df = parse_log(repo, since)
+    if df.empty:                                     # quiet repo / snapshot window without commits
+        df = pd.DataFrame(columns=["sha", "date", "author", "author_name", "subject", "path", "added", "deleted"])
     before = df["author"].nunique()
     df["author"] = merge_authors(df)
     print(f"authors: {before} identities -> {df['author'].nunique()} people")
@@ -162,7 +164,7 @@ def main(name, since=SINCE):
             "boundary_shas": {k: git(repo, "rev-list", "-1", f"--before={v}", "HEAD").strip()
                               for k, v in BOUNDARIES.items()},
             "commits": int(df["sha"].nunique()), "file_changes": len(df), "schema_version": 1,
-            "bugfix_share": round(float(df.drop_duplicates("sha")["is_bugfix"].mean()), 3),
+            "bugfix_share": round(float(df.drop_duplicates("sha")["is_bugfix"].mean()), 3) if len(df) else 0.0,
             "maintenance_mix": {w: df[df["window"] == w].drop_duplicates("sha")["maint_type"].value_counts(normalize=True).round(3).to_dict()
                                 for w in ("before", "after", "recent")},
             "bug_type_mix": {w: df[(df["window"] == w) & df["is_bugfix"]].drop_duplicates("sha")["bug_type"].value_counts().to_dict()
@@ -178,4 +180,5 @@ def main(name, since=SINCE):
              .sort_values("commits", ascending=False).head(10).to_string())
 
 if __name__ == "__main__":
-    main(sys.argv[1], "1970-01-01" if "--all" in sys.argv else SINCE)
+    since = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--since=")), None)
+    main(sys.argv[1], since or ("1970-01-01" if "--all" in sys.argv else SINCE))

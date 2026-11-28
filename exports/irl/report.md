@@ -12,7 +12,7 @@ Dimensions: change_risk · bug-fix commits: 6 (high-impact: 4; by type: {'data':
 **Suggested action:** Add focused tests for `createAttributes` covering its constant/property selection and null-type error paths (lines 330–360).
 
 Evidence:
-- `kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend` lines 328-363: most complex function JarModelResource::createAttributes (complexity 12)
+- `kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend` lines 328-363: Split JarModelResource::createAttributes into smaller functions and add tests before the next change
 
 ### 2. [P2] visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend: hotspot, knowledge risk, untested churn
 Dimensions: change_risk, knowledge · bug-fix commits: 11 (high-impact: 3; by type: {'crash': 1, 'data': 2, 'ui': 8})
@@ -23,8 +23,8 @@ Treat `kieker.architecture.visualization/src/kieker/architecture/visualization/K
 **Suggested action:** Add a regression test for the read-flow path where no matching `requiredPort` exists, and guard the `createConnection` call at line 473 accordingly.
 
 Evidence:
-- `kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend` lines 441-476: most complex function KiekerArchitectureExecutionDiagramSynthesis::createLinkInterComponentDataflowStorage (complexity 8)
-- `kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend` lines 1-1: single maintainer
+- `kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend` lines 441-476: Split KiekerArchitectureExecutionDiagramSynthesis::createLinkInterComponentDataflowStorage into smaller functions and add tests before the next change
+- `kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend` lines 1-1: Have a second person review or pair on the next changes to this file
 
 ### 3. [P2] record/EventTypeGenerator.xtend: hotspot, knowledge risk, untested churn
 Dimensions: change_risk, knowledge · bug-fix commits: 10 (high-impact: 3; by type: {'crash': 1, 'data': 2, 'other': 7})
@@ -35,8 +35,8 @@ Dimensions: change_risk, knowledge · bug-fix commits: 10 (high-impact: 3; by ty
 **Suggested action:** Add unit tests for `createSizeConstant` covering each supported base type and enumerations (`kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend:234-250`).
 
 Evidence:
-- `kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend` lines 234-251: most complex function EventTypeGenerator::createSizeConstant (complexity 11)
-- `kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend` lines 1-1: single maintainer
+- `kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend` lines 234-251: Split EventTypeGenerator::createSizeConstant into smaller functions and add tests before the next change
+- `kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend` lines 1-1: Have a second person review or pair on the next changes to this file
 
 ### 4. [P2] visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend: hotspot, knowledge risk, untested churn
 Dimensions: change_risk, knowledge · bug-fix commits: 9 (high-impact: 3; by type: {'crash': 1, 'data': 2, 'ui': 6})
@@ -47,8 +47,8 @@ This file is a maintenance hotspot: it has 22 commits, 937 lines of churn, 8 bug
 **Suggested action:** Add focused tests for `lookupColor`’s source, rules, and mapping fallbacks and its odd/even color results, covering the branches in lines 432–453.
 
 Evidence:
-- `kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend` lines 432-453: most complex function AbstractKiekerArchitectureDiagramSynthesis::lookupColor (complexity 11)
-- `kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend` lines 1-1: single maintainer
+- `kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend` lines 432-453: Split AbstractKiekerArchitectureDiagramSynthesis::lookupColor into smaller functions and add tests before the next change
+- `kieker.architecture.visualization/src/kieker/architecture/visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend` lines 1-1: Have a second person review or pair on the next changes to this file
 
 ### 5. [P2] main/EventTypeGenerator.xtend: hotspot, untested churn
 Dimensions: change_risk · bug-fix commits: 4 (high-impact: 3; by type: {'data': 3, 'other': 1})
@@ -59,7 +59,7 @@ Dimensions: change_risk · bug-fix commits: 4 (high-impact: 3; by type: {'data':
 **Suggested action:** Add or update tests covering each base-type and enumeration branch in `valueSerializerName` (lines 107–121).
 
 Evidence:
-- `kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend` lines 105-122: most complex function EventTypeGenerator::valueSerializerName (complexity 10)
+- `kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend` lines 105-122: Split EventTypeGenerator::valueSerializerName into smaller functions and add tests before the next change
 
 ### 6. [P2] display/DisplayModelComponentCreator.xtend: hotspot
 Dimensions: change_risk · bug-fix commits: 3 (high-impact: 2; by type: {'crash': 1, 'data': 1, 'ui': 1})
@@ -70,7 +70,7 @@ Dimensions: change_risk · bug-fix commits: 3 (high-impact: 2; by type: {'crash'
 **Suggested action:** Add focused tests for the existing-port update and new-port creation branches at `DisplayModelComponentCreator.xtend:163-172`.
 
 Evidence:
-- `kieker.architecture.visualization/src/kieker/architecture/visualization/display/DisplayModelComponentCreator.xtend` lines 145-176: most complex function DisplayModelComponentCreator::createProvidedPorts4Operation2OperationDataflows (complexity 8)
+- `kieker.architecture.visualization/src/kieker/architecture/visualization/display/DisplayModelComponentCreator.xtend` lines 145-176: Split DisplayModelComponentCreator::createProvidedPorts4Operation2OperationDataflows into smaller functions and add tests before the next change
 
 ### 7. [P2] record/GenericDeserializationConstructorTemplate.xtend: hotspot
 Dimensions: change_risk · bug-fix commits: 3 (high-impact: 2; by type: {'data': 2, 'other': 1})
@@ -81,7 +81,7 @@ Treat `GenericDeserializationConstructorTemplate.xtend` as a P2 maintenance hots
 **Suggested action:** Add focused tests for `createDefaultValue` covering each base type and enum default selection in `kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/GenericDeserializationConstructorTemplate.xtend`.
 
 Evidence:
-- `kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/GenericDeserializationConstructorTemplate.xtend` lines 158-173: most complex function GenericDeserializationConstructorTemplate::createDefaultValue (complexity 10)
+- `kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/GenericDeserializationConstructorTemplate.xtend` lines 158-173: Split GenericDeserializationConstructorTemplate::createDefaultValue into smaller functions and add tests before the next change
 
 ### 8. [P2] typing/PropertyResolution.xtend: hotspot
 Dimensions: change_risk · bug-fix commits: 2 (high-impact: 2; by type: {'data': 2})
@@ -92,7 +92,7 @@ Dimensions: change_risk · bug-fix commits: 2 (high-impact: 2; by type: {'data':
 **Suggested action:** Add or review tests for `containsProperty` covering matching and differing property names and type names.
 
 Evidence:
-- `kieker.develop.rl/src/kieker/develop/rl/typing/PropertyResolution.xtend` lines 200-206: most complex function PropertyResolution::containsProperty (complexity 4)
+- `kieker.develop.rl/src/kieker/develop/rl/typing/PropertyResolution.xtend` lines 200-206: Split PropertyResolution::containsProperty into smaller functions and add tests before the next change
 
 ### 9. [P2] generator/RecordLangGenerator.xtend: hotspot
 Dimensions: change_risk · bug-fix commits: 4 (high-impact: 1; by type: {'data': 1, 'ui': 1, 'other': 2})
@@ -103,7 +103,7 @@ Dimensions: change_risk · bug-fix commits: 4 (high-impact: 1; by type: {'data':
 **Suggested action:** Refactor `runGenerators` by extracting type-list construction from generator dispatch in `kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend` (lines 91–105).
 
 Evidence:
-- `kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend` lines 66-108: most complex function RecordLangGenerator::runGenerators (complexity 5)
+- `kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend` lines 66-108: Split RecordLangGenerator::runGenerators into smaller functions and add tests before the next change
 
 ### 10. [P2] generator/AbstractTypeGenerator.xtend: hotspot
 Dimensions: change_risk · bug-fix commits: 3 (high-impact: 1; by type: {'crash': 1, 'other': 2})
@@ -114,7 +114,7 @@ Dimensions: change_risk · bug-fix commits: 3 (high-impact: 1; by type: {'crash'
 **Suggested action:** Add focused tests for `isSupported` covering open-ended ranges, closed ranges, and malformed ranges.
 
 Evidence:
-- `kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend` lines 53-87: most complex function AbstractTypeGenerator::isSupported (complexity 8)
+- `kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend` lines 53-87: Split AbstractTypeGenerator::isSupported into smaller functions and add tests before the next change
 
 ## Quick wins
 
@@ -124,9 +124,9 @@ Evidence:
 |---|---|---|---|---|---|---|
 | `kieker.develop.rl.generator.java` | 34 | 63 | 0 | 7 | 2 | 0 |
 | `kieker.architecture.visualization` | 22 | 33 | 0 | 7 | 2 | 0 |
-| `kieker.develop.rl` | 56 | 42 | 0 | 6 | 0 | 0 |
+| `kieker.develop.rl` | 56 | 42 | 0 | 5 | 0 | 0 |
 | `kieker.develop.al` | 24 | 13 | 0 | 3 | 0 | 0 |
 | `kieker.develop.rl.generator.c` | 10 | 12 | 0 | 2 | 0 | 0 |
-| `kieker.develop.rl.ui` | 27 | 6 | 0 | 2 | 0 | 0 |
 | `kieker.develop.rl.generator.python` | 9 | 5 | 0 | 2 | 0 | 0 |
+| `kieker.develop.rl.ui` | 27 | 6 | 0 | 1 | 0 | 0 |
 | `kieker.develop.rl.cli` | 4 | 3 | 0 | 1 | 0 | 0 |

@@ -1,0 +1,2936 @@
+{
+ "repo": "artemis",
+ "schema_version": 1,
+ "history_months_per_snapshot": 12,
+ "matching": "findings are matched across snapshots by type + file names",
+ "timeline": [
+  {
+   "label": "artemis@2024-03",
+   "date": "2024-03-01",
+   "sha": "649bddcfd05f53e5e4281e655005b60918921455",
+   "findings": 76,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 6,
+    "hidden_coupling": 7,
+    "hotspot": 20,
+    "hub": 16,
+    "unstable_dependency": 1,
+    "violation": 4
+   },
+   "tiers": {
+    "P1": 2,
+    "P2": 48,
+    "P3": 19
+   },
+   "p1": 2,
+   "bugfix_share": 0.187,
+   "files": 3243
+  },
+  {
+   "label": "artemis@2024-09",
+   "date": "2024-09-01",
+   "sha": "aa17b0c2d57fc75a530130d414f1ce59f0f19746",
+   "findings": 71,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 8,
+    "hidden_coupling": 3,
+    "hotspot": 20,
+    "hub": 13,
+    "unstable_dependency": 1,
+    "violation": 4
+   },
+   "tiers": {
+    "P1": 2,
+    "P2": 47,
+    "P3": 14
+   },
+   "p1": 2,
+   "bugfix_share": 0.206,
+   "files": 3480
+  },
+  {
+   "label": "artemis@2025-03",
+   "date": "2025-03-01",
+   "sha": "93eba08f0530257383bf23c00d3a258b9a2b4e52",
+   "findings": 75,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 8,
+    "hidden_coupling": 9,
+    "hotspot": 20,
+    "hub": 10,
+    "knowledge_risk": 1,
+    "unstable_dependency": 1,
+    "violation": 4
+   },
+   "tiers": {
+    "P1": 0,
+    "P2": 41,
+    "P3": 30
+   },
+   "p1": 0,
+   "bugfix_share": 0.208,
+   "files": 3505
+  },
+  {
+   "label": "artemis@2025-09",
+   "date": "2025-09-01",
+   "sha": "f335ea15223bd0ca756b7c0b53c1bfaf7ceac91d",
+   "findings": 65,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 6,
+    "hidden_coupling": 6,
+    "hotspot": 20,
+    "hub": 7,
+    "violation": 4
+   },
+   "tiers": {
+    "P1": 0,
+    "P2": 44,
+    "P3": 14
+   },
+   "p1": 0,
+   "bugfix_share": 0.207,
+   "files": 3704
+  },
+  {
+   "label": "artemis@2026-03",
+   "date": "2026-03-01",
+   "sha": "98de384804a65c44ebe108db13d2d0f3dbd2f35d",
+   "findings": 66,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 9,
+    "hidden_coupling": 2,
+    "hotspot": 20,
+    "hub": 8,
+    "knowledge_risk": 1,
+    "violation": 4
+   },
+   "tiers": {
+    "P1": 0,
+    "P2": 50,
+    "P3": 10
+   },
+   "p1": 0,
+   "bugfix_share": 0.196,
+   "files": 4277
+  },
+  {
+   "label": "artemis@now",
+   "date": "2026-11-28",
+   "sha": "1bb1f31906ab0134e5174f7f1700d5fef691504d",
+   "findings": 102,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 20,
+    "hidden_coupling": 11,
+    "hotspot": 20,
+    "hub": 17,
+    "knowledge_risk": 6,
+    "unstable_dependency": 3,
+    "violation": 3
+   },
+   "tiers": {
+    "P1": 1,
+    "P2": 59,
+    "P3": 27
+   },
+   "p1": 1,
+   "bugfix_share": 0.161,
+   "files": 6974
+  }
+ ],
+ "steps": [
+  {
+   "from": "2024-03-01",
+   "to": "2024-09-01",
+   "new": 27,
+   "resolved": 32,
+   "still_open": 44,
+   "new_items": [
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exam depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/entities and app/shared depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/repository and artemis/service depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/domain and artemis/service depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/entities and app/exercises depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/course depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/repository and artemis/web depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exercises depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/overview depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/admin depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/exercises and app/exam depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/core and app/shared depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/security and artemis/service depend on each other"
+    },
+    {
+     "type": "god_file",
+     "title": "rest/CourseResource.java is very large (898 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "repository/UserRepository.java is very large (866 lines)"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "rest/LearningPathResource.java and learning-paths/learning-path.service.ts change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "admin/AdminBuildJobQueueResource.java and build-queue/build-queue.service.ts change together without an import"
+    },
+    {
+     "type": "hotspot",
+     "title": "overview/course-overview.component.ts changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "metis/metis.service.ts changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "service/ExerciseService.java changes often and is complex"
+    },
+    {
+     "type": "hub",
+     "title": "service/ParticipationService.java is a dependency hub"
+    },
+    {
+     "type": "hub",
+     "title": "competency/CompetencyProgressService.java is a dependency hub"
+    },
+    {
+     "type": "hub",
+     "title": "repository/SubmissionRepository.java is a dependency hub"
+    },
+    {
+     "type": "hub",
+     "title": "connectors/GitService.java is a dependency hub"
+    },
+    {
+     "type": "violation",
+     "title": "Repository layer depends on service/web layer (119 imports)"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exercises depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 4
+      },
+      {
+       "name": "Julian Christl",
+       "commits": 2
+      },
+      {
+       "name": "Florian Glombik",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/domain and artemis/service depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 9
+      },
+      {
+       "name": "Johannes St\u00f6hr",
+       "commits": 5
+      },
+      {
+       "name": "Julian Christl",
+       "commits": 5
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/overview depend on each other",
+     "changed_by": [
+      {
+       "name": "Raphael Stief",
+       "commits": 5
+      },
+      {
+       "name": "Ramona Beinstingel",
+       "commits": 4
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/repository and artemis/service depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 11
+      },
+      {
+       "name": "Julian Christl",
+       "commits": 5
+      },
+      {
+       "name": "Johannes St\u00f6hr",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/entities and app/exercises depend on each other",
+     "changed_by": [
+      {
+       "name": "Mohamed Bilel Besrour",
+       "commits": 2
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 2
+      },
+      {
+       "name": "Johannes St\u00f6hr",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/entities and app/shared depend on each other",
+     "changed_by": [
+      {
+       "name": "Johannes St\u00f6hr",
+       "commits": 6
+      },
+      {
+       "name": "Johannes Wiest",
+       "commits": 4
+      },
+      {
+       "name": "Raphael Stief",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/repository and artemis/web depend on each other",
+     "changed_by": [
+      {
+       "name": "Julian Christl",
+       "commits": 9
+      },
+      {
+       "name": "Johannes St\u00f6hr",
+       "commits": 6
+      },
+      {
+       "name": "Maximilian Anzinger",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/course depend on each other",
+     "changed_by": [
+      {
+       "name": "Raphael Stief",
+       "commits": 6
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 5
+      },
+      {
+       "name": "Patrik Zander",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exam depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 6
+      },
+      {
+       "name": "Ege Dogu Kaya",
+       "commits": 5
+      },
+      {
+       "name": "Michal Kawka",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/lecture depend on each other",
+     "changed_by": [
+      {
+       "name": "Raphael Stief",
+       "commits": 4
+      },
+      {
+       "name": "Patrik Zander",
+       "commits": 2
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/exercises and app/exam depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 4
+      },
+      {
+       "name": "Patrik Zander",
+       "commits": 2
+      },
+      {
+       "name": "Mohamed Bilel Besrour",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/core and app/shared depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 6
+      },
+      {
+       "name": "Simon Entholzer",
+       "commits": 3
+      },
+      {
+       "name": "Ege Dogu Kaya",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/security and artemis/service depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 3
+      },
+      {
+       "name": "Lucas Welscher",
+       "commits": 3
+      },
+      {
+       "name": "Julian Christl",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "service/LectureUnitProcessingService.java and attachment-units/attachment-units.component.ts change together without an import",
+     "changed_by": [
+      {
+       "name": "Julian Christl",
+       "commits": 3
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 2
+      },
+      {
+       "name": "Lucas Welscher",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "repository/CompetencyRepository.java and rest/CompetencyResource.java change together without an import",
+     "changed_by": [
+      {
+       "name": "Johannes St\u00f6hr",
+       "commits": 5
+      },
+      {
+       "name": "Raphael Stief",
+       "commits": 4
+      },
+      {
+       "name": "Lucas Welscher",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "repository/StudentParticipationRepository.java and rest/ParticipationResource.java change together without an import",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 5
+      },
+      {
+       "name": "Julian Christl",
+       "commits": 5
+      },
+      {
+       "name": "Johannes St\u00f6hr",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "service/CourseService.java and rest/CourseResource.java change together without an import",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 7
+      },
+      {
+       "name": "Julian Christl",
+       "commits": 5
+      },
+      {
+       "name": "Johannes St\u00f6hr",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "repository/CourseRepository.java and rest/CourseResource.java change together without an import",
+     "changed_by": [
+      {
+       "name": "Julian Christl",
+       "commits": 7
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 5
+      },
+      {
+       "name": "Maximilian Anzinger",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "repository/CompetencyRelationRepository.java and rest/CompetencyResource.java change together without an import",
+     "changed_by": [
+      {
+       "name": "Johannes St\u00f6hr",
+       "commits": 5
+      },
+      {
+       "name": "Raphael Stief",
+       "commits": 4
+      },
+      {
+       "name": "Lucas Welscher",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "manage/course-management.service.ts changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 1
+      },
+      {
+       "name": "Beyza Altuntas",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "exam/StudentExamService.java changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 2
+      },
+      {
+       "name": "Julian Christl",
+       "commits": 2
+      },
+      {
+       "name": "Maximilian Anzinger",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "service/AuthorizationCheckService.java changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Lucas Welscher",
+       "commits": 2
+      },
+      {
+       "name": "Julian Christl",
+       "commits": 2
+      },
+      {
+       "name": "Maximilian Anzinger",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hub",
+     "title": "entities/exercise.model.ts is a dependency hub",
+     "changed_by": [
+      {
+       "name": "Johannes St\u00f6hr",
+       "commits": 2
+      },
+      {
+       "name": "Felix T.J. Dietrich",
+       "commits": 1
+      },
+      {
+       "name": "Dmytro Polityka",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hub",
+     "title": "exercise/exercise.service.ts is a dependency hub",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 2
+      },
+      {
+       "name": "Florian Glombik",
+       "commits": 1
+      },
+      {
+       "name": "Julian Christl",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hub",
+     "title": "markdown-editor/markdown-editor.component.ts is a dependency hub",
+     "changed_by": [
+      {
+       "name": "Patrik Zander",
+       "commits": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2024-09-01",
+   "to": "2025-03-01",
+   "new": 45,
+   "resolved": 41,
+   "still_open": 30,
+   "new_items": [
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exam depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/iris depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "19 modules form one dependency tangle"
+    },
+    {
+     "type": "cycle",
+     "title": "app/entities and app/shared depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/programming depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/overview depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exercises depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/assessment depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/communication depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/course depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/exercise depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/atlas depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/exam depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/exercise and artemis/programming depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/exercise and artemis/assessment depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/quiz depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/lecture depend on each other"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "domain/ProgrammingLanguage.java and programming/programming-exercise.model.ts change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "service/TemplateUpgradePolicyService.java and programming/programming-exercise.model.ts change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "ci/ContinuousIntegrationService.java and programming/programming-exercise.model.ts change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "localci/LocalCIProgrammingLanguageFeatureService.java and programming/programming-exercise.model.ts change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "jenkins/JenkinsProgrammingLanguageFeatureService.java and programming/programming-exercise.model.ts change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "config/StaticCodeAnalysisConfigurer.java and localci/LocalCIProgrammingLanguageFeatureService.java change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "service/SharedQueueProcessingService.java and localci/SharedQueueManagementService.java change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "build_plan/JenkinsBuildPlanService.java and programming/programming-exercise.model.ts change together without an import"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "cycle",
+     "title": "artemis/domain and artemis/repository depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/security and artemis/web depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exam depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 8
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 3
+      },
+      {
+       "name": "Michal Kawka",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/exception and artemis/service depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/entities and app/shared depend on each other",
+     "changed_by": [
+      {
+       "name": "Mohamed Bilel Besrour",
+       "commits": 5
+      },
+      {
+       "name": "Johannes St\u00f6hr",
+       "commits": 5
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/repository and artemis/service depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 10
+      },
+      {
+       "name": "Mohamed Bilel Besrour",
+       "commits": 4
+      },
+      {
+       "name": "Simon Entholzer",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/domain and artemis/web depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 9
+      },
+      {
+       "name": "Simon Entholzer",
+       "commits": 3
+      },
+      {
+       "name": "Marcel Gaupp",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/domain and artemis/service depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 7
+      },
+      {
+       "name": "Mohamed Bilel Besrour",
+       "commits": 4
+      },
+      {
+       "name": "Marcel Gaupp",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/service and artemis/web depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 10
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 6
+      },
+      {
+       "name": "Paul Rangger",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/course depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 6
+      },
+      {
+       "name": "Asli Aykan",
+       "commits": 4
+      },
+      {
+       "name": "Aniruddh Zaveri",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/repository and artemis/web depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 15
+      },
+      {
+       "name": "Johannes St\u00f6hr",
+       "commits": 5
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exercises depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 7
+      },
+      {
+       "name": "Simon Entholzer",
+       "commits": 6
+      },
+      {
+       "name": "Michal Kawka",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/overview depend on each other",
+     "changed_by": [
+      {
+       "name": "Asli Aykan",
+       "commits": 7
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 7
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/exercises and app/exam depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 5
+      },
+      {
+       "name": "Marcel Gaupp",
+       "commits": 4
+      },
+      {
+       "name": "Michal Kawka",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/core and app/shared depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 10
+      },
+      {
+       "name": "Simon Entholzer",
+       "commits": 3
+      },
+      {
+       "name": "Paul Rangger",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/security and artemis/service depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 4
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 1
+      },
+      {
+       "name": "Konrad G\u00f6\u00dfmann",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "9 modules form one dependency tangle",
+     "changed_by": []
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "rest/CourseResource.java and manage/course-management.service.ts change together without an import",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 7
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 4
+      },
+      {
+       "name": "Ege Dogu Kaya",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "rest/LearningPathResource.java and learning-paths/learning-path.service.ts change together without an import",
+     "changed_by": [
+      {
+       "name": "Johannes St\u00f6hr",
+       "commits": 3
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 2
+      },
+      {
+       "name": "Johannes Wiest",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "admin/AdminBuildJobQueueResource.java and build-queue/build-queue.service.ts change together without an import",
+     "changed_by": [
+      {
+       "name": "Mohamed Bilel Besrour",
+       "commits": 6
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 4
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "exam/ExamService.java changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "domain/Exercise.java changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 2
+      },
+      {
+       "name": "Johannes St\u00f6hr",
+       "commits": 1
+      },
+      {
+       "name": "Dmytro Polityka",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "domain/Course.java changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 2
+      },
+      {
+       "name": "Tim Cremer",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "domain/ProgrammingExercise.java changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 2
+      },
+      {
+       "name": "Dmytro Polityka",
+       "commits": 1
+      },
+      {
+       "name": "Yannik S",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "connectors/GitService.java changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 2
+      },
+      {
+       "name": "Simon Entholzer",
+       "commits": 1
+      },
+      {
+       "name": "Ajayvir Singh",
+       "commits": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2025-03-01",
+   "to": "2025-09-01",
+   "new": 42,
+   "resolved": 53,
+   "still_open": 22,
+   "new_items": [
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/iris depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/quiz depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/tutorialgroup depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "19 modules form one dependency tangle"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/programming depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/communication depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/communication depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exercise depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/programming depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exam depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/core depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/atlas depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/lecture depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/exercise depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/exercise and app/programming depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/lecture depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/assessment depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/exercise and app/core depend on each other"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "service/ProgrammingPlagiarismDetectionService.java and jenkins/JenkinsProgrammingLanguageFeatureService.java change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "service/ProgrammingPlagiarismDetectionService.java and localci/LocalCIProgrammingLanguageFeatureService.java change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "service/SharedQueueProcessingService.java and localci/LocalCITriggerService.java change together without an import"
+    },
+    {
+     "type": "hotspot",
+     "title": "service/ExamService.java changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "service/GitService.java changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "localvc/LocalVCServletService.java changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "manage/exam-management.route.ts changes often and is complex"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "cycle",
+     "title": "app/entities and app/course depend on each other",
+     "changed_by": [
+      {
+       "name": "Tobias Lippert",
+       "commits": 5
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 1
+      },
+      {
+       "name": "Leon Laurin Wehrhahn",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exam depend on each other",
+     "changed_by": [
+      {
+       "name": "Tobias Lippert",
+       "commits": 8
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 4
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/entities and app/exam depend on each other",
+     "changed_by": [
+      {
+       "name": "Tobias Lippert",
+       "commits": 5
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 1
+      },
+      {
+       "name": "Leon Laurin Wehrhahn",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "25 modules form one dependency tangle",
+     "changed_by": []
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/iris depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 8
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 7
+      },
+      {
+       "name": "Tobias Lippert",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/admin depend on each other",
+     "changed_by": [
+      {
+       "name": "Tobias Lippert",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/entities and app/shared depend on each other",
+     "changed_by": [
+      {
+       "name": "Tobias Lippert",
+       "commits": 6
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 1
+      },
+      {
+       "name": "Leon Laurin Wehrhahn",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/programming depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 23
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 12
+      },
+      {
+       "name": "Tobias Lippert",
+       "commits": 6
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/overview depend on each other",
+     "changed_by": [
+      {
+       "name": "Tobias Lippert",
+       "commits": 7
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 4
+      },
+      {
+       "name": "Florian Glombik",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exercises depend on each other",
+     "changed_by": [
+      {
+       "name": "Tobias Lippert",
+       "commits": 10
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 9
+      },
+      {
+       "name": "Leon Laurin Wehrhahn",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/communication depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 8
+      },
+      {
+       "name": "Paul Rangger",
+       "commits": 4
+      },
+      {
+       "name": "Tobias Lippert",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/course depend on each other",
+     "changed_by": [
+      {
+       "name": "Tobias Lippert",
+       "commits": 8
+      },
+      {
+       "name": "Florian Glombik",
+       "commits": 4
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/entities and app/exercises depend on each other",
+     "changed_by": [
+      {
+       "name": "Tobias Lippert",
+       "commits": 8
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 4
+      },
+      {
+       "name": "Leon Laurin Wehrhahn",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/exercise depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 15
+      },
+      {
+       "name": "Tobias Lippert",
+       "commits": 8
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 8
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/atlas depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 16
+      },
+      {
+       "name": "Tobias Lippert",
+       "commits": 6
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 6
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/exam depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 17
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 14
+      },
+      {
+       "name": "Tobias Lippert",
+       "commits": 10
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/exercise and artemis/assessment depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 4
+      },
+      {
+       "name": "Tobias Lippert",
+       "commits": 2
+      },
+      {
+       "name": "Maximilian S\u00f6lch",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/quiz depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 9
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 9
+      },
+      {
+       "name": "Tobias Lippert",
+       "commits": 5
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/lecture depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 14
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 10
+      },
+      {
+       "name": "Tobias Lippert",
+       "commits": 7
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "web/CourseResource.java is very large (906 lines)",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 6
+      },
+      {
+       "name": "Tobias Lippert",
+       "commits": 4
+      },
+      {
+       "name": "Ole Vester",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "guided-tour/guided-tour.service.ts is very large (805 lines)",
+     "changed_by": [
+      {
+       "name": "Tobias Lippert",
+       "commits": 4
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "domain/ProgrammingLanguage.java and programming/programming-exercise.model.ts change together without an import",
+     "changed_by": [
+      {
+       "name": "Tobias Lippert",
+       "commits": 3
+      },
+      {
+       "name": "Enver Can Kayandan",
+       "commits": 1
+      },
+      {
+       "name": "Erik Stern",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "service/TemplateUpgradePolicyService.java and programming/programming-exercise.model.ts change together without an import",
+     "changed_by": [
+      {
+       "name": "Tobias Lippert",
+       "commits": 4
+      },
+      {
+       "name": "Enver Can Kayandan",
+       "commits": 1
+      },
+      {
+       "name": "Erik Stern",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "ci/ContinuousIntegrationService.java and programming/programming-exercise.model.ts change together without an import",
+     "changed_by": [
+      {
+       "name": "Tobias Lippert",
+       "commits": 3
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 2
+      },
+      {
+       "name": "Enver Can Kayandan",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "localci/LocalCIProgrammingLanguageFeatureService.java and programming/programming-exercise.model.ts change together without an import",
+     "changed_by": [
+      {
+       "name": "Tobias Lippert",
+       "commits": 4
+      },
+      {
+       "name": "Marcel Gaupp",
+       "commits": 3
+      },
+      {
+       "name": "Enver Can Kayandan",
+       "commits": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2025-09-01",
+   "to": "2026-03-01",
+   "new": 32,
+   "resolved": 30,
+   "still_open": 34,
+   "new_items": [
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/atlas depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exercise depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/communication depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/programming depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/core depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/exam depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/exercise and app/programming depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/iris depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/quiz depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/exercise and artemis/programming depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/assessment depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/lecture depend on each other"
+    },
+    {
+     "type": "god_file",
+     "title": "service/QuizExerciseService.java is very large (995 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "export/CourseStudentDataExportService.java is very large (879 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "grading/grading.component.ts is very large (807 lines)"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "service/SharedQueueProcessingService.java and localci/LocalCIEventListenerService.java change together without an import"
+    },
+    {
+     "type": "hotspot",
+     "title": "base-chatbot/iris-base-chatbot.component.ts changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "services/iris-chat.service.ts changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "service/QuizExerciseService.java changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "service/SharedQueueProcessingService.java changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "navbar/navbar.component.ts changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "participation/quiz-participation.component.ts changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "course-overview/course-overview.component.ts changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "exercise-details/course-exercise-details.component.ts changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "service/metis.service.ts changes often and is complex"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/iris depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 6
+      },
+      {
+       "name": "Patrick Bassner",
+       "commits": 3
+      },
+      {
+       "name": "Michael Breu",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/communication depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 7
+      },
+      {
+       "name": "Khiem Nguyen",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exercise depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 4
+      },
+      {
+       "name": "Konstantin Kissel",
+       "commits": 2
+      },
+      {
+       "name": "Maximilian S\u00f6lch",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/programming depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 22
+      },
+      {
+       "name": "Marlon Nienaber",
+       "commits": 3
+      },
+      {
+       "name": "Tobias Lippert",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/core depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 5
+      },
+      {
+       "name": "Florian Glombik",
+       "commits": 4
+      },
+      {
+       "name": "Phoebe Morrien",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/atlas depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 9
+      },
+      {
+       "name": "Florian Briksa",
+       "commits": 1
+      },
+      {
+       "name": "Florian Glombik",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/lecture depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 15
+      },
+      {
+       "name": "Marlon Nienaber",
+       "commits": 4
+      },
+      {
+       "name": "Ailipaer Abuduaini (Alphar)",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/exercise and app/programming depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 7
+      },
+      {
+       "name": "M\u00e1ty\u00e1s Hoffer-T\u00f3th",
+       "commits": 1
+      },
+      {
+       "name": "Konstantin Kissel",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/assessment depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 4
+      },
+      {
+       "name": "Maximilian S\u00f6lch",
+       "commits": 2
+      },
+      {
+       "name": "Patrick Bassner",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/exercise and artemis/programming depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 9
+      },
+      {
+       "name": "Tobias Lippert",
+       "commits": 4
+      },
+      {
+       "name": "Le Zhen",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/exercise and app/core depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 11
+      },
+      {
+       "name": "Florian Glombik",
+       "commits": 4
+      },
+      {
+       "name": "Patrick Bassner",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "config/StaticCodeAnalysisConfigurer.java and localci/LocalCIProgrammingLanguageFeatureService.java change together without an import",
+     "changed_by": []
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "service/SharedQueueProcessingService.java and localci/SharedQueueManagementService.java change together without an import",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 10
+      },
+      {
+       "name": "Enver Can Kayandan",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "service/ProgrammingPlagiarismDetectionService.java and jenkins/JenkinsProgrammingLanguageFeatureService.java change together without an import",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "service/ProgrammingPlagiarismDetectionService.java and localci/LocalCIProgrammingLanguageFeatureService.java change together without an import",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "service/SharedQueueProcessingService.java and localci/LocalCITriggerService.java change together without an import",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 12
+      },
+      {
+       "name": "Enver Can Kayandan",
+       "commits": 1
+      },
+      {
+       "name": "Ailipaer Abuduaini (Alphar)",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "web/ParticipationResource.java changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 2
+      },
+      {
+       "name": "Tobias Lippert",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "manage/exam-management.route.ts changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 2
+      },
+      {
+       "name": "Florian Glombik",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "settings/IrisSubSettingsService.java changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Patrick Bassner",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "web/ExamResource.java changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 4
+      },
+      {
+       "name": "Samuel R\u00f6ttgermann",
+       "commits": 2
+      },
+      {
+       "name": "Anian Schleyer",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "service/ParticipationService.java changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Phoebe Morrien",
+       "commits": 1
+      },
+      {
+       "name": "Konstantin Kissel",
+       "commits": 1
+      },
+      {
+       "name": "Tobias Lippert",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "settings/IrisSettingsService.java changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Patrick Bassner",
+       "commits": 3
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "domain/Exercise.java changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Le Zhen",
+       "commits": 2
+      },
+      {
+       "name": "Stephan Krusche",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "user/UserService.java changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 3
+      },
+      {
+       "name": "Florian Glombik",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "service/ResultService.java changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2026-03-01",
+   "to": "2026-11-28",
+   "new": 78,
+   "resolved": 42,
+   "still_open": 24,
+   "new_items": [
+    {
+     "type": "cycle",
+     "title": "33 modules form one dependency tangle"
+    },
+    {
+     "type": "cycle",
+     "title": "app/foundation and app/programming depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/foundation and app/admin depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/foundation and app/exam depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/atlas depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "33 modules form one dependency tangle"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/assessment depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/foundation and app/course depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/communication depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/exercise depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/foundation and app/exercise depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/exercise and artemis/programming depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/lecture depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/exam depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/exercise and app/programming depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/account depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/course depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/admin depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/programming depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "app/exercise and app/course depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/quiz depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/programming and artemis/localci depend on each other"
+    },
+    {
+     "type": "god_file",
+     "title": "base-chatbot/iris-base-chatbot.component.ts is very large (1216 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "quiz-question-pool/quiz-question-pool.component.ts is very large (1083 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "services/iris-chat.service.ts is very large (1038 lines)"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "cycle",
+     "title": "21 modules form one dependency tangle",
+     "changed_by": []
+    },
+    {
+     "type": "cycle",
+     "title": "22 modules form one dependency tangle",
+     "changed_by": []
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/quiz depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 13
+      },
+      {
+       "name": "Felix T.J. Dietrich",
+       "commits": 2
+      },
+      {
+       "name": "Luka Petrovic",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/tutorialgroup depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 18
+      },
+      {
+       "name": "Marlon Nienaber",
+       "commits": 4
+      },
+      {
+       "name": "Ayca Cevdet",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/atlas depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 30
+      },
+      {
+       "name": "Maximilian Anzinger",
+       "commits": 4
+      },
+      {
+       "name": "Justin Lanfermann",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/programming depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 40
+      },
+      {
+       "name": "M\u00e1ty\u00e1s Hoffer-T\u00f3th",
+       "commits": 4
+      },
+      {
+       "name": "Konstantin Starke",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exercise depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 31
+      },
+      {
+       "name": "Wolfgang Hobmaier",
+       "commits": 3
+      },
+      {
+       "name": "Konstantin Starke",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/communication depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 27
+      },
+      {
+       "name": "Ayca Cevdet",
+       "commits": 2
+      },
+      {
+       "name": "Patrick Bassner",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/communication depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 34
+      },
+      {
+       "name": "Felix T.J. Dietrich",
+       "commits": 4
+      },
+      {
+       "name": "Khiem Nguyen",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/exercise depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 74
+      },
+      {
+       "name": "Ayca Cevdet",
+       "commits": 5
+      },
+      {
+       "name": "M\u00e1ty\u00e1s Hoffer-T\u00f3th",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/programming depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 61
+      },
+      {
+       "name": "Patrick Bassner",
+       "commits": 6
+      },
+      {
+       "name": "Justin Lanfermann",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/assessment depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 35
+      },
+      {
+       "name": "Ayca Cevdet",
+       "commits": 3
+      },
+      {
+       "name": "Sultan Imanov",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/core depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 52
+      },
+      {
+       "name": "Ayca Cevdet",
+       "commits": 5
+      },
+      {
+       "name": "Marlon Nienaber",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/exam depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 35
+      },
+      {
+       "name": "M\u00e1ty\u00e1s Hoffer-T\u00f3th",
+       "commits": 5
+      },
+      {
+       "name": "Ayca Cevdet",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/exam depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 69
+      },
+      {
+       "name": "Patrick Bassner",
+       "commits": 3
+      },
+      {
+       "name": "M\u00e1ty\u00e1s Hoffer-T\u00f3th",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/exercise and app/programming depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 64
+      },
+      {
+       "name": "Lara Dvor\u0161ek",
+       "commits": 6
+      },
+      {
+       "name": "Musa Berkay Kocaba\u015fo\u011flu",
+       "commits": 5
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/lecture depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 27
+      },
+      {
+       "name": "Patrick Bassner",
+       "commits": 3
+      },
+      {
+       "name": "Felix T.J. Dietrich",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/iris depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 29
+      },
+      {
+       "name": "Patrick Bassner",
+       "commits": 7
+      },
+      {
+       "name": "Nayer Kotry",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/quiz depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 58
+      },
+      {
+       "name": "Benjamin Schmitz",
+       "commits": 2
+      },
+      {
+       "name": "Anian Schleyer",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/exercise and artemis/programming depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 72
+      },
+      {
+       "name": "Wolfgang Hobmaier",
+       "commits": 5
+      },
+      {
+       "name": "Ayca Cevdet",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "app/shared and app/assessment depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 33
+      },
+      {
+       "name": "Felix T.J. Dietrich",
+       "commits": 3
+      },
+      {
+       "name": "Musa Berkay Kocaba\u015fo\u011flu",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "artemis/core and artemis/lecture depend on each other",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 70
+      },
+      {
+       "name": "Maximilian Anzinger",
+       "commits": 3
+      },
+      {
+       "name": "Anian Schleyer",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "manage/exam-management.route.ts is very large (860 lines)",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 3
+      },
+      {
+       "name": "M\u00e1ty\u00e1s Hoffer-T\u00f3th",
+       "commits": 2
+      },
+      {
+       "name": "Ayca Cevdet",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "service/SharedQueueProcessingService.java and localci/LocalCIEventListenerService.java change together without an import",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 19
+      },
+      {
+       "name": "Florian Glombik",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "service/SharedQueueProcessingService.java and localci/LocalCIResultProcessingService.java change together without an import",
+     "changed_by": [
+      {
+       "name": "Stephan Krusche",
+       "commits": 17
+      },
+      {
+       "name": "M\u00e1ty\u00e1s Hoffer-T\u00f3th",
+       "commits": 1
+      },
+      {
+       "name": "Florian Glombik",
+       "commits": 1
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "first_seen": {
+  "05aa162d05": "2026-11-28",
+  "0941bf4ca4": "2026-11-28",
+  "1d39d54227": "2026-11-28",
+  "7c3a2ace6b": "2026-11-28",
+  "96a418bf18": "2026-11-28",
+  "a387786a49": "2026-11-28",
+  "d07530a05e": "2026-11-28",
+  "ddfc8285fe": "2026-11-28",
+  "e093a63408": "2026-11-28",
+  "14f85fbfcc": "2026-11-28",
+  "39fc0ff353": "2026-11-28",
+  "3e4796947f": "2026-11-28",
+  "54a79e7b9e": "2026-11-28",
+  "616c50986b": "2026-11-28",
+  "6312c089e8": "2026-11-28",
+  "91e4ebd8c7": "2026-11-28",
+  "9f3eb6bb98": "2026-11-28",
+  "cebba45c37": "2026-11-28",
+  "dc7d44c912": "2026-11-28",
+  "4ad9cdd034": "2026-11-28",
+  "e345c24a63": "2026-11-28",
+  "559ffb16b8": "2026-11-28",
+  "a7a5cdaac1": "2024-03-01",
+  "8be4fd302d": "2024-03-01",
+  "17645ecca6": "2024-03-01",
+  "c5968e3a56": "2024-03-01",
+  "f3b6928e07": "2026-11-28",
+  "c00e6c83f3": "2024-09-01",
+  "0314d151ae": "2026-11-28",
+  "2c8670f7d5": "2026-03-01",
+  "76a7c63181": "2026-11-28",
+  "493966495f": "2026-11-28",
+  "5e1e62d7ed": "2026-11-28",
+  "7f8b6e9b5c": "2026-11-28",
+  "f80427a08a": "2026-03-01",
+  "702bd7b13e": "2026-03-01",
+  "ed9d3713cb": "2026-11-28",
+  "843475ac5f": "2026-11-28",
+  "8f1ea17057": "2026-11-28",
+  "bfde1d7262": "2026-11-28",
+  "b03d38a35f": "2026-11-28",
+  "141303f482": "2026-11-28",
+  "658cd776b1": "2026-11-28",
+  "69efdfb720": "2026-11-28",
+  "9751c88f1c": "2026-11-28",
+  "c76b938c0a": "2026-11-28",
+  "5bf018f552": "2026-11-28",
+  "972bb9ccee": "2026-11-28",
+  "53009c720f": "2026-11-28",
+  "353fe668d7": "2026-11-28",
+  "12a73d0a6c": "2026-11-28",
+  "9b6affc17f": "2026-11-28",
+  "e63b23b7c9": "2026-11-28",
+  "94d1e36146": "2026-11-28",
+  "7f960c29db": "2026-11-28",
+  "c4388cc3c2": "2026-11-28",
+  "be8e0f3630": "2026-11-28",
+  "210ae3bc41": "2026-11-28",
+  "2b07b16a63": "2026-11-28",
+  "88f3d831ee": "2026-11-28",
+  "6d97a337f6": "2024-03-01",
+  "dd929227d1": "2026-03-01",
+  "65e1f65e19": "2024-03-01",
+  "c35770c633": "2026-03-01",
+  "b0396f4434": "2026-11-28",
+  "4be781e41c": "2025-03-01",
+  "81daac96f4": "2024-03-01",
+  "e9df4bfaa3": "2026-11-28",
+  "21b658eb9d": "2026-03-01",
+  "231800dad8": "2026-03-01",
+  "b51ae41901": "2024-03-01",
+  "6c115f0219": "2024-03-01",
+  "6793fc8332": "2024-03-01",
+  "e2b08c3c29": "2025-03-01",
+  "0583b0bcbe": "2025-03-01",
+  "91225f5db8": "2026-03-01",
+  "9420450391": "2026-11-28",
+  "03a6b18da0": "2024-03-01",
+  "7a9be15c64": "2025-03-01",
+  "bbfd171822": "2025-03-01",
+  "291607706a": "2024-03-01",
+  "7993c0a240": "2024-03-01",
+  "ba032c8824": "2025-03-01",
+  "0b67edd4be": "2024-09-01",
+  "2abf6df33f": "2024-03-01",
+  "6f683c5766": "2025-03-01",
+  "4537dd44a7": "2024-03-01",
+  "8454ab8281": "2026-11-28",
+  "f54de585bb": "2026-11-28",
+  "196c33e05b": "2026-11-28",
+  "2ae1bd33d2": "2024-03-01",
+  "e6ef798e8e": "2026-11-28",
+  "9fac4967fd": "2026-11-28",
+  "97f20361cd": "2026-11-28",
+  "694137dc51": "2026-11-28",
+  "36abd99717": "2026-11-28",
+  "b1b9d11f42": "2026-11-28",
+  "984941f817": "2026-11-28",
+  "28cc5a2b20": "2026-11-28",
+  "81d97974f8": "2026-03-01",
+  "8bf439887b": "2026-11-28",
+  "b15b5a0d12": "2026-11-28",
+  "6e1bef351b": "2026-11-28",
+  "571c14aa1e": "2026-11-28",
+  "7f74b21ac7": "2026-11-28",
+  "3d3d4e8c19": "2026-11-28"
+ },
+ "validation": {
+  "at": "2025-03-01",
+  "window_end": "2026-03-01",
+  "flagged_files": 274,
+  "other_files": 3231,
+  "flagged_share_of_files": 0.078,
+  "high_impact_per_flagged_file": 0.12,
+  "high_impact_per_other_file": 0.019,
+  "share_of_high_impact_bugs_in_flagged": 0.344,
+  "bugfixes_per_flagged_file": 0.57,
+  "bugfixes_per_other_file": 0.173,
+  "lift_high_impact": 6.3,
+  "lift_all_bugs": 3.3
+ },
+ "before_after_ai": {
+  "before": {
+   "label": "artemis@2025-03",
+   "date": "2025-03-01",
+   "sha": "93eba08f0530257383bf23c00d3a258b9a2b4e52",
+   "findings": 75,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 8,
+    "hidden_coupling": 9,
+    "hotspot": 20,
+    "hub": 10,
+    "knowledge_risk": 1,
+    "unstable_dependency": 1,
+    "violation": 4
+   },
+   "tiers": {
+    "P1": 0,
+    "P2": 41,
+    "P3": 30
+   },
+   "p1": 0,
+   "bugfix_share": 0.208,
+   "files": 3505
+  },
+  "after": {
+   "label": "artemis@2026-03",
+   "date": "2026-03-01",
+   "sha": "98de384804a65c44ebe108db13d2d0f3dbd2f35d",
+   "findings": 66,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 9,
+    "hidden_coupling": 2,
+    "hotspot": 20,
+    "hub": 8,
+    "knowledge_risk": 1,
+    "violation": 4
+   },
+   "tiers": {
+    "P1": 0,
+    "P2": 50,
+    "P3": 10
+   },
+   "p1": 0,
+   "bugfix_share": 0.196,
+   "files": 4277
+  }
+ }
+}

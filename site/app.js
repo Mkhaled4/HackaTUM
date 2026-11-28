@@ -74,6 +74,7 @@ async function load(repo) {
   const [meta, findings, report, mgraph, graph, metricsTxt] = await Promise.all([
     getJSON("meta.json"), getJSON("findings.json"), getJSON("report.json"), getJSON("module_graph.json"),
     getJSON("graph.json"), fetch(BASE + repo + "/metrics.csv").then((r) => r.text())]);
+  S.progress = await fetch(BASE + repo + "/progress.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
   Object.assign(S, { meta, report, mgraph, graph, findings: findings.findings });
   S.byId = Object.fromEntries(S.findings.map((f) => [f.id, f]));
   S.sections = Object.fromEntries(report.sections.map((s) => [s.module, s]));
@@ -93,7 +94,7 @@ async function load(repo) {
   const p1 = (report.tiers || {}).P1 || 0;
   $("#summary h1").textContent = p1
     ? `${p1} item${p1 > 1 ? "s" : ""} to fix now, out of ${S.findings.length} findings in ${meta.modules} modules.`
-    : `${S.findings.length} findings in ${meta.modules} modules. Nothing urgent; start with ${short(top.files[0] || top.title, 1)}.`;
+    : `${S.findings.length} findings in ${meta.modules} modules. Nothing urgent; start with ${esc(short(top.files[0] || top.title, 1))}.`;
   $("#summary p").textContent = `${meta.files.toLocaleString()} source files analysed at commit ${meta.head_sha.slice(0, 7)}` +
     (win ? `, ${report.quick_wins.length} quick wins available` : "") + ".";
   $("#detail").innerHTML = `<h2>How to read this</h2>
@@ -107,11 +108,12 @@ function renderList() {
   const L = $("#list"), F = $("#filters");
   F.hidden = S.tab !== "all";
   let html = "";
+  if (S.tab === "progress") { renderProgressList(L); return; }
   if (S.tab === "fix" || S.tab === "wins") {
     const items = S.tab === "fix" ? S.report.fix_now : S.report.quick_wins;
     html = items.map((it, i) => `<li data-kind="item" data-i="${i}">
       <div class="t">${S.tab === "fix" ? tierTag(it.tier) : ""}${esc(it.title)}</div>
-      <div class="sub">${it.dimensions.map(dimTag).join("")}<span>${it.high_impact_bugs || 0} high-impact of ${it.bugfixes} bug fixes</span></div></li>`).join("");
+      <div class="sub">${it.dimensions.map(dimTag).join("")}<span>${it.high_impact_bugs || 0} high-impact of ${it.bugfixes} bug fixes</span>${sinceTag(it)}</div></li>`).join("");
   } else if (S.tab === "sections") {
     html = S.report.sections.filter((s) => s.flagged).map((s) => `<li data-kind="section" data-m="${esc(s.module)}">
       <div class="t">${esc(short(s.module, 3))}</div>
@@ -135,6 +137,94 @@ function renderList() {
     else if (k === "section") showSection(li.dataset.m);
     else showFinding(S.byId[li.dataset.id]);
   }));
+}
+
+// ------------------------------------------------------------ progress tab
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const month = (d) => `${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+function sinceTag(it) {
+  const fs = S.progress && S.progress.first_seen;
+  if (!fs) return "";
+  const first = (it.finding_ids || []).map((id) => fs[id]).filter(Boolean).sort()[0];
+  const last = S.progress.timeline.at(-1).date;
+  return first && first < last ? `<span class="since">open since ${month(first)}</span>` : (first ? '<span class="since new">new</span>' : "");
+}
+
+function renderProgressList(L) {
+  const P = S.progress;
+  if (!P) { L.innerHTML = `<li class="sub">No history yet. Run <code>python src/snapshots.py ${esc(S.repo)}</code> and export again.</li>`; return; }
+  const v = P.validation, rows = [];
+  rows.push(`<li data-p="timeline"><div class="t">Findings over time</div><div class="sub"><span>${P.timeline.length} snapshots, ${month(P.timeline[0].date)} to ${month(P.timeline.at(-1).date)}</span></div></li>`);
+  if (v) rows.push(`<li data-p="validation"><div class="t">Do the findings predict bugs?</div><div class="sub"><span>${Math.round(v.flagged_share_of_files * 100)}% of files flagged in ${month(v.at)} got ${Math.round(v.share_of_high_impact_bugs_in_flagged * 100)}% of the next year's high-impact bug fixes</span></div></li>`);
+  if (P.before_after_ai.before && P.before_after_ai.after) rows.push(`<li data-p="ai"><div class="t">Before and after March 2025</div><div class="sub"><span>${P.before_after_ai.before.findings} findings then, ${P.before_after_ai.after.findings} a year later</span></div></li>`);
+  P.steps.forEach((st, i) => rows.push(`<li data-p="step" data-i="${i}"><div class="t">${month(st.from)} to ${month(st.to)}</div>
+    <div class="sub"><span class="plus">${st.new} new</span><span class="minus">${st.resolved} resolved</span><span>${st.still_open} still open</span></div></li>`));
+  L.innerHTML = rows.join("");
+  L.querySelectorAll("li[data-p]").forEach((li) => (li.onclick = () => {
+    L.querySelectorAll("li").forEach((x) => x.classList.toggle("sel", x === li));
+    ({ timeline: showTimeline, validation: showValidation, ai: showBeforeAfter })[li.dataset.p]?.() || (li.dataset.p === "step" && showStep(P.steps[+li.dataset.i]));
+  }));
+}
+
+function lineChart(points, series) {
+  const W = 360, H = 170, pad = { l: 34, r: 56, t: 12, b: 26 };
+  const max = Math.max(1, ...points.flatMap((p) => series.map((s) => p[s.key])));
+  const X = (i) => pad.l + (i * (W - pad.l - pad.r)) / Math.max(1, points.length - 1);
+  const Y = (v) => H - pad.b - (v / max) * (H - pad.t - pad.b);
+  const ai = points.findIndex((p) => p.date >= "2025-03-01");
+  const ticks = [0, Math.round(max / 2), max];
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Findings over time">
+    ${ticks.map((t) => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(t)}" y2="${Y(t)}" class="grid"/><text x="${pad.l - 6}" y="${Y(t) + 4}" class="ax" text-anchor="end">${t}</text>`).join("")}
+    ${ai > 0 ? `<line x1="${X(ai)}" x2="${X(ai)}" y1="${pad.t}" y2="${H - pad.b}" class="ai"/><text x="${X(ai) + 4}" y="${pad.t + 10}" class="ax">Mar 2025</text>` : ""}
+    ${series.map((s) => `<polyline fill="none" stroke="${s.color}" stroke-width="2" points="${points.map((p, i) => `${X(i)},${Y(p[s.key])}`).join(" ")}"/>
+      ${points.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p[s.key])}" r="3" fill="${s.color}"><title>${month(p.date)}: ${p[s.key]} ${s.label}</title></circle>`).join("")}
+      <text x="${X(points.length - 1) + 6}" y="${Y(points.at(-1)[s.key]) + 4}" class="lbl" fill="${s.color}">${s.label}</text>`).join("")}
+    ${points.map((p, i) => (i % Math.ceil(points.length / 5) === 0 || i === points.length - 1) ? `<text x="${X(i)}" y="${H - 8}" class="ax" text-anchor="middle">${p.date.slice(2, 7).replace("-", "/")}</text>` : "").join("")}
+  </svg>`;
+}
+
+function showTimeline() {
+  const T = S.progress.timeline;
+  $("#detail").innerHTML = `<h2>Findings over time</h2>
+    <p class="sub"><span>Each snapshot is analysed with the same method and a 12-month history window.</span></p>
+    ${lineChart(T, [{ key: "findings", label: "all", color: "#5E6B7A" }, { key: "p1", label: "P1", color: "#C8322A" }])}
+    <table><tr><td>Snapshot</td><td>Findings / P1 / bug-fix share</td></tr>
+    ${T.map((t) => `<tr><td>${month(t.date)} <span class="path">${t.sha.slice(0, 7)}</span></td><td>${t.findings} / ${t.p1} / ${Math.round((t.bugfix_share || 0) * 100)}%</td></tr>`).join("")}</table>`;
+}
+
+function showValidation() {
+  const v = S.progress.validation;
+  $("#detail").innerHTML = `<h2>Do the findings predict bugs?</h2>
+    <div class="explain"><p class="lead">Files we flagged (P1 or P2) at the ${month(v.at)} snapshot were ${Math.round(v.flagged_share_of_files * 100)}% of all source files,
+    but received <b>${Math.round(v.share_of_high_impact_bugs_in_flagged * 100)}%</b> of the high-impact bug fixes in the following year:
+    <b>${v.lift_high_impact}×</b> more per file than the rest.</p>
+    <p class="src">Computed from git history only; no AI involved. Bug types from the keyword rules.</p></div>
+    <table><tr><td>Flagged files</td><td>${v.flagged_files}</td></tr><tr><td>Other files</td><td>${v.other_files}</td></tr>
+    <tr><td>High-impact bug fixes per flagged file</td><td>${v.high_impact_per_flagged_file}</td></tr>
+    <tr><td>High-impact bug fixes per other file</td><td>${v.high_impact_per_other_file}</td></tr>
+    <tr><td>All bug fixes per flagged / other file</td><td>${v.bugfixes_per_flagged_file} / ${v.bugfixes_per_other_file} (${v.lift_all_bugs}×)</td></tr>
+    <tr><td>Prediction window</td><td>${month(v.at)} to ${month(v.window_end)}</td></tr></table>`;
+}
+
+function showBeforeAfter() {
+  const { before: b, after: a } = S.progress.before_after_ai;
+  const types = [...new Set([...Object.keys(b.by_type), ...Object.keys(a.by_type)])].sort();
+  const delta = (x, y) => { const d = y - x; return `<span class="${d > 0 ? "minus" : d < 0 ? "plus" : ""}">${d > 0 ? "+" : ""}${d}</span>`; };
+  $("#detail").innerHTML = `<h2>Before and after March 2025</h2>
+    <p class="sub"><span>${month(b.date)} compared with ${month(a.date)}, same method and window. CHECK24's question: did the codebase get better or worse once AI coding tools spread?</span></p>
+    <table><tr><td></td><td>${month(b.date)} → ${month(a.date)}</td></tr>
+    <tr><td>All findings</td><td>${b.findings} → ${a.findings} ${delta(b.findings, a.findings)}</td></tr>
+    <tr><td>P1 items</td><td>${b.p1} → ${a.p1} ${delta(b.p1, a.p1)}</td></tr>
+    <tr><td>Share of commits fixing bugs</td><td>${Math.round((b.bugfix_share || 0) * 100)}% → ${Math.round((a.bugfix_share || 0) * 100)}%</td></tr>
+    ${types.map((t) => `<tr><td>${typeName(t)}</td><td>${b.by_type[t] || 0} → ${a.by_type[t] || 0} ${delta(b.by_type[t] || 0, a.by_type[t] || 0)}</td></tr>`).join("")}</table>`;
+}
+
+function showStep(st) {
+  const item = (f, extra) => `<div class="loc"><span class="p" style="color:var(--ink);font-family:var(--sans)">${esc(f.title)}</span><span>${typeName(f.type)}${extra || ""}</span></div>`;
+  $("#detail").innerHTML = `<h2>${month(st.from)} to ${month(st.to)}</h2>
+    <div class="sub"><span class="plus">${st.new} new</span><span class="minus">${st.resolved} resolved</span><span>${st.still_open} still open</span></div>
+    <h3>Resolved</h3>${st.resolved_items.map((f) => item(f, f.changed_by.length ? `, changed by ${f.changed_by.map((c) => esc(c.name)).join(", ")}` : "")).join("") || '<p class="hint">Nothing resolved.</p>'}
+    <h3>New</h3>${st.new_items.map((f) => item(f)).join("") || '<p class="hint">Nothing new.</p>'}`;
 }
 
 // ------------------------------------------------------------ graph
@@ -230,6 +320,18 @@ function ghLink(l) {
     <span class="p">${esc(short(l.path, 3))}${l.start > 1 ? `:${l.start}${l.end > l.start ? "–" + l.end : ""}` : ""}</span><span>${esc(l.why)}</span></a>`;
 }
 
+// "What to change": the exact line, its code, what to do, and the lines that use it
+function lineURL(path, a, b) { return `${S.meta.web_url}/blob/${S.meta.head_sha}/${path}${a > 1 ? `#L${a}${b > a ? "-L" + b : ""}` : ""}`; }
+function changeList(locs) {
+  if (!locs || !locs.length) return '<p class="hint">Module-level finding: no single line to change.</p>';
+  return locs.map((l) => `<div class="chg">
+    <a class="where" target="_blank" rel="noopener" href="${lineURL(l.path, l.start, l.end)}">${esc(short(l.path, 3))}${l.start > 1 ? `<b>:${l.start}${l.end > l.start ? "–" + l.end : ""}</b>` : ""}</a>
+    ${l.code ? `<code class="line">${esc(l.code)}</code>` : ""}
+    <p>${esc(l.action || l.why)}</p>
+    ${l.uses && l.uses.length ? `<p class="uses">Also rewrite the uses on line${l.uses.length > 1 ? "s" : ""} ${l.uses.map((u) => `<a target="_blank" rel="noopener" href="${lineURL(l.path, u, u)}">${u}</a>`).join(", ")}</p>` : ""}
+  </div>`).join("");
+}
+
 function explanationBox(ex) {
   if (!ex) return "";
   const ai = ex.source && ex.source.startsWith("llm");
@@ -253,7 +355,7 @@ function showItem(it) {
     <h3>Bug fixes by type</h3>${bugBar(it.bug_types)}
     ${bugCommits(it.bug_commits)}
     <h3>Evidence</h3>${fs.map((f) => `<div class="ev"><b>${typeName(f.type)}</b>${evidenceTable(f.evidence)}</div>`).join("")}
-    <h3>Code</h3>${it.locations.slice(0, 8).map(ghLink).join("")}`;
+    <h3>What to change</h3>${changeList(it.locations.slice(0, 10))}`;
   const multi = fs.find((f) => ["cycle", "violation", "hidden_coupling", "unstable_dependency"].includes(f.type) && f.files.length);
   multi ? fileView(multi) : highlightModules(it.modules);
 }
@@ -265,7 +367,7 @@ function showFinding(f) {
     ${explanationBox(f.explanation)}
     <h3>Evidence</h3>${evidenceTable(f.evidence)}
     ${(f.evidence.cut_these || f.evidence.examples) ? `<h3>Imports to remove</h3><div class="imports">${(f.evidence.cut_these || f.evidence.examples).map((e) => `<div>${esc(e.split(" -> ").map((p) => short(p)).join(" imports "))}</div>`).join("")}</div>` : ""}
-    <h3>Code</h3>${f.locations.map(ghLink).join("") || '<p class="hint">Module-level finding.</p>'}`;
+    <h3>What to change</h3>${changeList(f.locations)}`;
   (["cycle", "violation", "hidden_coupling", "unstable_dependency"].includes(f.type) && f.files.length) ? fileView(f) : highlightModules(f.modules);
 }
 

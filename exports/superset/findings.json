@@ -140,13 +140,21 @@
      "path": "superset/utils/date_parser.py",
      "start": 45,
      "end": 45,
-     "why": "imports exceptions.py, closing the cycle"
+     "why": "imports exceptions.py, closing the cycle",
+     "action": "Remove this import so superset/utils no longer depends on superset/commands; move what it needs into superset/utils or a shared module",
+     "code": "from superset.commands.chart.exceptions import (",
+     "uses": []
     },
     {
      "path": "superset/utils/pdf.py",
      "start": 21,
      "end": 21,
-     "why": "imports exceptions.py, closing the cycle"
+     "why": "imports exceptions.py, closing the cycle",
+     "action": "Remove this import so superset/utils no longer depends on superset/commands; move what it needs into superset/utils or a shared module",
+     "code": "from superset.commands.report.exceptions import ReportSchedulePdfFailedError",
+     "uses": [
+      44
+     ]
     }
    ],
    "explanation": {
@@ -184,13 +192,23 @@
      "path": "superset/app.py",
      "start": 226,
      "end": 226,
-     "why": "imports seed.py, closing the cycle"
+     "why": "imports seed.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/commands; move what it needs into superset or a shared module",
+     "code": "from superset.commands.theme.seed import SeedSystemThemesCommand",
+     "uses": [
+      228
+     ]
     },
     {
      "path": "superset/jinja_context.py",
      "start": 33,
      "end": 33,
-     "why": "imports exceptions.py, closing the cycle"
+     "why": "imports exceptions.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/commands; move what it needs into superset or a shared module",
+     "code": "from jinja2.exceptions import SecurityError",
+     "uses": [
+      1240
+     ]
     }
    ]
   },
@@ -219,7 +237,13 @@
      "path": "superset/models/core.py",
      "start": 67,
      "end": 67,
-     "why": "imports exceptions.py, closing the cycle"
+     "why": "imports exceptions.py, closing the cycle",
+     "action": "Remove this import so superset/models no longer depends on superset/commands; move what it needs into superset/models or a shared module",
+     "code": "from marshmallow.exceptions import ValidationError",
+     "uses": [
+      2407,
+      2450
+     ]
     }
    ],
    "explanation": {
@@ -259,19 +283,38 @@
      "path": "superset/jinja_context.py",
      "start": 1,
      "end": 1,
-     "why": "imports presto.py, closing the cycle"
+     "why": "imports presto.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/db_engine_specs; move what it needs into superset or a shared module",
+     "code": "# Licensed to the Apache Software Foundation (ASF) under one",
+     "uses": [
+      1465,
+      1466,
+      1469,
+      1549,
+      1554
+     ]
     },
     {
      "path": "superset/result_set.py",
      "start": 29,
      "end": 29,
-     "why": "imports __init__.py, closing the cycle"
+     "why": "imports __init__.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/db_engine_specs; move what it needs into superset or a shared module",
+     "code": "from superset.db_engine_specs import BaseEngineSpec",
+     "uses": [
+      194
+     ]
     },
     {
      "path": "superset/sql_lab.py",
      "start": 50,
      "end": 50,
-     "why": "imports __init__.py, closing the cycle"
+     "why": "imports __init__.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/db_engine_specs; move what it needs into superset or a shared module",
+     "code": "from superset.db_engine_specs import BaseEngineSpec",
+     "uses": [
+      440
+     ]
     }
    ]
   },
@@ -300,7 +343,12 @@
      "path": "superset/jinja_context.py",
      "start": 42,
      "end": 42,
-     "why": "imports utils.py, closing the cycle"
+     "why": "imports utils.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/views; move what it needs into superset or a shared module",
+     "code": "from superset.common.utils.time_range_utils import get_since_until_from_time_range",
+     "uses": [
+      846
+     ]
     }
    ],
    "explanation": {
@@ -335,7 +383,12 @@
      "path": "superset-frontend/src/components/MobileRouteGuard/index.tsx",
      "start": 21,
      "end": 21,
-     "why": "imports index.tsx, closing the cycle"
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/pages; move what it needs into src/components or a shared module",
+     "code": "import MobileUnsupported from 'src/pages/MobileUnsupported';",
+     "uses": [
+      49
+     ]
     }
    ],
    "explanation": {
@@ -372,13 +425,24 @@
      "path": "superset/utils/hive.py",
      "start": 32,
      "end": 32,
-     "why": "imports base.py, closing the cycle"
+     "why": "imports base.py, closing the cycle",
+     "action": "Remove this import so superset/utils no longer depends on superset/db_engine_specs; move what it needs into superset/utils or a shared module",
+     "code": "from superset.db_engine_specs.base import TIME_LIMIT_EXCEPTIONS",
+     "uses": [
+      91
+     ]
     },
     {
      "path": "superset/utils/oauth2.py",
      "start": 20,
      "end": 20,
-     "why": "imports base.py, closing the cycle"
+     "why": "imports base.py, closing the cycle",
+     "action": "Remove this import so superset/utils no longer depends on superset/db_engine_specs; move what it needs into superset/utils or a shared module",
+     "code": "import base64",
+     "uses": [
+      97,
+      279
+     ]
     }
    ],
    "explanation": {
@@ -413,7 +477,12 @@
      "path": "superset-frontend/src/views/routes.tsx",
      "start": 29,
      "end": 29,
-     "why": "imports index.tsx, closing the cycle"
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so src/views no longer depends on src/pages; move what it needs into src/views or a shared module",
+     "code": "import Home from 'src/pages/Home';",
+     "uses": [
+      248
+     ]
     }
    ],
    "explanation": {
@@ -464,31 +533,88 @@
      "path": "superset/daos/chart.py",
      "start": 28,
      "end": 28,
-     "why": "imports exceptions.py, closing the cycle"
+     "why": "imports exceptions.py, closing the cycle",
+     "action": "Remove this import so superset/daos no longer depends on superset/commands; move what it needs into superset/daos or a shared module",
+     "code": "from superset.commands.chart.exceptions import ChartNotFoundError",
+     "uses": [
+      129
+     ]
     },
     {
      "path": "superset/daos/dashboard.py",
      "start": 35,
      "end": 35,
-     "why": "imports exceptions.py, closing the cycle"
+     "why": "imports exceptions.py, closing the cycle",
+     "action": "Remove this import so superset/daos no longer depends on superset/commands; move what it needs into superset/daos or a shared module",
+     "code": "from superset.commands.dashboard.exceptions import (",
+     "uses": [
+      278,
+      360,
+      430,
+      1453
+     ]
     },
     {
      "path": "superset/daos/database.py",
      "start": 39,
      "end": 39,
-     "why": "imports exceptions.py, closing the cycle"
+     "why": "imports exceptions.py, closing the cycle",
+     "action": "Remove this import so superset/daos no longer depends on superset/commands; move what it needs into superset/daos or a shared module",
+     "code": "from superset.commands.database.ssh_tunnel.exceptions import SSHTunnelingNotEnabledError",
+     "uses": [
+      99
+     ]
     },
     {
      "path": "superset/daos/tag.py",
      "start": 23,
      "end": 23,
-     "why": "imports exceptions.py, closing the cycle"
+     "why": "imports exceptions.py, closing the cycle",
+     "action": "Remove this import so superset/daos no longer depends on superset/commands; move what it needs into superset/daos or a shared module",
+     "code": "from superset.commands.tag.exceptions import TagNotFoundError",
+     "uses": [
+      277,
+      294,
+      354
+     ]
     },
     {
      "path": "superset/daos/tag.py",
      "start": 24,
      "end": 24,
-     "why": "imports utils.py, closing the cycle"
+     "why": "imports utils.py, closing the cycle",
+     "action": "Remove this import so superset/daos no longer depends on superset/commands; move what it needs into superset/daos or a shared module",
+     "code": "from superset.commands.tag.utils import to_object_model, to_object_type",
+     "uses": [
+      360,
+      384
+     ]
+    },
+    {
+     "path": "superset/daos/tag.py",
+     "start": 24,
+     "end": 24,
+     "why": "imports utils.py, closing the cycle",
+     "action": "Remove this import so superset/daos no longer depends on superset/commands; move what it needs into superset/daos or a shared module",
+     "code": "from superset.commands.tag.utils import to_object_model, to_object_type",
+     "uses": [
+      360,
+      384
+     ]
+    },
+    {
+     "path": "superset/daos/tasks.py",
+     "start": 30,
+     "end": 30,
+     "why": "imports exceptions.py, closing the cycle",
+     "action": "Remove this import so superset/daos no longer depends on superset/commands; move what it needs into superset/daos or a shared module",
+     "code": "from superset.daos.exceptions import DAODeleteFailedError",
+     "uses": [
+      581,
+      597,
+      627,
+      630
+     ]
     }
    ]
   },
@@ -522,19 +648,36 @@
      "path": "superset-frontend/src/utils/downloadUtils.ts",
      "start": 25,
      "end": 25,
-     "why": "imports constants.ts, closing the cycle"
+     "why": "imports constants.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on src/dashboard; move what it needs into src/utils or a shared module",
+     "code": "} from 'src/dashboard/constants';",
+     "uses": []
     },
     {
      "path": "superset-frontend/src/utils/urlUtils.ts",
      "start": 33,
      "end": 33,
-     "why": "imports activeDashboardFilters.ts, closing the cycle"
+     "why": "imports activeDashboardFilters.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on src/dashboard; move what it needs into src/utils or a shared module",
+     "code": "import { getActiveFilters } from '../dashboard/util/activeDashboardFilters';",
+     "uses": [
+      129,
+      136,
+      148,
+      152
+     ]
     },
     {
      "path": "superset-frontend/src/utils/urlUtils.ts",
      "start": 34,
      "end": 34,
-     "why": "imports serializeActiveFilterValues.ts, closing the cycle"
+     "why": "imports serializeActiveFilterValues.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on src/dashboard; move what it needs into src/utils or a shared module",
+     "code": "import serializeActiveFilterValues from '../dashboard/util/serializeActiveFilterValues';",
+     "uses": [
+      136,
+      152
+     ]
     }
    ]
   },
@@ -583,31 +726,116 @@
      "path": "superset-frontend/src/features/groups/GroupListModal.tsx",
      "start": 23,
      "end": 23,
-     "why": "imports index.tsx, closing the cycle"
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so src/features no longer depends on src/pages; move what it needs into src/features or a shared module",
+     "code": "import { GroupObject } from 'src/pages/GroupsList';",
+     "uses": [
+      171
+     ]
     },
     {
      "path": "superset-frontend/src/features/groups/types.ts",
      "start": 19,
      "end": 19,
-     "why": "imports index.tsx, closing the cycle"
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so src/features no longer depends on src/pages; move what it needs into src/features or a shared module",
+     "code": "import { GroupObject, Role } from 'src/pages/GroupsList';",
+     "uses": [
+      35,
+      37
+     ]
     },
     {
      "path": "superset-frontend/src/features/home/ActivityTable.tsx",
      "start": 27,
      "end": 27,
-     "why": "imports index.tsx, closing the cycle"
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so src/features no longer depends on src/pages; move what it needs into src/features or a shared module",
+     "code": "import { ActivityData, LoadingCards } from 'src/pages/Home';",
+     "uses": [
+      64,
+      147,
+      206,
+      232
+     ]
     },
     {
      "path": "superset-frontend/src/features/home/ChartTable.tsx",
      "start": 41,
      "end": 41,
-     "why": "imports index.tsx, closing the cycle"
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so src/features no longer depends on src/pages; move what it needs into src/features or a shared module",
+     "code": "import { LoadingCards } from 'src/pages/Home';",
+     "uses": [
+      191
+     ]
     },
     {
      "path": "superset-frontend/src/features/home/DashboardTable.tsx",
      "start": 36,
      "end": 36,
-     "why": "imports index.tsx, closing the cycle"
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so src/features no longer depends on src/pages; move what it needs into src/features or a shared module",
+     "code": "import { LoadingCards } from 'src/pages/Home';",
+     "uses": [
+      215
+     ]
+    },
+    {
+     "path": "superset-frontend/src/features/home/SavedQueries.tsx",
+     "start": 28,
+     "end": 28,
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so src/features no longer depends on src/pages; move what it needs into src/features or a shared module",
+     "code": "import { LoadingCards } from 'src/pages/Home';",
+     "uses": [
+      244
+     ]
+    },
+    {
+     "path": "superset-frontend/src/features/roles/RoleListDuplicateModal.tsx",
+     "start": 21,
+     "end": 21,
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so src/features no longer depends on src/pages; move what it needs into src/features or a shared module",
+     "code": "import { RoleObject } from 'src/pages/RolesList';",
+     "uses": [
+      30
+     ]
+    },
+    {
+     "path": "superset-frontend/src/features/roles/RoleListEditModal.tsx",
+     "start": 22,
+     "end": 22,
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so src/features no longer depends on src/pages; move what it needs into src/features or a shared module",
+     "code": "import { RoleObject } from 'src/pages/RolesList';",
+     "uses": [
+      58
+     ]
+    },
+    {
+     "path": "superset-frontend/src/features/roles/RoleListEditModal.tsx",
+     "start": 35,
+     "end": 35,
+     "why": "imports types.ts, closing the cycle",
+     "action": "Remove this import so src/features no longer depends on src/pages; move what it needs into src/features or a shared module",
+     "code": "} from 'src/features/roles/types';",
+     "uses": []
+    },
+    {
+     "path": "superset-frontend/src/features/users/UserListModal.tsx",
+     "start": 31,
+     "end": 31,
+     "why": "imports types.ts, closing the cycle",
+     "action": "Remove this import so src/features no longer depends on src/pages; move what it needs into src/features or a shared module",
+     "code": "import { Group, Role, UserObject } from 'src/pages/UsersList/types';",
+     "uses": [
+      42,
+      44,
+      45,
+      290
+     ]
     }
    ]
   },
@@ -643,25 +871,43 @@
      "path": "superset-frontend/src/utils/getControlsForVizType.ts",
      "start": 22,
      "end": 22,
-     "why": "imports controls.tsx, closing the cycle"
+     "why": "imports controls.tsx, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on src/explore; move what it needs into src/utils or a shared module",
+     "code": "import { isControlPanelSectionConfig } from '@superset-ui/chart-controls';",
+     "uses": [
+      34
+     ]
     },
     {
      "path": "superset-frontend/src/utils/simpleFilterToAdhoc.ts",
      "start": 28,
      "end": 28,
-     "why": "imports types.ts, closing the cycle"
+     "why": "imports types.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on src/explore; move what it needs into src/utils or a shared module",
+     "code": "} from '../explore/components/controls/FilterControl/types';",
+     "uses": []
     },
     {
      "path": "superset-frontend/src/utils/simpleFilterToAdhoc.ts",
      "start": 30,
      "end": 30,
-     "why": "imports translateToSQL.ts, closing the cycle"
+     "why": "imports translateToSQL.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on src/explore; move what it needs into src/utils or a shared module",
+     "code": "import { translateToSql } from '../explore/components/controls/FilterControl/utils/translateToSQL';",
+     "uses": [
+      82
+     ]
     },
     {
      "path": "superset-frontend/src/utils/simpleFilterToAdhoc.ts",
      "start": 29,
      "end": 29,
-     "why": "imports constants.ts, closing the cycle"
+     "why": "imports constants.ts, closing the cycle",
+     "action": "Remove this import so src/utils no longer depends on src/explore; move what it needs into src/utils or a shared module",
+     "code": "import { OPERATOR_ENUM_TO_OPERATOR_TYPE } from '../explore/constants';",
+     "uses": [
+      97
+     ]
     }
    ]
   },
@@ -693,13 +939,19 @@
      "path": "superset/extensions/exceptions.py",
      "start": 19,
      "end": 19,
-     "why": "imports exceptions.py, closing the cycle"
+     "why": "imports exceptions.py, closing the cycle",
+     "action": "Remove this import so superset/extensions no longer depends on superset/commands; move what it needs into superset/extensions or a shared module",
+     "code": "from superset.commands.exceptions import (",
+     "uses": []
     },
     {
      "path": "superset/extensions/ssh.py",
      "start": 38,
      "end": 38,
-     "why": "imports exceptions.py, closing the cycle"
+     "why": "imports exceptions.py, closing the cycle",
+     "action": "Remove this import so superset/extensions no longer depends on superset/commands; move what it needs into superset/extensions or a shared module",
+     "code": "from superset.commands.database.ssh_tunnel.exceptions import (",
+     "uses": []
     }
    ]
   },
@@ -731,13 +983,21 @@
      "path": "superset/key_value/commands/prune.py",
      "start": 26,
      "end": 26,
-     "why": "imports base.py, closing the cycle"
+     "why": "imports base.py, closing the cycle",
+     "action": "Remove this import so superset/key_value no longer depends on superset/commands; move what it needs into superset/key_value or a shared module",
+     "code": "from superset.commands.base import BaseCommand",
+     "uses": [
+      33
+     ]
     },
     {
      "path": "superset/key_value/exceptions.py",
      "start": 19,
      "end": 19,
-     "why": "imports exceptions.py, closing the cycle"
+     "why": "imports exceptions.py, closing the cycle",
+     "action": "Remove this import so superset/key_value no longer depends on superset/commands; move what it needs into superset/key_value or a shared module",
+     "code": "from superset.commands.exceptions import (",
+     "uses": []
     }
    ]
   },
@@ -791,31 +1051,122 @@
      "path": "superset-frontend/src/components/Chart/DrillBy/DrillByModal.tsx",
      "start": 54,
      "end": 54,
-     "why": "imports useDatasetMetadataBar.tsx, closing the cycle"
+     "why": "imports useDatasetMetadataBar.tsx, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/features; move what it needs into src/components or a shared module",
+     "code": "import { useDatasetMetadataBar } from 'src/features/datasets/metadataBar/useDatasetMetadataBar';",
+     "uses": [
+      522
+     ]
     },
     {
      "path": "superset-frontend/src/components/Chart/DrillDetail/DrillDetailPane.tsx",
      "start": 58,
      "end": 58,
-     "why": "imports useDatasetMetadataBar.tsx, closing the cycle"
+     "why": "imports useDatasetMetadataBar.tsx, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/features; move what it needs into src/components or a shared module",
+     "code": "import { useDatasetMetadataBar } from 'src/features/datasets/metadataBar/useDatasetMetadataBar';",
+     "uses": [
+      133
+     ]
     },
     {
      "path": "superset-frontend/src/components/Chart/DrillDetail/DrillDetailPane.tsx",
      "start": 63,
      "end": 63,
-     "why": "imports label.ts, closing the cycle"
+     "why": "imports label.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/features; move what it needs into src/components or a shared module",
+     "code": "import { datasetLabelLower } from 'src/features/semanticLayers/label';",
+     "uses": [
+      401
+     ]
     },
     {
      "path": "superset-frontend/src/components/DatabaseSelector/index.tsx",
      "start": 58,
      "end": 58,
-     "why": "imports label.ts, closing the cycle"
+     "why": "imports label.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/features; move what it needs into src/components or a shared module",
+     "code": "} from 'src/features/semanticLayers/label';",
+     "uses": [
+      172,
+      173,
+      206,
+      210,
+      271,
+      307
+     ]
     },
     {
      "path": "superset-frontend/src/components/Datasource/ChangeDatasourceModal/index.tsx",
      "start": 53,
      "end": 53,
-     "why": "imports constants.ts, closing the cycle"
+     "why": "imports constants.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/features; move what it needs into src/components or a shared module",
+     "code": "} from 'src/features/datasets/constants';",
+     "uses": []
+    },
+    {
+     "path": "superset-frontend/src/components/Datasource/ChangeDatasourceModal/index.tsx",
+     "start": 56,
+     "end": 56,
+     "why": "imports label.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/features; move what it needs into src/components or a shared module",
+     "code": "import { datasetLabelLower } from 'src/features/semanticLayers/label';",
+     "uses": [
+      120,
+      189,
+      264
+     ]
+    },
+    {
+     "path": "superset-frontend/src/components/Datasource/ChangeDatasourceModal/index.tsx",
+     "start": 46,
+     "end": 46,
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/features; move what it needs into src/components or a shared module",
+     "code": "import { SubjectPile } from 'src/features/subjects/SubjectPile';",
+     "uses": [
+      243
+     ]
+    },
+    {
+     "path": "superset-frontend/src/components/Datasource/DatasourceModal/index.tsx",
+     "start": 42,
+     "end": 42,
+     "why": "imports types.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/features; move what it needs into src/components or a shared module",
+     "code": "import type { DatasetObject } from 'src/features/datasets/types';",
+     "uses": [
+      86,
+      213,
+      233,
+      331,
+      334
+     ]
+    },
+    {
+     "path": "superset-frontend/src/components/Datasource/DatasourceModal/index.tsx",
+     "start": 44,
+     "end": 44,
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/features; move what it needs into src/components or a shared module",
+     "code": "import { mapSubjectValuesToIds } from 'src/features/subjects/SubjectPicker';",
+     "uses": [
+      254
+     ]
+    },
+    {
+     "path": "superset-frontend/src/components/Datasource/components/DatasourceEditor/DatasourceEditor.tsx",
+     "start": 89,
+     "end": 89,
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/features; move what it needs into src/components or a shared module",
+     "code": "import SubjectPicker, {",
+     "uses": [
+      2023,
+      2025,
+      2739
+     ]
     }
    ]
   },
@@ -871,31 +1222,115 @@
      "path": "superset-frontend/src/components/Chart/Chart.tsx",
      "start": 36,
      "end": 36,
-     "why": "imports types.ts, closing the cycle"
+     "why": "imports types.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/explore; move what it needs into src/components or a shared module",
+     "code": "import type { ChartState, Datasource, ChartStatus } from 'src/explore/types';",
+     "uses": [
+      57,
+      72,
+      74,
+      75
+     ]
     },
     {
      "path": "superset-frontend/src/components/Chart/ChartRenderer.tsx",
      "start": 68,
      "end": 68,
-     "why": "imports getDisplayControlNames.ts, closing the cycle"
+     "why": "imports getDisplayControlNames.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/explore; move what it needs into src/components or a shared module",
+     "code": "import { getDisplayControlNames } from 'src/explore/controlUtils/getDisplayControlNames';",
+     "uses": [
+      370
+     ]
     },
     {
      "path": "superset-frontend/src/components/Chart/ChartRenderer.tsx",
      "start": 58,
      "end": 58,
-     "why": "imports types.ts, closing the cycle"
+     "why": "imports types.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/explore; move what it needs into src/components or a shared module",
+     "code": "import { ChartSource } from 'src/types/ChartSource';",
+     "uses": [
+      151,
+      290,
+      348,
+      652
+     ]
     },
     {
      "path": "superset-frontend/src/components/Chart/DrillBy/DrillByModal.tsx",
      "start": 52,
      "end": 52,
-     "why": "imports formData.ts, closing the cycle"
+     "why": "imports formData.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/explore; move what it needs into src/components or a shared module",
+     "code": "import { postFormData } from 'src/explore/exploreUtils/formData';",
+     "uses": [
+      106
+     ]
     },
     {
      "path": "superset-frontend/src/components/Chart/DrillBy/DrillByModal.tsx",
      "start": 52,
      "end": 52,
-     "why": "imports index.ts, closing the cycle"
+     "why": "imports index.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/explore; move what it needs into src/components or a shared module",
+     "code": "import { postFormData } from 'src/explore/exploreUtils/formData';",
+     "uses": [
+      106
+     ]
+    },
+    {
+     "path": "superset-frontend/src/components/Chart/DrillBy/useResultsTableView.tsx",
+     "start": 22,
+     "end": 22,
+     "why": "imports SingleQueryResultPane.tsx, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/explore; move what it needs into src/components or a shared module",
+     "code": "import { SingleQueryResultPane } from 'src/explore/components/DataTablesPane/components/SingleQueryResultPane';",
+     "uses": [
+      48,
+      71
+     ]
+    },
+    {
+     "path": "superset-frontend/src/components/Chart/DrillDetail/DrillDetailTableControls.tsx",
+     "start": 31,
+     "end": 31,
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/explore; move what it needs into src/components or a shared module",
+     "code": "import { CopyToClipboardButton } from 'src/explore/components/DataTableControl';",
+     "uses": [
+      154,
+      158
+     ]
+    },
+    {
+     "path": "superset-frontend/src/components/Datasource/ChangeDatasourceModal/index.tsx",
+     "start": 49,
+     "end": 49,
+     "why": "imports index.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/explore; move what it needs into src/components or a shared module",
+     "code": "import { useDebouncedEffect } from 'src/explore/exploreUtils';",
+     "uses": [
+      136
+     ]
+    },
+    {
+     "path": "superset-frontend/src/components/Datasource/FoldersEditor/TreeItem.tsx",
+     "start": 43,
+     "end": 43,
+     "why": "imports index.tsx, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/explore; move what it needs into src/components or a shared module",
+     "code": "} from 'src/explore/components/controls/OptionControls';",
+     "uses": []
+    },
+    {
+     "path": "superset-frontend/src/components/Datasource/FoldersEditor/constants.ts",
+     "start": 23,
+     "end": 23,
+     "why": "imports types.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/explore; move what it needs into src/components or a shared module",
+     "code": "} from 'src/explore/components/DatasourcePanel/types';",
+     "uses": []
     }
    ]
   },
@@ -946,31 +1381,115 @@
      "path": "superset-frontend/src/components/Chart/Chart.tsx",
      "start": 37,
      "end": 37,
-     "why": "imports constants.ts, closing the cycle"
+     "why": "imports constants.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/dashboard; move what it needs into src/components or a shared module",
+     "code": "import { PLACEHOLDER_DATASOURCE } from 'src/dashboard/constants';",
+     "uses": [
+      333
+     ]
     },
     {
      "path": "superset-frontend/src/components/Chart/ChartContextMenu/ChartContextMenu.tsx",
      "start": 46,
      "end": 46,
-     "why": "imports types.ts, closing the cycle"
+     "why": "imports types.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/dashboard; move what it needs into src/components or a shared module",
+     "code": "import { RootState } from 'src/dashboard/types';",
+     "uses": [
+      107,
+      110,
+      113
+     ]
     },
     {
      "path": "superset-frontend/src/components/Chart/ChartContextMenu/ChartContextMenu.tsx",
      "start": 52,
      "end": 52,
-     "why": "imports crossFilters.ts, closing the cycle"
+     "why": "imports crossFilters.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/dashboard; move what it needs into src/components or a shared module",
+     "code": "import { selectHasCrossFilterTargets } from 'src/dashboard/util/crossFilters';",
+     "uses": [
+      111
+     ]
     },
     {
      "path": "superset-frontend/src/components/Chart/ChartContextMenu/ChartContextMenu.tsx",
      "start": 51,
      "end": 51,
-     "why": "imports sharedFilterStateHold.ts, closing the cycle"
+     "why": "imports sharedFilterStateHold.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/dashboard; move what it needs into src/components or a shared module",
+     "code": "import { releaseFilterKeyPublish } from 'src/dashboard/util/sharedFilterStateHold';",
+     "uses": [
+      381
+     ]
     },
     {
      "path": "superset-frontend/src/components/Chart/ChartRenderer.tsx",
      "start": 59,
      "end": 59,
-     "why": "imports sharedFilterStateHold.ts, closing the cycle"
+     "why": "imports sharedFilterStateHold.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/dashboard; move what it needs into src/components or a shared module",
+     "code": "import { releaseFilterKeyPublish } from 'src/dashboard/util/sharedFilterStateHold';",
+     "uses": [
+      547
+     ]
+    },
+    {
+     "path": "superset-frontend/src/components/Chart/DrillBy/DrillByModal.tsx",
+     "start": 51,
+     "end": 51,
+     "why": "imports DashboardPage.tsx, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/dashboard; move what it needs into src/components or a shared module",
+     "code": "import { DashboardPageIdContext } from 'src/dashboard/containers/DashboardPage';",
+     "uses": [
+      90
+     ]
+    },
+    {
+     "path": "superset-frontend/src/components/Chart/DrillBy/DrillByModal.tsx",
+     "start": 50,
+     "end": 50,
+     "why": "imports types.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/dashboard; move what it needs into src/components or a shared module",
+     "code": "import { RootState } from 'src/dashboard/types';",
+     "uses": [
+      98,
+      507
+     ]
+    },
+    {
+     "path": "superset-frontend/src/components/Chart/DrillBy/DrillByModal.tsx",
+     "start": 65,
+     "end": 65,
+     "why": "imports isEmbedded.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/dashboard; move what it needs into src/components or a shared module",
+     "code": "import { isEmbedded } from 'src/dashboard/util/isEmbedded';",
+     "uses": [
+      105,
+      126
+     ]
+    },
+    {
+     "path": "superset-frontend/src/components/Chart/DrillDetail/DrillDetailModal.tsx",
+     "start": 30,
+     "end": 30,
+     "why": "imports DashboardPage.tsx, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/dashboard; move what it needs into src/components or a shared module",
+     "code": "import { DashboardPageIdContext } from 'src/dashboard/containers/DashboardPage';",
+     "uses": [
+      105
+     ]
+    },
+    {
+     "path": "superset-frontend/src/components/Chart/DrillDetail/DrillDetailModal.tsx",
+     "start": 34,
+     "end": 34,
+     "why": "imports types.ts, closing the cycle",
+     "action": "Remove this import so src/components no longer depends on src/dashboard; move what it needs into src/components or a shared module",
+     "code": "import { Slice } from 'src/types/Chart';",
+     "uses": [
+      107
+     ]
     }
    ]
   },
@@ -1026,31 +1545,126 @@
      "path": "superset/config.py",
      "start": 70,
      "end": 70,
-     "why": "imports __init__.py, closing the cycle"
+     "why": "imports __init__.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/utils; move what it needs into superset or a shared module",
+     "code": "from superset.utils import core as utils",
+     "uses": [
+      179,
+      222,
+      409,
+      558,
+      1140,
+      1149
+     ]
     },
     {
      "path": "superset/config.py",
      "start": 71,
      "end": 71,
-     "why": "imports encrypt.py, closing the cycle"
+     "why": "imports encrypt.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/utils; move what it needs into superset or a shared module",
+     "code": "from superset.utils.encrypt import SQLAlchemyUtilsAdapter",
+     "uses": [
+      354
+     ]
     },
     {
      "path": "superset/config.py",
      "start": 72,
      "end": 72,
-     "why": "imports export_storage.py, closing the cycle"
+     "why": "imports export_storage.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/utils; move what it needs into superset or a shared module",
+     "code": "from superset.utils.export_storage import ExportStorage",
+     "uses": [
+      1815
+     ]
     },
     {
      "path": "superset/config.py",
      "start": 31,
      "end": 31,
-     "why": "imports log.py, closing the cycle"
+     "why": "imports log.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/utils; move what it needs into superset or a shared module",
+     "code": "import logging",
+     "uses": [
+      403,
+      1917
+     ]
     },
     {
      "path": "superset/config.py",
      "start": 74,
      "end": 74,
-     "why": "imports logging_configurator.py, closing the cycle"
+     "why": "imports logging_configurator.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/utils; move what it needs into superset or a shared module",
+     "code": "from superset.utils.logging_configurator import DefaultLoggingConfigurator",
+     "uses": [
+      1903
+     ]
+    },
+    {
+     "path": "superset/config.py",
+     "start": 75,
+     "end": 75,
+     "why": "imports version.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/utils; move what it needs into superset or a shared module",
+     "code": "from superset.utils.version import get_dev_env_label",
+     "uses": [
+      3664
+     ]
+    },
+    {
+     "path": "superset/constants.py",
+     "start": 24,
+     "end": 24,
+     "why": "imports backports.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/utils; move what it needs into superset or a shared module",
+     "code": "from superset.utils.backports import StrEnum",
+     "uses": [
+      78,
+      245,
+      274,
+      294,
+      300,
+      310
+     ]
+    },
+    {
+     "path": "superset/dataframe.py",
+     "start": 28,
+     "end": 28,
+     "why": "imports core.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/utils; move what it needs into superset or a shared module",
+     "code": "from superset.utils.core import JS_MAX_INTEGER",
+     "uses": [
+      65,
+      69,
+      71
+     ]
+    },
+    {
+     "path": "superset/errors.py",
+     "start": 22,
+     "end": 22,
+     "why": "imports backports.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/utils; move what it needs into superset or a shared module",
+     "code": "from superset.utils.backports import StrEnum",
+     "uses": [
+      25,
+      201
+     ]
+    },
+    {
+     "path": "superset/forms.py",
+     "start": 24,
+     "end": 24,
+     "why": "imports __init__.py, closing the cycle",
+     "action": "Remove this import so superset no longer depends on superset/utils; move what it needs into superset or a shared module",
+     "code": "from superset.utils import json",
+     "uses": [
+      32,
+      36
+     ]
     }
    ],
    "explanation": {
@@ -1098,31 +1712,94 @@
      "path": "superset/models/core.py",
      "start": 97,
      "end": 97,
-     "why": "imports base.py, closing the cycle"
+     "why": "imports base.py, closing the cycle",
+     "action": "Remove this import so superset/models no longer depends on superset/db_engine_specs; move what it needs into superset/models or a shared module",
+     "code": "from superset_core.common.models import Database as CoreDatabase",
+     "uses": [
+      569
+     ]
     },
     {
      "path": "superset/models/helpers.py",
      "start": 132,
      "end": 132,
-     "why": "imports __init__.py, closing the cycle"
+     "why": "imports __init__.py, closing the cycle",
+     "action": "Remove this import so superset/models no longer depends on superset/db_engine_specs; move what it needs into superset/models or a shared module",
+     "code": "from superset.db_engine_specs.base import TimestampExpression",
+     "uses": [
+      6878
+     ]
     },
     {
      "path": "superset/models/helpers.py",
      "start": 132,
      "end": 132,
-     "why": "imports base.py, closing the cycle"
+     "why": "imports base.py, closing the cycle",
+     "action": "Remove this import so superset/models no longer depends on superset/db_engine_specs; move what it needs into superset/models or a shared module",
+     "code": "from superset.db_engine_specs.base import TimestampExpression",
+     "uses": [
+      6878
+     ]
     },
     {
      "path": "superset/models/helpers.py",
      "start": 354,
      "end": 354,
-     "why": "imports clickhouse.py, closing the cycle"
+     "why": "imports clickhouse.py, closing the cycle",
+     "action": "Remove this import so superset/models no longer depends on superset/db_engine_specs; move what it needs into superset/models or a shared module",
+     "code": "from superset.db_engine_specs.clickhouse import ClickHouseBaseEngineSpec",
+     "uses": [
+      361
+     ]
     },
     {
      "path": "superset/models/helpers.py",
      "start": 64,
      "end": 64,
-     "why": "imports exceptions.py, closing the cycle"
+     "why": "imports exceptions.py, closing the cycle",
+     "action": "Remove this import so superset/models no longer depends on superset/db_engine_specs; move what it needs into superset/models or a shared module",
+     "code": "from jinja2.exceptions import TemplateError, UndefinedError",
+     "uses": [
+      2469,
+      2473,
+      2477,
+      4488,
+      4499,
+      4503
+     ]
+    },
+    {
+     "path": "superset/models/helpers.py",
+     "start": 355,
+     "end": 355,
+     "why": "imports mssql.py, closing the cycle",
+     "action": "Remove this import so superset/models no longer depends on superset/db_engine_specs; move what it needs into superset/models or a shared module",
+     "code": "from superset.db_engine_specs.mssql import MssqlEngineSpec",
+     "uses": [
+      366
+     ]
+    },
+    {
+     "path": "superset/models/sql_lab.py",
+     "start": 57,
+     "end": 57,
+     "why": "imports __init__.py, closing the cycle",
+     "action": "Remove this import so superset/models no longer depends on superset/db_engine_specs; move what it needs into superset/models or a shared module",
+     "code": "from superset.db_engine_specs.base import reuse_discovered_default_schema",
+     "uses": [
+      400
+     ]
+    },
+    {
+     "path": "superset/models/sql_lab.py",
+     "start": 57,
+     "end": 57,
+     "why": "imports base.py, closing the cycle",
+     "action": "Remove this import so superset/models no longer depends on superset/db_engine_specs; move what it needs into superset/models or a shared module",
+     "code": "from superset.db_engine_specs.base import reuse_discovered_default_schema",
+     "uses": [
+      400
+     ]
     }
    ],
    "explanation": {
@@ -1175,31 +1852,95 @@
      "path": "superset-frontend/src/views/App.tsx",
      "start": 39,
      "end": 39,
-     "why": "imports Menu.tsx, closing the cycle"
+     "why": "imports Menu.tsx, closing the cycle",
+     "action": "Remove this import so src/views no longer depends on src/features; move what it needs into src/views or a shared module",
+     "code": "import MenuWrapper from 'src/features/home/Menu';",
+     "uses": [
+      257
+     ]
     },
     {
      "path": "superset-frontend/src/views/CRUD/hooks.ts",
      "start": 43,
      "end": 43,
-     "why": "imports types.ts, closing the cycle"
+     "why": "imports types.ts, closing the cycle",
+     "action": "Remove this import so src/views no longer depends on src/features; move what it needs into src/views or a shared module",
+     "code": "import { Chart, Slice } from 'src/types/Chart';",
+     "uses": [
+      885,
+      886,
+      889,
+      891,
+      907,
+      911
+     ]
     },
     {
      "path": "superset-frontend/src/views/CRUD/utils.tsx",
      "start": 30,
      "end": 30,
-     "why": "imports types.ts, closing the cycle"
+     "why": "imports types.ts, closing the cycle",
+     "action": "Remove this import so src/views no longer depends on src/features; move what it needs into src/views or a shared module",
+     "code": "import { Chart } from 'src/types/Chart';",
+     "uses": [
+      353
+     ]
     },
     {
      "path": "superset-frontend/src/views/CRUD/utils.tsx",
      "start": 20,
      "end": 20,
-     "why": "imports utils.ts, closing the cycle"
+     "why": "imports utils.ts, closing the cycle",
+     "action": "Remove this import so src/views no longer depends on src/features; move what it needs into src/views or a shared module",
+     "code": "import { logging } from '@apache-superset/core/utils';",
+     "uses": [
+      347
+     ]
     },
     {
      "path": "superset-frontend/src/views/store.ts",
      "start": 33,
      "end": 33,
-     "why": "imports reducer.ts, closing the cycle"
+     "why": "imports reducer.ts, closing the cycle",
+     "action": "Remove this import so src/views no longer depends on src/features; move what it needs into src/views or a shared module",
+     "code": "import messageToastReducer from 'src/components/MessageToasts/reducers';",
+     "uses": [
+      148
+     ]
+    },
+    {
+     "path": "superset-frontend/src/views/store.ts",
+     "start": 33,
+     "end": 33,
+     "why": "imports reducer.ts, closing the cycle",
+     "action": "Remove this import so src/views no longer depends on src/features; move what it needs into src/views or a shared module",
+     "code": "import messageToastReducer from 'src/components/MessageToasts/reducers';",
+     "uses": [
+      148
+     ]
+    },
+    {
+     "path": "superset-frontend/src/views/store.ts",
+     "start": 68,
+     "end": 68,
+     "why": "imports sessionLogMiddleware.ts, closing the cycle",
+     "action": "Remove this import so src/views no longer depends on src/features; move what it needs into src/views or a shared module",
+     "code": "import { versionSessionLogMiddleware } from 'src/features/versionHistory/sessionLogMiddleware';",
+     "uses": [
+      115,
+      122
+     ]
+    },
+    {
+     "path": "superset-frontend/src/views/types.ts",
+     "start": 19,
+     "end": 19,
+     "why": "imports types.ts, closing the cycle",
+     "action": "Remove this import so src/views no longer depends on src/features; move what it needs into src/views or a shared module",
+     "code": "import { NotificationMethodOption } from 'src/features/alerts/types';",
+     "uses": [
+      26
+     ]
     }
    ]
   },
@@ -1225,13 +1966,15 @@
      "path": "superset/models/helpers.py",
      "start": 6970,
      "end": 8595,
-     "why": "largest complexity in get_sqla_query"
+     "why": "largest complexity in get_sqla_query",
+     "action": "Split the file by responsibility; start by moving get_sqla_query into its own class or module",
+     "code": "def get_sqla_query(  # pylint: disable=too-many-arguments,too-many-locals,too-many-branches,too-many-statements  # noqa: C901"
     }
    ],
    "explanation": {
-    "judgement": "`superset/models/helpers.py` is a high-churn hotspot: its history records 180 commits, including 125 bug fixes, and it has fan-in 56 and fan-out 32. At `superset/models/helpers.py:6970`, `get_sqla_query` is explicitly marked as having too many arguments, locals, branches, and statements, and spans the provided excerpt through line 8595.",
-    "why_it_matters": "The combination of frequent bug fixes, high complexity, and many dependencies makes this file a strong candidate for focused maintenance.",
-    "suggested_action": "Extract one distinct query-building stage from `get_sqla_query` (`superset/models/helpers.py:6970`) into a focused helper and test it independently.",
+    "judgement": "`superset/models/helpers.py` is 5,500 lines with 245 functions, and its history records 180 commits, including 125 bug fixes; dependency analysis also identifies it as a hub with fan-in 56 and fan-out 32. The `get_sqla_query` implementation is an especially clear complexity hotspot: its signature suppresses several complexity warnings and spans extensive query-building code (`superset/models/helpers.py:6970-7011`).",
+    "why_it_matters": "The file\u2019s recorded bug-fix history and high dependency counts make it a high-impact maintenance target.",
+    "suggested_action": "Extract the query-building stages from `get_sqla_query` into focused functions or a dedicated module, starting with the logic in `superset/models/helpers.py:6970-7011`.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1257,7 +2000,9 @@
      "path": "superset/security/manager.py",
      "start": 5829,
      "end": 6616,
-     "why": "largest complexity in raise_for_access"
+     "why": "largest complexity in raise_for_access",
+     "action": "Split the file by responsibility; start by moving raise_for_access into its own class or module",
+     "code": "def raise_for_access(  # noqa: C901"
     }
    ],
    "explanation": {
@@ -1289,7 +2034,9 @@
      "path": "superset/mcp_service/chart/schemas.py",
      "start": 5238,
      "end": 5513,
-     "why": "largest complexity in adapt_native_form_data"
+     "why": "largest complexity in adapt_native_form_data",
+     "action": "Split the file by responsibility; start by moving adapt_native_form_data into its own class or module",
+     "code": "def adapt_native_form_data(cls, raw: Any) -> Any:  # noqa: C901"
     }
    ]
   },
@@ -1315,7 +2062,9 @@
      "path": "superset/mcp_service/chart/chart_utils.py",
      "start": 4121,
      "end": 4308,
-     "why": "largest complexity in merge_update_form_data"
+     "why": "largest complexity in merge_update_form_data",
+     "action": "Split the file by responsibility; start by moving merge_update_form_data into its own class or module",
+     "code": "def merge_update_form_data(  # noqa: C901"
     }
    ]
   },
@@ -1341,7 +2090,9 @@
      "path": "superset/mcp_service/dashboard/schemas.py",
      "start": 2360,
      "end": 2452,
-     "why": "largest complexity in redact_filter_state_data_model_metadata"
+     "why": "largest complexity in redact_filter_state_data_model_metadata",
+     "action": "Split the file by responsibility; start by moving redact_filter_state_data_model_metadata into its own class or module",
+     "code": "def redact_filter_state_data_model_metadata("
     }
    ]
   },
@@ -1367,7 +2118,9 @@
      "path": "superset-frontend/src/features/alerts/AlertReportModal.tsx",
      "start": 576,
      "end": 3530,
-     "why": "largest complexity in AlertReportModal"
+     "why": "largest complexity in AlertReportModal",
+     "action": "Split the file by responsibility; start by moving AlertReportModal into its own class or module",
+     "code": "}) => {"
     }
    ]
   },
@@ -1393,7 +2146,9 @@
      "path": "superset-frontend/src/components/Datasource/components/DatasourceEditor/DatasourceEditor.tsx",
      "start": 2559,
      "end": 2870,
-     "why": "largest complexity in (anonymous)"
+     "why": "largest complexity in (anonymous)",
+     "action": "Split the file by responsibility; start by moving (anonymous) into its own class or module",
+     "code": "() => ("
     }
    ]
   },
@@ -1419,13 +2174,15 @@
      "path": "superset/connectors/sqla/models.py",
      "start": 943,
      "end": 1082,
-     "why": "largest complexity in data_for_slices"
+     "why": "largest complexity in data_for_slices",
+     "action": "Split the file by responsibility; start by moving data_for_slices into its own class or module",
+     "code": "def data_for_slices(  # pylint: disable=too-many-locals  # noqa: C901"
     }
    ],
    "explanation": {
-    "judgement": "`superset/connectors/sqla/models.py` is a 2,527-line, 153-function hotspot with 123 commits and 66 bug fixes; its complex `data_for_slices` implementation is visible at lines 943\u20131002. It is also a dependency hub, with fan-in 135 and fan-out 24.",
-    "why_it_matters": "Concentrating frequent bug fixes and many dependencies in one large file increases the risk and reach of changes to it.",
-    "suggested_action": "Refactor `data_for_slices` at `superset/connectors/sqla/models.py:943\u20131002` into smaller helpers, preserving behavior with tests.",
+    "judgement": "Static and history findings flag `superset/connectors/sqla/models.py` as a 2,527-line hotspot with 153 functions, 123 commits, and 66 bug fixes; `data_for_slices` contains multi-stage logic at lines 943\u20131002. The file is also a dependency hub, with fan-in 135 and fan-out 24.",
+    "why_it_matters": "High change activity and broad dependencies make regressions in this file costly to address and potentially far-reaching.",
+    "suggested_action": "Extract `data_for_slices` from `superset/connectors/sqla/models.py` (lines 943\u20131002) into a focused helper or module, keeping the existing method as a compatibility wrapper.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1451,7 +2208,9 @@
      "path": "superset/sql/parse.py",
      "start": 3254,
      "end": 3312,
-     "why": "largest complexity in tokenize_kql"
+     "why": "largest complexity in tokenize_kql",
+     "action": "Split the file by responsibility; start by moving tokenize_kql into its own class or module",
+     "code": "def tokenize_kql(kql: str) -> list[tuple[KQLTokenType, str]]:"
     }
    ],
    "explanation": {
@@ -1483,7 +2242,9 @@
      "path": "superset/commands/report/execute.py",
      "start": 2901,
      "end": 3098,
-     "why": "largest complexity in run"
+     "why": "largest complexity in run",
+     "action": "Split the file by responsibility; start by moving run into its own class or module",
+     "code": "def run(self) -> None:  # noqa: C901"
     }
    ]
   },
@@ -1509,7 +2270,9 @@
      "path": "superset/mcp_service/chart/preview_utils.py",
      "start": 1060,
      "end": 1234,
-     "why": "largest complexity in _prepare_gauge_preview"
+     "why": "largest complexity in _prepare_gauge_preview",
+     "action": "Split the file by responsibility; start by moving _prepare_gauge_preview into its own class or module",
+     "code": "def _prepare_gauge_preview(  # noqa: C901"
     }
    ]
   },
@@ -1535,7 +2298,9 @@
      "path": "superset/connectors/sqla/partition_mapping.py",
      "start": 3320,
      "end": 3424,
-     "why": "largest complexity in drop_unmapped_value_transforms"
+     "why": "largest complexity in drop_unmapped_value_transforms",
+     "action": "Split the file by responsibility; start by moving drop_unmapped_value_transforms into its own class or module",
+     "code": "def drop_unmapped_value_transforms("
     }
    ]
   },
@@ -1561,7 +2326,9 @@
      "path": "superset-frontend/src/dashboard/components/nativeFilters/FiltersConfigModal/FiltersConfigForm/FiltersConfigForm.tsx",
      "start": 349,
      "end": 2592,
-     "why": "largest complexity in FiltersConfigForm"
+     "why": "largest complexity in FiltersConfigForm",
+     "action": "Split the file by responsibility; start by moving FiltersConfigForm into its own class or module",
+     "code": ") => {"
     }
    ]
   },
@@ -1587,7 +2354,9 @@
      "path": "superset-frontend/src/features/databases/DatabaseModal/index.tsx",
      "start": 273,
      "end": 708,
-     "why": "largest complexity in dbReducer"
+     "why": "largest complexity in dbReducer",
+     "action": "Split the file by responsibility; start by moving dbReducer into its own class or module",
+     "code": "export function dbReducer("
     }
    ]
   },
@@ -1613,7 +2382,9 @@
      "path": "superset/dashboards/api.py",
      "start": 2398,
      "end": 2819,
-     "why": "largest complexity in cache_dashboard_screenshot"
+     "why": "largest complexity in cache_dashboard_screenshot",
+     "action": "Split the file by responsibility; start by moving cache_dashboard_screenshot into its own class or module",
+     "code": "def cache_dashboard_screenshot(  # noqa: C901"
     }
    ]
   },
@@ -1639,13 +2410,15 @@
      "path": "superset/db_engine_specs/base.py",
      "start": 1806,
      "end": 1849,
-     "why": "largest complexity in fetch_data"
+     "why": "largest complexity in fetch_data",
+     "action": "Split the file by responsibility; start by moving fetch_data into its own class or module",
+     "code": "def fetch_data(cls, cursor: Any, limit: int | None = None) -> list[tuple[Any, ...]]:"
     }
    ],
    "explanation": {
-    "judgement": "Treat `superset/db_engine_specs/base.py` as a P1 maintainability hotspot: it is 2,117 lines with 156 functions, has changed in 128 commits, and has 89 dependents. Its `fetch_data` method combines cursor handling, result normalization, and exception mapping (`superset/db_engine_specs/base.py:1806-1849`), illustrating behavior concentrated in the file.",
-    "why_it_matters": "The file has 66 bug-fix commits, including 25 high-impact fixes, and its history includes 20 data-related bug fixes.",
-    "suggested_action": "Extract the column-mutator result normalization in `fetch_data` (`superset/db_engine_specs/base.py:1826-1845`) into a separately tested helper.",
+    "judgement": "`superset/db_engine_specs/base.py` is a P1 maintenance hotspot: it has 2,117 lines and 156 functions, and its history records 128 commits, including 66 bug fixes. Its dependency-hub metrics are high (fan-in 89), while `fetch_data` at `superset/db_engine_specs/base.py:1806-1849` combines cursor handling, type normalization, and exception mapping.",
+    "why_it_matters": "The file\u2019s size, change history, and dependency centrality make it a high-impact place to maintain, and `fetch_data` illustrates responsibilities concentrated in one method (`superset/db_engine_specs/base.py:1813-1849`).",
+    "suggested_action": "Extract the column-mutator construction and row-normalization block from `fetch_data` (`superset/db_engine_specs/base.py:1826-1845`) into a focused helper, preserving its behavior with tests.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1671,7 +2444,9 @@
      "path": "superset/charts/schemas.py",
      "start": 61,
      "end": 77,
-     "why": "largest complexity in get_time_grain_choices"
+     "why": "largest complexity in get_time_grain_choices",
+     "action": "Split the file by responsibility; start by moving get_time_grain_choices into its own class or module",
+     "code": "def get_time_grain_choices() -> Any:"
     }
    ]
   },
@@ -1697,7 +2472,9 @@
      "path": "superset-frontend/src/pages/DatasetList/index.tsx",
      "start": 333,
      "end": 2192,
-     "why": "largest complexity in DatasetList"
+     "why": "largest complexity in DatasetList",
+     "action": "Split the file by responsibility; start by moving DatasetList into its own class or module",
+     "code": "}) => {"
     }
    ]
   },
@@ -1723,7 +2500,9 @@
      "path": "superset/mcp_service/chart/query_result.py",
      "start": 460,
      "end": 607,
-     "why": "largest complexity in _dateutil_named_state_without_hooks"
+     "why": "largest complexity in _dateutil_named_state_without_hooks",
+     "action": "Split the file by responsibility; start by moving _dateutil_named_state_without_hooks into its own class or module",
+     "code": "def _dateutil_named_state_without_hooks(  # noqa: C901"
     }
    ]
   },
@@ -1749,7 +2528,9 @@
      "path": "superset-frontend/plugins/plugin-chart-echarts/src/Timeseries/transformProps.ts",
      "start": 373,
      "end": 2278,
-     "why": "largest complexity in transformProps"
+     "why": "largest complexity in transformProps",
+     "action": "Split the file by responsibility; start by moving transformProps into its own class or module",
+     "code": "export default function transformProps("
     }
    ]
   },
@@ -1757,7 +2538,7 @@
    "id": "51bbda4fd8",
    "type": "hidden_coupling",
    "title": "utils/featureFlags.ts and superset/config.py change together without an import",
-   "severity": 1.0,
+   "severity": 0.815,
    "files": [
     "superset-frontend/packages/superset-ui-core/src/utils/featureFlags.ts",
     "superset/config.py"
@@ -1768,6 +2549,7 @@
    ],
    "evidence": {
     "changed_together": 21,
+    "weighted_changed_together": 6.5,
     "confidence": 1.0,
     "static_dependency": false
    },
@@ -1776,60 +2558,29 @@
      "path": "superset-frontend/packages/superset-ui-core/src/utils/featureFlags.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 21 times"
+     "why": "co-changed 21 times",
+     "action": "Changed together 21 times without importing each other: look for duplicated logic or an implicit contract with config.py and extract it"
     },
     {
      "path": "superset/config.py",
      "start": 1,
      "end": 1,
-     "why": "co-changed 21 times"
+     "why": "co-changed 21 times",
+     "action": "Changed together 21 times without importing each other: look for duplicated logic or an implicit contract with featureFlags.ts and extract it"
     }
    ],
    "explanation": {
-    "judgement": "`superset-frontend/packages/superset-ui-core/src/utils/featureFlags.ts` and `superset/config.py` changed together 21 times, but the analysis found no static dependency between them (both supplied code excerpts show only line 1). This suggests a possible hidden coupling, but the excerpts do not establish what that coupling is.",
-    "why_it_matters": "If the files rely on an undocumented relationship, changes to one may need coordinated changes to the other.",
-    "suggested_action": "Review the 21 co-changing commits and document any confirmed cross-file contract.",
+    "judgement": "Git history reports that `superset-frontend/packages/superset-ui-core/src/utils/featureFlags.ts` and `superset/config.py` changed together 21 times (weighted count 6.5; confidence 1.0). Static analysis found no dependency between them; the provided excerpts show only line 1 of each file (`featureFlags.ts:1`, `config.py:1`).",
+    "why_it_matters": "The repeated co-changes are not apparent from a static dependency, making the relationship harder to identify from imports alone.",
+    "suggested_action": "Review the 21 paired changes and document any shared contract between `featureFlags.ts` and `config.py`.",
     "source": "llm:gpt-6-luna"
    }
-  },
-  {
-   "id": "5aa6bee652",
-   "type": "hidden_coupling",
-   "title": "charts/api.py and dashboards/api.py change together without an import",
-   "severity": 1.0,
-   "files": [
-    "superset/charts/api.py",
-    "superset/dashboards/api.py"
-   ],
-   "modules": [
-    "superset/charts",
-    "superset/dashboards"
-   ],
-   "evidence": {
-    "changed_together": 35,
-    "confidence": 0.81,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "superset/charts/api.py",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 35 times"
-    },
-    {
-     "path": "superset/dashboards/api.py",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 35 times"
-    }
-   ]
   },
   {
    "id": "8f409e2232",
    "type": "hidden_coupling",
    "title": "src/controlPanel.tsx and src/controlPanel.tsx change together without an import",
-   "severity": 0.648,
+   "severity": 0.704,
    "files": [
     "superset-frontend/plugins/plugin-chart-ag-grid-table/src/controlPanel.tsx",
     "superset-frontend/plugins/plugin-chart-table/src/controlPanel.tsx"
@@ -1840,6 +2591,7 @@
    ],
    "evidence": {
     "changed_together": 18,
+    "weighted_changed_together": 7.8,
     "confidence": 0.72,
     "static_dependency": false
    },
@@ -1848,79 +2600,51 @@
      "path": "superset-frontend/plugins/plugin-chart-ag-grid-table/src/controlPanel.tsx",
      "start": 1,
      "end": 1,
-     "why": "co-changed 18 times"
+     "why": "co-changed 18 times",
+     "action": "Changed together 18 times without importing each other: look for duplicated logic or an implicit contract with controlPanel.tsx and extract it"
     },
     {
      "path": "superset-frontend/plugins/plugin-chart-table/src/controlPanel.tsx",
      "start": 1,
      "end": 1,
-     "why": "co-changed 18 times"
+     "why": "co-changed 18 times",
+     "action": "Changed together 18 times without importing each other: look for duplicated logic or an implicit contract with controlPanel.tsx and extract it"
     }
    ]
   },
   {
-   "id": "b6d986994d",
+   "id": "5aa6bee652",
    "type": "hidden_coupling",
-   "title": "alerts/AlertReportModal.tsx and report/execute.py change together without an import",
-   "severity": 0.402,
+   "title": "charts/api.py and dashboards/api.py change together without an import",
+   "severity": 0.646,
    "files": [
-    "superset-frontend/src/features/alerts/AlertReportModal.tsx",
-    "superset/commands/report/execute.py"
+    "superset/charts/api.py",
+    "superset/dashboards/api.py"
    ],
    "modules": [
-    "superset-frontend/src/features",
-    "superset/commands"
+    "superset/charts",
+    "superset/dashboards"
    ],
    "evidence": {
-    "changed_together": 15,
-    "confidence": 0.54,
+    "changed_together": 35,
+    "weighted_changed_together": 6.3,
+    "confidence": 0.81,
     "static_dependency": false
    },
    "locations": [
     {
-     "path": "superset-frontend/src/features/alerts/AlertReportModal.tsx",
+     "path": "superset/charts/api.py",
      "start": 1,
      "end": 1,
-     "why": "co-changed 15 times"
+     "why": "co-changed 35 times",
+     "action": "Changed together 35 times without importing each other: look for duplicated logic or an implicit contract with api.py and extract it"
     },
     {
-     "path": "superset/commands/report/execute.py",
+     "path": "superset/dashboards/api.py",
      "start": 1,
      "end": 1,
-     "why": "co-changed 15 times"
-    }
-   ]
-  },
-  {
-   "id": "44f0e26c7f",
-   "type": "hidden_coupling",
-   "title": "report/execute.py and notifications/email.py change together without an import",
-   "severity": 0.357,
-   "files": [
-    "superset/commands/report/execute.py",
-    "superset/reports/notifications/email.py"
-   ],
-   "modules": [
-    "superset/commands",
-    "superset/reports"
-   ],
-   "evidence": {
-    "changed_together": 10,
-    "confidence": 0.71,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "superset/commands/report/execute.py",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 10 times"
-    },
-    {
-     "path": "superset/reports/notifications/email.py",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 10 times"
+     "why": "co-changed 35 times",
+     "action": "Changed together 35 times without importing each other: look for duplicated logic or an implicit contract with api.py and extract it"
     }
    ]
   },
@@ -1928,7 +2652,7 @@
    "id": "0626047c94",
    "type": "hidden_coupling",
    "title": "superset/config.py and tasks/scheduler.py change together without an import",
-   "severity": 0.338,
+   "severity": 0.303,
    "files": [
     "superset/config.py",
     "superset/tasks/scheduler.py"
@@ -1939,6 +2663,7 @@
    ],
    "evidence": {
     "changed_together": 9,
+    "weighted_changed_together": 3.2,
     "confidence": 0.75,
     "static_dependency": false
    },
@@ -1947,126 +2672,29 @@
      "path": "superset/config.py",
      "start": 1,
      "end": 1,
-     "why": "co-changed 9 times"
+     "why": "co-changed 9 times",
+     "action": "Changed together 9 times without importing each other: look for duplicated logic or an implicit contract with scheduler.py and extract it"
     },
     {
      "path": "superset/tasks/scheduler.py",
      "start": 1,
      "end": 1,
-     "why": "co-changed 9 times"
+     "why": "co-changed 9 times",
+     "action": "Changed together 9 times without importing each other: look for duplicated logic or an implicit contract with config.py and extract it"
     }
    ],
    "explanation": {
-    "judgement": "Git history reports that `superset/config.py` and `superset/tasks/scheduler.py` changed together nine times, while static analysis found no import dependency. The provided excerpts show only license headers at `superset/config.py:1` and `superset/tasks/scheduler.py:1`, so they do not establish a functional relationship.",
-    "why_it_matters": "Repeated co-changes may signal an implicit maintenance relationship, but the available evidence does not establish a defect.",
-    "suggested_action": "Review the nine paired diffs to determine whether the files share an undocumented contract.",
+    "judgement": "Git history shows `superset/config.py` and `superset/tasks/scheduler.py` changed together 9 times, but the analysis found no static dependency between them. The supplied excerpts show only license headers at line 1, so they do not explain the co-changes.",
+    "why_it_matters": "Repeated co-changes are not explained by an import-level dependency in the analysis and merit review.",
+    "suggested_action": "Review commits that changed both files to identify whether they rely on a shared contract not represented by an import.",
     "source": "llm:gpt-6-luna"
    }
-  },
-  {
-   "id": "4128ac1a19",
-   "type": "hidden_coupling",
-   "title": "types/bootstrapTypes.ts and views/base.py change together without an import",
-   "severity": 0.336,
-   "files": [
-    "superset-frontend/src/types/bootstrapTypes.ts",
-    "superset/views/base.py"
-   ],
-   "modules": [
-    "superset-frontend/src/types",
-    "superset/views"
-   ],
-   "evidence": {
-    "changed_together": 11,
-    "confidence": 0.61,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "superset-frontend/src/types/bootstrapTypes.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 11 times"
-    },
-    {
-     "path": "superset/views/base.py",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 11 times"
-    }
-   ]
-  },
-  {
-   "id": "4d4bcab5a3",
-   "type": "hidden_coupling",
-   "title": "alerts/AlertReportModal.tsx and reports/models.py change together without an import",
-   "severity": 0.336,
-   "files": [
-    "superset-frontend/src/features/alerts/AlertReportModal.tsx",
-    "superset/reports/models.py"
-   ],
-   "modules": [
-    "superset-frontend/src/features",
-    "superset/reports"
-   ],
-   "evidence": {
-    "changed_together": 11,
-    "confidence": 0.61,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "superset-frontend/src/features/alerts/AlertReportModal.tsx",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 11 times"
-    },
-    {
-     "path": "superset/reports/models.py",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 11 times"
-    }
-   ]
-  },
-  {
-   "id": "74e417fd04",
-   "type": "hidden_coupling",
-   "title": "views/routes.tsx and initialization/__init__.py change together without an import",
-   "severity": 0.312,
-   "files": [
-    "superset-frontend/src/views/routes.tsx",
-    "superset/initialization/__init__.py"
-   ],
-   "modules": [
-    "superset-frontend/src/views",
-    "superset/initialization"
-   ],
-   "evidence": {
-    "changed_together": 9,
-    "confidence": 0.69,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "superset-frontend/src/views/routes.tsx",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 9 times"
-    },
-    {
-     "path": "superset/initialization/__init__.py",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 9 times"
-    }
-   ]
   },
   {
    "id": "8a075e12ea",
    "type": "hidden_coupling",
    "title": "utils/D3Formatting.ts and setup/setupFormatters.ts change together without an import",
-   "severity": 0.306,
+   "severity": 0.288,
    "files": [
     "superset-frontend/packages/superset-ui-chart-controls/src/utils/D3Formatting.ts",
     "superset-frontend/src/setup/setupFormatters.ts"
@@ -2077,6 +2705,7 @@
    ],
    "evidence": {
     "changed_together": 7,
+    "weighted_changed_together": 2.6,
     "confidence": 0.88,
     "static_dependency": false
    },
@@ -2085,178 +2714,15 @@
      "path": "superset-frontend/packages/superset-ui-chart-controls/src/utils/D3Formatting.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 7 times"
+     "why": "co-changed 7 times",
+     "action": "Changed together 7 times without importing each other: look for duplicated logic or an implicit contract with setupFormatters.ts and extract it"
     },
     {
      "path": "superset-frontend/src/setup/setupFormatters.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 7 times"
-    }
-   ]
-  },
-  {
-   "id": "3121394fa4",
-   "type": "hidden_coupling",
-   "title": "report/execute.py and notifications/slack_mixin.py change together without an import",
-   "severity": 0.3,
-   "files": [
-    "superset/commands/report/execute.py",
-    "superset/reports/notifications/slack_mixin.py"
-   ],
-   "modules": [
-    "superset/commands",
-    "superset/reports"
-   ],
-   "evidence": {
-    "changed_together": 6,
-    "confidence": 1.0,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "superset/commands/report/execute.py",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 6 times"
-    },
-    {
-     "path": "superset/reports/notifications/slack_mixin.py",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 6 times"
-    }
-   ]
-  },
-  {
-   "id": "fa7b4feae2",
-   "type": "hidden_coupling",
-   "title": "utils/getColorFormatters.ts and ConditionalFormattingControl/FormattingPopoverContent.tsx change together without an import",
-   "severity": 0.291,
-   "files": [
-    "superset-frontend/packages/superset-ui-chart-controls/src/utils/getColorFormatters.ts",
-    "superset-frontend/src/explore/components/controls/ConditionalFormattingControl/FormattingPopoverContent.tsx"
-   ],
-   "modules": [
-    "superset-frontend/packages/superset-ui-chart-controls",
-    "superset-frontend/src/explore"
-   ],
-   "evidence": {
-    "changed_together": 8,
-    "confidence": 0.73,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "superset-frontend/packages/superset-ui-chart-controls/src/utils/getColorFormatters.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 8 times"
-    },
-    {
-     "path": "superset-frontend/src/explore/components/controls/ConditionalFormattingControl/FormattingPopoverContent.tsx",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 8 times"
-    }
-   ]
-  },
-  {
-   "id": "485bcb9cc4",
-   "type": "hidden_coupling",
-   "title": "ChartContextMenu/ChartContextMenu.tsx and SliceHeaderControls/index.tsx change together without an import",
-   "severity": 0.275,
-   "files": [
-    "superset-frontend/src/components/Chart/ChartContextMenu/ChartContextMenu.tsx",
-    "superset-frontend/src/dashboard/components/SliceHeaderControls/index.tsx"
-   ],
-   "modules": [
-    "superset-frontend/src/components",
-    "superset-frontend/src/dashboard"
-   ],
-   "evidence": {
-    "changed_together": 11,
-    "confidence": 0.5,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "superset-frontend/src/components/Chart/ChartContextMenu/ChartContextMenu.tsx",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 11 times"
-    },
-    {
-     "path": "superset-frontend/src/dashboard/components/SliceHeaderControls/index.tsx",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 11 times"
-    }
-   ]
-  },
-  {
-   "id": "43e87a620e",
-   "type": "hidden_coupling",
-   "title": "UploadDataModel/index.tsx and databases/schemas.py change together without an import",
-   "severity": 0.272,
-   "files": [
-    "superset-frontend/src/features/databases/UploadDataModel/index.tsx",
-    "superset/databases/schemas.py"
-   ],
-   "modules": [
-    "superset-frontend/src/features",
-    "superset/databases"
-   ],
-   "evidence": {
-    "changed_together": 7,
-    "confidence": 0.78,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "superset-frontend/src/features/databases/UploadDataModel/index.tsx",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 7 times"
-    },
-    {
-     "path": "superset/databases/schemas.py",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 7 times"
-    }
-   ]
-  },
-  {
-   "id": "33f488ed71",
-   "type": "hidden_coupling",
-   "title": "dashboards/api.py and saved_queries/api.py change together without an import",
-   "severity": 0.267,
-   "files": [
-    "superset/dashboards/api.py",
-    "superset/queries/saved_queries/api.py"
-   ],
-   "modules": [
-    "superset/dashboards",
-    "superset/queries"
-   ],
-   "evidence": {
-    "changed_together": 8,
-    "confidence": 0.67,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "superset/dashboards/api.py",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 8 times"
-    },
-    {
-     "path": "superset/queries/saved_queries/api.py",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 8 times"
+     "why": "co-changed 7 times",
+     "action": "Changed together 7 times without importing each other: look for duplicated logic or an implicit contract with D3Formatting.ts and extract it"
     }
    ]
   },
@@ -2264,7 +2730,7 @@
    "id": "34c7c93b85",
    "type": "hidden_coupling",
    "title": "superset/config.py and utils/slack.py change together without an import",
-   "severity": 0.267,
+   "severity": 0.227,
    "files": [
     "superset/config.py",
     "superset/utils/slack.py"
@@ -2275,6 +2741,7 @@
    ],
    "evidence": {
     "changed_together": 8,
+    "weighted_changed_together": 2.7,
     "confidence": 0.67,
     "static_dependency": false
    },
@@ -2283,79 +2750,447 @@
      "path": "superset/config.py",
      "start": 1,
      "end": 1,
-     "why": "co-changed 8 times"
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with slack.py and extract it"
     },
     {
      "path": "superset/utils/slack.py",
      "start": 1,
      "end": 1,
-     "why": "co-changed 8 times"
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with config.py and extract it"
     }
    ]
   },
   {
-   "id": "59b30b3e66",
+   "id": "43e87a620e",
    "type": "hidden_coupling",
-   "title": "charts/api.py and saved_queries/api.py change together without an import",
-   "severity": 0.267,
+   "title": "UploadDataModel/index.tsx and databases/schemas.py change together without an import",
+   "severity": 0.225,
    "files": [
-    "superset/charts/api.py",
-    "superset/queries/saved_queries/api.py"
+    "superset-frontend/src/features/databases/UploadDataModel/index.tsx",
+    "superset/databases/schemas.py"
    ],
    "modules": [
-    "superset/charts",
-    "superset/queries"
+    "superset-frontend/src/features",
+    "superset/databases"
    ],
    "evidence": {
-    "changed_together": 8,
-    "confidence": 0.67,
+    "changed_together": 7,
+    "weighted_changed_together": 2.3,
+    "confidence": 0.78,
     "static_dependency": false
    },
    "locations": [
     {
-     "path": "superset/charts/api.py",
+     "path": "superset-frontend/src/features/databases/UploadDataModel/index.tsx",
      "start": 1,
      "end": 1,
-     "why": "co-changed 8 times"
+     "why": "co-changed 7 times",
+     "action": "Changed together 7 times without importing each other: look for duplicated logic or an implicit contract with schemas.py and extract it"
     },
     {
-     "path": "superset/queries/saved_queries/api.py",
+     "path": "superset/databases/schemas.py",
      "start": 1,
      "end": 1,
-     "why": "co-changed 8 times"
+     "why": "co-changed 7 times",
+     "action": "Changed together 7 times without importing each other: look for duplicated logic or an implicit contract with index.tsx and extract it"
     }
    ]
   },
   {
-   "id": "73586e5b40",
+   "id": "4372d6263a",
    "type": "hidden_coupling",
-   "title": "src/constants.ts and views/base.py change together without an import",
-   "severity": 0.267,
+   "title": "ResultSet/index.tsx and FilterableTable/index.tsx change together without an import",
+   "severity": 0.222,
    "files": [
-    "superset-frontend/src/constants.ts",
+    "superset-frontend/src/SqlLab/components/ResultSet/index.tsx",
+    "superset-frontend/src/components/FilterableTable/index.tsx"
+   ],
+   "modules": [
+    "superset-frontend/src/SqlLab",
+    "superset-frontend/src/components"
+   ],
+   "evidence": {
+    "changed_together": 6,
+    "weighted_changed_together": 3.0,
+    "confidence": 0.6,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "superset-frontend/src/SqlLab/components/ResultSet/index.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 6 times",
+     "action": "Changed together 6 times without importing each other: look for duplicated logic or an implicit contract with index.tsx and extract it"
+    },
+    {
+     "path": "superset-frontend/src/components/FilterableTable/index.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 6 times",
+     "action": "Changed together 6 times without importing each other: look for duplicated logic or an implicit contract with index.tsx and extract it"
+    }
+   ]
+  },
+  {
+   "id": "44f0e26c7f",
+   "type": "hidden_coupling",
+   "title": "report/execute.py and notifications/email.py change together without an import",
+   "severity": 0.215,
+   "files": [
+    "superset/commands/report/execute.py",
+    "superset/reports/notifications/email.py"
+   ],
+   "modules": [
+    "superset/commands",
+    "superset/reports"
+   ],
+   "evidence": {
+    "changed_together": 10,
+    "weighted_changed_together": 2.4,
+    "confidence": 0.71,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "superset/commands/report/execute.py",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 10 times",
+     "action": "Changed together 10 times without importing each other: look for duplicated logic or an implicit contract with email.py and extract it"
+    },
+    {
+     "path": "superset/reports/notifications/email.py",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 10 times",
+     "action": "Changed together 10 times without importing each other: look for duplicated logic or an implicit contract with execute.py and extract it"
+    }
+   ]
+  },
+  {
+   "id": "b6d986994d",
+   "type": "hidden_coupling",
+   "title": "alerts/AlertReportModal.tsx and report/execute.py change together without an import",
+   "severity": 0.19,
+   "files": [
+    "superset-frontend/src/features/alerts/AlertReportModal.tsx",
+    "superset/commands/report/execute.py"
+   ],
+   "modules": [
+    "superset-frontend/src/features",
+    "superset/commands"
+   ],
+   "evidence": {
+    "changed_together": 15,
+    "weighted_changed_together": 2.8,
+    "confidence": 0.54,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "superset-frontend/src/features/alerts/AlertReportModal.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 15 times",
+     "action": "Changed together 15 times without importing each other: look for duplicated logic or an implicit contract with execute.py and extract it"
+    },
+    {
+     "path": "superset/commands/report/execute.py",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 15 times",
+     "action": "Changed together 15 times without importing each other: look for duplicated logic or an implicit contract with AlertReportModal.tsx and extract it"
+    }
+   ]
+  },
+  {
+   "id": "a5edd0692f",
+   "type": "hidden_coupling",
+   "title": "FilterControls/FilterControl.tsx and Select/SelectFilterPlugin.tsx change together without an import",
+   "severity": 0.167,
+   "files": [
+    "superset-frontend/src/dashboard/components/nativeFilters/FilterBar/FilterControls/FilterControl.tsx",
+    "superset-frontend/src/filters/components/Select/SelectFilterPlugin.tsx"
+   ],
+   "modules": [
+    "superset-frontend/src/dashboard",
+    "superset-frontend/src/filters"
+   ],
+   "evidence": {
+    "changed_together": 8,
+    "weighted_changed_together": 2.5,
+    "confidence": 0.53,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "superset-frontend/src/dashboard/components/nativeFilters/FilterBar/FilterControls/FilterControl.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with SelectFilterPlugin.tsx and extract it"
+    },
+    {
+     "path": "superset-frontend/src/filters/components/Select/SelectFilterPlugin.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with FilterControl.tsx and extract it"
+    }
+   ]
+  },
+  {
+   "id": "4128ac1a19",
+   "type": "hidden_coupling",
+   "title": "types/bootstrapTypes.ts and views/base.py change together without an import",
+   "severity": 0.139,
+   "files": [
+    "superset-frontend/src/types/bootstrapTypes.ts",
     "superset/views/base.py"
    ],
    "modules": [
-    "superset-frontend/src",
+    "superset-frontend/src/types",
     "superset/views"
    ],
    "evidence": {
-    "changed_together": 8,
-    "confidence": 0.67,
+    "changed_together": 11,
+    "weighted_changed_together": 1.8,
+    "confidence": 0.61,
     "static_dependency": false
    },
    "locations": [
     {
-     "path": "superset-frontend/src/constants.ts",
+     "path": "superset-frontend/src/types/bootstrapTypes.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 8 times"
+     "why": "co-changed 11 times",
+     "action": "Changed together 11 times without importing each other: look for duplicated logic or an implicit contract with base.py and extract it"
     },
     {
      "path": "superset/views/base.py",
      "start": 1,
      "end": 1,
-     "why": "co-changed 8 times"
+     "why": "co-changed 11 times",
+     "action": "Changed together 11 times without importing each other: look for duplicated logic or an implicit contract with bootstrapTypes.ts and extract it"
+    }
+   ]
+  },
+  {
+   "id": "db155cb46d",
+   "type": "hidden_coupling",
+   "title": "home/DashboardTable.tsx and DashboardList/index.tsx change together without an import",
+   "severity": 0.137,
+   "files": [
+    "superset-frontend/src/features/home/DashboardTable.tsx",
+    "superset-frontend/src/pages/DashboardList/index.tsx"
+   ],
+   "modules": [
+    "superset-frontend/src/features",
+    "superset-frontend/src/pages"
+   ],
+   "evidence": {
+    "changed_together": 6,
+    "weighted_changed_together": 1.8,
+    "confidence": 0.6,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "superset-frontend/src/features/home/DashboardTable.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 6 times",
+     "action": "Changed together 6 times without importing each other: look for duplicated logic or an implicit contract with index.tsx and extract it"
+    },
+    {
+     "path": "superset-frontend/src/pages/DashboardList/index.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 6 times",
+     "action": "Changed together 6 times without importing each other: look for duplicated logic or an implicit contract with DashboardTable.tsx and extract it"
+    }
+   ]
+  },
+  {
+   "id": "485bcb9cc4",
+   "type": "hidden_coupling",
+   "title": "ChartContextMenu/ChartContextMenu.tsx and SliceHeaderControls/index.tsx change together without an import",
+   "severity": 0.124,
+   "files": [
+    "superset-frontend/src/components/Chart/ChartContextMenu/ChartContextMenu.tsx",
+    "superset-frontend/src/dashboard/components/SliceHeaderControls/index.tsx"
+   ],
+   "modules": [
+    "superset-frontend/src/components",
+    "superset-frontend/src/dashboard"
+   ],
+   "evidence": {
+    "changed_together": 11,
+    "weighted_changed_together": 2.0,
+    "confidence": 0.5,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "superset-frontend/src/components/Chart/ChartContextMenu/ChartContextMenu.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 11 times",
+     "action": "Changed together 11 times without importing each other: look for duplicated logic or an implicit contract with index.tsx and extract it"
+    },
+    {
+     "path": "superset-frontend/src/dashboard/components/SliceHeaderControls/index.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 11 times",
+     "action": "Changed together 11 times without importing each other: look for duplicated logic or an implicit contract with ChartContextMenu.tsx and extract it"
+    }
+   ]
+  },
+  {
+   "id": "fa7b4feae2",
+   "type": "hidden_coupling",
+   "title": "utils/getColorFormatters.ts and ConditionalFormattingControl/FormattingPopoverContent.tsx change together without an import",
+   "severity": 0.115,
+   "files": [
+    "superset-frontend/packages/superset-ui-chart-controls/src/utils/getColorFormatters.ts",
+    "superset-frontend/src/explore/components/controls/ConditionalFormattingControl/FormattingPopoverContent.tsx"
+   ],
+   "modules": [
+    "superset-frontend/packages/superset-ui-chart-controls",
+    "superset-frontend/src/explore"
+   ],
+   "evidence": {
+    "changed_together": 8,
+    "weighted_changed_together": 1.3,
+    "confidence": 0.73,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "superset-frontend/packages/superset-ui-chart-controls/src/utils/getColorFormatters.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with FormattingPopoverContent.tsx and extract it"
+    },
+    {
+     "path": "superset-frontend/src/explore/components/controls/ConditionalFormattingControl/FormattingPopoverContent.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with getColorFormatters.ts and extract it"
+    }
+   ]
+  },
+  {
+   "id": "093c0cb931",
+   "type": "hidden_coupling",
+   "title": "theme/types.ts and utils/antdTokenNames.ts change together without an import",
+   "severity": 0.114,
+   "files": [
+    "superset-frontend/packages/superset-core/src/theme/types.ts",
+    "superset-frontend/src/theme/utils/antdTokenNames.ts"
+   ],
+   "modules": [
+    "superset-frontend/packages/superset-core",
+    "superset-frontend/src/theme"
+   ],
+   "evidence": {
+    "changed_together": 5,
+    "weighted_changed_together": 1.3,
+    "confidence": 0.71,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "superset-frontend/packages/superset-core/src/theme/types.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 5 times",
+     "action": "Changed together 5 times without importing each other: look for duplicated logic or an implicit contract with antdTokenNames.ts and extract it"
+    },
+    {
+     "path": "superset-frontend/src/theme/utils/antdTokenNames.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 5 times",
+     "action": "Changed together 5 times without importing each other: look for duplicated logic or an implicit contract with types.ts and extract it"
+    }
+   ]
+  },
+  {
+   "id": "a71f0ba080",
+   "type": "hidden_coupling",
+   "title": "superset/config.py and tasks/deletion_retention.py change together without an import",
+   "severity": 0.106,
+   "files": [
+    "superset/config.py",
+    "superset/tasks/deletion_retention.py"
+   ],
+   "modules": [
+    "superset",
+    "superset/tasks"
+   ],
+   "evidence": {
+    "changed_together": 5,
+    "weighted_changed_together": 1.2,
+    "confidence": 0.71,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "superset/config.py",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 5 times",
+     "action": "Changed together 5 times without importing each other: look for duplicated logic or an implicit contract with deletion_retention.py and extract it"
+    },
+    {
+     "path": "superset/tasks/deletion_retention.py",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 5 times",
+     "action": "Changed together 5 times without importing each other: look for duplicated logic or an implicit contract with config.py and extract it"
+    }
+   ]
+  },
+  {
+   "id": "04c62ca4a1",
+   "type": "hidden_coupling",
+   "title": "src/types.ts and ConditionalFormattingControl/FormattingPopoverContent.tsx change together without an import",
+   "severity": 0.096,
+   "files": [
+    "superset-frontend/packages/superset-ui-chart-controls/src/types.ts",
+    "superset-frontend/src/explore/components/controls/ConditionalFormattingControl/FormattingPopoverContent.tsx"
+   ],
+   "modules": [
+    "superset-frontend/packages/superset-ui-chart-controls",
+    "superset-frontend/src/explore"
+   ],
+   "evidence": {
+    "changed_together": 8,
+    "weighted_changed_together": 1.2,
+    "confidence": 0.62,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "superset-frontend/packages/superset-ui-chart-controls/src/types.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with FormattingPopoverContent.tsx and extract it"
+    },
+    {
+     "path": "superset-frontend/src/explore/components/controls/ConditionalFormattingControl/FormattingPopoverContent.tsx",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with types.ts and extract it"
     }
    ]
   },
@@ -2363,7 +3198,7 @@
    "id": "46936d56d2",
    "type": "hidden_coupling",
    "title": "alerts/AlertReportModal.tsx and reports/schemas.py change together without an import",
-   "severity": 0.263,
+   "severity": 0.096,
    "files": [
     "superset-frontend/src/features/alerts/AlertReportModal.tsx",
     "superset/reports/schemas.py"
@@ -2374,6 +3209,7 @@
    ],
    "evidence": {
     "changed_together": 10,
+    "weighted_changed_together": 1.5,
     "confidence": 0.53,
     "static_dependency": false
    },
@@ -2382,46 +3218,51 @@
      "path": "superset-frontend/src/features/alerts/AlertReportModal.tsx",
      "start": 1,
      "end": 1,
-     "why": "co-changed 10 times"
+     "why": "co-changed 10 times",
+     "action": "Changed together 10 times without importing each other: look for duplicated logic or an implicit contract with schemas.py and extract it"
     },
     {
      "path": "superset/reports/schemas.py",
      "start": 1,
      "end": 1,
-     "why": "co-changed 10 times"
+     "why": "co-changed 10 times",
+     "action": "Changed together 10 times without importing each other: look for duplicated logic or an implicit contract with AlertReportModal.tsx and extract it"
     }
    ]
   },
   {
-   "id": "b7e8944b72",
+   "id": "9691103965",
    "type": "hidden_coupling",
-   "title": "alerts/AlertReportModal.tsx and notifications/base.py change together without an import",
-   "severity": 0.257,
+   "title": "types/bootstrapTypes.ts and superset/config.py change together without an import",
+   "severity": 0.09,
    "files": [
-    "superset-frontend/src/features/alerts/AlertReportModal.tsx",
-    "superset/reports/notifications/base.py"
+    "superset-frontend/src/types/bootstrapTypes.ts",
+    "superset/config.py"
    ],
    "modules": [
-    "superset-frontend/src/features",
-    "superset/reports"
+    "superset",
+    "superset-frontend/src/types"
    ],
    "evidence": {
-    "changed_together": 6,
-    "confidence": 0.86,
+    "changed_together": 9,
+    "weighted_changed_together": 1.4,
+    "confidence": 0.5,
     "static_dependency": false
    },
    "locations": [
     {
-     "path": "superset-frontend/src/features/alerts/AlertReportModal.tsx",
+     "path": "superset-frontend/src/types/bootstrapTypes.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 6 times"
+     "why": "co-changed 9 times",
+     "action": "Changed together 9 times without importing each other: look for duplicated logic or an implicit contract with config.py and extract it"
     },
     {
-     "path": "superset/reports/notifications/base.py",
+     "path": "superset/config.py",
      "start": 1,
      "end": 1,
-     "why": "co-changed 6 times"
+     "why": "co-changed 9 times",
+     "action": "Changed together 9 times without importing each other: look for duplicated logic or an implicit contract with bootstrapTypes.ts and extract it"
     }
    ]
   },
@@ -2460,13 +3301,15 @@
      "path": "superset/models/helpers.py",
      "start": 6970,
      "end": 8595,
-     "why": "most complex function get_sqla_query (complexity 313)"
+     "why": "most complex function get_sqla_query (complexity 313)",
+     "action": "Split get_sqla_query into smaller functions and add tests before the next change",
+     "code": "def get_sqla_query(  # pylint: disable=too-many-arguments,too-many-locals,too-many-branches,too-many-statements  # noqa: C901"
     }
    ],
    "explanation": {
-    "judgement": "`superset/models/helpers.py` is a high-churn hotspot: its history records 180 commits, including 125 bug fixes, and it has fan-in 56 and fan-out 32. At `superset/models/helpers.py:6970`, `get_sqla_query` is explicitly marked as having too many arguments, locals, branches, and statements, and spans the provided excerpt through line 8595.",
-    "why_it_matters": "The combination of frequent bug fixes, high complexity, and many dependencies makes this file a strong candidate for focused maintenance.",
-    "suggested_action": "Extract one distinct query-building stage from `get_sqla_query` (`superset/models/helpers.py:6970`) into a focused helper and test it independently.",
+    "judgement": "`superset/models/helpers.py` is 5,500 lines with 245 functions, and its history records 180 commits, including 125 bug fixes; dependency analysis also identifies it as a hub with fan-in 56 and fan-out 32. The `get_sqla_query` implementation is an especially clear complexity hotspot: its signature suppresses several complexity warnings and spans extensive query-building code (`superset/models/helpers.py:6970-7011`).",
+    "why_it_matters": "The file\u2019s recorded bug-fix history and high dependency counts make it a high-impact maintenance target.",
+    "suggested_action": "Extract the query-building stages from `get_sqla_query` into focused functions or a dedicated module, starting with the logic in `superset/models/helpers.py:6970-7011`.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2505,7 +3348,9 @@
      "path": "superset/mcp_service/chart/schemas.py",
      "start": 5238,
      "end": 5513,
-     "why": "most complex function adapt_native_form_data (complexity 73)"
+     "why": "most complex function adapt_native_form_data (complexity 73)",
+     "action": "Split adapt_native_form_data into smaller functions and add tests before the next change",
+     "code": "def adapt_native_form_data(cls, raw: Any) -> Any:  # noqa: C901"
     }
    ]
   },
@@ -2544,7 +3389,9 @@
      "path": "superset/security/manager.py",
      "start": 5829,
      "end": 6616,
-     "why": "most complex function raise_for_access (complexity 139)"
+     "why": "most complex function raise_for_access (complexity 139)",
+     "action": "Split raise_for_access into smaller functions and add tests before the next change",
+     "code": "def raise_for_access(  # noqa: C901"
     }
    ],
    "explanation": {
@@ -2588,7 +3435,9 @@
      "path": "superset/sql/parse.py",
      "start": 3254,
      "end": 3312,
-     "why": "most complex function tokenize_kql (complexity 19)"
+     "why": "most complex function tokenize_kql (complexity 19)",
+     "action": "Split tokenize_kql into smaller functions and add tests before the next change",
+     "code": "def tokenize_kql(kql: str) -> list[tuple[KQLTokenType, str]]:"
     }
    ],
    "explanation": {
@@ -2634,13 +3483,15 @@
      "path": "superset/connectors/sqla/models.py",
      "start": 943,
      "end": 1082,
-     "why": "most complex function data_for_slices (complexity 47)"
+     "why": "most complex function data_for_slices (complexity 47)",
+     "action": "Split data_for_slices into smaller functions and add tests before the next change",
+     "code": "def data_for_slices(  # pylint: disable=too-many-locals  # noqa: C901"
     }
    ],
    "explanation": {
-    "judgement": "`superset/connectors/sqla/models.py` is a 2,527-line, 153-function hotspot with 123 commits and 66 bug fixes; its complex `data_for_slices` implementation is visible at lines 943\u20131002. It is also a dependency hub, with fan-in 135 and fan-out 24.",
-    "why_it_matters": "Concentrating frequent bug fixes and many dependencies in one large file increases the risk and reach of changes to it.",
-    "suggested_action": "Refactor `data_for_slices` at `superset/connectors/sqla/models.py:943\u20131002` into smaller helpers, preserving behavior with tests.",
+    "judgement": "Static and history findings flag `superset/connectors/sqla/models.py` as a 2,527-line hotspot with 153 functions, 123 commits, and 66 bug fixes; `data_for_slices` contains multi-stage logic at lines 943\u20131002. The file is also a dependency hub, with fan-in 135 and fan-out 24.",
+    "why_it_matters": "High change activity and broad dependencies make regressions in this file costly to address and potentially far-reaching.",
+    "suggested_action": "Extract `data_for_slices` from `superset/connectors/sqla/models.py` (lines 943\u20131002) into a focused helper or module, keeping the existing method as a compatibility wrapper.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2678,7 +3529,9 @@
      "path": "superset-frontend/plugins/plugin-chart-echarts/src/Timeseries/transformProps.ts",
      "start": 373,
      "end": 2278,
-     "why": "most complex function transformProps (complexity 185)"
+     "why": "most complex function transformProps (complexity 185)",
+     "action": "Split transformProps into smaller functions and add tests before the next change",
+     "code": "export default function transformProps("
     }
    ]
   },
@@ -2717,7 +3570,9 @@
      "path": "superset/mcp_service/chart/chart_utils.py",
      "start": 4121,
      "end": 4308,
-     "why": "most complex function merge_update_form_data (complexity 63)"
+     "why": "most complex function merge_update_form_data (complexity 63)",
+     "action": "Split merge_update_form_data into smaller functions and add tests before the next change",
+     "code": "def merge_update_form_data(  # noqa: C901"
     }
    ]
   },
@@ -2757,13 +3612,15 @@
      "path": "superset/db_engine_specs/base.py",
      "start": 1806,
      "end": 1849,
-     "why": "most complex function fetch_data (complexity 12)"
+     "why": "most complex function fetch_data (complexity 12)",
+     "action": "Split fetch_data into smaller functions and add tests before the next change",
+     "code": "def fetch_data(cls, cursor: Any, limit: int | None = None) -> list[tuple[Any, ...]]:"
     }
    ],
    "explanation": {
-    "judgement": "Treat `superset/db_engine_specs/base.py` as a P1 maintainability hotspot: it is 2,117 lines with 156 functions, has changed in 128 commits, and has 89 dependents. Its `fetch_data` method combines cursor handling, result normalization, and exception mapping (`superset/db_engine_specs/base.py:1806-1849`), illustrating behavior concentrated in the file.",
-    "why_it_matters": "The file has 66 bug-fix commits, including 25 high-impact fixes, and its history includes 20 data-related bug fixes.",
-    "suggested_action": "Extract the column-mutator result normalization in `fetch_data` (`superset/db_engine_specs/base.py:1826-1845`) into a separately tested helper.",
+    "judgement": "`superset/db_engine_specs/base.py` is a P1 maintenance hotspot: it has 2,117 lines and 156 functions, and its history records 128 commits, including 66 bug fixes. Its dependency-hub metrics are high (fan-in 89), while `fetch_data` at `superset/db_engine_specs/base.py:1806-1849` combines cursor handling, type normalization, and exception mapping.",
+    "why_it_matters": "The file\u2019s size, change history, and dependency centrality make it a high-impact place to maintain, and `fetch_data` illustrates responsibilities concentrated in one method (`superset/db_engine_specs/base.py:1813-1849`).",
+    "suggested_action": "Extract the column-mutator construction and row-normalization block from `fetch_data` (`superset/db_engine_specs/base.py:1826-1845`) into a focused helper, preserving its behavior with tests.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2801,7 +3658,9 @@
      "path": "superset-frontend/src/features/alerts/AlertReportModal.tsx",
      "start": 576,
      "end": 3530,
-     "why": "most complex function AlertReportModal (complexity 119)"
+     "why": "most complex function AlertReportModal (complexity 119)",
+     "action": "Split AlertReportModal into smaller functions and add tests before the next change",
+     "code": "}) => {"
     }
    ]
   },
@@ -2839,7 +3698,9 @@
      "path": "superset/mcp_service/dashboard/schemas.py",
      "start": 2360,
      "end": 2452,
-     "why": "most complex function redact_filter_state_data_model_metadata (complexity 27)"
+     "why": "most complex function redact_filter_state_data_model_metadata (complexity 27)",
+     "action": "Split redact_filter_state_data_model_metadata into smaller functions and add tests before the next change",
+     "code": "def redact_filter_state_data_model_metadata("
     }
    ]
   },
@@ -2878,7 +3739,9 @@
      "path": "superset/commands/report/execute.py",
      "start": 2901,
      "end": 3098,
-     "why": "most complex function run (complexity 33)"
+     "why": "most complex function run (complexity 33)",
+     "action": "Split run into smaller functions and add tests before the next change",
+     "code": "def run(self) -> None:  # noqa: C901"
     }
    ]
   },
@@ -2918,7 +3781,9 @@
      "path": "superset/models/core.py",
      "start": 1153,
      "end": 1348,
-     "why": "most complex function _get_sqla_engine (complexity 20)"
+     "why": "most complex function _get_sqla_engine (complexity 20)",
+     "action": "Split _get_sqla_engine into smaller functions and add tests before the next change",
+     "code": "def _get_sqla_engine(  # pylint: disable=too-many-locals  # noqa: C901"
     }
    ]
   },
@@ -2958,7 +3823,9 @@
      "path": "superset/utils/core.py",
      "start": 1195,
      "end": 1271,
-     "why": "most complex function merge_extra_form_data (complexity 22)"
+     "why": "most complex function merge_extra_form_data (complexity 22)",
+     "action": "Split merge_extra_form_data into smaller functions and add tests before the next change",
+     "code": "def merge_extra_form_data(form_data: dict[str, Any]) -> None:  # noqa: C901"
     }
    ]
   },
@@ -2996,7 +3863,9 @@
      "path": "superset-frontend/plugins/plugin-chart-table/src/TableChart.tsx",
      "start": 1198,
      "end": 1461,
-     "why": "most complex function Cell (complexity 46)"
+     "why": "most complex function Cell (complexity 46)",
+     "action": "Split Cell into smaller functions and add tests before the next change",
+     "code": "Cell: ({ value, row }: { value: DataRecordValue; row: Row<D> }) => {"
     }
    ]
   },
@@ -3037,7 +3906,9 @@
      "path": "superset/dashboards/api.py",
      "start": 2398,
      "end": 2819,
-     "why": "most complex function cache_dashboard_screenshot (complexity 47)"
+     "why": "most complex function cache_dashboard_screenshot (complexity 47)",
+     "action": "Split cache_dashboard_screenshot into smaller functions and add tests before the next change",
+     "code": "def cache_dashboard_screenshot(  # noqa: C901"
     }
    ]
   },
@@ -3073,7 +3944,9 @@
      "path": "superset-frontend/src/dashboard/components/nativeFilters/FiltersConfigModal/FiltersConfigForm/FiltersConfigForm.tsx",
      "start": 349,
      "end": 2592,
-     "why": "most complex function FiltersConfigForm (complexity 154)"
+     "why": "most complex function FiltersConfigForm (complexity 154)",
+     "action": "Split FiltersConfigForm into smaller functions and add tests before the next change",
+     "code": ") => {"
     }
    ]
   },
@@ -3111,7 +3984,9 @@
      "path": "superset-frontend/src/pages/DatasetList/index.tsx",
      "start": 333,
      "end": 2192,
-     "why": "most complex function DatasetList (complexity 44)"
+     "why": "most complex function DatasetList (complexity 44)",
+     "action": "Split DatasetList into smaller functions and add tests before the next change",
+     "code": "}) => {"
     }
    ]
   },
@@ -3149,7 +4024,9 @@
      "path": "superset/mcp_service/chart/tool/get_chart_data.py",
      "start": 497,
      "end": 1372,
-     "why": "most complex function _get_chart_data (complexity 108)"
+     "why": "most complex function _get_chart_data (complexity 108)",
+     "action": "Split _get_chart_data into smaller functions and add tests before the next change",
+     "code": "async def _get_chart_data(  # noqa: C901"
     }
    ]
   },
@@ -3186,7 +4063,9 @@
      "path": "superset-frontend/src/features/databases/DatabaseModal/index.tsx",
      "start": 273,
      "end": 708,
-     "why": "most complex function dbReducer (complexity 84)"
+     "why": "most complex function dbReducer (complexity 84)",
+     "action": "Split dbReducer into smaller functions and add tests before the next change",
+     "code": "export function dbReducer("
     }
    ]
   },
@@ -3224,7 +4103,9 @@
      "path": "superset/mcp_service/chart/tool/get_chart_preview.py",
      "start": 1343,
      "end": 1729,
-     "why": "most complex function _get_chart_preview_internal (complexity 35)"
+     "why": "most complex function _get_chart_preview_internal (complexity 35)",
+     "action": "Split _get_chart_preview_internal into smaller functions and add tests before the next change",
+     "code": "async def _get_chart_preview_internal(  # noqa: C901"
     }
    ]
   },
@@ -3250,15 +4131,17 @@
    "locations": [
     {
      "path": "superset/models/helpers.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 20,
+     "end": 355,
+     "why": "imported by and importing many files",
+     "action": "56 files import it and it imports 32: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "from __future__ import annotations"
     }
    ],
    "explanation": {
-    "judgement": "`superset/models/helpers.py` is a high-churn hotspot: its history records 180 commits, including 125 bug fixes, and it has fan-in 56 and fan-out 32. At `superset/models/helpers.py:6970`, `get_sqla_query` is explicitly marked as having too many arguments, locals, branches, and statements, and spans the provided excerpt through line 8595.",
-    "why_it_matters": "The combination of frequent bug fixes, high complexity, and many dependencies makes this file a strong candidate for focused maintenance.",
-    "suggested_action": "Extract one distinct query-building stage from `get_sqla_query` (`superset/models/helpers.py:6970`) into a focused helper and test it independently.",
+    "judgement": "`superset/models/helpers.py` is 5,500 lines with 245 functions, and its history records 180 commits, including 125 bug fixes; dependency analysis also identifies it as a hub with fan-in 56 and fan-out 32. The `get_sqla_query` implementation is an especially clear complexity hotspot: its signature suppresses several complexity warnings and spans extensive query-building code (`superset/models/helpers.py:6970-7011`).",
+    "why_it_matters": "The file\u2019s recorded bug-fix history and high dependency counts make it a high-impact maintenance target.",
+    "suggested_action": "Extract the query-building stages from `get_sqla_query` into focused functions or a dedicated module, starting with the logic in `superset/models/helpers.py:6970-7011`.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -3284,9 +4167,11 @@
    "locations": [
     {
      "path": "superset/models/core.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 22,
+     "end": 556,
+     "why": "imported by and importing many files",
+     "action": "140 files import it and it imports 25: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "from __future__ import annotations"
     }
    ]
   },
@@ -3312,15 +4197,17 @@
    "locations": [
     {
      "path": "superset/connectors/sqla/models.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 18,
+     "end": 160,
+     "why": "imported by and importing many files",
+     "action": "135 files import it and it imports 24: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "from __future__ import annotations"
     }
    ],
    "explanation": {
-    "judgement": "`superset/connectors/sqla/models.py` is a 2,527-line, 153-function hotspot with 123 commits and 66 bug fixes; its complex `data_for_slices` implementation is visible at lines 943\u20131002. It is also a dependency hub, with fan-in 135 and fan-out 24.",
-    "why_it_matters": "Concentrating frequent bug fixes and many dependencies in one large file increases the risk and reach of changes to it.",
-    "suggested_action": "Refactor `data_for_slices` at `superset/connectors/sqla/models.py:943\u20131002` into smaller helpers, preserving behavior with tests.",
+    "judgement": "Static and history findings flag `superset/connectors/sqla/models.py` as a 2,527-line hotspot with 153 functions, 123 commits, and 66 bug fixes; `data_for_slices` contains multi-stage logic at lines 943\u20131002. The file is also a dependency hub, with fan-in 135 and fan-out 24.",
+    "why_it_matters": "High change activity and broad dependencies make regressions in this file costly to address and potentially far-reaching.",
+    "suggested_action": "Extract `data_for_slices` from `superset/connectors/sqla/models.py` (lines 943\u20131002) into a focused helper or module, keeping the existing method as a compatibility wrapper.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -3346,9 +4233,11 @@
    "locations": [
     {
      "path": "superset/views/base.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 17,
+     "end": 509,
+     "why": "imported by and importing many files",
+     "action": "57 files import it and it imports 26: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "from __future__ import annotations"
     }
    ]
   },
@@ -3374,9 +4263,11 @@
    "locations": [
     {
      "path": "superset/daos/dashboard.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 17,
+     "end": 408,
+     "why": "imported by and importing many files",
+     "action": "51 files import it and it imports 24: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "from __future__ import annotations"
     }
    ]
   },
@@ -3402,9 +4293,11 @@
    "locations": [
     {
      "path": "superset-frontend/src/views/store.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 19,
+     "end": 68,
+     "why": "imported by and importing many files",
+     "action": "30 files import it and it imports 29: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import {"
     }
    ]
   },
@@ -3430,15 +4323,17 @@
    "locations": [
     {
      "path": "superset/db_engine_specs/base.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 19,
+     "end": 164,
+     "why": "imported by and importing many files",
+     "action": "89 files import it and it imports 20: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "from __future__ import annotations"
     }
    ],
    "explanation": {
-    "judgement": "Treat `superset/db_engine_specs/base.py` as a P1 maintainability hotspot: it is 2,117 lines with 156 functions, has changed in 128 commits, and has 89 dependents. Its `fetch_data` method combines cursor handling, result normalization, and exception mapping (`superset/db_engine_specs/base.py:1806-1849`), illustrating behavior concentrated in the file.",
-    "why_it_matters": "The file has 66 bug-fix commits, including 25 high-impact fixes, and its history includes 20 data-related bug fixes.",
-    "suggested_action": "Extract the column-mutator result normalization in `fetch_data` (`superset/db_engine_specs/base.py:1826-1845`) into a separately tested helper.",
+    "judgement": "`superset/db_engine_specs/base.py` is a P1 maintenance hotspot: it has 2,117 lines and 156 functions, and its history records 128 commits, including 66 bug fixes. Its dependency-hub metrics are high (fan-in 89), while `fetch_data` at `superset/db_engine_specs/base.py:1806-1849` combines cursor handling, type normalization, and exception mapping.",
+    "why_it_matters": "The file\u2019s size, change history, and dependency centrality make it a high-impact place to maintain, and `fetch_data` illustrates responsibilities concentrated in one method (`superset/db_engine_specs/base.py:1813-1849`).",
+    "suggested_action": "Extract the column-mutator construction and row-normalization block from `fetch_data` (`superset/db_engine_specs/base.py:1826-1845`) into a focused helper, preserving its behavior with tests.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -3464,9 +4359,11 @@
    "locations": [
     {
      "path": "superset/mcp_service/chart/schemas.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 22,
+     "end": 485,
+     "why": "imported by and importing many files",
+     "action": "60 files import it and it imports 20: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "from __future__ import annotations"
     }
    ]
   },
@@ -3492,9 +4389,11 @@
    "locations": [
     {
      "path": "superset/mcp_service/chart/chart_utils.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 25,
+     "end": 565,
+     "why": "imported by and importing many files",
+     "action": "30 files import it and it imports 24: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import hashlib"
     }
    ]
   },
@@ -3520,9 +4419,11 @@
    "locations": [
     {
      "path": "superset/models/dashboard.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 17,
+     "end": 298,
+     "why": "imported by and importing many files",
+     "action": "91 files import it and it imports 18: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "from __future__ import annotations"
     }
    ]
   },
@@ -3548,9 +4449,11 @@
    "locations": [
     {
      "path": "superset/models/slice.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 17,
+     "end": 589,
+     "why": "imported by and importing many files",
+     "action": "89 files import it and it imports 17: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "from __future__ import annotations"
     }
    ]
   },
@@ -3576,9 +4479,11 @@
    "locations": [
     {
      "path": "superset/mcp_service/dashboard/schemas.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 67,
+     "end": 585,
+     "why": "imported by and importing many files",
+     "action": "22 files import it and it imports 23: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "from __future__ import annotations"
     }
    ]
   },
@@ -3604,9 +4509,11 @@
    "locations": [
     {
      "path": "superset/semantic_layers/models.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 20,
+     "end": 432,
+     "why": "imported by and importing many files",
+     "action": "32 files import it and it imports 18: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "from __future__ import annotations"
     }
    ]
   },
@@ -3632,9 +4539,11 @@
    "locations": [
     {
      "path": "superset/models/sql_lab.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 19,
+     "end": 438,
+     "why": "imported by and importing many files",
+     "action": "57 files import it and it imports 16: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import builtins"
     }
    ]
   },
@@ -3660,9 +4569,11 @@
    "locations": [
     {
      "path": "superset-frontend/src/dashboard/types.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 19,
+     "end": 47,
+     "why": "imported by and importing many files",
+     "action": "148 files import it and it imports 15: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import {"
     }
    ]
   },
@@ -3688,9 +4599,11 @@
    "locations": [
     {
      "path": "superset/mcp_service/chart/chart_helpers.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 26,
+     "end": 461,
+     "why": "imported by and importing many files",
+     "action": "24 files import it and it imports 19: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "from __future__ import annotations"
     }
    ]
   },
@@ -3716,9 +4629,11 @@
    "locations": [
     {
      "path": "superset/mcp_service/auth.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 47,
+     "end": 565,
+     "why": "imported by and importing many files",
+     "action": "21 files import it and it imports 17: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import logging"
     }
    ]
   },
@@ -3744,9 +4659,11 @@
    "locations": [
     {
      "path": "superset/daos/dataset.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 17,
+     "end": 434,
+     "why": "imported by and importing many files",
+     "action": "52 files import it and it imports 14: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "from __future__ import annotations"
     }
    ]
   },
@@ -3772,9 +4689,11 @@
    "locations": [
     {
      "path": "superset-frontend/src/SqlLab/actions/sqlLab.ts",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 19,
+     "end": 53,
+     "why": "imported by and importing many files",
+     "action": "24 files import it and it imports 16: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import { nanoid } from 'nanoid';"
     }
    ]
   },
@@ -3800,9 +4719,11 @@
    "locations": [
     {
      "path": "superset/jinja_context.py",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "start": 19,
+     "end": 391,
+     "why": "imported by and importing many files",
+     "action": "14 files import it and it imports 20: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "from __future__ import annotations"
     }
    ]
   },
@@ -3828,7 +4749,8 @@
      "path": "superset/versioning/restore.py",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -3854,7 +4776,8 @@
      "path": "superset/mcp_service/chart/tool/update_chart.py",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -3880,7 +4803,8 @@
      "path": "superset-frontend/playwright/pages/DashboardPage.ts",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -3906,7 +4830,8 @@
      "path": "superset/versioning/api_helpers.py",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -3932,7 +4857,8 @@
      "path": "superset/mcp_service/common/schema_discovery.py",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -3958,7 +4884,8 @@
      "path": "superset/mcp_service/chart/validation/pipeline.py",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -3984,7 +4911,8 @@
      "path": "superset/mcp_service/chart/tool/list_charts.py",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -4010,7 +4938,8 @@
      "path": "superset/mcp_service/chart/tool/update_chart_preview.py",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -4041,19 +4970,35 @@
      "path": "superset-frontend/src/types/Chart.ts",
      "start": 25,
      "end": 25,
-     "why": "depends on less stable index.ts"
+     "why": "depends on less stable index.ts",
+     "action": "Depend on an interface owned by src/types instead of importing index.ts directly",
+     "code": "import { TagType } from 'src/components';",
+     "uses": [
+      55
+     ]
     },
     {
      "path": "superset-frontend/src/types/DashboardContextForExplore.ts",
      "start": 24,
      "end": 24,
-     "why": "depends on less stable types.ts"
+     "why": "depends on less stable types.ts",
+     "action": "Depend on an interface owned by src/types instead of importing types.ts directly",
+     "code": "import { ChartConfiguration, ActiveFilters } from 'src/dashboard/types';",
+     "uses": [
+      31,
+      43
+     ]
     },
     {
      "path": "superset-frontend/src/types/bootstrapTypes.ts",
      "start": 21,
      "end": 21,
-     "why": "depends on less stable LanguagePicker.tsx"
+     "why": "depends on less stable LanguagePicker.tsx",
+     "action": "Depend on an interface owned by src/types instead of importing LanguagePicker.tsx directly",
+     "code": "import { Languages } from 'src/features/home/LanguagePicker';",
+     "uses": [
+      118
+     ]
     }
    ]
   },
@@ -4092,31 +5037,104 @@
      "path": "superset/daos/chart.py",
      "start": 28,
      "end": 28,
-     "why": "imports exceptions.py"
+     "why": "imports exceptions.py",
+     "action": "Breaks 'DAOs depend on views/commands': remove this import or move the code to an allowed layer",
+     "code": "from superset.commands.chart.exceptions import ChartNotFoundError",
+     "uses": [
+      129
+     ]
     },
     {
      "path": "superset/daos/dashboard.py",
      "start": 35,
      "end": 35,
-     "why": "imports exceptions.py"
+     "why": "imports exceptions.py",
+     "action": "Breaks 'DAOs depend on views/commands': remove this import or move the code to an allowed layer",
+     "code": "from superset.commands.dashboard.exceptions import (",
+     "uses": [
+      278,
+      360,
+      430,
+      1453
+     ]
     },
     {
      "path": "superset/daos/database.py",
      "start": 39,
      "end": 39,
-     "why": "imports exceptions.py"
+     "why": "imports exceptions.py",
+     "action": "Breaks 'DAOs depend on views/commands': remove this import or move the code to an allowed layer",
+     "code": "from superset.commands.database.ssh_tunnel.exceptions import SSHTunnelingNotEnabledError",
+     "uses": [
+      99
+     ]
     },
     {
      "path": "superset/daos/dataset.py",
      "start": 41,
      "end": 41,
-     "why": "imports base.py"
+     "why": "imports base.py",
+     "action": "Breaks 'DAOs depend on views/commands': remove this import or move the code to an allowed layer",
+     "code": "from superset.daos.base import BaseDAO, ColumnOperator, ColumnOperatorEnum",
+     "uses": [
+      77,
+      91,
+      101,
+      103,
+      104,
+      106
+     ]
     },
     {
      "path": "superset/daos/tag.py",
      "start": 23,
      "end": 23,
-     "why": "imports exceptions.py"
+     "why": "imports exceptions.py",
+     "action": "Breaks 'DAOs depend on views/commands': remove this import or move the code to an allowed layer",
+     "code": "from superset.commands.tag.exceptions import TagNotFoundError",
+     "uses": [
+      277,
+      294,
+      354
+     ]
+    },
+    {
+     "path": "superset/daos/tag.py",
+     "start": 24,
+     "end": 24,
+     "why": "imports utils.py",
+     "action": "Breaks 'DAOs depend on views/commands': remove this import or move the code to an allowed layer",
+     "code": "from superset.commands.tag.utils import to_object_model, to_object_type",
+     "uses": [
+      360,
+      384
+     ]
+    },
+    {
+     "path": "superset/daos/tag.py",
+     "start": 24,
+     "end": 24,
+     "why": "imports utils.py",
+     "action": "Breaks 'DAOs depend on views/commands': remove this import or move the code to an allowed layer",
+     "code": "from superset.commands.tag.utils import to_object_model, to_object_type",
+     "uses": [
+      360,
+      384
+     ]
+    },
+    {
+     "path": "superset/daos/tasks.py",
+     "start": 30,
+     "end": 30,
+     "why": "imports exceptions.py",
+     "action": "Breaks 'DAOs depend on views/commands': remove this import or move the code to an allowed layer",
+     "code": "from superset.daos.exceptions import DAODeleteFailedError",
+     "uses": [
+      581,
+      597,
+      627,
+      630
+     ]
     }
    ]
   },
@@ -4153,31 +5171,72 @@
      "path": "superset/commands/chart/warm_up_cache.py",
      "start": 36,
      "end": 36,
-     "why": "imports utils.py"
+     "why": "imports utils.py",
+     "action": "Breaks 'Commands depend on views/API': remove this import or move the code to an allowed layer",
+     "code": "from superset.utils import json",
+     "uses": [
+      58
+     ]
     },
     {
      "path": "superset/commands/database/uploaders/base.py",
      "start": 46,
      "end": 46,
-     "why": "imports validators.py"
+     "why": "imports validators.py",
+     "action": "Breaks 'Commands depend on views/API': remove this import or move the code to an allowed layer",
+     "code": "from superset.views.database.validators import schema_allows_file_upload",
+     "uses": [
+      344
+     ]
     },
     {
      "path": "superset/commands/explore/get.py",
      "start": 43,
      "end": 43,
-     "why": "imports utils.py"
+     "why": "imports utils.py",
+     "action": "Breaks 'Commands depend on views/API': remove this import or move the code to an allowed layer",
+     "code": "from superset.utils import core as utils, json",
+     "uses": [
+      136,
+      197,
+      198,
+      199
+     ]
     },
     {
      "path": "superset/commands/sql_lab/export.py",
      "start": 34,
      "end": 34,
-     "why": "imports utils.py"
+     "why": "imports utils.py",
+     "action": "Breaks 'Commands depend on views/API': remove this import or move the code to an allowed layer",
+     "code": "from superset.utils import core as utils, csv",
+     "uses": [
+      106,
+      144
+     ]
     },
     {
      "path": "superset/commands/sql_lab/results.py",
      "start": 35,
      "end": 35,
-     "why": "imports utils.py"
+     "why": "imports utils.py",
+     "action": "Breaks 'Commands depend on views/API': remove this import or move the code to an allowed layer",
+     "code": "from superset.sqllab.utils import apply_display_max_row_configuration_if_require",
+     "uses": [
+      188
+     ]
+    },
+    {
+     "path": "superset/commands/tag/delete.py",
+     "start": 25,
+     "end": 25,
+     "why": "imports base.py",
+     "action": "Breaks 'Commands depend on views/API': remove this import or move the code to an allowed layer",
+     "code": "from superset.commands.base import BaseCommand",
+     "uses": [
+      45,
+      154
+     ]
     }
    ]
   },
@@ -4205,13 +5264,24 @@
      "path": "superset/models/core.py",
      "start": 67,
      "end": 67,
-     "why": "imports exceptions.py"
+     "why": "imports exceptions.py",
+     "action": "Breaks 'Models depend on views/API/commands': remove this import or move the code to an allowed layer",
+     "code": "from marshmallow.exceptions import ValidationError",
+     "uses": [
+      2407,
+      2450
+     ]
     },
     {
      "path": "superset/models/core.py",
      "start": 97,
      "end": 97,
-     "why": "imports base.py"
+     "why": "imports base.py",
+     "action": "Breaks 'Models depend on views/API/commands': remove this import or move the code to an allowed layer",
+     "code": "from superset_core.common.models import Database as CoreDatabase",
+     "uses": [
+      569
+     ]
     }
    ]
   }

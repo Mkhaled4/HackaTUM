@@ -103,6 +103,8 @@ def ask_llm(prompt):
 
 def classify(repo_name, repo, meta, commits, files, data_dir):
     """Classify candidate bug-fix commits that touched `files`. Returns {sha: result}."""
+    if not (os.environ.get("LLM_API_KEY") or os.environ.get("LLM_FAKE")):
+        return {}
     cache_dir = data_dir / "llm_bugs"
     cache_dir.mkdir(parents=True, exist_ok=True)
     touched = commits[commits["path"].isin(files)]
@@ -121,9 +123,6 @@ def classify(repo_name, repo, meta, commits, files, data_dir):
         else:
             todo.append(sha)
     if not todo:
-        return results
-    if not (os.environ.get("LLM_API_KEY") or os.environ.get("LLM_FAKE")):
-        print(f"   no LLM key: {len(todo)} commits keep their keyword categories")
         return results
 
     rows = commits[commits["sha"].isin(todo)].groupby("sha")

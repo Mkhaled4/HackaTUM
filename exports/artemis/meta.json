@@ -70,10 +70,10 @@
  "finding_counts": {
   "hotspot": 20,
   "cycle": 22,
-  "hub": 18,
+  "hub": 17,
   "god_file": 20,
   "unstable_dependency": 3,
-  "hidden_coupling": 20,
+  "hidden_coupling": 18,
   "knowledge_risk": 3,
   "violation": 3
  }

@@ -12,7 +12,7 @@ Treat `server/channels/app/post.go` as a P1 maintenance hotspot: it is 3,629 lin
 **Suggested action:** Extract the pending-post-ID cache lifecycle at `server/channels/app/post.go:201–220` into a helper and add focused tests for its success and error paths.
 
 Evidence:
-- `server/channels/app/post.go` lines 174-622: largest complexity in CreatePost
+- `server/channels/app/post.go` lines 174-622: Split the file by responsibility; start by moving CreatePost into its own class or module
 
 ### 2. [P1] app/user.go: god file, hotspot
 Dimensions: change_risk, structure · bug-fix commits: 30 (high-impact: 26; by type: {'security': 15, 'crash': 2, 'data': 7, 'concurrency': 2, 'performance': 2, 'ui': 1, 'other': 1})
@@ -23,7 +23,7 @@ Dimensions: change_risk, structure · bug-fix commits: 30 (high-impact: 26; by t
 **Suggested action:** Refactor `UpdateUser` by extracting its username and email validation blocks into focused helper functions (`server/channels/app/user.go:1582-1623`).
 
 Evidence:
-- `server/channels/app/user.go` lines 1566-1707: largest complexity in UpdateUser
+- `server/channels/app/user.go` lines 1566-1707: Split the file by responsibility; start by moving UpdateUser into its own class or module
 
 ### 3. [P1] app/channel.go: god file, hotspot
 Dimensions: change_risk, structure · bug-fix commits: 27 (high-impact: 20; by type: {'security': 12, 'crash': 1, 'data': 6, 'concurrency': 1, 'performance': 2, 'ui': 2, 'other': 3})
@@ -34,7 +34,7 @@ Dimensions: change_risk, structure · bug-fix commits: 27 (high-impact: 20; by t
 **Suggested action:** Refactor `SetChannelMembers` into focused helpers for calculating membership changes, validating the request, and processing batches.
 
 Evidence:
-- `server/channels/app/channel.go` lines 4992-5191: largest complexity in SetChannelMembers
+- `server/channels/app/channel.go` lines 4992-5191: Split the file by responsibility; start by moving SetChannelMembers into its own class or module
 
 ### 4. [P1] model/config.go: god file, hotspot
 Dimensions: change_risk, structure · bug-fix commits: 23 (high-impact: 15; by type: {'security': 10, 'crash': 3, 'data': 2, 'performance': 3, 'ui': 1, 'other': 4})
@@ -45,7 +45,7 @@ Dimensions: change_risk, structure · bug-fix commits: 23 (high-impact: 15; by t
 **Suggested action:** Extract the default assignments in `ServiceSettings.SetDefaults` (`server/public/model/config.go:549–608`) into focused helper functions, preserving the existing behavior.
 
 Evidence:
-- `server/public/model/config.go` lines 549-1127: largest complexity in SetDefaults
+- `server/public/model/config.go` lines 549-1127: Split the file by responsibility; start by moving SetDefaults into its own class or module
 
 ### 5. [P1] api4/channel.go: god file, hotspot
 Dimensions: change_risk, structure · bug-fix commits: 15 (high-impact: 15; by type: {'security': 12, 'crash': 1, 'data': 2})
@@ -56,7 +56,7 @@ Dimensions: change_risk, structure · bug-fix commits: 15 (high-impact: 15; by t
 **Suggested action:** Refactor `patchChannel` into focused helpers for change validation and discoverability checks, keeping behavior unchanged.
 
 Evidence:
-- `server/channels/api4/channel.go` lines 550-750: largest complexity in patchChannel
+- `server/channels/api4/channel.go` lines 550-750: Split the file by responsibility; start by moving patchChannel into its own class or module
 
 ### 6. [P2] api4/post.go: hotspot
 Dimensions: change_risk · bug-fix commits: 17 (high-impact: 17; by type: {'security': 13, 'crash': 1, 'data': 3})
@@ -67,19 +67,19 @@ Dimensions: change_risk · bug-fix commits: 17 (high-impact: 17; by type: {'secu
 **Suggested action:** Extract the query-parameter parsing and validation in `server/channels/api4/post.go:911-961` into a helper and add tests for its validation cases.
 
 Evidence:
-- `server/channels/api4/post.go` lines 905-1061: most complex function getPostThread (complexity 36)
+- `server/channels/api4/post.go` lines 905-1061: Split getPostThread into smaller functions and add tests before the next change
 
 ### 7. [P2] model/config.go and src/config.ts change together without an import
 Dimensions: change_risk · bug-fix commits: 23 (high-impact: 15; by type: {'security': 11, 'crash': 3, 'data': 2, 'performance': 5, 'ui': 2, 'other': 5})
 
-`server/public/model/config.go` and `webapp/platform/types/src/config.ts` co-changed 60 times, with 0.71 confidence, despite no detected static dependency. The supplied excerpts show only copyright headers at line 1, so they do not establish what shared contract, if any, needs coordination.
+Git history reports that `server/public/model/config.go` and `webapp/platform/types/src/config.ts` changed together 60 times. Static analysis found no dependency between them, and the provided excerpts contain only copyright headers (both at line 1), so they do not show what links the changes.
 
-**Why it matters:** If these files encode the same configuration contract, changes may need to stay synchronized even though the code has no import connecting them.
-**Suggested action:** Review the full files and their paired change history, then add a contract-parity test if they define matching configuration fields.
+**Why it matters:** Repeated coordinated changes without a detected dependency may indicate a relationship that is not explicit in the code.
+**Suggested action:** Review representative commits that changed both files to identify and document the shared contract, if one exists.
 
 Evidence:
-- `server/public/model/config.go` lines 1-1: co-changed 60 times
-- `webapp/platform/types/src/config.ts` lines 1-1: co-changed 60 times
+- `server/public/model/config.go` lines 1-1: Changed together 60 times without importing each other: look for duplicated logic or an implicit contract with config.ts and extract it
+- `webapp/platform/types/src/config.ts` lines 1-1: Changed together 60 times without importing each other: look for duplicated logic or an implicit contract with config.go and extract it
 
 ### 8. [P2] api4/user.go: god file, hotspot
 Dimensions: change_risk, structure · bug-fix commits: 18 (high-impact: 14; by type: {'security': 12, 'data': 2, 'performance': 1, 'ui': 3})
@@ -90,7 +90,7 @@ Dimensions: change_risk, structure · bug-fix commits: 18 (high-impact: 14; by t
 **Suggested action:** Extract `getUsers` query parsing and sort-parameter validation from `server/channels/api4/user.go:852-910` into focused helper functions.
 
 Evidence:
-- `server/channels/api4/user.go` lines 852-1184: largest complexity in getUsers
+- `server/channels/api4/user.go` lines 852-1184: Split the file by responsibility; start by moving getUsers into its own class or module
 
 ### 9. [P2] sqlstore/post_store.go: god file, hotspot
 Dimensions: change_risk, structure · bug-fix commits: 16 (high-impact: 14; by type: {'security': 1, 'crash': 1, 'data': 12, 'performance': 2})
@@ -101,7 +101,7 @@ Dimensions: change_risk, structure · bug-fix commits: 16 (high-impact: 14; by t
 **Suggested action:** Extract the input-validation and burn-on-read handling in `SaveMultiple` into a helper in `server/channels/store/sqlstore/post_store.go` (lines 196–229).
 
 Evidence:
-- `server/channels/store/sqlstore/post_store.go` lines 188-368: largest complexity in SaveMultiple
+- `server/channels/store/sqlstore/post_store.go` lines 188-368: Split the file by responsibility; start by moving SaveMultiple into its own class or module
 
 ### 10. [P2] sqlstore/channel_store.go: god file, hotspot
 Dimensions: change_risk, structure · bug-fix commits: 18 (high-impact: 13; by type: {'security': 1, 'data': 11, 'concurrency': 1, 'performance': 4, 'other': 1})
@@ -112,7 +112,7 @@ Dimensions: change_risk, structure · bug-fix commits: 18 (high-impact: 13; by t
 **Suggested action:** Extract the policy-filter and pagination logic from `channelSearchQuery` into focused helper functions.
 
 Evidence:
-- `server/channels/store/sqlstore/channel_store.go` lines 3778-3910: largest complexity in channelSearchQuery
+- `server/channels/store/sqlstore/channel_store.go` lines 3778-3910: Split the file by responsibility; start by moving channelSearchQuery into its own class or module
 
 ## Quick wins
 
@@ -122,7 +122,7 @@ The dependency graph contains a cycle between `src/utils` and `components/post_v
 **Suggested action:** Refactor `message_html_to_component.tsx` to remove its import of `PostEditedIndicator` from `components/post_view/post_edited_indicator` at line 22.
 
 Evidence:
-- `webapp/channels/src/utils/message_html_to_component.tsx` line 22: imports index.ts, closing the cycle
+- `webapp/channels/src/utils/message_html_to_component.tsx` line 22: Remove this import so src/utils no longer depends on components/post_view; move what it needs into src/utils or a shared module
 
 ### src/utils and actions/views depend on each other
 `src/utils` and `actions/views` form a dependency cycle, with 31 imports in one direction and one in the reverse direction. The reverse dependency is `channel_utils.tsx:15`, which imports `openModal` from `actions/views/modals`.
@@ -130,7 +130,7 @@ Evidence:
 **Suggested action:** Remove or restructure the `openModal` dependency at `webapp/channels/src/utils/channel_utils.tsx:15` to break the cycle.
 
 Evidence:
-- `webapp/channels/src/utils/channel_utils.tsx` line 15: imports modals.ts, closing the cycle
+- `webapp/channels/src/utils/channel_utils.tsx` line 15: Remove this import so src/utils no longer depends on actions/views; move what it needs into src/utils or a shared module
 
 ### channels/jobs and channels/app depend on each other
 `server/channels/jobs/import_process` imports `server/channels/app/imports` (line 1), closing a dependency cycle between `channels/jobs` and `channels/app`. The evidence reports 29 imports in the main direction and one in the reverse direction.
@@ -138,7 +138,7 @@ Evidence:
 **Suggested action:** Remove or redirect the import from `server/channels/jobs/import_process` to `server/channels/app/imports`.
 
 Evidence:
-- `server/channels/jobs/import_process` line 1: imports imports, closing the cycle
+- `server/channels/jobs/import_process` line 1: Remove this import so channels/jobs no longer depends on channels/app; move what it needs into channels/jobs or a shared module
 
 ### types/store and src/actions depend on each other
 `types/store` and `src/actions` form a dependency cycle, with 28 imports in one direction and one in the other. The cycle-closing import is `NewPostMessageProps` in `webapp/channels/src/types/store/plugins.ts:23`, which imports from `actions/new_post`.
@@ -146,7 +146,7 @@ Evidence:
 **Suggested action:** Move `NewPostMessageProps` to a shared types module and update `webapp/channels/src/types/store/plugins.ts:23` to import it from there.
 
 Evidence:
-- `webapp/channels/src/types/store/plugins.ts` line 23: imports new_post.ts, closing the cycle
+- `webapp/channels/src/types/store/plugins.ts` line 23: Remove this import so types/store no longer depends on src/actions; move what it needs into types/store or a shared module
 
 ### src/utils and components/widgets depend on each other
 The reported dependency cycle is primarily from `src/utils` to `components/widgets` (21 imports versus 1 back-direction import). `webapp/channels/src/utils/notification_sounds.tsx:9` closes the cycle by importing `SelectOption` from `react_select_item.tsx`.
@@ -154,52 +154,53 @@ The reported dependency cycle is primarily from `src/utils` to `components/widge
 **Suggested action:** Move `SelectOption` to a module that does not depend on widgets, then update the import at `webapp/channels/src/utils/notification_sounds.tsx:9`.
 
 Evidence:
-- `webapp/channels/src/utils/notification_sounds.tsx` line 9: imports react_select_item.tsx, closing the cycle
+- `webapp/channels/src/utils/notification_sounds.tsx` line 9: Remove this import so src/utils no longer depends on components/widgets; move what it needs into src/utils or a shared module
 
 ## Sections
 
 | Module | Files | Bug fixes | Structure | Change risk | Knowledge | Rules |
 |---|---|---|---|---|---|---|
 | `server/channels/app` | 366 | 190 | 9 | 13 | 1 | 0 |
-| `webapp/channels/src/utils` | 90 | 33 | 13 | 4 | 1 | 0 |
-| `webapp/channels/src/packages/mattermost-redux` | 226 | 56 | 8 | 6 | 0 | 0 |
+| `webapp/channels/src/utils` | 90 | 33 | 13 | 2 | 1 | 0 |
+| `webapp/channels/src/components/admin_console` | 601 | 132 | 9 | 3 | 1 | 0 |
+| `server/channels/store` | 120 | 58 | 6 | 6 | 0 | 1 |
 | `server/public/model` | 222 | 50 | 3 | 9 | 0 | 0 |
-| `webapp/channels/src/components/admin_console` | 601 | 132 | 9 | 1 | 1 | 0 |
-| `server/channels/store` | 120 | 58 | 6 | 4 | 0 | 1 |
 | `webapp/channels/src/actions` | 27 | 15 | 9 | 2 | 0 | 0 |
+| `webapp/channels/src/packages/mattermost-redux` | 226 | 56 | 8 | 0 | 0 | 0 |
+| `webapp/platform/types/src` | 64 | 10 | 1 | 6 | 1 | 0 |
 | `server/channels/api4` | 102 | 81 | 2 | 3 | 1 | 0 |
-| `webapp/platform/types/src` | 64 | 10 | 1 | 4 | 1 | 0 |
-| `webapp/platform/client/src` | 8 | 12 | 1 | 4 | 0 | 0 |
 | `webapp/channels/src/actions/views` | 23 | 9 | 5 | 0 | 0 | 0 |
-| `webapp/channels/src/types/store` | 8 | 2 | 4 | 1 | 0 | 0 |
 | `webapp/channels/src/components/widgets` | 139 | 28 | 4 | 0 | 0 | 0 |
-| `webapp/channels/src/components/apps_form` | 18 | 10 | 1 | 3 | 0 | 0 |
 | `webapp/channels/src/selectors` | 22 | 8 | 4 | 0 | 0 | 0 |
+| `webapp/channels/src/types/store` | 8 | 2 | 4 | 0 | 0 | 0 |
 | `webapp/channels/src/components/post_view` | 106 | 35 | 3 | 0 | 0 | 0 |
+| `server/platform/services` | 49 | 26 | 1 | 2 | 0 | 0 |
 | `webapp/channels/src/components` | 52 | 18 | 3 | 0 | 0 | 0 |
 | `webapp/channels/src/components/channel_settings_modal` | 16 | 13 | 2 | 0 | 1 | 0 |
+| `webapp/platform/client/src` | 8 | 12 | 1 | 2 | 0 | 0 |
 | `webapp/channels/src/components/common` | 136 | 7 | 3 | 0 | 0 | 0 |
+| `webapp/channels/src/components/user_settings` | 61 | 19 | 1 | 1 | 0 | 0 |
 | `server/channels/jobs` | 60 | 16 | 2 | 0 | 0 | 0 |
+| `webapp/channels/src/components/team_settings` | 19 | 13 | 1 | 1 | 0 | 0 |
 | `webapp/channels/src/components/integrations` | 59 | 11 | 2 | 0 | 0 | 0 |
+| `webapp/channels/src/components/apps_form` | 18 | 10 | 1 | 1 | 0 | 0 |
 | `webapp/channels/src/components/post` | 7 | 10 | 2 | 0 | 0 | 0 |
+| `webapp/channels/src/components/profile_popover` | 27 | 8 | 1 | 1 | 0 | 0 |
 | `server/config` | 14 | 5 | 0 | 2 | 0 | 0 |
-| `webapp/channels/src/components/dialog_router` | 3 | 5 | 1 | 1 | 0 | 0 |
 | `server/public/plugin` | 31 | 4 | 2 | 0 | 0 | 0 |
 | `webapp/channels/src/components/property_fields` | 24 | 4 | 2 | 0 | 0 | 0 |
 | `server/enterprise/metrics` | 3 | 2 | 1 | 1 | 0 | 0 |
 | `webapp/channels/src/components/backstage` | 8 | 2 | 2 | 0 | 0 | 0 |
 | `webapp/channels/src/plugins` | 15 | 2 | 1 | 1 | 0 | 0 |
+| `webapp/channels/src/utils/performance_telemetry` | 5 | 2 | 1 | 1 | 0 | 0 |
 | `webapp/channels/src/reducers/plugins` | 1 | 1 | 1 | 1 | 0 | 0 |
 | `webapp/channels/src/hooks` | 13 | 0 | 2 | 0 | 0 | 0 |
 | `webapp/channels/src/components/advanced_text_editor` | 58 | 46 | 1 | 0 | 0 | 0 |
-| `server/platform/services` | 49 | 26 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/sidebar` | 48 | 23 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/threading` | 39 | 20 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/user_settings` | 61 | 19 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/suggestion` | 33 | 17 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/new_search` | 11 | 16 | 1 | 0 | 0 | 0 |
 | `server/enterprise/elasticsearch` | 25 | 15 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/team_settings` | 19 | 13 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/drafts` | 28 | 12 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/channel_attributes` | 15 | 11 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/invitation_modal` | 10 | 11 | 1 | 0 | 0 | 0 |
@@ -207,7 +208,6 @@ Evidence:
 | `webapp/channels/src/components/view_user_group_modal` | 8 | 9 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/channel_bookmarks` | 20 | 8 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/menu` | 13 | 8 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/components/profile_popover` | 27 | 8 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/emoji_picker` | 19 | 7 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/file_preview_modal` | 12 | 7 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/user_groups_modal` | 7 | 7 | 1 | 0 | 0 | 0 |
@@ -217,12 +217,14 @@ Evidence:
 | `webapp/channels/src/components/announcement_bar` | 28 | 5 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/channel_invite_modal` | 6 | 5 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/channel_view` | 5 | 5 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/dialog_router` | 3 | 5 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/dot_menu` | 3 | 5 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/properties_card_view` | 12 | 5 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/selectors/views` | 17 | 5 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/utils/markdown` | 9 | 5 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/add_users_to_group_modal` | 2 | 4 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/file_attachment` | 5 | 4 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/login` | 4 | 4 | 0 | 1 | 0 | 0 |
 | `webapp/channels/src/components/markdown` | 2 | 4 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/more_direct_channels` | 9 | 4 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/onboarding_tasks` | 6 | 4 | 1 | 0 | 0 | 0 |
@@ -272,7 +274,6 @@ Evidence:
 | `webapp/channels/src/components/youtube_video` | 2 | 2 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/plugins/call_button` | 2 | 2 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/plugins/pluggable` | 3 | 2 | 1 | 0 | 0 | 0 |
-| `webapp/channels/src/utils/performance_telemetry` | 5 | 2 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/add_groups_to_channel_modal` | 2 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/add_user_to_group_multiselect` | 3 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/add_users_to_team_modal` | 2 | 1 | 1 | 0 | 0 | 0 |
@@ -298,6 +299,7 @@ Evidence:
 | `webapp/channels/src/components/scroll_to_bottom_toast` | 2 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/search_bar` | 1 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/search_results_header` | 2 | 1 | 1 | 0 | 0 | 0 |
+| `webapp/channels/src/components/signup` | 1 | 1 | 0 | 1 | 0 | 0 |
 | `webapp/channels/src/components/single_image_view` | 2 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/team_groups_manage_modal` | 2 | 1 | 1 | 0 | 0 | 0 |
 | `webapp/channels/src/components/team_members_dropdown` | 2 | 1 | 1 | 0 | 0 | 0 |

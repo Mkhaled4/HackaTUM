@@ -1,0 +1,189 @@
+"""Progress tracker + prediction validation.
+
+1. Snapshots: run the pipeline (Parts 1-4, keyword categories, no LLM) on the repo as it was at past dates.
+   Each snapshot is a sparse git worktree under data/<repo>/snapshots/<YYYY-MM>, analysed as "<repo>@<YYYY-MM>".
+2. Progress: compare findings between consecutive snapshots: new / resolved / still open, who resolved them.
+   Findings are matched by type + file names (not full paths), so a moved file keeps its identity.
+3. Validation: did the files flagged at the March 2025 snapshot get more high-impact bug fixes in the
+   following 12 months than the files that were not flagged?
+Output: data/<repo>/progress.json"""
+import json, os, subprocess, sys
+from collections import Counter
+from pathlib import Path
+import pandas as pd
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+DATES = ["2024-03-01", "2024-09-01", "2025-03-01", "2025-09-01", "2026-03-01"]
+VALIDATE_AT = "2025-03-01"
+HISTORY_MONTHS = 12
+HIGH_IMPACT = {"security", "crash", "data", "concurrency"}
+PY = sys.executable
+
+
+def git(repo, *args):
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True).stdout.strip()
+
+def months_before(d, n):
+    y, m = int(d[:4]), int(d[5:7]) - n
+    while m < 1:
+        y, m = y - 1, m + 12
+    return f"{y:04d}-{m:02d}-01"
+
+def run(cmd, env):
+    r = subprocess.run(cmd, env=env, capture_output=True, text=True)
+    if r.returncode != 0:
+        print("   step failed:", " ".join(Path(c).name for c in cmd[:2]), (r.stderr or r.stdout)[-300:])
+        return False
+    return True
+
+
+def snapshot(name, d, analyses, now=False):
+    label = f"{name}@{'now' if now else d[:7]}"
+    repo, data = ROOT / "repos" / name, ROOT / "data" / label
+    sha = git(repo, "rev-parse", "HEAD") if now else git(repo, "rev-list", "-1", f"--before={d}", "HEAD")
+    if not sha:
+        return None
+    if (data / "report.json").exists():
+        return label, sha
+    tree = ROOT / "data" / name / "snapshots" / ("now" if now else d[:7])
+    if not tree.exists():
+        tree.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["git", "-C", str(repo), "worktree", "add", "--no-checkout", "--detach", str(tree), sha],
+                       capture_output=True, check=True)
+        srcs = sorted({os.path.normpath(c["source"]) for c in analyses.values()})
+        if "." not in srcs:
+            subprocess.run(["git", "-C", str(tree), "sparse-checkout", "set", *srcs], capture_output=True, check=True)
+        subprocess.run(["git", "-C", str(tree), "checkout", "--quiet", "--detach", sha], capture_output=True, check=True)
+    link = ROOT / "repos" / label
+    if not link.exists():
+        link.symlink_to(tree)
+    env = {**os.environ, "LLM_API_KEY": "", "PYTHONWARNINGS": "ignore"}
+    src = ROOT / "src"
+    print(f"  snapshot {label} at {sha[:10]} ...", flush=True)
+    steps = [[PY, src / "part1_repo.py", label, f"--since={months_before(d, HISTORY_MONTHS)}"],
+             [PY, src / "run_emerge.py", label], [PY, src / "part2_graph.py", label],
+             [PY, src / "part3_analyse.py", label], [PY, src / "part4_report.py", label]]
+    for cmd in steps:
+        if not run([str(c) for c in cmd], env):
+            return None
+    return label, sha
+
+
+def match_key(f):
+    names = sorted({Path(p).name for p in f["files"]}) or sorted({"/".join(Path(m).parts[-2:]) for m in f["modules"]})
+    return f["type"] + "|" + "|".join(names[:6])
+
+def load(label):
+    d = ROOT / "data" / label
+    return {"findings": json.load(open(d / "findings.json"))["findings"],
+            "report": json.load(open(d / "report.json")), "meta": json.load(open(d / "meta.json")),
+            "metrics": pd.read_csv(d / "metrics.csv", index_col="path")}
+
+def tier_of(report):
+    out = {}
+    for it in report["fix_now"] + report["quick_wins"] + report.get("all_items", []):
+        for fid in it.get("finding_ids", []):
+            out.setdefault(fid, it.get("tier"))
+    return out
+
+def resolvers(commits, f, start, end):
+    names = {Path(p).name for p in f["files"]}
+    c = commits[(commits["date"] >= start) & (commits["date"] < end) & commits["path"].map(lambda p: Path(p).name in names)]
+    who = c.drop_duplicates("sha")["author_name"].value_counts().head(3)
+    return [{"name": n, "commits": int(k)} for n, k in who.items()]
+
+def summary(label, d, sha, snap):
+    f, r, m = snap["findings"], snap["report"], snap["meta"]
+    return {"label": label, "date": d, "sha": sha, "findings": len(f), "by_type": dict(Counter(x["type"] for x in f)),
+            "tiers": r.get("tiers", {}), "p1": r.get("tiers", {}).get("P1", 0),
+            "bugfix_share": m.get("bugfix_share"), "files": int(len(snap["metrics"]))}
+
+
+def validate(snap, commits, start, end):
+    tiers = tier_of(snap["report"])
+    flagged = {p for f in snap["findings"] if tiers.get(f["id"]) in ("P1", "P2") for p in f["files"]}
+    files = list(snap["metrics"].index)
+    future = commits[(commits["date"] >= start) & (commits["date"] < end) & commits["is_bugfix"].astype(bool)]
+    future = future[~future["author"].str.lower().str.contains("bot", na=False)].drop_duplicates(["sha", "path"])
+    hi = future[future["bug_type"].isin(HIGH_IMPACT)]
+    name_count = Counter(Path(p).name for p in files)
+    def per_file(df):
+        by_path, by_name = Counter(df["path"]), Counter(Path(p).name for p in df["path"])
+        return {p: by_path.get(p) or (by_name.get(Path(p).name, 0) if name_count[Path(p).name] == 1 else 0) for p in files}
+    hi_n, all_n = per_file(hi), per_file(future)
+    fl = [p for p in files if p in flagged]
+    un = [p for p in files if p not in flagged]
+    if not fl or not un:
+        return None
+    mean = lambda xs, d: sum(d[p] for p in xs) / len(xs)
+    hi_total = sum(hi_n.values()) or 1
+    res = {"at": start, "window_end": end, "flagged_files": len(fl), "other_files": len(un),
+           "flagged_share_of_files": round(len(fl) / len(files), 3),
+           "high_impact_per_flagged_file": round(mean(fl, hi_n), 2),
+           "high_impact_per_other_file": round(mean(un, hi_n), 3),
+           "share_of_high_impact_bugs_in_flagged": round(sum(hi_n[p] for p in fl) / hi_total, 3),
+           "bugfixes_per_flagged_file": round(mean(fl, all_n), 2),
+           "bugfixes_per_other_file": round(mean(un, all_n), 3)}
+    res["lift_high_impact"] = round(res["high_impact_per_flagged_file"] / max(res["high_impact_per_other_file"], 1e-9), 1)
+    res["lift_all_bugs"] = round(res["bugfixes_per_flagged_file"] / max(res["bugfixes_per_other_file"], 1e-9), 1)
+    return res
+
+
+def main(name):
+    analyses = yaml.safe_load(open(ROOT / "configs" / "analyses.yaml"))[name]
+    head_date = git(ROOT / "repos" / name, "log", "-1", "--format=%cs")
+    snaps = []
+    for d in [d for d in DATES if d < head_date]:
+        s = snapshot(name, d, analyses)
+        if s:
+            snaps.append((s[0], d, s[1]))
+    s = snapshot(name, head_date, analyses, now=True)
+    if s:
+        snaps.append((s[0], head_date, s[1]))
+    loaded = {lbl: load(lbl) for lbl, _, _ in snaps}
+    main_findings = json.load(open(ROOT / "data" / name / "findings.json"))["findings"]
+    commits = pd.read_csv(ROOT / "data" / name / "commits.csv")
+    commits["date"] = commits["date"].str[:10]
+
+    timeline = [summary(lbl, d, sha, loaded[lbl]) for lbl, d, sha in snaps]
+    steps = []
+    for (a, da, _), (b, db, _) in zip(snaps, snaps[1:]):
+        A = {match_key(f): f for f in loaded[a]["findings"]}
+        B = {match_key(f): f for f in loaded[b]["findings"]}
+        new = [B[k] for k in B if k not in A]
+        resolved = [A[k] for k in A if k not in B]
+        steps.append({"from": da, "to": db, "new": len(new), "resolved": len(resolved),
+                      "still_open": len(set(A) & set(B)),
+                      "new_items": [{"type": f["type"], "title": f["title"]} for f in new[:25]],
+                      "resolved_items": [{"type": f["type"], "title": f["title"],
+                                          "changed_by": resolvers(commits, f, da, db)} for f in resolved[:25]]})
+
+    first_seen = {}
+    for f in main_findings:
+        k = match_key(f)
+        first_seen[f["id"]] = next((d for lbl, d, _ in snaps if any(match_key(x) == k for x in loaded[lbl]["findings"])), head_date)
+
+    val_label = next((lbl for lbl, d, _ in snaps if d == VALIDATE_AT), None)
+    validation = validate(loaded[val_label], commits, VALIDATE_AT, "2026-03-01") if val_label else None
+
+    out = {"repo": name, "schema_version": 1, "history_months_per_snapshot": HISTORY_MONTHS,
+           "matching": "findings are matched across snapshots by type + file names",
+           "timeline": timeline, "steps": steps, "first_seen": first_seen, "validation": validation,
+           "before_after_ai": {"before": next((t for t in timeline if t["date"] == "2025-03-01"), None),
+                               "after": next((t for t in timeline if t["date"] == "2026-03-01"), None)}}
+    json.dump(out, open(ROOT / "data" / name / "progress.json", "w"), indent=1)
+
+    print(f"{name}: {len(snaps)} snapshots")
+    for t in timeline:
+        print(f"  {t['date']}  findings {t['findings']:4d}  P1 {t['p1']:3d}  files {t['files']}")
+    for s in steps:
+        print(f"  {s['from']} -> {s['to']}: +{s['new']} new, -{s['resolved']} resolved, {s['still_open']} still open")
+    if validation:
+        v = validation
+        print(f"  validation @ {v['at']}: flagged files ({v['flagged_share_of_files']:.0%} of files) got "
+              f"{v['share_of_high_impact_bugs_in_flagged']:.0%} of the next year's high-impact bug fixes "
+              f"({v['lift_high_impact']}x per file)")
+
+if __name__ == "__main__":
+    main(sys.argv[1])

@@ -5,10 +5,10 @@
  "counts": {
   "hotspot": 20,
   "cycle": 22,
-  "hub": 18,
+  "hub": 17,
   "god_file": 20,
   "unstable_dependency": 3,
-  "hidden_coupling": 20,
+  "hidden_coupling": 18,
   "knowledge_risk": 3,
   "violation": 3
  },
@@ -88,13 +88,23 @@
      "path": "src/main/webapp/app/foundation/service/file.service.ts",
      "start": 6,
      "end": 6,
-     "why": "imports programming-exercise.model.ts, closing the cycle"
+     "why": "imports programming-exercise.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/programming; move what it needs into app/foundation or a shared module",
+     "code": "import { ProgrammingLanguage, ProjectType } from 'app/programming/shared/entities/programming-exercise.model';",
+     "uses": [
+      24
+     ]
     },
     {
      "path": "src/main/webapp/app/foundation/util/navigation.utils.ts",
      "start": 6,
      "end": 6,
-     "why": "imports code-editor.model.ts, closing the cycle"
+     "why": "imports code-editor.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/programming; move what it needs into app/foundation or a shared module",
+     "code": "import { RepositoryType } from 'app/programming/shared/code-editor/model/code-editor.model';",
+     "uses": [
+      167
+     ]
     }
    ],
    "explanation": {
@@ -129,7 +139,17 @@
      "path": "src/main/webapp/app/foundation/service/base-api-http.service.ts",
      "start": 1,
      "end": 1,
-     "why": "imports metrics.model.ts, closing the cycle"
+     "why": "imports metrics.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/admin; move what it needs into app/foundation or a shared module",
+     "code": "import { HttpMethod } from 'app/admin/metrics/metrics.model';",
+     "uses": [
+      41,
+      120,
+      152,
+      182,
+      213,
+      244
+     ]
     }
    ],
    "explanation": {
@@ -164,7 +184,12 @@
      "path": "src/main/webapp/app/foundation/types/sidebar.ts",
      "start": 7,
      "end": 7,
-     "why": "imports student-exam.model.ts, closing the cycle"
+     "why": "imports student-exam.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/exam; move what it needs into app/foundation or a shared module",
+     "code": "import { StudentExam } from 'app/exam/shared/entities/student-exam.model';",
+     "uses": [
+      141
+     ]
     }
    ],
    "explanation": {
@@ -206,25 +231,47 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolArguments.java",
      "start": 10,
      "end": 10,
-     "why": "imports RelationType.java, closing the cycle"
+     "why": "imports RelationType.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/atlas; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.atlas.domain.competency.RelationType;",
+     "uses": [
+      98,
+      110
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolArguments.java",
      "start": 11,
      "end": 11,
-     "why": "imports CourseCompetencyRequestDTO.java, closing the cycle"
+     "why": "imports CourseCompetencyRequestDTO.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/atlas; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.atlas.dto.CourseCompetencyRequestDTO;",
+     "uses": [
+      63,
+      73
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolService.java",
      "start": 19,
      "end": 19,
-     "why": "imports CompetencyRelationDTO.java, closing the cycle"
+     "why": "imports CompetencyRelationDTO.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/atlas; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.atlas.dto.CompetencyRelationDTO;",
+     "uses": [
+      156
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolService.java",
      "start": 20,
      "end": 20,
-     "why": "imports UpdateCourseCompetencyRelationDTO.java, closing the cycle"
+     "why": "imports UpdateCourseCompetencyRelationDTO.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/atlas; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.atlas.dto.UpdateCourseCompetencyRelationDTO;",
+     "uses": [
+      165
+     ]
     }
    ]
   },
@@ -309,25 +356,52 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/AgentProgrammingTimelinePatchDeserializer.java",
      "start": 12,
      "end": 12,
-     "why": "imports AssessmentType.java, closing the cycle"
+     "why": "imports AssessmentType.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/assessment; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.assessment.domain.AssessmentType;",
+     "uses": [
+      28,
+      42
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/StaticCodeAnalysisConfigurer.java",
      "start": 8,
      "end": 8,
-     "why": "imports CategoryState.java, closing the cycle"
+     "why": "imports CategoryState.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/assessment; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.assessment.domain.CategoryState;",
+     "uses": [
+      124,
+      127,
+      131,
+      134,
+      136,
+      139
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
      "start": 26,
      "end": 26,
-     "why": "imports Result.java, closing the cycle"
+     "why": "imports Result.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/assessment; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.assessment.domain.Result;",
+     "uses": [
+      927
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/messaging/InstanceMessageReceiveService.java",
      "start": 18,
      "end": 18,
-     "why": "imports ParticipantScoreScheduleService.java, closing the cycle"
+     "why": "imports ParticipantScoreScheduleService.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/assessment; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.assessment.service.ParticipantScoreScheduleService;",
+     "uses": [
+      46,
+      66
+     ]
     }
    ],
    "explanation": {
@@ -364,13 +438,23 @@
      "path": "src/main/webapp/app/foundation/util/course.util.ts",
      "start": 1,
      "end": 1,
-     "why": "imports course.model.ts, closing the cycle"
+     "why": "imports course.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/course; move what it needs into app/foundation or a shared module",
+     "code": "import { Course } from 'app/course/shared/entities/course.model';",
+     "uses": [
+      10
+     ]
     },
     {
      "path": "src/main/webapp/app/foundation/util/utils.ts",
      "start": 4,
      "end": 4,
-     "why": "imports course.model.ts, closing the cycle"
+     "why": "imports course.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/course; move what it needs into app/foundation or a shared module",
+     "code": "import { Course } from 'app/course/shared/entities/course.model';",
+     "uses": [
+      82
+     ]
     }
    ],
    "explanation": {
@@ -414,25 +498,48 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/core/dto/UserRoleDTO.java",
      "start": 5,
      "end": 5,
-     "why": "imports UserRole.java, closing the cycle"
+     "why": "imports UserRole.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/communication; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.communication.domain.UserRole;",
+     "uses": [
+      25,
+      29
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/agent/AgentToolService.java",
      "start": 21,
      "end": 21,
-     "why": "imports CreateAnnouncementDTO.java, closing the cycle"
+     "why": "imports CreateAnnouncementDTO.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/communication; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.communication.dto.CreateAnnouncementDTO;",
+     "uses": [
+      181
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java",
      "start": 21,
      "end": 21,
-     "why": "imports WebsocketMessagingService.java, closing the cycle"
+     "why": "imports WebsocketMessagingService.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/communication; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.communication.service.WebsocketMessagingService;",
+     "uses": [
+      53,
+      69
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/file/FileUploadService.java",
      "start": 17,
      "end": 17,
-     "why": "imports ConversationFileAccessApi.java, closing the cycle"
+     "why": "imports ConversationFileAccessApi.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/communication; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.communication.api.ConversationFileAccessApi;",
+     "uses": [
+      35,
+      37
+     ]
     }
    ]
   },
@@ -488,31 +595,127 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java",
      "start": 57,
      "end": 57,
-     "why": "imports ExerciseType.java, closing the cycle"
+     "why": "imports ExerciseType.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exercise; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exercise.domain.ExerciseType;",
+     "uses": [
+      776
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java",
      "start": 58,
      "end": 58,
-     "why": "imports ExerciseTypeMetricsEntry.java, closing the cycle"
+     "why": "imports ExerciseTypeMetricsEntry.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exercise; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exercise.dto.ExerciseTypeMetricsEntry;",
+     "uses": [
+      562,
+      775
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java",
      "start": 59,
      "end": 59,
-     "why": "imports ExerciseRepository.java, closing the cycle"
+     "why": "imports ExerciseRepository.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exercise; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exercise.repository.ExerciseRepository;",
+     "uses": [
+      101,
+      196
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java",
      "start": 60,
      "end": 60,
-     "why": "imports ExerciseMetricsService.java, closing the cycle"
+     "why": "imports ExerciseMetricsService.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exercise; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exercise.service.ExerciseMetricsService;",
+     "uses": [
+      103,
+      197
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/security/websocket/WebsocketTopicRegistry.java",
      "start": 40,
      "end": 40,
-     "why": "imports ExerciseRepository.java, closing the cycle"
+     "why": "imports ExerciseRepository.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exercise; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exercise.repository.ExerciseRepository;",
+     "uses": [
+      92,
+      96
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/service/ArchivalReportEntry.java",
+     "start": 5,
+     "end": 5,
+     "why": "imports Exercise.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exercise; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exercise.domain.Exercise;",
+     "uses": [
+      10,
+      25,
+      37
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
+     "start": 36,
+     "end": 36,
+     "why": "imports Exercise.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exercise; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exercise.domain.Exercise;",
+     "uses": [
+      205,
+      218,
+      283,
+      295,
+      308,
+      320
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
+     "start": 37,
+     "end": 37,
+     "why": "imports Team.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exercise; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exercise.domain.Team;",
+     "uses": [
+      661,
+      676
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
+     "start": 38,
+     "end": 38,
+     "why": "imports StudentParticipation.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exercise; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exercise.domain.participation.StudentParticipation;",
+     "uses": [
+      626,
+      641,
+      655,
+      927
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
+     "start": 39,
+     "end": 39,
+     "why": "imports TeamRepository.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exercise; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exercise.repository.TeamRepository;",
+     "uses": [
+      56,
+      60
+     ]
     }
    ],
    "explanation": {
@@ -566,31 +769,126 @@
      "path": "src/main/webapp/app/foundation/pipes/exercise-course-title.pipe.ts",
      "start": 2,
      "end": 2,
-     "why": "imports exercise.model.ts, closing the cycle"
+     "why": "imports exercise.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/exercise; move what it needs into app/foundation or a shared module",
+     "code": "import { Exercise } from 'app/exercise/shared/entities/exercise/exercise.model';",
+     "uses": [
+      12
+     ]
     },
     {
      "path": "src/main/webapp/app/foundation/pipes/exercise-type.pipe.ts",
      "start": 2,
      "end": 2,
-     "why": "imports exercise.model.ts, closing the cycle"
+     "why": "imports exercise.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/exercise; move what it needs into app/foundation or a shared module",
+     "code": "import { ExerciseType } from 'app/exercise/shared/entities/exercise/exercise.model';",
+     "uses": [
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+     ]
     },
     {
      "path": "src/main/webapp/app/foundation/types/exercise-filter.ts",
      "start": 1,
      "end": 1,
-     "why": "imports exercise-category.model.ts, closing the cycle"
+     "why": "imports exercise-category.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/exercise; move what it needs into app/foundation or a shared module",
+     "code": "import { ExerciseCategory } from 'app/exercise/shared/entities/exercise/exercise-category.model';",
+     "uses": [
+      10,
+      37
+     ]
     },
     {
      "path": "src/main/webapp/app/foundation/types/exercise-filter.ts",
      "start": 2,
      "end": 2,
-     "why": "imports exercise.model.ts, closing the cycle"
+     "why": "imports exercise.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/exercise; move what it needs into app/foundation or a shared module",
+     "code": "import { DifficultyLevel, ExerciseType } from 'app/exercise/shared/entities/exercise/exercise.model';",
+     "uses": [
+      11,
+      12,
+      36,
+      38
+     ]
     },
     {
      "path": "src/main/webapp/app/foundation/types/sidebar.ts",
      "start": 2,
      "end": 2,
-     "why": "imports exercise.model.ts, closing the cycle"
+     "why": "imports exercise.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/exercise; move what it needs into app/foundation or a shared module",
+     "code": "import { DifficultyLevel, Exercise } from 'app/exercise/shared/entities/exercise/exercise.model';",
+     "uses": [
+      106,
+      114
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/foundation/types/sidebar.ts",
+     "start": 3,
+     "end": 3,
+     "why": "imports student-participation.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/exercise; move what it needs into app/foundation or a shared module",
+     "code": "import { StudentParticipation } from 'app/exercise/shared/entities/participation/student-participation.model';",
+     "uses": [
+      110
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/foundation/util/navigate-back.util.ts",
+     "start": 4,
+     "end": 4,
+     "why": "imports exercise.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/exercise; move what it needs into app/foundation or a shared module",
+     "code": "import { Exercise, getCourseFromExercise } from 'app/exercise/shared/entities/exercise/exercise.model';",
+     "uses": [
+      24,
+      26
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/foundation/util/navigate-back.util.ts",
+     "start": 3,
+     "end": 3,
+     "why": "imports student-participation.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/exercise; move what it needs into app/foundation or a shared module",
+     "code": "import { StudentParticipation } from 'app/exercise/shared/entities/participation/student-participation.model';",
+     "uses": [
+      9
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/foundation/util/navigate-back.util.ts",
+     "start": 5,
+     "end": 5,
+     "why": "imports submission.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/exercise; move what it needs into app/foundation or a shared module",
+     "code": "import { Submission } from 'app/exercise/shared/entities/submission/submission.model';",
+     "uses": [
+      7,
+      24
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/foundation/util/navigation.utils.ts",
+     "start": 4,
+     "end": 4,
+     "why": "imports exercise.model.ts, closing the cycle",
+     "action": "Remove this import so app/foundation no longer depends on app/exercise; move what it needs into app/foundation or a shared module",
+     "code": "import { Exercise, ExerciseType } from 'app/exercise/shared/entities/exercise/exercise.model';",
+     "uses": [
+      57,
+      86,
+      121,
+      210
+     ]
     }
    ]
   },
@@ -646,31 +944,115 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java",
      "start": 68,
      "end": 68,
-     "why": "imports ProgrammingExercise.java, closing the cycle"
+     "why": "imports ProgrammingExercise.java, closing the cycle",
+     "action": "Remove this import so artemis/exercise no longer depends on artemis/programming; move what it needs into artemis/exercise or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.ProgrammingExercise;",
+     "uses": [
+      85,
+      772,
+      776
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/ExerciseLifecycle.java",
      "start": 5,
      "end": 5,
-     "why": "imports ProgrammingExercise.java, closing the cycle"
+     "why": "imports ProgrammingExercise.java, closing the cycle",
+     "action": "Remove this import so artemis/exercise no longer depends on artemis/programming; move what it needs into artemis/exercise or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.ProgrammingExercise;",
+     "uses": [
+      62,
+      65
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/ExerciseType.java",
      "start": 9,
      "end": 9,
-     "why": "imports ProgrammingExercise.java, closing the cycle"
+     "why": "imports ProgrammingExercise.java, closing the cycle",
+     "action": "Remove this import so artemis/exercise no longer depends on artemis/programming; move what it needs into artemis/exercise or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.ProgrammingExercise;",
+     "uses": [
+      51,
+      67
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/Submission.java",
      "start": 46,
      "end": 46,
-     "why": "imports ProgrammingSubmission.java, closing the cycle"
+     "why": "imports ProgrammingSubmission.java, closing the cycle",
+     "action": "Remove this import so artemis/exercise no longer depends on artemis/programming; move what it needs into artemis/exercise or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.ProgrammingSubmission;",
+     "uses": [
+      63
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/participation/Participation.java",
      "start": 39,
      "end": 39,
-     "why": "imports ProgrammingExerciseStudentParticipation.java, closing the cycle"
+     "why": "imports ProgrammingExerciseStudentParticipation.java, closing the cycle",
+     "action": "Remove this import so artemis/exercise no longer depends on artemis/programming; move what it needs into artemis/exercise or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.ProgrammingExerciseStudentParticipation;",
+     "uses": [
+      58
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/participation/Participation.java",
+     "start": 40,
+     "end": 40,
+     "why": "imports SolutionProgrammingExerciseParticipation.java, closing the cycle",
+     "action": "Remove this import so artemis/exercise no longer depends on artemis/programming; move what it needs into artemis/exercise or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.SolutionProgrammingExerciseParticipation;",
+     "uses": [
+      60
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/participation/Participation.java",
+     "start": 41,
+     "end": 41,
+     "why": "imports TemplateProgrammingExerciseParticipation.java, closing the cycle",
+     "action": "Remove this import so artemis/exercise no longer depends on artemis/programming; move what it needs into artemis/exercise or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.TemplateProgrammingExerciseParticipation;",
+     "uses": [
+      59
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/exercise/dto/DetailedParticipationDTO.java",
+     "start": 13,
+     "end": 13,
+     "why": "imports ProgrammingExerciseStudentParticipation.java, closing the cycle",
+     "action": "Remove this import so artemis/exercise no longer depends on artemis/programming; move what it needs into artemis/exercise or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.ProgrammingExerciseStudentParticipation;",
+     "uses": [
+      83
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/exercise/dto/DetailedSubmissionDTO.java",
+     "start": 17,
+     "end": 17,
+     "why": "imports ProgrammingSubmission.java, closing the cycle",
+     "action": "Remove this import so artemis/exercise no longer depends on artemis/programming; move what it needs into artemis/exercise or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.ProgrammingSubmission;",
+     "uses": [
+      83
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/exercise/dto/ExerciseCourseDTO.java",
+     "start": 12,
+     "end": 12,
+     "why": "imports ProgrammingLanguage.java, closing the cycle",
+     "action": "Remove this import so artemis/exercise no longer depends on artemis/programming; move what it needs into artemis/exercise or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.ProgrammingLanguage;",
+     "uses": [
+      92
+     ]
     }
    ],
    "explanation": {
@@ -732,31 +1114,128 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/migration/entries/MigrationEntry20260907_175735.java",
      "start": 16,
      "end": 16,
-     "why": "imports LectureAttachmentApi.java, closing the cycle"
+     "why": "imports LectureAttachmentApi.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/lecture; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.lecture.api.LectureAttachmentApi;",
+     "uses": [
+      65,
+      67,
+      77
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/migration/entries/MigrationEntry20260907_175735.java",
      "start": 17,
      "end": 17,
-     "why": "imports AttachmentFileLocationDTO.java, closing the cycle"
+     "why": "imports AttachmentFileLocationDTO.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/lecture; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.lecture.dto.AttachmentFileLocationDTO;",
+     "uses": [
+      84,
+      86,
+      112
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
      "start": 41,
      "end": 41,
-     "why": "imports Lecture.java, closing the cycle"
+     "why": "imports Lecture.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/lecture; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.lecture.domain.Lecture;",
+     "uses": [
+      457,
+      1255
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
      "start": 42,
      "end": 42,
-     "why": "imports LectureUnit.java, closing the cycle"
+     "why": "imports LectureUnit.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/lecture; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.lecture.domain.LectureUnit;",
+     "uses": [
+      722,
+      1229
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/ScheduleService.java",
      "start": 44,
      "end": 44,
-     "why": "imports SlideLifecycleServiceApi.java, closing the cycle"
+     "why": "imports SlideLifecycleServiceApi.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/lecture; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.lecture.api.SlideLifecycleServiceApi;",
+     "uses": [
+      62,
+      114
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/service/ScheduleService.java",
+     "start": 44,
+     "end": 44,
+     "why": "imports Slide.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/lecture; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.lecture.api.SlideLifecycleServiceApi;",
+     "uses": [
+      62,
+      114
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/service/ScheduleService.java",
+     "start": 44,
+     "end": 44,
+     "why": "imports SlideLifecycle.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/lecture; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.lecture.api.SlideLifecycleServiceApi;",
+     "uses": [
+      62,
+      114
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/service/messaging/InstanceMessageReceiveService.java",
+     "start": 24,
+     "end": 24,
+     "why": "imports SlideUnhideScheduleApi.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/lecture; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.lecture.api.SlideUnhideScheduleApi;",
+     "uses": [
+      58,
+      67
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
+     "start": 79,
+     "end": 79,
+     "why": "imports LectureAttachmentApi.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/lecture; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.lecture.api.LectureAttachmentApi;",
+     "uses": [
+      136,
+      155,
+      475,
+      521,
+      575,
+      602
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
+     "start": 80,
+     "end": 80,
+     "why": "imports LectureRepositoryApi.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/lecture; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.lecture.api.LectureRepositoryApi;",
+     "uses": [
+      132,
+      155,
+      519
+     ]
     }
    ],
    "explanation": {
@@ -805,31 +1284,91 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java",
      "start": 55,
      "end": 55,
-     "why": "imports ExamMetricsApi.java, closing the cycle"
+     "why": "imports ExamMetricsApi.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exam; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exam.api.ExamMetricsApi;",
+     "uses": [
+      105,
+      197,
+      505,
+      685
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java",
      "start": 56,
      "end": 56,
-     "why": "imports ExamStudentCountDTO.java, closing the cycle"
+     "why": "imports ExamStudentCountDTO.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exam; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exam.dto.ExamStudentCountDTO;",
+     "uses": [
+      686,
+      732,
+      742
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
      "start": 35,
      "end": 35,
-     "why": "imports Exam.java, closing the cycle"
+     "why": "imports Exam.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exam; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exam.domain.Exam;",
+     "uses": []
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
      "start": 71,
      "end": 71,
-     "why": "imports ExamAccessApi.java, closing the cycle"
+     "why": "imports ExamAccessApi.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exam; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exam.api.ExamAccessApi;",
+     "uses": [
+      144,
+      157,
+      281
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
      "start": 72,
      "end": 72,
-     "why": "imports ExamUserApi.java, closing the cycle"
+     "why": "imports ExamUserApi.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exam; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exam.api.ExamUserApi;",
+     "uses": [
+      142,
+      156,
+      428,
+      448
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
+     "start": 73,
+     "end": 73,
+     "why": "imports ExamApiNotPresentException.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exam; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exam.config.ExamApiNotPresentException;",
+     "uses": [
+      281,
+      428,
+      448
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
+     "start": 72,
+     "end": 72,
+     "why": "imports ExamUser.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/exam; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.exam.api.ExamUserApi;",
+     "uses": [
+      142,
+      156,
+      428,
+      448
+     ]
     }
    ],
    "explanation": {
@@ -891,31 +1430,113 @@
      "path": "src/main/webapp/app/exercise/course-exercises/course-exercise.service.ts",
      "start": 4,
      "end": 4,
-     "why": "imports programming-exercise.model.ts, closing the cycle"
+     "why": "imports programming-exercise.model.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/programming; move what it needs into app/exercise or a shared module",
+     "code": "import { ProgrammingExercise } from 'app/programming/shared/entities/programming-exercise.model';",
+     "uses": [
+      33,
+      35,
+      36
+     ]
     },
     {
      "path": "src/main/webapp/app/exercise/dashboards/tutor-participation-graph/tutor-participation-graph.component.ts",
      "start": 14,
      "end": 14,
-     "why": "imports programming-exercise.model.ts, closing the cycle"
+     "why": "imports programming-exercise.model.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/programming; move what it needs into app/exercise or a shared module",
+     "code": "import { ProgrammingExercise } from 'app/programming/shared/entities/programming-exercise.model';",
+     "uses": [
+      49
+     ]
     },
     {
      "path": "src/main/webapp/app/exercise/exam-exercise-row-buttons/exam-exercise-row-buttons.component.ts",
      "start": 13,
      "end": 13,
-     "why": "imports programming-exercise.service.ts, closing the cycle"
+     "why": "imports programming-exercise.service.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/programming; move what it needs into app/exercise or a shared module",
+     "code": "import { ProgrammingExerciseService } from 'app/programming/manage/services/programming-exercise.service';",
+     "uses": [
+      63
+     ]
     },
     {
      "path": "src/main/webapp/app/exercise/exam-exercise-row-buttons/exam-exercise-row-buttons.component.ts",
      "start": 41,
      "end": 41,
-     "why": "imports code-editor.model.ts, closing the cycle"
+     "why": "imports code-editor.model.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/programming; move what it needs into app/exercise or a shared module",
+     "code": "import { RepositoryType } from 'app/programming/shared/code-editor/model/code-editor.model';",
+     "uses": [
+      256
+     ]
     },
     {
      "path": "src/main/webapp/app/exercise/exercise-headers/exercise-header-actions/exercise-header-actions.component.ts",
      "start": 20,
      "end": 20,
-     "why": "imports external-cloning.service.ts, closing the cycle"
+     "why": "imports external-cloning.service.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/programming; move what it needs into app/exercise or a shared module",
+     "code": "import { ExternalCloningService } from 'app/programming/shared/services/external-cloning.service';",
+     "uses": [
+      68
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/exercise/exercise-headers/exercise-header/exercise-header.component.ts",
+     "start": 17,
+     "end": 17,
+     "why": "imports programming-build-notifications.component.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/programming; move what it needs into app/exercise or a shared module",
+     "code": "import { ProgrammingBuildNotificationsComponent } from 'app/programming/overview/build-notifications/programming-build-notifications.component';",
+     "uses": [
+      60
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/exercise/exercise-headers/exercise-headers-information/exercise-headers-information.component.ts",
+     "start": 10,
+     "end": 10,
+     "why": "imports programming-exercise.model.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/programming; move what it needs into app/exercise or a shared module",
+     "code": "import { ProgrammingExercise } from 'app/programming/shared/entities/programming-exercise.model';",
+     "uses": [
+      506
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/exercise/exercise-headers/exercise-headers-information/result-history-dropdown/result-history-dropdown.component.ts",
+     "start": 40,
+     "end": 40,
+     "why": "imports programming-submission.model.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/programming; move what it needs into app/exercise or a shared module",
+     "code": "import { ProgrammingSubmission } from 'app/programming/shared/entities/programming-submission.model';",
+     "uses": [
+      251
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/exercise/exercise-headers/with-details/header-exercise-page-with-details.component.ts",
+     "start": 14,
+     "end": 14,
+     "why": "imports programming-exercise.model.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/programming; move what it needs into app/exercise or a shared module",
+     "code": "import { ProgrammingExercise } from 'app/programming/shared/entities/programming-exercise.model';",
+     "uses": [
+      70
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/exercise/exercise-scores/export-button/exercise-scores-export-button.component.ts",
+     "start": 14,
+     "end": 14,
+     "why": "imports programming-exercise.model.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/programming; move what it needs into app/exercise or a shared module",
+     "code": "import { ProgrammingExercise } from 'app/programming/shared/entities/programming-exercise.model';",
+     "uses": [
+      51
+     ]
     }
    ]
   },
@@ -971,31 +1592,118 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java",
      "start": 45,
      "end": 45,
-     "why": "imports UserRepository.java, closing the cycle"
+     "why": "imports UserRepository.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/account; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.account.repository.UserRepository;",
+     "uses": [
+      109,
+      197
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java",
      "start": 54,
      "end": 54,
-     "why": "imports ArtemisInternalAuthenticationProvider.java, closing the cycle"
+     "why": "imports ArtemisInternalAuthenticationProvider.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/account; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.account.security.ArtemisInternalAuthenticationProvider;",
+     "uses": [
+      229
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java",
      "start": 55,
      "end": 55,
-     "why": "imports PersonalAccessTokenFilter.java, closing the cycle"
+     "why": "imports PersonalAccessTokenFilter.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/account; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.account.security.PersonalAccessTokenFilter;",
+     "uses": [
+      453
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java",
      "start": 56,
      "end": 56,
-     "why": "imports ArtemisPasskeyWebAuthnConfigurer.java, closing the cycle"
+     "why": "imports ArtemisPasskeyWebAuthnConfigurer.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/account; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.account.security.passkey.ArtemisPasskeyWebAuthnConfigurer;",
+     "uses": [
+      88,
+      169
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java",
      "start": 57,
      "end": 57,
-     "why": "imports PersonalAccessTokenService.java, closing the cycle"
+     "why": "imports PersonalAccessTokenService.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/account; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.account.service.PersonalAccessTokenService;",
+     "uses": [
+      424
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/config/SecurityConfiguration.java",
+     "start": 58,
+     "end": 58,
+     "why": "imports PasswordService.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/account; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.account.service.user.PasswordService;",
+     "uses": [
+      121,
+      170
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/domain/CalendarSubscriptionTokenStore.java",
+     "start": 11,
+     "end": 11,
+     "why": "imports User.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/account; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.account.domain.User;",
+     "uses": [
+      24,
+      34,
+      38
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/domain/UserCourseAssociation.java",
+     "start": 11,
+     "end": 11,
+     "why": "imports User.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/account; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.account.domain.User;",
+     "uses": [
+      22,
+      30,
+      38
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/domain/UserCourseRole.java",
+     "start": 14,
+     "end": 14,
+     "why": "imports User.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/account; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.account.domain.User;",
+     "uses": [
+      30
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/dto/CourseRoleMemberDTO.java",
+     "start": 5,
+     "end": 5,
+     "why": "imports User.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/account; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.account.domain.User;",
+     "uses": [
+      21
+     ]
     }
    ]
   },
@@ -1043,31 +1751,133 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java",
      "start": 53,
      "end": 53,
-     "why": "imports ActiveCourseDTO.java, closing the cycle"
+     "why": "imports ActiveCourseDTO.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/course; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.course.dto.ActiveCourseDTO;",
+     "uses": [
+      669,
+      671,
+      721,
+      732,
+      742,
+      743
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java",
      "start": 54,
      "end": 54,
-     "why": "imports CourseRepository.java, closing the cycle"
+     "why": "imports CourseRepository.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/course; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.course.repository.CourseRepository;",
+     "uses": [
+      107,
+      197
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/domain/UserCourseAssociation.java",
      "start": 12,
      "end": 12,
-     "why": "imports Course.java, closing the cycle"
+     "why": "imports Course.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/course; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.course.domain.Course;",
+     "uses": [
+      28,
+      34,
+      42
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/domain/UserCourseRole.java",
      "start": 15,
      "end": 15,
-     "why": "imports Course.java, closing the cycle"
+     "why": "imports Course.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/course; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.course.domain.Course;",
+     "uses": [
+      30
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/dto/UserPublicInfoDTO.java",
      "start": 10,
      "end": 10,
-     "why": "imports Course.java, closing the cycle"
+     "why": "imports Course.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/course; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.core.domain.CourseRole;",
+     "uses": [
+      64,
+      65,
+      66,
+      67,
+      68
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
+     "start": 28,
+     "end": 28,
+     "why": "imports Course.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/course; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.core.domain.CourseRole;",
+     "uses": [
+      73,
+      87,
+      89,
+      95,
+      112,
+      125
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/service/EnrollmentService.java",
+     "start": 18,
+     "end": 18,
+     "why": "imports Course.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/course; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.course.domain.Course;",
+     "uses": [
+      59,
+      88,
+      100,
+      130,
+      150
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/service/EnrollmentService.java",
+     "start": 19,
+     "end": 19,
+     "why": "imports CourseRepository.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/course; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.course.repository.CourseRepository;",
+     "uses": [
+      29,
+      33
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/util/RoundingUtil.java",
+     "start": 8,
+     "end": 8,
+     "why": "imports Course.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/course; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.course.domain.Course;",
+     "uses": [
+      33
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
+     "start": 54,
+     "end": 54,
+     "why": "imports Course.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/course; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.core.security.annotations.enforceRoleInCourse.EnforceAtLeastEditorInCourse;",
+     "uses": [
+      599
+     ]
     }
    ],
    "explanation": {
@@ -1129,31 +1939,120 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java",
      "start": 46,
      "end": 46,
-     "why": "imports ActiveUserWindowCountsDTO.java, closing the cycle"
+     "why": "imports ActiveUserWindowCountsDTO.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/admin; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.admin.dto.ActiveUserWindowCountsDTO;",
+     "uses": [
+      703
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java",
      "start": 47,
      "end": 47,
-     "why": "imports StatisticsRepository.java, closing the cycle"
+     "why": "imports StatisticsRepository.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/admin; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.admin.repository.StatisticsRepository;",
+     "uses": [
+      111,
+      198
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/audit/AuditEventConverter.java",
      "start": 18,
      "end": 18,
-     "why": "imports PersistedAuditEvent.java, closing the cycle"
+     "why": "imports PersistedAuditEvent.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/admin; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.admin.domain.PersistedAuditEvent;",
+     "uses": [
+      32,
+      37,
+      49
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/migration/MigrationService.java",
      "start": 27,
      "end": 27,
-     "why": "imports MigrationChangelog.java, closing the cycle"
+     "why": "imports MigrationChangelog.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/admin; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.admin.domain.MigrationChangelog;",
+     "uses": [
+      79,
+      101
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/migration/MigrationService.java",
      "start": 28,
      "end": 28,
-     "why": "imports MigrationChangeRepository.java, closing the cycle"
+     "why": "imports MigrationChangeRepository.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/admin; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.admin.repository.MigrationChangeRepository;",
+     "uses": [
+      43,
+      47
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/dto/UserDTO.java",
+     "start": 26,
+     "end": 26,
+     "why": "imports AuditingEntityDTO.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/admin; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.admin.dto.AuditingEntityDTO;",
+     "uses": [
+      35
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/security/annotations/LimitRequestsPerMinuteAspect.java",
+     "start": 17,
+     "end": 17,
+     "why": "imports RateLimitConfigurationService.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/admin; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.admin.service.RateLimitConfigurationService;",
+     "uses": [
+      44,
+      46
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/security/annotations/LimitRequestsPerMinuteAspect.java",
+     "start": 18,
+     "end": 18,
+     "why": "imports RateLimitService.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/admin; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.admin.service.RateLimitService;",
+     "uses": [
+      42,
+      46
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/service/ClientErrorReportService.java",
+     "start": 20,
+     "end": 20,
+     "why": "imports RateLimitService.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/admin; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.admin.service.RateLimitService;",
+     "uses": [
+      41,
+      74
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/service/feature/FeatureToggleService.java",
+     "start": 20,
+     "end": 20,
+     "why": "imports RateLimitConfigurationService.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/admin; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.admin.service.RateLimitConfigurationService;",
+     "uses": [
+      51,
+      70
+     ]
     }
    ]
   },
@@ -1209,31 +2108,139 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/AgentProgrammingTimelinePatchDeserializer.java",
      "start": 14,
      "end": 14,
-     "why": "imports ProgrammingExerciseTimelineUpdateDTO.java, closing the cycle"
+     "why": "imports ProgrammingExerciseTimelineUpdateDTO.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/programming; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.dto.ProgrammingExerciseTimelineUpdateDTO;",
+     "uses": [
+      50
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/LoggingAspect.java",
      "start": 20,
      "end": 20,
-     "why": "imports BuildOutsideTimeWindowException.java, closing the cycle"
+     "why": "imports BuildOutsideTimeWindowException.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/programming; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.exception.BuildOutsideTimeWindowException;",
+     "uses": [
+      124
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/ProgrammingLanguageConfiguration.java",
      "start": 18,
      "end": 18,
-     "why": "imports ProgrammingLanguage.java, closing the cycle"
+     "why": "imports ProgrammingLanguage.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/programming; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.ProgrammingLanguage;",
+     "uses": [
+      37,
+      92,
+      93,
+      96,
+      113,
+      115
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/ProgrammingLanguageConfiguration.java",
      "start": 19,
      "end": 19,
-     "why": "imports ProjectType.java, closing the cycle"
+     "why": "imports ProjectType.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/programming; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.ProjectType;",
+     "uses": [
+      31,
+      33,
+      35,
+      37,
+      92,
+      93
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/RestClientConfiguration.java",
      "start": 26,
      "end": 26,
-     "why": "imports SharingEnabled.java, closing the cycle"
+     "why": "imports SharingEnabled.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/programming; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.service.sharing.SharingEnabled;",
+     "uses": [
+      205
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/config/StaticCodeAnalysisConfigurer.java",
+     "start": 14,
+     "end": 14,
+     "why": "imports ProgrammingLanguage.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/programming; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.ProgrammingLanguage;",
+     "uses": [
+      94,
+      97,
+      98,
+      99,
+      100,
+      101
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/config/StaticCodeAnalysisConfigurer.java",
+     "start": 15,
+     "end": 15,
+     "why": "imports StaticCodeAnalysisDefaultCategory.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/programming; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.StaticCodeAnalysisDefaultCategory;",
+     "uses": [
+      94,
+      97,
+      122,
+      124,
+      127,
+      131
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/config/StaticCodeAnalysisConfigurer.java",
+     "start": 16,
+     "end": 16,
+     "why": "imports StaticCodeAnalysisTool.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/programming; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.StaticCodeAnalysisTool;",
+     "uses": [
+      99,
+      100,
+      101,
+      102,
+      104,
+      105
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/config/TheiaConfiguration.java",
+     "start": 10,
+     "end": 10,
+     "why": "imports ProgrammingLanguage.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/programming; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.domain.ProgrammingLanguage;",
+     "uses": [
+      19,
+      21,
+      30,
+      40
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/config/TheiaConfiguration.java",
+     "start": 11,
+     "end": 11,
+     "why": "imports TheiaEnabled.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/programming; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.programming.theia.TheiaEnabled;",
+     "uses": [
+      13
+     ]
     }
    ]
   },
@@ -1289,31 +2296,115 @@
      "path": "src/main/webapp/app/exercise/additional-feedback/additional-feedback.component.ts",
      "start": 4,
      "end": 4,
-     "why": "imports course.model.ts, closing the cycle"
+     "why": "imports course.model.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/course; move what it needs into app/exercise or a shared module",
+     "code": "import { Course } from 'app/course/shared/entities/course.model';",
+     "uses": [
+      18
+     ]
     },
     {
      "path": "src/main/webapp/app/exercise/course-exercises/course-exercise.service.ts",
      "start": 13,
      "end": 13,
-     "why": "imports participation-child-route.ts, closing the cycle"
+     "why": "imports participation-child-route.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/course; move what it needs into app/exercise or a shared module",
+     "code": "import { participationChildRouteSegments } from 'app/course/overview/exercise-details/participation-child-route';",
+     "uses": [
+      109,
+      143
+     ]
     },
     {
      "path": "src/main/webapp/app/exercise/course-exercises/course-exercise.service.ts",
      "start": 17,
      "end": 17,
-     "why": "imports course-content-response.dto.ts, closing the cycle"
+     "why": "imports course-content-response.dto.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/course; move what it needs into app/exercise or a shared module",
+     "code": "import { CourseExerciseDueDateDTO, exerciseFromCourseExerciseDueDateDTO } from 'app/course/shared/entities/course-content-response.dto';",
+     "uses": [
+      211,
+      212
+     ]
     },
     {
      "path": "src/main/webapp/app/exercise/course-exercises/course-exercise.service.ts",
      "start": 1,
      "end": 1,
-     "why": "imports participation-websocket.service.ts, closing the cycle"
+     "why": "imports participation-websocket.service.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/course; move what it needs into app/exercise or a shared module",
+     "code": "import { ParticipationWebsocketService } from 'app/course/shared/services/participation-websocket.service';",
+     "uses": [
+      24
+     ]
     },
     {
      "path": "src/main/webapp/app/exercise/course-exercises/course-utils.ts",
      "start": 4,
      "end": 4,
-     "why": "imports course-management.service.ts, closing the cycle"
+     "why": "imports course-management.service.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/course; move what it needs into app/exercise or a shared module",
+     "code": "import { CourseManagementService } from 'app/course/manage/services/course-management.service';",
+     "uses": [
+      11
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/exercise/dashboards/tutor-leaderboard/tutor-leaderboard.component.ts",
+     "start": 5,
+     "end": 5,
+     "why": "imports course.model.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/course; move what it needs into app/exercise or a shared module",
+     "code": "import { Course } from 'app/course/shared/entities/course.model';",
+     "uses": [
+      25,
+      30
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/exercise/exam-exercise-row-buttons/exam-exercise-row-buttons.component.ts",
+     "start": 15,
+     "end": 15,
+     "why": "imports course.model.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/course; move what it needs into app/exercise or a shared module",
+     "code": "import { Course } from 'app/course/shared/entities/course.model';",
+     "uses": [
+      73
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/exercise/exercise-create-buttons/exercise-manage-button/exercise-manage-button.component.ts",
+     "start": 3,
+     "end": 3,
+     "why": "imports course.model.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/course; move what it needs into app/exercise or a shared module",
+     "code": "import { Course } from 'app/course/shared/entities/course.model';",
+     "uses": [
+      18
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/exercise/exercise-detail-common-actions/non-programming-exercise-detail-common-actions.component.ts",
+     "start": 12,
+     "end": 12,
+     "why": "imports course.model.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/course; move what it needs into app/exercise or a shared module",
+     "code": "import { Course } from 'app/course/shared/entities/course.model';",
+     "uses": [
+      62
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/exercise/exercise-filter/exercise-filter-modal.component.ts",
+     "start": 24,
+     "end": 24,
+     "why": "imports sidebar.helper.ts, closing the cycle",
+     "action": "Remove this import so app/exercise no longer depends on app/course; move what it needs into app/exercise or a shared module",
+     "code": "import { isRangeFilterApplied } from 'app/course/sidebar/sidebar.helper';",
+     "uses": [
+      195,
+      196
+     ]
     }
    ]
   },
@@ -1354,31 +2445,72 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/ScheduleService.java",
      "start": 48,
      "end": 48,
-     "why": "imports QuizBatch.java, closing the cycle"
+     "why": "imports QuizBatch.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/quiz; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.quiz.domain.QuizBatch;",
+     "uses": [
+      297
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/ScheduleService.java",
      "start": 49,
      "end": 49,
-     "why": "imports QuizExercise.java, closing the cycle"
+     "why": "imports QuizExercise.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/quiz; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.quiz.domain.QuizExercise;",
+     "uses": [
+      297
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/service/messaging/InstanceMessageReceiveService.java",
      "start": 29,
      "end": 29,
-     "why": "imports QuizScheduleService.java, closing the cycle"
+     "why": "imports QuizScheduleService.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/quiz; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.quiz.service.QuizScheduleService;",
+     "uses": [
+      62,
+      67
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
      "start": 89,
      "end": 89,
-     "why": "imports DragAndDropQuestion.java, closing the cycle"
+     "why": "imports DragAndDropQuestion.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/quiz; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.quiz.domain.DragAndDropQuestion;",
+     "uses": [
+      278,
+      303,
+      332
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
      "start": 90,
      "end": 90,
-     "why": "imports DragItem.java, closing the cycle"
+     "why": "imports DragItem.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/quiz; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.quiz.domain.DragItem;",
+     "uses": [
+      335,
+      340
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/web/FileResource.java",
+     "start": 91,
+     "end": 91,
+     "why": "imports QuizQuestionRepository.java, closing the cycle",
+     "action": "Remove this import so artemis/core no longer depends on artemis/quiz; move what it needs into artemis/core or a shared module",
+     "code": "import de.tum.cit.aet.artemis.quiz.repository.QuizQuestionRepository;",
+     "uses": [
+      148,
+      156
+     ]
     }
    ],
    "explanation": {
@@ -1440,31 +2572,121 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/programming/dto/BuildResultNotification.java",
      "start": 13,
      "end": 13,
-     "why": "imports BuildJobInterface.java, closing the cycle"
+     "why": "imports BuildJobInterface.java, closing the cycle",
+     "action": "Remove this import so artemis/programming no longer depends on artemis/localci; move what it needs into artemis/programming or a shared module",
+     "code": "import de.tum.cit.aet.artemis.localci.dto.BuildJobInterface;",
+     "uses": [
+      65
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/AsyncBuildTriggerService.java",
      "start": 16,
      "end": 16,
-     "why": "imports ContinuousIntegrationTriggerService.java, closing the cycle"
+     "why": "imports ContinuousIntegrationTriggerService.java, closing the cycle",
+     "action": "Remove this import so artemis/programming no longer depends on artemis/localci; move what it needs into artemis/programming or a shared module",
+     "code": "import de.tum.cit.aet.artemis.localci.service.ci.ContinuousIntegrationTriggerService;",
+     "uses": [
+      41,
+      45
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/AutomaticBuildJobCleanupService.java",
      "start": 15,
      "end": 15,
-     "why": "imports BuildJobRepository.java, closing the cycle"
+     "why": "imports BuildJobRepository.java, closing the cycle",
+     "action": "Remove this import so artemis/programming no longer depends on artemis/localci; move what it needs into artemis/programming or a shared module",
+     "code": "import de.tum.cit.aet.artemis.localci.repository.BuildJobRepository;",
+     "uses": [
+      24,
+      29
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/BuildLogEntryService.java",
      "start": 31,
      "end": 31,
-     "why": "imports BuildJob.java, closing the cycle"
+     "why": "imports BuildJob.java, closing the cycle",
+     "action": "Remove this import so artemis/programming no longer depends on artemis/localci; move what it needs into artemis/programming or a shared module",
+     "code": "import de.tum.cit.aet.artemis.localci.domain.BuildJob;",
+     "uses": [
+      516
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/BuildLogEntryService.java",
      "start": 32,
      "end": 32,
-     "why": "imports BuildJobRepository.java, closing the cycle"
+     "why": "imports BuildJobRepository.java, closing the cycle",
+     "action": "Remove this import so artemis/programming no longer depends on artemis/localci; move what it needs into artemis/programming or a shared module",
+     "code": "import de.tum.cit.aet.artemis.localci.repository.BuildJobRepository;",
+     "uses": [
+      56,
+      77
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/BuildLogEntryService.java",
+     "start": 33,
+     "end": 33,
+     "why": "imports ContinuousIntegrationService.java, closing the cycle",
+     "action": "Remove this import so artemis/programming no longer depends on artemis/localci; move what it needs into artemis/programming or a shared module",
+     "code": "import de.tum.cit.aet.artemis.localci.service.ci.ContinuousIntegrationService;",
+     "uses": [
+      391
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/ConsistencyCheckService.java",
+     "start": 14,
+     "end": 14,
+     "why": "imports ContinuousIntegrationService.java, closing the cycle",
+     "action": "Remove this import so artemis/programming no longer depends on artemis/localci; move what it needs into artemis/programming or a shared module",
+     "code": "import de.tum.cit.aet.artemis.localci.service.ci.ContinuousIntegrationService;",
+     "uses": [
+      32,
+      36,
+      133
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingDemoService.java",
+     "start": 25,
+     "end": 25,
+     "why": "imports ContinuousIntegrationService.java, closing the cycle",
+     "action": "Remove this import so artemis/programming no longer depends on artemis/localci; move what it needs into artemis/programming or a shared module",
+     "code": "import de.tum.cit.aet.artemis.localci.service.ci.ContinuousIntegrationService;",
+     "uses": [
+      68,
+      74
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseBuildPlanService.java",
+     "start": 22,
+     "end": 22,
+     "why": "imports BuildPhasesTemplateService.java, closing the cycle",
+     "action": "Remove this import so artemis/programming no longer depends on artemis/localci; move what it needs into artemis/programming or a shared module",
+     "code": "import de.tum.cit.aet.artemis.localci.service.BuildPhasesTemplateService;",
+     "uses": [
+      44,
+      56,
+      110
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseBuildPlanService.java",
+     "start": 23,
+     "end": 23,
+     "why": "imports ContinuousIntegrationService.java, closing the cycle",
+     "action": "Remove this import so artemis/programming no longer depends on artemis/localci; move what it needs into artemis/programming or a shared module",
+     "code": "import de.tum.cit.aet.artemis.localci.service.ci.ContinuousIntegrationService;",
+     "uses": [
+      40,
+      54,
+      84
+     ]
     }
    ]
   },
@@ -1490,7 +2712,9 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java",
      "start": 1712,
      "end": 1733,
-     "why": "largest complexity in StudentParticipationRepository::findByStudentExamWithEagerLatestSubmissionResult"
+     "why": "largest complexity in StudentParticipationRepository::findByStudentExamWithEagerLatestSubmissionResult",
+     "action": "Split the file by responsibility; start by moving StudentParticipationRepository::findByStudentExamWithEagerLatestSubmissionResult into its own class or module",
+     "code": "default List<StudentParticipation> findByStudentExamWithEagerLatestSubmissionResult(StudentExam studentExam, boolean withAssessor) {"
     }
    ]
   },
@@ -1516,7 +2740,9 @@
      "path": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
      "start": 1541,
      "end": 1598,
-     "why": "largest complexity in validateExercisePackageName"
+     "why": "largest complexity in validateExercisePackageName",
+     "action": "Split the file by responsibility; start by moving validateExercisePackageName into its own class or module",
+     "code": "private validateExercisePackageName(validationErrorReasons: ValidationReason[]): void {"
     }
    ]
   },
@@ -1542,7 +2768,9 @@
      "path": "src/main/webapp/app/exam/manage/exam-scores/exam-scores.component.ts",
      "start": 329,
      "end": 414,
-     "why": "largest complexity in calculateFilterDependentStatistics"
+     "why": "largest complexity in calculateFilterDependentStatistics",
+     "action": "Split the file by responsibility; start by moving calculateFilterDependentStatistics into its own class or module",
+     "code": "private calculateFilterDependentStatistics() {"
     }
    ]
   },
@@ -1568,7 +2796,9 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java",
      "start": 1405,
      "end": 1528,
-     "why": "largest complexity in ExamService::getStatsForChecklist"
+     "why": "largest complexity in ExamService::getStatsForChecklist",
+     "action": "Split the file by responsibility; start by moving ExamService::getStatsForChecklist into its own class or module",
+     "code": "public ExamChecklistDTO getStatsForChecklist(Exam exam, boolean isInstructor) {"
     }
    ],
    "explanation": {
@@ -1600,7 +2830,9 @@
      "path": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
      "start": 580,
      "end": 647,
-     "why": "largest complexity in (anonymous)"
+     "why": "largest complexity in (anonymous)",
+     "action": "Split the file by responsibility; start by moving (anonymous) into its own class or module",
+     "code": "effect((onCleanup) => {"
     }
    ]
   },
@@ -1626,7 +2858,9 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/account/repository/UserRepository.java",
      "start": 1216,
      "end": 1251,
-     "why": "largest complexity in UserRepository::getAllManagedUsers"
+     "why": "largest complexity in UserRepository::getAllManagedUsers",
+     "action": "Split the file by responsibility; start by moving UserRepository::getAllManagedUsers into its own class or module",
+     "code": "default Page<UserDTO> getAllManagedUsers(UserPageableSearchDTO userSearch) { // NOSONAR"
     }
    ]
   },
@@ -1652,7 +2886,9 @@
      "path": "src/main/webapp/app/hyperion/manage/quiz-question-pool/quiz-question-pool.component.ts",
      "start": 83,
      "end": 115,
-     "why": "largest complexity in buildFactsOf"
+     "why": "largest complexity in buildFactsOf",
+     "action": "Split the file by responsibility; start by moving buildFactsOf into its own class or module",
+     "code": "function buildFactsOf(settings: PoolSettings, reference?: PoolSettings): PoolSettingsFact[] {"
     }
    ]
   },
@@ -1678,7 +2914,9 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java",
      "start": 364,
      "end": 436,
-     "why": "largest complexity in QuizExerciseService::applyShortAnswerSolutionsFromDTOs"
+     "why": "largest complexity in QuizExerciseService::applyShortAnswerSolutionsFromDTOs",
+     "action": "Split the file by responsibility; start by moving QuizExerciseService::applyShortAnswerSolutionsFromDTOs into its own class or module",
+     "code": "private static ApplyResult applyShortAnswerSolutionsFromDTOs(List<ShortAnswerSolutionReEvaluateDTO> solutionDTOs, ShortAnswerQuestion question) {"
     }
    ]
   },
@@ -1704,7 +2942,9 @@
      "path": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
      "start": 1299,
      "end": 1326,
-     "why": "largest complexity in next"
+     "why": "largest complexity in next",
+     "action": "Split the file by responsibility; start by moving next into its own class or module",
+     "code": "next: (versions) => {"
     }
    ]
   },
@@ -1730,7 +2970,9 @@
      "path": "src/main/webapp/app/lecture/manage/lecture-units/lecture-units.component.ts",
      "start": 444,
      "end": 519,
-     "why": "largest complexity in createAttachmentVideoUnit"
+     "why": "largest complexity in createAttachmentVideoUnit",
+     "action": "Split the file by responsibility; start by moving createAttachmentVideoUnit into its own class or module",
+     "code": "createAttachmentVideoUnit(attachmentVideoUnitFormData: AttachmentVideoUnitFormData): void {"
     }
    ]
   },
@@ -1756,7 +2998,9 @@
      "path": "src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts",
      "start": 518,
      "end": 594,
-     "why": "largest complexity in examStarted"
+     "why": "largest complexity in examStarted",
+     "action": "Split the file by responsibility; start by moving examStarted into its own class or module",
+     "code": "examStarted(studentExam: StudentExam, resumedFromFailedSave = false) {"
     }
    ]
   },
@@ -1782,7 +3026,9 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java",
      "start": 305,
      "end": 406,
-     "why": "largest complexity in ExamResource::updateExam"
+     "why": "largest complexity in ExamResource::updateExam",
+     "action": "Split the file by responsibility; start by moving ExamResource::updateExam into its own class or module",
+     "code": "public ResponseEntity<ExamDTO> updateExam(@PathVariable Long courseId, @Valid @RequestBody ExamUpdateDTO examUpdateDTO) {"
     }
    ]
   },
@@ -1808,7 +3054,9 @@
      "path": "src/main/webapp/app/assessment/manage/grading/grading.component.ts",
      "start": 633,
      "end": 675,
-     "why": "largest complexity in validPresentationsConfig"
+     "why": "largest complexity in validPresentationsConfig",
+     "action": "Split the file by responsibility; start by moving validPresentationsConfig into its own class or module",
+     "code": "validPresentationsConfig(): boolean {"
     }
    ]
   },
@@ -1834,7 +3082,9 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/admin/service/export/CourseStudentDataExportService.java",
      "start": 717,
      "end": 954,
-     "why": "largest complexity in CourseStudentDataExportService::exportExamScoresFromData"
+     "why": "largest complexity in CourseStudentDataExportService::exportExamScoresFromData",
+     "action": "Split the file by responsibility; start by moving CourseStudentDataExportService::exportExamScoresFromData into its own class or module",
+     "code": "public List<Path> exportExamScoresFromData(ExamScoresDTO examScores, Path outputDir, List<String> errors, Course course) {"
     }
    ]
   },
@@ -1860,7 +3110,9 @@
      "path": "src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts",
      "start": 1229,
      "end": 1253,
-     "why": "largest complexity in updateLiveHeaderInfo"
+     "why": "largest complexity in updateLiveHeaderInfo",
+     "action": "Split the file by responsibility; start by moving updateLiveHeaderInfo into its own class or module",
+     "code": "private updateLiveHeaderInfo(hasAnyAnswer: boolean): void {"
     }
    ]
   },
@@ -1886,7 +3138,9 @@
      "path": "src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts",
      "start": 978,
      "end": 1053,
-     "why": "largest complexity in navigateToLocation"
+     "why": "largest complexity in navigateToLocation",
+     "action": "Split the file by responsibility; start by moving navigateToLocation into its own class or module",
+     "code": "private navigateToLocation(location: { targetType: CommentThreadLocationType; filePath?: string; lineNumber?: number; auxiliaryRepositoryId?: number }): void {"
     }
    ]
   },
@@ -1912,7 +3166,9 @@
      "path": "src/main/webapp/app/core/navbar/navbar.component.ts",
      "start": 565,
      "end": 642,
-     "why": "largest complexity in addBreadcrumbForUrlSegment"
+     "why": "largest complexity in addBreadcrumbForUrlSegment",
+     "action": "Split the file by responsibility; start by moving addBreadcrumbForUrlSegment into its own class or module",
+     "code": "private addBreadcrumbForUrlSegment(currentPath: string, segment: string): void {"
     }
    ]
   },
@@ -1938,7 +3194,9 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/hyperion/service/exercisegeneration/persistence/GenerationPersistenceService.java",
      "start": 235,
      "end": 357,
-     "why": "largest complexity in GenerationPersistenceService::persistCoordinated"
+     "why": "largest complexity in GenerationPersistenceService::persistCoordinated",
+     "action": "Split the file by responsibility; start by moving GenerationPersistenceService::persistCoordinated into its own class or module",
+     "code": "private PersistResult persistCoordinated(ProgrammingExercise exercise, User user, GenerationOutcome outcome, String expectedProblemStatement, String expectedTit"
     }
    ]
   },
@@ -1964,7 +3222,9 @@
      "path": "src/main/webapp/app/lecture/overview/course-lectures/attachment-video-unit/attachment-video-unit.component.ts",
      "start": 1171,
      "end": 1226,
-     "why": "largest complexity in getAttachmentIcon"
+     "why": "largest complexity in getAttachmentIcon",
+     "action": "Split the file by responsibility; start by moving getAttachmentIcon into its own class or module",
+     "code": "getAttachmentIcon(): IconDefinition {"
     }
    ]
   },
@@ -1990,40 +3250,45 @@
      "path": "src/main/webapp/app/hyperion/problem-statement/checklist-panel/checklist-panel.component.ts",
      "start": 999,
      "end": 1040,
-     "why": "largest complexity in reconcileCompetencies"
+     "why": "largest complexity in reconcileCompetencies",
+     "action": "Split the file by responsibility; start by moving reconcileCompetencies into its own class or module",
+     "code": "private reconcileCompetencies(inferred: InferredCompetency[], exercise: ProgrammingExercise) {"
     }
    ]
   },
   {
-   "id": "257a55c191",
+   "id": "658cd776b1",
    "type": "hidden_coupling",
-   "title": "web/FileUploadExerciseResource.java and web/ModelingExerciseResource.java change together without an import",
-   "severity": 0.563,
+   "title": "service/ProgrammingPlagiarismDetectionService.java and domain/ProgrammingLanguage.java change together without an import",
+   "severity": 0.387,
    "files": [
-    "src/main/java/de/tum/cit/aet/artemis/fileupload/web/FileUploadExerciseResource.java",
-    "src/main/java/de/tum/cit/aet/artemis/modeling/web/ModelingExerciseResource.java"
+    "src/main/java/de/tum/cit/aet/artemis/plagiarism/service/ProgrammingPlagiarismDetectionService.java",
+    "src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingLanguage.java"
    ],
    "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/fileupload",
-    "src/main/java/de/tum/cit/aet/artemis/modeling"
+    "src/main/java/de/tum/cit/aet/artemis/plagiarism",
+    "src/main/java/de/tum/cit/aet/artemis/programming"
    ],
    "evidence": {
-    "changed_together": 13,
-    "confidence": 0.87,
+    "changed_together": 5,
+    "weighted_changed_together": 4.3,
+    "confidence": 0.71,
     "static_dependency": false
    },
    "locations": [
     {
-     "path": "src/main/java/de/tum/cit/aet/artemis/fileupload/web/FileUploadExerciseResource.java",
+     "path": "src/main/java/de/tum/cit/aet/artemis/plagiarism/service/ProgrammingPlagiarismDetectionService.java",
      "start": 1,
      "end": 1,
-     "why": "co-changed 13 times"
+     "why": "co-changed 5 times",
+     "action": "Changed together 5 times without importing each other: look for duplicated logic or an implicit contract with ProgrammingLanguage.java and extract it"
     },
     {
-     "path": "src/main/java/de/tum/cit/aet/artemis/modeling/web/ModelingExerciseResource.java",
+     "path": "src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingLanguage.java",
      "start": 1,
      "end": 1,
-     "why": "co-changed 13 times"
+     "why": "co-changed 5 times",
+     "action": "Changed together 5 times without importing each other: look for duplicated logic or an implicit contract with ProgrammingPlagiarismDetectionService.java and extract it"
     }
    ]
   },
@@ -2031,7 +3296,7 @@
    "id": "69efdfb720",
    "type": "hidden_coupling",
    "title": "config/Constants.java and app/app.constants.ts change together without an import",
-   "severity": 0.544,
+   "severity": 0.181,
    "files": [
     "src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
     "src/main/webapp/app/app.constants.ts"
@@ -2042,6 +3307,7 @@
    ],
    "evidence": {
     "changed_together": 14,
+    "weighted_changed_together": 1.9,
     "confidence": 0.78,
     "static_dependency": false
    },
@@ -2050,79 +3316,87 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
      "start": 1,
      "end": 1,
-     "why": "co-changed 14 times"
+     "why": "co-changed 14 times",
+     "action": "Changed together 14 times without importing each other: look for duplicated logic or an implicit contract with app.constants.ts and extract it"
     },
     {
      "path": "src/main/webapp/app/app.constants.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 14 times"
+     "why": "co-changed 14 times",
+     "action": "Changed together 14 times without importing each other: look for duplicated logic or an implicit contract with Constants.java and extract it"
     }
    ]
   },
   {
-   "id": "12a73d0a6c",
+   "id": "9751c88f1c",
    "type": "hidden_coupling",
-   "title": "update/modeling-exercise-update.component.ts and update/text-exercise-update.component.ts change together without an import",
-   "severity": 0.528,
+   "title": "web/ExamResource.java and update/exam-update.component.ts change together without an import",
+   "severity": 0.176,
    "files": [
-    "src/main/webapp/app/modeling/manage/update/modeling-exercise-update.component.ts",
-    "src/main/webapp/app/text/manage/text-exercise/update/text-exercise-update.component.ts"
+    "src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java",
+    "src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts"
    ],
    "modules": [
-    "src/main/webapp/app/modeling",
-    "src/main/webapp/app/text"
+    "src/main/java/de/tum/cit/aet/artemis/exam",
+    "src/main/webapp/app/exam"
    ],
    "evidence": {
-    "changed_together": 13,
-    "confidence": 0.81,
+    "changed_together": 7,
+    "weighted_changed_together": 2.8,
+    "confidence": 0.5,
     "static_dependency": false
    },
    "locations": [
     {
-     "path": "src/main/webapp/app/modeling/manage/update/modeling-exercise-update.component.ts",
+     "path": "src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java",
      "start": 1,
      "end": 1,
-     "why": "co-changed 13 times"
+     "why": "co-changed 7 times",
+     "action": "Changed together 7 times without importing each other: look for duplicated logic or an implicit contract with exam-update.component.ts and extract it"
     },
     {
-     "path": "src/main/webapp/app/text/manage/text-exercise/update/text-exercise-update.component.ts",
+     "path": "src/main/webapp/app/exam/manage/exams/update/exam-update.component.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 13 times"
+     "why": "co-changed 7 times",
+     "action": "Changed together 7 times without importing each other: look for duplicated logic or an implicit contract with ExamResource.java and extract it"
     }
    ]
   },
   {
-   "id": "9b6affc17f",
+   "id": "c76b938c0a",
    "type": "hidden_coupling",
-   "title": "update/file-upload-exercise-update.component.ts and update/text-exercise-update.component.ts change together without an import",
-   "severity": 0.465,
+   "title": "service/HyperionQuizQuestionGenerationService.java and update/quiz-exercise-update.component.ts change together without an import",
+   "severity": 0.153,
    "files": [
-    "src/main/webapp/app/fileupload/manage/update/file-upload-exercise-update.component.ts",
-    "src/main/webapp/app/text/manage/text-exercise/update/text-exercise-update.component.ts"
+    "src/main/java/de/tum/cit/aet/artemis/hyperion/service/HyperionQuizQuestionGenerationService.java",
+    "src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts"
    ],
    "modules": [
-    "src/main/webapp/app/fileupload",
-    "src/main/webapp/app/text"
+    "src/main/java/de/tum/cit/aet/artemis/hyperion",
+    "src/main/webapp/app/quiz"
    ],
    "evidence": {
-    "changed_together": 11,
-    "confidence": 0.85,
+    "changed_together": 5,
+    "weighted_changed_together": 1.7,
+    "confidence": 0.71,
     "static_dependency": false
    },
    "locations": [
     {
-     "path": "src/main/webapp/app/fileupload/manage/update/file-upload-exercise-update.component.ts",
+     "path": "src/main/java/de/tum/cit/aet/artemis/hyperion/service/HyperionQuizQuestionGenerationService.java",
      "start": 1,
      "end": 1,
-     "why": "co-changed 11 times"
+     "why": "co-changed 5 times",
+     "action": "Changed together 5 times without importing each other: look for duplicated logic or an implicit contract with quiz-exercise-update.component.ts and extract it"
     },
     {
-     "path": "src/main/webapp/app/text/manage/text-exercise/update/text-exercise-update.component.ts",
+     "path": "src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 11 times"
+     "why": "co-changed 5 times",
+     "action": "Changed together 5 times without importing each other: look for duplicated logic or an implicit contract with HyperionQuizQuestionGenerationService.java and extract it"
     }
    ]
   },
@@ -2130,7 +3404,7 @@
    "id": "5bf018f552",
    "type": "hidden_coupling",
    "title": "modeling-assessment-editor/modeling-assessment-editor.component.ts and submission-assessment/text-submission-assessment.component.ts change together without an import",
-   "severity": 0.417,
+   "severity": 0.148,
    "files": [
     "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts",
     "src/main/webapp/app/text/manage/assess/submission-assessment/text-submission-assessment.component.ts"
@@ -2141,6 +3415,7 @@
    ],
    "evidence": {
     "changed_together": 10,
+    "weighted_changed_together": 1.4,
     "confidence": 0.83,
     "static_dependency": false
    },
@@ -2149,13 +3424,15 @@
      "path": "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 10 times"
+     "why": "co-changed 10 times",
+     "action": "Changed together 10 times without importing each other: look for duplicated logic or an implicit contract with text-submission-assessment.component.ts and extract it"
     },
     {
      "path": "src/main/webapp/app/text/manage/assess/submission-assessment/text-submission-assessment.component.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 10 times"
+     "why": "co-changed 10 times",
+     "action": "Changed together 10 times without importing each other: look for duplicated logic or an implicit contract with modeling-assessment-editor.component.ts and extract it"
     }
    ]
   },
@@ -2163,7 +3440,7 @@
    "id": "972bb9ccee",
    "type": "hidden_coupling",
    "title": "modeling-assessment-editor/modeling-assessment-editor.component.ts and code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts change together without an import",
-   "severity": 0.417,
+   "severity": 0.148,
    "files": [
     "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts",
     "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts"
@@ -2174,6 +3451,7 @@
    ],
    "evidence": {
     "changed_together": 10,
+    "weighted_changed_together": 1.4,
     "confidence": 0.83,
     "static_dependency": false
    },
@@ -2182,145 +3460,15 @@
      "path": "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 10 times"
+     "why": "co-changed 10 times",
+     "action": "Changed together 10 times without importing each other: look for duplicated logic or an implicit contract with code-editor-tutor-assessment-container.component.ts and extract it"
     },
     {
      "path": "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 10 times"
-    }
-   ]
-  },
-  {
-   "id": "7f960c29db",
-   "type": "hidden_coupling",
-   "title": "code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts and submission-assessment/text-submission-assessment.component.ts change together without an import",
-   "severity": 0.403,
-   "files": [
-    "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts",
-    "src/main/webapp/app/text/manage/assess/submission-assessment/text-submission-assessment.component.ts"
-   ],
-   "modules": [
-    "src/main/webapp/app/programming",
-    "src/main/webapp/app/text"
-   ],
-   "evidence": {
-    "changed_together": 11,
-    "confidence": 0.73,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 11 times"
-    },
-    {
-     "path": "src/main/webapp/app/text/manage/assess/submission-assessment/text-submission-assessment.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 11 times"
-    }
-   ]
-  },
-  {
-   "id": "1ddc799dc5",
-   "type": "hidden_coupling",
-   "title": "dto/CourseUpdateDTO.java and update/course-update.component.ts change together without an import",
-   "severity": 0.4,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/course/dto/CourseUpdateDTO.java",
-    "src/main/webapp/app/course/manage/update/course-update.component.ts"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/course",
-    "src/main/webapp/app/course"
-   ],
-   "evidence": {
-    "changed_together": 8,
-    "confidence": 1.0,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/course/dto/CourseUpdateDTO.java",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 8 times"
-    },
-    {
-     "path": "src/main/webapp/app/course/manage/update/course-update.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 8 times"
-    }
-   ]
-  },
-  {
-   "id": "1cdba252af",
-   "type": "hidden_coupling",
-   "title": "update/file-upload-exercise-update.component.ts and update/modeling-exercise-update.component.ts change together without an import",
-   "severity": 0.385,
-   "files": [
-    "src/main/webapp/app/fileupload/manage/update/file-upload-exercise-update.component.ts",
-    "src/main/webapp/app/modeling/manage/update/modeling-exercise-update.component.ts"
-   ],
-   "modules": [
-    "src/main/webapp/app/fileupload",
-    "src/main/webapp/app/modeling"
-   ],
-   "evidence": {
-    "changed_together": 10,
-    "confidence": 0.77,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "src/main/webapp/app/fileupload/manage/update/file-upload-exercise-update.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 10 times"
-    },
-    {
-     "path": "src/main/webapp/app/modeling/manage/update/modeling-exercise-update.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 10 times"
-    }
-   ]
-  },
-  {
-   "id": "94d1e36146",
-   "type": "hidden_coupling",
-   "title": "service/ModelingExerciseFeedbackService.java and service/TextExerciseFeedbackService.java change together without an import",
-   "severity": 0.368,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/modeling/service/ModelingExerciseFeedbackService.java",
-    "src/main/java/de/tum/cit/aet/artemis/text/service/TextExerciseFeedbackService.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/modeling",
-    "src/main/java/de/tum/cit/aet/artemis/text"
-   ],
-   "evidence": {
-    "changed_together": 9,
-    "confidence": 0.82,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/modeling/service/ModelingExerciseFeedbackService.java",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 9 times"
-    },
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/text/service/TextExerciseFeedbackService.java",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 9 times"
+     "why": "co-changed 10 times",
+     "action": "Changed together 10 times without importing each other: look for duplicated logic or an implicit contract with modeling-assessment-editor.component.ts and extract it"
     }
    ]
   },
@@ -2328,7 +3476,7 @@
    "id": "53009c720f",
    "type": "hidden_coupling",
    "title": "assess/file-upload-assessment.component.ts and modeling-assessment-editor/modeling-assessment-editor.component.ts change together without an import",
-   "severity": 0.338,
+   "severity": 0.144,
    "files": [
     "src/main/webapp/app/fileupload/manage/assess/file-upload-assessment.component.ts",
     "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts"
@@ -2339,6 +3487,7 @@
    ],
    "evidence": {
     "changed_together": 9,
+    "weighted_changed_together": 1.5,
     "confidence": 0.75,
     "static_dependency": false
    },
@@ -2347,244 +3496,15 @@
      "path": "src/main/webapp/app/fileupload/manage/assess/file-upload-assessment.component.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 9 times"
+     "why": "co-changed 9 times",
+     "action": "Changed together 9 times without importing each other: look for duplicated logic or an implicit contract with modeling-assessment-editor.component.ts and extract it"
     },
     {
      "path": "src/main/webapp/app/modeling/manage/assess/modeling-assessment-editor/modeling-assessment-editor.component.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 9 times"
-    }
-   ]
-  },
-  {
-   "id": "ccff65010a",
-   "type": "hidden_coupling",
-   "title": "config/ArtemisConfigHelper.java and app/app.constants.ts change together without an import",
-   "severity": 0.338,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/core/config/ArtemisConfigHelper.java",
-    "src/main/webapp/app/app.constants.ts"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/core",
-    "src/main/webapp/app"
-   ],
-   "evidence": {
-    "changed_together": 9,
-    "confidence": 0.75,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/core/config/ArtemisConfigHelper.java",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 9 times"
-    },
-    {
-     "path": "src/main/webapp/app/app.constants.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 9 times"
-    }
-   ]
-  },
-  {
-   "id": "d19686ecee",
-   "type": "hidden_coupling",
-   "title": "service/IrisSessionService.java and services/iris-chat.service.ts change together without an import",
-   "severity": 0.289,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/iris/service/IrisSessionService.java",
-    "src/main/webapp/app/iris/overview/services/iris-chat.service.ts"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/iris",
-    "src/main/webapp/app/iris"
-   ],
-   "evidence": {
-    "changed_together": 9,
-    "confidence": 0.64,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/iris/service/IrisSessionService.java",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 9 times"
-    },
-    {
-     "path": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 9 times"
-    }
-   ]
-  },
-  {
-   "id": "2fdd3c9127",
-   "type": "hidden_coupling",
-   "title": "web/CourseUpdateResource.java and update/course-update.component.ts change together without an import",
-   "severity": 0.272,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/course/web/CourseUpdateResource.java",
-    "src/main/webapp/app/course/manage/update/course-update.component.ts"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/course",
-    "src/main/webapp/app/course"
-   ],
-   "evidence": {
-    "changed_together": 7,
-    "confidence": 0.78,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/course/web/CourseUpdateResource.java",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 7 times"
-    },
-    {
-     "path": "src/main/webapp/app/course/manage/update/course-update.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 7 times"
-    }
-   ]
-  },
-  {
-   "id": "c029a6ee76",
-   "type": "hidden_coupling",
-   "title": "web/IrisChatSessionResource.java and services/iris-chat.service.ts change together without an import",
-   "severity": 0.272,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/iris/web/IrisChatSessionResource.java",
-    "src/main/webapp/app/iris/overview/services/iris-chat.service.ts"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/iris",
-    "src/main/webapp/app/iris"
-   ],
-   "evidence": {
-    "changed_together": 7,
-    "confidence": 0.78,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/iris/web/IrisChatSessionResource.java",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 7 times"
-    },
-    {
-     "path": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 7 times"
-    }
-   ]
-  },
-  {
-   "id": "e63b23b7c9",
-   "type": "hidden_coupling",
-   "title": "chat/PyrisChatStatusUpdateDTO.java and services/iris-chat.service.ts change together without an import",
-   "severity": 0.272,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/chat/PyrisChatStatusUpdateDTO.java",
-    "src/main/webapp/app/iris/overview/services/iris-chat.service.ts"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/iris",
-    "src/main/webapp/app/iris"
-   ],
-   "evidence": {
-    "changed_together": 7,
-    "confidence": 0.78,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/chat/PyrisChatStatusUpdateDTO.java",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 7 times"
-    },
-    {
-     "path": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 7 times"
-    }
-   ]
-  },
-  {
-   "id": "210ae3bc41",
-   "type": "hidden_coupling",
-   "title": "assess/file-upload-assessment.component.ts and submission-assessment/text-submission-assessment.component.ts change together without an import",
-   "severity": 0.267,
-   "files": [
-    "src/main/webapp/app/fileupload/manage/assess/file-upload-assessment.component.ts",
-    "src/main/webapp/app/text/manage/assess/submission-assessment/text-submission-assessment.component.ts"
-   ],
-   "modules": [
-    "src/main/webapp/app/fileupload",
-    "src/main/webapp/app/text"
-   ],
-   "evidence": {
-    "changed_together": 8,
-    "confidence": 0.67,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "src/main/webapp/app/fileupload/manage/assess/file-upload-assessment.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 8 times"
-    },
-    {
-     "path": "src/main/webapp/app/text/manage/assess/submission-assessment/text-submission-assessment.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 8 times"
-    }
-   ]
-  },
-  {
-   "id": "2b07b16a63",
-   "type": "hidden_coupling",
-   "title": "assess/file-upload-assessment.component.ts and code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts change together without an import",
-   "severity": 0.267,
-   "files": [
-    "src/main/webapp/app/fileupload/manage/assess/file-upload-assessment.component.ts",
-    "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts"
-   ],
-   "modules": [
-    "src/main/webapp/app/fileupload",
-    "src/main/webapp/app/programming"
-   ],
-   "evidence": {
-    "changed_together": 8,
-    "confidence": 0.67,
-    "static_dependency": false
-   },
-   "locations": [
-    {
-     "path": "src/main/webapp/app/fileupload/manage/assess/file-upload-assessment.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 8 times"
-    },
-    {
-     "path": "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts",
-     "start": 1,
-     "end": 1,
-     "why": "co-changed 8 times"
+     "why": "co-changed 9 times",
+     "action": "Changed together 9 times without importing each other: look for duplicated logic or an implicit contract with file-upload-assessment.component.ts and extract it"
     }
    ]
   },
@@ -2592,7 +3512,7 @@
    "id": "353fe668d7",
    "type": "hidden_coupling",
    "title": "service/ProgrammingExerciseValidationService.java and update/programming-exercise-update.component.ts change together without an import",
-   "severity": 0.267,
+   "severity": 0.135,
    "files": [
     "src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseValidationService.java",
     "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts"
@@ -2603,6 +3523,7 @@
    ],
    "evidence": {
     "changed_together": 8,
+    "weighted_changed_together": 1.6,
     "confidence": 0.67,
     "static_dependency": false
    },
@@ -2611,23 +3532,97 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/programming/service/ProgrammingExerciseValidationService.java",
      "start": 1,
      "end": 1,
-     "why": "co-changed 8 times"
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with programming-exercise-update.component.ts and extract it"
     },
     {
      "path": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 8 times"
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with ProgrammingExerciseValidationService.java and extract it"
     }
    ]
   },
   {
-   "id": "cc4e773c67",
+   "id": "12a73d0a6c",
    "type": "hidden_coupling",
-   "title": "session/AbstractIrisChatSessionService.java and services/iris-chat.service.ts change together without an import",
-   "severity": 0.263,
+   "title": "update/modeling-exercise-update.component.ts and update/text-exercise-update.component.ts change together without an import",
+   "severity": 0.119,
    "files": [
-    "src/main/java/de/tum/cit/aet/artemis/iris/service/session/AbstractIrisChatSessionService.java",
+    "src/main/webapp/app/modeling/manage/update/modeling-exercise-update.component.ts",
+    "src/main/webapp/app/text/manage/text-exercise/update/text-exercise-update.component.ts"
+   ],
+   "modules": [
+    "src/main/webapp/app/modeling",
+    "src/main/webapp/app/text"
+   ],
+   "evidence": {
+    "changed_together": 13,
+    "weighted_changed_together": 1.2,
+    "confidence": 0.81,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "src/main/webapp/app/modeling/manage/update/modeling-exercise-update.component.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 13 times",
+     "action": "Changed together 13 times without importing each other: look for duplicated logic or an implicit contract with text-exercise-update.component.ts and extract it"
+    },
+    {
+     "path": "src/main/webapp/app/text/manage/text-exercise/update/text-exercise-update.component.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 13 times",
+     "action": "Changed together 13 times without importing each other: look for duplicated logic or an implicit contract with modeling-exercise-update.component.ts and extract it"
+    }
+   ]
+  },
+  {
+   "id": "9b6affc17f",
+   "type": "hidden_coupling",
+   "title": "update/file-upload-exercise-update.component.ts and update/text-exercise-update.component.ts change together without an import",
+   "severity": 0.11,
+   "files": [
+    "src/main/webapp/app/fileupload/manage/update/file-upload-exercise-update.component.ts",
+    "src/main/webapp/app/text/manage/text-exercise/update/text-exercise-update.component.ts"
+   ],
+   "modules": [
+    "src/main/webapp/app/fileupload",
+    "src/main/webapp/app/text"
+   ],
+   "evidence": {
+    "changed_together": 11,
+    "weighted_changed_together": 1.0,
+    "confidence": 0.85,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "src/main/webapp/app/fileupload/manage/update/file-upload-exercise-update.component.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 11 times",
+     "action": "Changed together 11 times without importing each other: look for duplicated logic or an implicit contract with text-exercise-update.component.ts and extract it"
+    },
+    {
+     "path": "src/main/webapp/app/text/manage/text-exercise/update/text-exercise-update.component.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 11 times",
+     "action": "Changed together 11 times without importing each other: look for duplicated logic or an implicit contract with file-upload-exercise-update.component.ts and extract it"
+    }
+   ]
+  },
+  {
+   "id": "e63b23b7c9",
+   "type": "hidden_coupling",
+   "title": "chat/PyrisChatStatusUpdateDTO.java and services/iris-chat.service.ts change together without an import",
+   "severity": 0.109,
+   "files": [
+    "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/chat/PyrisChatStatusUpdateDTO.java",
     "src/main/webapp/app/iris/overview/services/iris-chat.service.ts"
    ],
    "modules": [
@@ -2635,22 +3630,277 @@
     "src/main/webapp/app/iris"
    ],
    "evidence": {
-    "changed_together": 10,
-    "confidence": 0.53,
+    "changed_together": 7,
+    "weighted_changed_together": 1.1,
+    "confidence": 0.78,
     "static_dependency": false
    },
    "locations": [
     {
-     "path": "src/main/java/de/tum/cit/aet/artemis/iris/service/session/AbstractIrisChatSessionService.java",
+     "path": "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/dto/chat/PyrisChatStatusUpdateDTO.java",
      "start": 1,
      "end": 1,
-     "why": "co-changed 10 times"
+     "why": "co-changed 7 times",
+     "action": "Changed together 7 times without importing each other: look for duplicated logic or an implicit contract with iris-chat.service.ts and extract it"
     },
     {
      "path": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
      "start": 1,
      "end": 1,
-     "why": "co-changed 10 times"
+     "why": "co-changed 7 times",
+     "action": "Changed together 7 times without importing each other: look for duplicated logic or an implicit contract with PyrisChatStatusUpdateDTO.java and extract it"
+    }
+   ]
+  },
+  {
+   "id": "94d1e36146",
+   "type": "hidden_coupling",
+   "title": "service/ModelingExerciseFeedbackService.java and service/TextExerciseFeedbackService.java change together without an import",
+   "severity": 0.107,
+   "files": [
+    "src/main/java/de/tum/cit/aet/artemis/modeling/service/ModelingExerciseFeedbackService.java",
+    "src/main/java/de/tum/cit/aet/artemis/text/service/TextExerciseFeedbackService.java"
+   ],
+   "modules": [
+    "src/main/java/de/tum/cit/aet/artemis/modeling",
+    "src/main/java/de/tum/cit/aet/artemis/text"
+   ],
+   "evidence": {
+    "changed_together": 9,
+    "weighted_changed_together": 1.0,
+    "confidence": 0.82,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/modeling/service/ModelingExerciseFeedbackService.java",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times",
+     "action": "Changed together 9 times without importing each other: look for duplicated logic or an implicit contract with TextExerciseFeedbackService.java and extract it"
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/text/service/TextExerciseFeedbackService.java",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times",
+     "action": "Changed together 9 times without importing each other: look for duplicated logic or an implicit contract with ModelingExerciseFeedbackService.java and extract it"
+    }
+   ]
+  },
+  {
+   "id": "7f960c29db",
+   "type": "hidden_coupling",
+   "title": "code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts and submission-assessment/text-submission-assessment.component.ts change together without an import",
+   "severity": 0.106,
+   "files": [
+    "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts",
+    "src/main/webapp/app/text/manage/assess/submission-assessment/text-submission-assessment.component.ts"
+   ],
+   "modules": [
+    "src/main/webapp/app/programming",
+    "src/main/webapp/app/text"
+   ],
+   "evidence": {
+    "changed_together": 11,
+    "weighted_changed_together": 1.2,
+    "confidence": 0.73,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 11 times",
+     "action": "Changed together 11 times without importing each other: look for duplicated logic or an implicit contract with text-submission-assessment.component.ts and extract it"
+    },
+    {
+     "path": "src/main/webapp/app/text/manage/assess/submission-assessment/text-submission-assessment.component.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 11 times",
+     "action": "Changed together 11 times without importing each other: look for duplicated logic or an implicit contract with code-editor-tutor-assessment-container.component.ts and extract it"
+    }
+   ]
+  },
+  {
+   "id": "c4388cc3c2",
+   "type": "hidden_coupling",
+   "title": "service/CourseMaterialImportService.java and service/ExamImportService.java change together without an import",
+   "severity": 0.101,
+   "files": [
+    "src/main/java/de/tum/cit/aet/artemis/course/service/CourseMaterialImportService.java",
+    "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamImportService.java"
+   ],
+   "modules": [
+    "src/main/java/de/tum/cit/aet/artemis/course",
+    "src/main/java/de/tum/cit/aet/artemis/exam"
+   ],
+   "evidence": {
+    "changed_together": 5,
+    "weighted_changed_together": 1.1,
+    "confidence": 0.71,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/course/service/CourseMaterialImportService.java",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 5 times",
+     "action": "Changed together 5 times without importing each other: look for duplicated logic or an implicit contract with ExamImportService.java and extract it"
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamImportService.java",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 5 times",
+     "action": "Changed together 5 times without importing each other: look for duplicated logic or an implicit contract with CourseMaterialImportService.java and extract it"
+    }
+   ]
+  },
+  {
+   "id": "be8e0f3630",
+   "type": "hidden_coupling",
+   "title": "config/Constants.java and constants/input.constants.ts change together without an import",
+   "severity": 0.089,
+   "files": [
+    "src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
+    "src/main/webapp/app/foundation/constants/input.constants.ts"
+   ],
+   "modules": [
+    "src/main/java/de/tum/cit/aet/artemis/core",
+    "src/main/webapp/app/foundation"
+   ],
+   "evidence": {
+    "changed_together": 6,
+    "weighted_changed_together": 1.2,
+    "confidence": 0.6,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/config/Constants.java",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 6 times",
+     "action": "Changed together 6 times without importing each other: look for duplicated logic or an implicit contract with input.constants.ts and extract it"
+    },
+    {
+     "path": "src/main/webapp/app/foundation/constants/input.constants.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 6 times",
+     "action": "Changed together 6 times without importing each other: look for duplicated logic or an implicit contract with Constants.java and extract it"
+    }
+   ]
+  },
+  {
+   "id": "210ae3bc41",
+   "type": "hidden_coupling",
+   "title": "assess/file-upload-assessment.component.ts and submission-assessment/text-submission-assessment.component.ts change together without an import",
+   "severity": 0.086,
+   "files": [
+    "src/main/webapp/app/fileupload/manage/assess/file-upload-assessment.component.ts",
+    "src/main/webapp/app/text/manage/assess/submission-assessment/text-submission-assessment.component.ts"
+   ],
+   "modules": [
+    "src/main/webapp/app/fileupload",
+    "src/main/webapp/app/text"
+   ],
+   "evidence": {
+    "changed_together": 8,
+    "weighted_changed_together": 1.0,
+    "confidence": 0.67,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "src/main/webapp/app/fileupload/manage/assess/file-upload-assessment.component.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with text-submission-assessment.component.ts and extract it"
+    },
+    {
+     "path": "src/main/webapp/app/text/manage/assess/submission-assessment/text-submission-assessment.component.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with file-upload-assessment.component.ts and extract it"
+    }
+   ]
+  },
+  {
+   "id": "2b07b16a63",
+   "type": "hidden_coupling",
+   "title": "assess/file-upload-assessment.component.ts and code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts change together without an import",
+   "severity": 0.086,
+   "files": [
+    "src/main/webapp/app/fileupload/manage/assess/file-upload-assessment.component.ts",
+    "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts"
+   ],
+   "modules": [
+    "src/main/webapp/app/fileupload",
+    "src/main/webapp/app/programming"
+   ],
+   "evidence": {
+    "changed_together": 8,
+    "weighted_changed_together": 1.0,
+    "confidence": 0.67,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "src/main/webapp/app/fileupload/manage/assess/file-upload-assessment.component.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with code-editor-tutor-assessment-container.component.ts and extract it"
+    },
+    {
+     "path": "src/main/webapp/app/programming/manage/assess/code-editor-tutor-assessment-container/code-editor-tutor-assessment-container.component.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 8 times",
+     "action": "Changed together 8 times without importing each other: look for duplicated logic or an implicit contract with file-upload-assessment.component.ts and extract it"
+    }
+   ]
+  },
+  {
+   "id": "88f3d831ee",
+   "type": "hidden_coupling",
+   "title": "dto/UserDTO.java and auth/account.service.ts change together without an import",
+   "severity": 0.063,
+   "files": [
+    "src/main/java/de/tum/cit/aet/artemis/core/dto/UserDTO.java",
+    "src/main/webapp/app/core/auth/account.service.ts"
+   ],
+   "modules": [
+    "src/main/java/de/tum/cit/aet/artemis/core",
+    "src/main/webapp/app/core"
+   ],
+   "evidence": {
+    "changed_together": 9,
+    "weighted_changed_together": 1.0,
+    "confidence": 0.5,
+    "static_dependency": false
+   },
+   "locations": [
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/core/dto/UserDTO.java",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times",
+     "action": "Changed together 9 times without importing each other: look for duplicated logic or an implicit contract with account.service.ts and extract it"
+    },
+    {
+     "path": "src/main/webapp/app/core/auth/account.service.ts",
+     "start": 1,
+     "end": 1,
+     "why": "co-changed 9 times",
+     "action": "Changed together 9 times without importing each other: look for duplicated logic or an implicit contract with UserDTO.java and extract it"
     }
    ]
   },
@@ -2686,7 +3936,9 @@
      "path": "src/main/webapp/app/programming/manage/update/programming-exercise-update.component.ts",
      "start": 1541,
      "end": 1598,
-     "why": "most complex function validateExercisePackageName (complexity 17)"
+     "why": "most complex function validateExercisePackageName (complexity 17)",
+     "action": "Split validateExercisePackageName into smaller functions and add tests before the next change",
+     "code": "private validateExercisePackageName(validationErrorReasons: ValidationReason[]): void {"
     }
    ]
   },
@@ -2722,7 +3974,9 @@
      "path": "src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts",
      "start": 580,
      "end": 647,
-     "why": "most complex function (anonymous) (complexity 23)"
+     "why": "most complex function (anonymous) (complexity 23)",
+     "action": "Split (anonymous) into smaller functions and add tests before the next change",
+     "code": "effect((onCleanup) => {"
     }
    ]
   },
@@ -2759,7 +4013,9 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java",
      "start": 1405,
      "end": 1528,
-     "why": "most complex function ExamService::getStatsForChecklist (complexity 25)"
+     "why": "most complex function ExamService::getStatsForChecklist (complexity 25)",
+     "action": "Split ExamService::getStatsForChecklist into smaller functions and add tests before the next change",
+     "code": "public ExamChecklistDTO getStatsForChecklist(Exam exam, boolean isInstructor) {"
     }
    ],
    "explanation": {
@@ -2801,7 +4057,9 @@
      "path": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
      "start": 1299,
      "end": 1326,
-     "why": "most complex function next (complexity 15)"
+     "why": "most complex function next (complexity 15)",
+     "action": "Split next into smaller functions and add tests before the next change",
+     "code": "next: (versions) => {"
     }
    ]
   },
@@ -2838,7 +4096,9 @@
      "path": "src/main/webapp/app/quiz/manage/update/quiz-exercise-update.component.ts",
      "start": 813,
      "end": 833,
-     "why": "most complex function reconcileMappingReferences (complexity 21)"
+     "why": "most complex function reconcileMappingReferences (complexity 21)",
+     "action": "Split reconcileMappingReferences into smaller functions and add tests before the next change",
+     "code": "private reconcileMappingReferences(quizExercise: QuizExercise): void {"
     }
    ]
   },
@@ -2875,7 +4135,9 @@
      "path": "src/main/webapp/app/communication/course-conversations-components/layout/conversation-messages/conversation-messages.component.ts",
      "start": 219,
      "end": 239,
-     "why": "most complex function (anonymous) (complexity 13)"
+     "why": "most complex function (anonymous) (complexity 13)",
+     "action": "Split (anonymous) into smaller functions and add tests before the next change",
+     "code": "untracked(() => {"
     }
    ]
   },
@@ -2911,7 +4173,9 @@
      "path": "src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts",
      "start": 518,
      "end": 594,
-     "why": "most complex function examStarted (complexity 12)"
+     "why": "most complex function examStarted (complexity 12)",
+     "action": "Split examStarted into smaller functions and add tests before the next change",
+     "code": "examStarted(studentExam: StudentExam, resumedFromFailedSave = false) {"
     }
    ]
   },
@@ -2944,7 +4208,9 @@
      "path": "src/main/webapp/app/programming/manage/code-editor/instructor-and-editor-container/code-editor-instructor-and-editor-container.component.ts",
      "start": 978,
      "end": 1053,
-     "why": "most complex function navigateToLocation (complexity 21)"
+     "why": "most complex function navigateToLocation (complexity 21)",
+     "action": "Split navigateToLocation into smaller functions and add tests before the next change",
+     "code": "private navigateToLocation(location: { targetType: CommentThreadLocationType; filePath?: string; lineNumber?: number; auxiliaryRepositoryId?: number }): void {"
     }
    ]
   },
@@ -2980,7 +4246,9 @@
      "path": "src/main/webapp/app/quiz/overview/participation/quiz-participation.component.ts",
      "start": 1229,
      "end": 1253,
-     "why": "most complex function updateLiveHeaderInfo (complexity 16)"
+     "why": "most complex function updateLiveHeaderInfo (complexity 16)",
+     "action": "Split updateLiveHeaderInfo into smaller functions and add tests before the next change",
+     "code": "private updateLiveHeaderInfo(hasAnyAnswer: boolean): void {"
     }
    ]
   },
@@ -3015,7 +4283,9 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/quiz/service/QuizExerciseService.java",
      "start": 364,
      "end": 436,
-     "why": "most complex function QuizExerciseService::applyShortAnswerSolutionsFromDTOs (complexity 19)"
+     "why": "most complex function QuizExerciseService::applyShortAnswerSolutionsFromDTOs (complexity 19)",
+     "action": "Split QuizExerciseService::applyShortAnswerSolutionsFromDTOs into smaller functions and add tests before the next change",
+     "code": "private static ApplyResult applyShortAnswerSolutionsFromDTOs(List<ShortAnswerSolutionReEvaluateDTO> solutionDTOs, ShortAnswerQuestion question) {"
     }
    ]
   },
@@ -3050,7 +4320,9 @@
      "path": "src/main/webapp/app/core/navbar/navbar.component.ts",
      "start": 565,
      "end": 642,
-     "why": "most complex function addBreadcrumbForUrlSegment (complexity 34)"
+     "why": "most complex function addBreadcrumbForUrlSegment (complexity 34)",
+     "action": "Split addBreadcrumbForUrlSegment into smaller functions and add tests before the next change",
+     "code": "private addBreadcrumbForUrlSegment(currentPath: string, segment: string): void {"
     }
    ]
   },
@@ -3087,13 +4359,15 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java",
      "start": 1282,
      "end": 1352,
-     "why": "most complex function ParticipationService::mapToManagementDTO (complexity 28)"
+     "why": "most complex function ParticipationService::mapToManagementDTO (complexity 28)",
+     "action": "Split ParticipationService::mapToManagementDTO into smaller functions and add tests before the next change",
+     "code": "private ParticipationManagementDTO mapToManagementDTO(StudentParticipation participation, boolean quizExercise, Map<Long, Integer> submissionCountMap,"
     }
    ],
    "explanation": {
-    "judgement": "`ParticipationService.java` is a change hotspot: it has 55 commits, 2,214 lines of churn, and 8 bug fixes, including 2 high-impact bugs. Its `mapToManagementDTO` function has complexity 28 and handles participant, submission, result, and duration mapping (`src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java:1282-1341`); the service is also a dependency hub with fan-in 20 and fan-out 52.",
-    "why_it_matters": "The combination of frequent changes, recorded bug fixes, function complexity, and many dependencies makes this service a high-priority target for focused maintenance.",
-    "suggested_action": "Review and refactor `mapToManagementDTO` into smaller, responsibility-focused methods, preserving its current behavior.",
+    "judgement": "ParticipationService.java is a P2 maintenance hotspot: history records 55 commits, 8 bug fixes, and 2 high-impact bugs, while its most complex function has complexity 28 (ParticipationService.java:1282-1341). It is also a dependency hub, with fan-in 21 and fan-out 53; the imports at lines 34-60 show dependencies across multiple modules (ParticipationService.java:34-60).",
+    "why_it_matters": "Frequent changes, substantial complexity, and many dependencies make this service an important place to reduce maintenance risk.",
+    "suggested_action": "Extract the DTO-mapping logic from mapToManagementDTO into a focused helper and add or update tests for its student, team, and submission-result cases.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -3129,7 +4403,9 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java",
      "start": 305,
      "end": 406,
-     "why": "most complex function ExamResource::updateExam (complexity 22)"
+     "why": "most complex function ExamResource::updateExam (complexity 22)",
+     "action": "Split ExamResource::updateExam into smaller functions and add tests before the next change",
+     "code": "public ResponseEntity<ExamDTO> updateExam(@PathVariable Long courseId, @Valid @RequestBody ExamUpdateDTO examUpdateDTO) {"
     }
    ]
   },
@@ -3165,7 +4441,9 @@
      "path": "src/main/webapp/app/communication/shared/course-conversations/course-conversations.component.ts",
      "start": 412,
      "end": 468,
-     "why": "most complex function (anonymous) (complexity 11)"
+     "why": "most complex function (anonymous) (complexity 11)",
+     "action": "Split (anonymous) into smaller functions and add tests before the next change",
+     "code": "this.activatedRoute.queryParams.pipe(takeUntil(this.ngUnsubscribe)).subscribe((queryParams) => {"
     }
    ]
   },
@@ -3201,7 +4479,9 @@
      "path": "src/main/webapp/app/modeling/overview/modeling-submission/modeling-submission.component.ts",
      "start": 398,
      "end": 479,
-     "why": "most complex function updateModelingSubmission (complexity 30)"
+     "why": "most complex function updateModelingSubmission (complexity 30)",
+     "action": "Split updateModelingSubmission into smaller functions and add tests before the next change",
+     "code": "private updateModelingSubmission(modelingSubmission: ModelingSubmission): void {"
     }
    ]
   },
@@ -3239,7 +4519,9 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/buildagent/service/SharedQueueProcessingService.java",
      "start": 481,
      "end": 604,
-     "why": "most complex function SharedQueueProcessingService::detectAndCleanupStaleBuildJobs (complexity 21)"
+     "why": "most complex function SharedQueueProcessingService::detectAndCleanupStaleBuildJobs (complexity 21)",
+     "action": "Split SharedQueueProcessingService::detectAndCleanupStaleBuildJobs into smaller functions and add tests before the next change",
+     "code": "public void detectAndCleanupStaleBuildJobs() {"
     }
    ]
   },
@@ -3275,7 +4557,9 @@
      "path": "src/main/webapp/app/assessment/shared/assessment-dashboard/exercise-dashboard/exercise-assessment-dashboard.component.ts",
      "start": 440,
      "end": 526,
-     "why": "most complex function next (complexity 22)"
+     "why": "most complex function next (complexity 22)",
+     "action": "Split next into smaller functions and add tests before the next change",
+     "code": "next: (res: HttpResponse<Exercise>) => {"
     }
    ]
   },
@@ -3310,7 +4594,9 @@
      "path": "src/main/webapp/app/course/manage/update/course-update.component.ts",
      "start": 648,
      "end": 702,
-     "why": "most complex function save (complexity 16)"
+     "why": "most complex function save (complexity 16)",
+     "action": "Split save into smaller functions and add tests before the next change",
+     "code": "save() {"
     }
    ]
   },
@@ -3346,7 +4632,9 @@
      "path": "src/main/webapp/app/course/overview/exercise-details/course-exercise-details.component.ts",
      "start": 528,
      "end": 576,
-     "why": "most complex function (anonymous) (complexity 14)"
+     "why": "most complex function (anonymous) (complexity 14)",
+     "action": "Split (anonymous) into smaller functions and add tests before the next change",
+     "code": ".subscribe((changedParticipation: Participation | undefined) => {"
     }
    ]
   },
@@ -3383,7 +4671,9 @@
      "path": "src/main/webapp/app/programming/shared/code-editor/monaco/code-editor-monaco.component.ts",
      "start": 342,
      "end": 392,
-     "why": "most complex function selectFileInEditor (complexity 17)"
+     "why": "most complex function selectFileInEditor (complexity 17)",
+     "action": "Split selectFileInEditor into smaller functions and add tests before the next change",
+     "code": "async selectFileInEditor(fileName: string | undefined, loadGeneration = ++this.fileLoadGeneration): Promise<void> {"
     }
    ]
   },
@@ -3391,7 +4681,7 @@
    "id": "291607706a",
    "type": "hub",
    "title": "services/course-management.service.ts is a dependency hub",
-   "severity": 0.982,
+   "severity": 0.98,
    "files": [
     "src/main/webapp/app/course/manage/services/course-management.service.ts"
    ],
@@ -3402,18 +4692,56 @@
     "fan_in": 69,
     "fan_out": 36,
     "thresholds": [
-     15.0,
-     19.0
+     16.0,
+     21.0
     ]
    },
    "locations": [
     {
      "path": "src/main/webapp/app/course/manage/services/course-management.service.ts",
      "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "end": 62,
+     "why": "imported by and importing many files",
+     "action": "69 files import it and it imports 36: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import { onUserChange } from 'app/core/auth/user-change.util';"
     }
    ]
+  },
+  {
+   "id": "7993c0a240",
+   "type": "hub",
+   "title": "domain/Exercise.java is a dependency hub",
+   "severity": 0.98,
+   "files": [
+    "src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java"
+   ],
+   "modules": [
+    "src/main/java/de/tum/cit/aet/artemis/exercise"
+   ],
+   "evidence": {
+    "fan_in": 293,
+    "fan_out": 31,
+    "thresholds": [
+     16.0,
+     21.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java",
+     "start": 1,
+     "end": 70,
+     "why": "imported by and importing many files",
+     "action": "293 files import it and it imports 31: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "package de.tum.cit.aet.artemis.exercise.domain;"
+    }
+   ],
+   "explanation": {
+    "judgement": "`Exercise.java` is a dependency hub, with reported fan-in of 293 and fan-out of 31, both above the stated thresholds. Its imports span account, assessment, atlas, core, course, and exam domains (`src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java`, lines 47\u201360).",
+    "why_it_matters": "With 293 dependents, changes to this class can affect many parts of the codebase.",
+    "suggested_action": "Map the class\u2019s responsibilities and dependencies, then identify one cohesive responsibility to extract from `Exercise.java`.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "ba032c8824",
@@ -3427,55 +4755,23 @@
     "src/main/java/de/tum/cit/aet/artemis/exercise"
    ],
    "evidence": {
-    "fan_in": 23,
-    "fan_out": 53,
+    "fan_in": 24,
+    "fan_out": 54,
     "thresholds": [
-     15.0,
-     19.0
+     16.0,
+     21.0
     ]
    },
    "locations": [
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseService.java",
      "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "end": 82,
+     "why": "imported by and importing many files",
+     "action": "24 files import it and it imports 54: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "package de.tum.cit.aet.artemis.exercise.service;"
     }
    ]
-  },
-  {
-   "id": "7993c0a240",
-   "type": "hub",
-   "title": "domain/Exercise.java is a dependency hub",
-   "severity": 0.967,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/exercise"
-   ],
-   "evidence": {
-    "fan_in": 285,
-    "fan_out": 24,
-    "thresholds": [
-     15.0,
-     19.0
-    ]
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
-    }
-   ],
-   "explanation": {
-    "judgement": "`src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java:1` is identified as a dependency hub, with 285 incoming and 24 outgoing dependencies, both above the stated thresholds. The supplied code shows only the package declaration, so it does not establish which responsibilities or dependencies should change.",
-    "why_it_matters": "Changes to a hub with this many dependents may have broad impact, so a refactor should be based on the actual dependency relationships.",
-    "suggested_action": "Map the 285 incoming and 24 outgoing dependencies of `Exercise.java`, then identify one cohesive responsibility to extract.",
-    "source": "llm:gpt-6-luna"
-   }
   },
   {
    "id": "0b67edd4be",
@@ -3489,33 +4785,65 @@
     "src/main/java/de/tum/cit/aet/artemis/exercise"
    ],
    "evidence": {
-    "fan_in": 20,
-    "fan_out": 52,
+    "fan_in": 21,
+    "fan_out": 53,
     "thresholds": [
-     15.0,
-     19.0
+     16.0,
+     21.0
     ]
    },
    "locations": [
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java",
      "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "end": 85,
+     "why": "imported by and importing many files",
+     "action": "21 files import it and it imports 53: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "package de.tum.cit.aet.artemis.exercise.service;"
     }
    ],
    "explanation": {
-    "judgement": "`ParticipationService.java` is a change hotspot: it has 55 commits, 2,214 lines of churn, and 8 bug fixes, including 2 high-impact bugs. Its `mapToManagementDTO` function has complexity 28 and handles participant, submission, result, and duration mapping (`src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java:1282-1341`); the service is also a dependency hub with fan-in 20 and fan-out 52.",
-    "why_it_matters": "The combination of frequent changes, recorded bug fixes, function complexity, and many dependencies makes this service a high-priority target for focused maintenance.",
-    "suggested_action": "Review and refactor `mapToManagementDTO` into smaller, responsibility-focused methods, preserving its current behavior.",
+    "judgement": "ParticipationService.java is a P2 maintenance hotspot: history records 55 commits, 8 bug fixes, and 2 high-impact bugs, while its most complex function has complexity 28 (ParticipationService.java:1282-1341). It is also a dependency hub, with fan-in 21 and fan-out 53; the imports at lines 34-60 show dependencies across multiple modules (ParticipationService.java:34-60).",
+    "why_it_matters": "Frequent changes, substantial complexity, and many dependencies make this service an important place to reduce maintenance risk.",
+    "suggested_action": "Extract the DTO-mapping logic from mapToManagementDTO into a focused helper and add or update tests for its student, team, and submission-result cases.",
     "source": "llm:gpt-6-luna"
    }
+  },
+  {
+   "id": "2abf6df33f",
+   "type": "hub",
+   "title": "domain/ProgrammingExercise.java is a dependency hub",
+   "severity": 0.963,
+   "files": [
+    "src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java"
+   ],
+   "modules": [
+    "src/main/java/de/tum/cit/aet/artemis/programming"
+   ],
+   "evidence": {
+    "fan_in": 246,
+    "fan_out": 24,
+    "thresholds": [
+     16.0,
+     21.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/programming/domain/ProgrammingExercise.java",
+     "start": 1,
+     "end": 58,
+     "why": "imported by and importing many files",
+     "action": "246 files import it and it imports 24: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "package de.tum.cit.aet.artemis.programming.domain;"
+    }
+   ]
   },
   {
    "id": "6f683c5766",
    "type": "hub",
    "title": "monaco/markdown-editor-monaco.component.ts is a dependency hub",
-   "severity": 0.964,
+   "severity": 0.961,
    "files": [
     "src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts"
    ],
@@ -3526,16 +4854,18 @@
     "fan_in": 25,
     "fan_out": 37,
     "thresholds": [
-     15.0,
-     19.0
+     16.0,
+     21.0
     ]
    },
    "locations": [
     {
      "path": "src/main/webapp/app/editor/markdown-editor/monaco/markdown-editor-monaco.component.ts",
      "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "end": 67,
+     "why": "imported by and importing many files",
+     "action": "25 files import it and it imports 37: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import {"
     }
    ]
   },
@@ -3543,7 +4873,7 @@
    "id": "4537dd44a7",
    "type": "hub",
    "title": "services/exam-management.service.ts is a dependency hub",
-   "severity": 0.962,
+   "severity": 0.958,
    "files": [
     "src/main/webapp/app/exam/manage/services/exam-management.service.ts"
    ],
@@ -3554,16 +4884,108 @@
     "fan_in": 28,
     "fan_out": 33,
     "thresholds": [
-     15.0,
-     19.0
+     16.0,
+     21.0
     ]
    },
    "locations": [
     {
      "path": "src/main/webapp/app/exam/manage/services/exam-management.service.ts",
      "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "end": 122,
+     "why": "imported by and importing many files",
+     "action": "28 files import it and it imports 33: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import { ExamConductionCounts } from 'app/exam/shared/entities/exam-conduction-counts.model';"
+    }
+   ]
+  },
+  {
+   "id": "8454ab8281",
+   "type": "hub",
+   "title": "repository/CourseRepository.java is a dependency hub",
+   "severity": 0.953,
+   "files": [
+    "src/main/java/de/tum/cit/aet/artemis/course/repository/CourseRepository.java"
+   ],
+   "modules": [
+    "src/main/java/de/tum/cit/aet/artemis/course"
+   ],
+   "evidence": {
+    "fan_in": 128,
+    "fan_out": 22,
+    "thresholds": [
+     16.0,
+     21.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/course/repository/CourseRepository.java",
+     "start": 1,
+     "end": 47,
+     "why": "imported by and importing many files",
+     "action": "128 files import it and it imports 22: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "package de.tum.cit.aet.artemis.course.repository;"
+    }
+   ]
+  },
+  {
+   "id": "f54de585bb",
+   "type": "hub",
+   "title": "payload/CourseNotificationPayloadDTO.java is a dependency hub",
+   "severity": 0.953,
+   "files": [
+    "src/main/java/de/tum/cit/aet/artemis/notification/dto/payload/CourseNotificationPayloadDTO.java"
+   ],
+   "modules": [
+    "src/main/java/de/tum/cit/aet/artemis/notification"
+   ],
+   "evidence": {
+    "fan_in": 31,
+    "fan_out": 28,
+    "thresholds": [
+     16.0,
+     21.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/notification/dto/payload/CourseNotificationPayloadDTO.java",
+     "start": 1,
+     "end": 3,
+     "why": "imported by and importing many files",
+     "action": "31 files import it and it imports 28: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "package de.tum.cit.aet.artemis.notification.dto.payload;"
+    }
+   ]
+  },
+  {
+   "id": "196c33e05b",
+   "type": "hub",
+   "title": "repository/StudentParticipationRepository.java is a dependency hub",
+   "severity": 0.952,
+   "files": [
+    "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java"
+   ],
+   "modules": [
+    "src/main/java/de/tum/cit/aet/artemis/exercise"
+   ],
+   "evidence": {
+    "fan_in": 61,
+    "fan_out": 23,
+    "thresholds": [
+     16.0,
+     21.0
+    ]
+   },
+   "locations": [
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java",
+     "start": 1,
+     "end": 56,
+     "why": "imported by and importing many files",
+     "action": "61 files import it and it imports 23: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "package de.tum.cit.aet.artemis.exercise.repository;"
     }
    ]
   },
@@ -3571,7 +4993,7 @@
    "id": "2ae1bd33d2",
    "type": "hub",
    "title": "services/exercise.service.ts is a dependency hub",
-   "severity": 0.955,
+   "severity": 0.95,
    "files": [
     "src/main/webapp/app/exercise/services/exercise.service.ts"
    ],
@@ -3582,100 +5004,18 @@
     "fan_in": 69,
     "fan_out": 22,
     "thresholds": [
-     15.0,
-     19.0
+     16.0,
+     21.0
     ]
    },
    "locations": [
     {
      "path": "src/main/webapp/app/exercise/services/exercise.service.ts",
      "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
-    }
-   ]
-  },
-  {
-   "id": "8454ab8281",
-   "type": "hub",
-   "title": "repository/CourseRepository.java is a dependency hub",
-   "severity": 0.954,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/course/repository/CourseRepository.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/course"
-   ],
-   "evidence": {
-    "fan_in": 128,
-    "fan_out": 21,
-    "thresholds": [
-     15.0,
-     19.0
-    ]
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/course/repository/CourseRepository.java",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
-    }
-   ]
-  },
-  {
-   "id": "196c33e05b",
-   "type": "hub",
-   "title": "repository/StudentParticipationRepository.java is a dependency hub",
-   "severity": 0.953,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/exercise"
-   ],
-   "evidence": {
-    "fan_in": 61,
-    "fan_out": 22,
-    "thresholds": [
-     15.0,
-     19.0
-    ]
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/StudentParticipationRepository.java",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
-    }
-   ]
-  },
-  {
-   "id": "61065d8f88",
-   "type": "hub",
-   "title": "service/AuthorizationCheckService.java is a dependency hub",
-   "severity": 0.95,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/core"
-   ],
-   "evidence": {
-    "fan_in": 169,
-    "fan_out": 20,
-    "thresholds": [
-     15.0,
-     19.0
-    ]
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "end": 64,
+     "why": "imported by and importing many files",
+     "action": "69 files import it and it imports 22: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import { Service, inject } from '@angular/core';"
     }
    ]
   },
@@ -3691,47 +5031,51 @@
     "src/main/java/de/tum/cit/aet/artemis/exercise"
    ],
    "evidence": {
-    "fan_in": 27,
-    "fan_out": 26,
+    "fan_in": 28,
+    "fan_out": 28,
     "thresholds": [
-     15.0,
-     19.0
+     16.0,
+     21.0
     ]
    },
    "locations": [
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseVersionService.java",
      "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "end": 54,
+     "why": "imported by and importing many files",
+     "action": "28 files import it and it imports 28: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "package de.tum.cit.aet.artemis.exercise.service;"
     }
    ]
   },
   {
-   "id": "9b70c03d02",
+   "id": "9fac4967fd",
    "type": "hub",
-   "title": "repository/ProgrammingExerciseRepository.java is a dependency hub",
+   "title": "service/SearchableEntityWeaviateService.java is a dependency hub",
    "severity": 0.948,
    "files": [
-    "src/main/java/de/tum/cit/aet/artemis/programming/repository/ProgrammingExerciseRepository.java"
+    "src/main/java/de/tum/cit/aet/artemis/globalsearch/service/SearchableEntityWeaviateService.java"
    ],
    "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/programming"
+    "src/main/java/de/tum/cit/aet/artemis/globalsearch"
    ],
    "evidence": {
-    "fan_in": 107,
-    "fan_out": 20,
+    "fan_in": 27,
+    "fan_out": 28,
     "thresholds": [
-     15.0,
-     19.0
+     16.0,
+     21.0
     ]
    },
    "locations": [
     {
-     "path": "src/main/java/de/tum/cit/aet/artemis/programming/repository/ProgrammingExerciseRepository.java",
+     "path": "src/main/java/de/tum/cit/aet/artemis/globalsearch/service/SearchableEntityWeaviateService.java",
      "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "end": 55,
+     "why": "imported by and importing many files",
+     "action": "27 files import it and it imports 28: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "package de.tum.cit.aet.artemis.globalsearch.service;"
     }
    ]
   },
@@ -3739,7 +5083,7 @@
    "id": "97f20361cd",
    "type": "hub",
    "title": "service/SubmissionService.java is a dependency hub",
-   "severity": 0.945,
+   "severity": 0.943,
    "files": [
     "src/main/java/de/tum/cit/aet/artemis/exercise/service/SubmissionService.java"
    ],
@@ -3748,18 +5092,20 @@
    ],
    "evidence": {
     "fan_in": 16,
-    "fan_out": 37,
+    "fan_out": 39,
     "thresholds": [
-     15.0,
-     19.0
+     16.0,
+     21.0
     ]
    },
    "locations": [
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/exercise/service/SubmissionService.java",
      "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "end": 64,
+     "why": "imported by and importing many files",
+     "action": "16 files import it and it imports 39: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "package de.tum.cit.aet.artemis.exercise.service;"
     }
    ]
   },
@@ -3767,7 +5113,7 @@
    "id": "694137dc51",
    "type": "hub",
    "title": "services/iris-chat.service.ts is a dependency hub",
-   "severity": 0.944,
+   "severity": 0.938,
    "files": [
     "src/main/webapp/app/iris/overview/services/iris-chat.service.ts"
    ],
@@ -3778,44 +5124,18 @@
     "fan_in": 19,
     "fan_out": 29,
     "thresholds": [
-     15.0,
-     19.0
+     16.0,
+     21.0
     ]
    },
    "locations": [
     {
      "path": "src/main/webapp/app/iris/overview/services/iris-chat.service.ts",
      "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
-    }
-   ]
-  },
-  {
-   "id": "5d5b77a19f",
-   "type": "hub",
-   "title": "repository/SubmissionRepository.java is a dependency hub",
-   "severity": 0.942,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/exercise/repository/SubmissionRepository.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/exercise"
-   ],
-   "evidence": {
-    "fan_in": 51,
-    "fan_out": 20,
-    "thresholds": [
-     15.0,
-     19.0
-    ]
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/SubmissionRepository.java",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "end": 38,
+     "why": "imported by and importing many files",
+     "action": "19 files import it and it imports 29: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import { OnDestroy, Service, computed, inject, signal } from '@angular/core';"
     }
    ]
   },
@@ -3823,7 +5143,7 @@
    "id": "36abd99717",
    "type": "hub",
    "title": "service/communication.service.ts is a dependency hub",
-   "severity": 0.941,
+   "severity": 0.935,
    "files": [
     "src/main/webapp/app/communication/service/communication.service.ts"
    ],
@@ -3834,72 +5154,48 @@
     "fan_in": 20,
     "fan_out": 27,
     "thresholds": [
-     15.0,
-     19.0
+     16.0,
+     21.0
     ]
    },
    "locations": [
     {
      "path": "src/main/webapp/app/communication/service/communication.service.ts",
      "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "end": 43,
+     "why": "imported by and importing many files",
+     "action": "20 files import it and it imports 27: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "import { HttpClient, HttpErrorResponse, HttpParams, HttpResponse } from '@angular/common/http';"
     }
    ]
   },
   {
-   "id": "9fac4967fd",
+   "id": "b1b9d11f42",
    "type": "hub",
-   "title": "service/SearchableEntityWeaviateService.java is a dependency hub",
-   "severity": 0.931,
+   "title": "critic/SpecFidelityCritic.java is a dependency hub",
+   "severity": 0.915,
    "files": [
-    "src/main/java/de/tum/cit/aet/artemis/globalsearch/service/SearchableEntityWeaviateService.java"
+    "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/critic/SpecFidelityCritic.java"
    ],
    "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/globalsearch"
+    "src/main/java/de/tum/cit/aet/artemis/hyperion"
    ],
    "evidence": {
-    "fan_in": 25,
-    "fan_out": 21,
+    "fan_in": 16,
+    "fan_out": 23,
     "thresholds": [
-     15.0,
-     19.0
+     16.0,
+     21.0
     ]
    },
    "locations": [
     {
-     "path": "src/main/java/de/tum/cit/aet/artemis/globalsearch/service/SearchableEntityWeaviateService.java",
+     "path": "src/main/java/de/tum/cit/aet/artemis/hyperion/service/worker/toolchain/javagradle/critic/SpecFidelityCritic.java",
      "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
-    }
-   ]
-  },
-  {
-   "id": "433318cad4",
-   "type": "hub",
-   "title": "conversation/ChannelService.java is a dependency hub",
-   "severity": 0.926,
-   "files": [
-    "src/main/java/de/tum/cit/aet/artemis/communication/service/conversation/ChannelService.java"
-   ],
-   "modules": [
-    "src/main/java/de/tum/cit/aet/artemis/communication"
-   ],
-   "evidence": {
-    "fan_in": 29,
-    "fan_out": 19,
-    "thresholds": [
-     15.0,
-     19.0
-    ]
-   },
-   "locations": [
-    {
-     "path": "src/main/java/de/tum/cit/aet/artemis/communication/service/conversation/ChannelService.java",
-     "start": 1,
-     "end": 1,
-     "why": "imported by and importing many files"
+     "end": 45,
+     "why": "imported by and importing many files",
+     "action": "16 files import it and it imports 23: split it by responsibility, starting with the imports that are only used by one part",
+     "code": "package de.tum.cit.aet.artemis.hyperion.service.worker.toolchain.javagradle.critic;"
     }
    ]
   },
@@ -3925,7 +5221,8 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/localvc/service/GitService.java",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -3951,7 +5248,8 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/localvc/service/LocalVCServletService.java",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -3977,7 +5275,8 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamRoomService.java",
      "start": 1,
      "end": 1,
-     "why": "single maintainer"
+     "why": "single maintainer",
+     "action": "Have a second person review or pair on the next changes to this file"
     }
    ]
   },
@@ -4017,31 +5316,95 @@
      "path": "src/main/webapp/app/foundation/pipes/artemis-date.pipe.ts",
      "start": 6,
      "end": 6,
-     "why": "depends on less stable weekdays.ts"
+     "why": "depends on less stable weekdays.ts",
+     "action": "Depend on an interface owned by app/foundation instead of importing weekdays.ts directly",
+     "code": "import { getDayTranslationKey } from 'app/tutorialgroup/shared/util/weekdays';",
+     "uses": [
+      130
+     ]
     },
     {
      "path": "src/main/webapp/app/foundation/pipes/feedback-content.pipe.ts",
      "start": 2,
      "end": 2,
-     "why": "depends on less stable feedback.model.ts"
+     "why": "depends on less stable feedback.model.ts",
+     "action": "Depend on an interface owned by app/foundation instead of importing feedback.model.ts directly",
+     "code": "import { Feedback } from 'app/assessment/shared/entities/feedback.model';",
+     "uses": [
+      17
+     ]
     },
     {
      "path": "src/main/webapp/app/foundation/service/base-api-http.service.ts",
      "start": 1,
      "end": 1,
-     "why": "depends on less stable metrics.model.ts"
+     "why": "depends on less stable metrics.model.ts",
+     "action": "Depend on an interface owned by app/foundation instead of importing metrics.model.ts directly",
+     "code": "import { HttpMethod } from 'app/admin/metrics/metrics.model';",
+     "uses": [
+      41,
+      120,
+      152,
+      182,
+      213,
+      244
+     ]
     },
     {
      "path": "src/main/webapp/app/foundation/service/file.service.ts",
      "start": 6,
      "end": 6,
-     "why": "depends on less stable programming-exercise.model.ts"
+     "why": "depends on less stable programming-exercise.model.ts",
+     "action": "Depend on an interface owned by app/foundation instead of importing programming-exercise.model.ts directly",
+     "code": "import { ProgrammingLanguage, ProjectType } from 'app/programming/shared/entities/programming-exercise.model';",
+     "uses": [
+      24
+     ]
     },
     {
      "path": "src/main/webapp/app/foundation/types/sidebar.ts",
      "start": 6,
      "end": 6,
-     "why": "depends on less stable conversation.model.ts"
+     "why": "depends on less stable conversation.model.ts",
+     "action": "Depend on an interface owned by app/foundation instead of importing conversation.model.ts directly",
+     "code": "import { ConversationDTO } from 'app/communication/shared/entities/conversation/conversation.model';",
+     "uses": [
+      173
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/foundation/types/sidebar.ts",
+     "start": 7,
+     "end": 7,
+     "why": "depends on less stable student-exam.model.ts",
+     "action": "Depend on an interface owned by app/foundation instead of importing student-exam.model.ts directly",
+     "code": "import { StudentExam } from 'app/exam/shared/entities/student-exam.model';",
+     "uses": [
+      141
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/foundation/util/course.util.ts",
+     "start": 1,
+     "end": 1,
+     "why": "depends on less stable course.model.ts",
+     "action": "Depend on an interface owned by app/foundation instead of importing course.model.ts directly",
+     "code": "import { Course } from 'app/course/shared/entities/course.model';",
+     "uses": [
+      10
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/foundation/util/markdown.util.ts",
+     "start": 1,
+     "end": 1,
+     "why": "depends on less stable quiz-question.model.ts",
+     "action": "Depend on an interface owned by app/foundation instead of importing quiz-question.model.ts directly",
+     "code": "import { ExerciseHintExplanationInterface } from 'app/quiz/shared/entities/quiz-question.model';",
+     "uses": [
+      53,
+      92
+     ]
     }
    ]
   },
@@ -4070,19 +5433,34 @@
      "path": "src/main/webapp/app/app.component.ts",
      "start": 20,
      "end": 20,
-     "why": "depends on less stable setup-passkey-modal.component.ts"
+     "why": "depends on less stable setup-passkey-modal.component.ts",
+     "action": "Depend on an interface owned by webapp/app instead of importing setup-passkey-modal.component.ts directly",
+     "code": "import { SetupPasskeyModalComponent } from 'app/course/overview/setup-passkey-modal/setup-passkey-modal.component';",
+     "uses": [
+      39
+     ]
     },
     {
      "path": "src/main/webapp/app/app.component.ts",
      "start": 7,
      "end": 7,
-     "why": "depends on less stable exam-participation.service.ts"
+     "why": "depends on less stable exam-participation.service.ts",
+     "action": "Depend on an interface owned by webapp/app instead of importing exam-participation.service.ts directly",
+     "code": "import { ExamParticipationService } from 'app/exam/overview/services/exam-participation.service';",
+     "uses": [
+      46
+     ]
     },
     {
      "path": "src/main/webapp/app/app.component.ts",
      "start": 11,
      "end": 11,
-     "why": "depends on less stable course-notification-popup-overlay.component.ts"
+     "why": "depends on less stable course-notification-popup-overlay.component.ts",
+     "action": "Depend on an interface owned by webapp/app instead of importing course-notification-popup-overlay.component.ts directly",
+     "code": "import { CourseNotificationPopupOverlayComponent } from 'app/notification/course-notification/course-notification-popup-overlay/course-notification-popup-overla",
+     "uses": [
+      36
+     ]
     }
    ]
   },
@@ -4117,39 +5495,82 @@
      "path": "src/main/webapp/app/core/home/home.component.ts",
      "start": 27,
      "end": 27,
-     "why": "depends on less stable lti-login-continuation.service.ts"
+     "why": "depends on less stable lti-login-continuation.service.ts",
+     "action": "Depend on an interface owned by app/core instead of importing lti-login-continuation.service.ts directly",
+     "code": "import { LtiLoginContinuationService } from 'app/lti/overview/lti13-exercise-launch/lti-login-continuation.service';",
+     "uses": [
+      62
+     ]
     },
     {
      "path": "src/main/webapp/app/core/legal/data-export/data-export.component.ts",
      "start": 10,
      "end": 10,
-     "why": "depends on less stable data-export.model.ts"
+     "why": "depends on less stable data-export.model.ts",
+     "action": "Depend on an interface owned by app/core instead of importing data-export.model.ts directly",
+     "code": "import { DataExport, DataExportState } from 'app/admin/admin-data-exports/data-export.model';",
+     "uses": [
+      35,
+      47,
+      48,
+      73,
+      82,
+      96
+     ]
     },
     {
      "path": "src/main/webapp/app/core/navbar/global-search/components/views/iris-answer/global-search-iris-answer.component.ts",
      "start": 8,
      "end": 8,
-     "why": "depends on less stable iris-logo.component.ts"
+     "why": "depends on less stable iris-logo.component.ts",
+     "action": "Depend on an interface owned by app/core instead of importing iris-logo.component.ts directly",
+     "code": "import { IrisLogoComponent, IrisLogoSize } from 'app/iris/overview/iris-logo/iris-logo.component';",
+     "uses": [
+      97,
+      190
+     ]
     },
     {
      "path": "src/main/webapp/app/core/navbar/global-search/components/views/iris-answer/global-search-iris-answer.component.ts",
      "start": 22,
      "end": 22,
-     "why": "depends on less stable lecture-deep-link.model.ts"
+     "why": "depends on less stable lecture-deep-link.model.ts",
+     "action": "Depend on an interface owned by app/core instead of importing lecture-deep-link.model.ts directly",
+     "code": "import { LECTURE_DEEP_LINK_NAVIGATION_STATE } from 'app/lecture/overview/course-lectures/lecture-deep-link.model';",
+     "uses": [
+      195,
+      689
+     ]
     },
     {
      "path": "src/main/webapp/app/core/navbar/navbar.component.ts",
      "start": 64,
      "end": 64,
-     "why": "depends on less stable hyperion-activity-tray.component.ts"
+     "why": "depends on less stable hyperion-activity-tray.component.ts",
+     "action": "Depend on an interface owned by app/core instead of importing hyperion-activity-tray.component.ts directly",
+     "code": "import { HyperionActivityTrayComponent } from 'app/hyperion/activity-tray/hyperion-activity-tray.component';",
+     "uses": [
+      97
+     ]
+    },
+    {
+     "path": "src/main/webapp/app/core/navbar/navbar.component.ts",
+     "start": 61,
+     "end": 61,
+     "why": "depends on less stable course-notification-overview.component.ts",
+     "action": "Depend on an interface owned by app/core instead of importing course-notification-overview.component.ts directly",
+     "code": "import { CourseNotificationOverviewComponent } from 'app/notification/course-notification/course-notification-overview/course-notification-overview.component';",
+     "uses": [
+      96
+     ]
     }
    ]
   },
   {
    "id": "571c14aa1e",
    "type": "violation",
-   "title": "Repository layer depends on service/web layer (58 imports)",
-   "severity": 0.884,
+   "title": "Repository layer depends on service/web layer (72 imports)",
+   "severity": 0.93,
    "files": [
     "src/main/java/de/tum/cit/aet/artemis/account/repository/ldap/LdapUserRepository.java",
     "src/main/java/de/tum/cit/aet/artemis/account/repository/oidc/DistributedOIDCAuthorizationRequestRepository.java",
@@ -4174,7 +5595,7 @@
    ],
    "evidence": {
     "rule": "Repository layer depends on service/web layer",
-    "violations": 58,
+    "violations": 72,
     "examples": [
      "src/main/java/de/tum/cit/aet/artemis/account/repository/ldap/LdapUserRepository.java -> src/main/java/de/tum/cit/aet/artemis/account/service/ldap/LdapUserDto.java",
      "src/main/java/de/tum/cit/aet/artemis/account/repository/oidc/DistributedOIDCAuthorizationRequestRepository.java -> src/main/java/de/tum/cit/aet/artemis/core/service/distributed/api/DistributedDataProvider.java",
@@ -4193,31 +5614,109 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/account/repository/ldap/LdapUserRepository.java",
      "start": 9,
      "end": 9,
-     "why": "imports LdapUserDto.java"
+     "why": "imports LdapUserDto.java",
+     "action": "Breaks 'Repository layer depends on service/web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.account.service.ldap.LdapUserDto;",
+     "uses": [
+      14
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/account/repository/oidc/DistributedOIDCAuthorizationRequestRepository.java",
      "start": 26,
      "end": 26,
-     "why": "imports DistributedDataProvider.java"
+     "why": "imports DistributedDataProvider.java",
+     "action": "Breaks 'Repository layer depends on service/web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.core.service.distributed.api.DistributedDataProvider;",
+     "uses": [
+      67,
+      73
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/account/repository/oidc/DistributedOIDCAuthorizationRequestRepository.java",
      "start": 27,
      "end": 27,
-     "why": "imports DistributedMap.java"
+     "why": "imports DistributedMap.java",
+     "action": "Breaks 'Repository layer depends on service/web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.core.service.distributed.api.map.DistributedMap;",
+     "uses": [
+      71
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/account/repository/passkey/DistributedHttpSessionPublicKeyCredentialCreationOptionsRepository.java",
      "start": 21,
      "end": 21,
-     "why": "imports DistributedDataProvider.java"
+     "why": "imports DistributedDataProvider.java",
+     "action": "Breaks 'Repository layer depends on service/web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.core.service.distributed.api.DistributedDataProvider;",
+     "uses": [
+      54,
+      69
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/account/repository/passkey/DistributedHttpSessionPublicKeyCredentialCreationOptionsRepository.java",
      "start": 22,
      "end": 22,
-     "why": "imports DistributedMap.java"
+     "why": "imports DistributedMap.java",
+     "action": "Breaks 'Repository layer depends on service/web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.core.service.distributed.api.map.DistributedMap;",
+     "uses": [
+      62,
+      79
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/account/repository/passkey/DistributedPublicKeyCredentialRequestOptionsRepository.java",
+     "start": 28,
+     "end": 28,
+     "why": "imports DistributedDataProvider.java",
+     "action": "Breaks 'Repository layer depends on service/web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.core.service.distributed.api.DistributedDataProvider;",
+     "uses": [
+      69,
+      75
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/account/repository/passkey/DistributedPublicKeyCredentialRequestOptionsRepository.java",
+     "start": 29,
+     "end": 29,
+     "why": "imports DistributedMap.java",
+     "action": "Breaks 'Repository layer depends on service/web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.core.service.distributed.api.map.DistributedMap;",
+     "uses": [
+      73
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/assessment/repository/ParticipantScoreRepository.java",
+     "start": 24,
+     "end": 24,
+     "why": "imports ParticipantScoreScheduleService.java",
+     "action": "Breaks 'Repository layer depends on service/web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.assessment.service.ParticipantScoreScheduleService;",
+     "uses": []
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/atlas/repository/LearningPathRepository.java",
+     "start": 19,
+     "end": 19,
+     "why": "imports LearningPathRepositoryService.java",
+     "action": "Breaks 'Repository layer depends on service/web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.atlas.service.learningpath.LearningPathRepositoryService;",
+     "uses": []
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/exercise/repository/ExerciseRepository.java",
+     "start": 25,
+     "end": 25,
+     "why": "imports ExamResource.java",
+     "action": "Breaks 'Repository layer depends on service/web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.exam.web.ExamResource;",
+     "uses": []
     }
    ]
   },
@@ -4281,31 +5780,110 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/account/service/AccountService.java",
      "start": 21,
      "end": 21,
-     "why": "imports AccountResource.java"
+     "why": "imports AccountResource.java",
+     "action": "Breaks 'Service layer depends on web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.account.web.AccountResource;",
+     "uses": []
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/account/service/AccountService.java",
      "start": 28,
      "end": 28,
-     "why": "imports PublicAccountResource.java"
+     "why": "imports PublicAccountResource.java",
+     "action": "Breaks 'Service layer depends on web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.core.web.open.PublicAccountResource;",
+     "uses": []
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/assessment/service/AssessmentService.java",
      "start": 31,
      "end": 31,
-     "why": "imports ResultWebsocketService.java"
+     "why": "imports ResultWebsocketService.java",
+     "action": "Breaks 'Service layer depends on web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.assessment.web.ResultWebsocketService;",
+     "uses": [
+      78,
+      83
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/assessment/service/AssessmentUploadResultService.java",
      "start": 30,
      "end": 30,
-     "why": "imports ResultWebsocketService.java"
+     "why": "imports ResultWebsocketService.java",
+     "action": "Breaks 'Service layer depends on web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.assessment.web.ResultWebsocketService;",
+     "uses": [
+      53,
+      76
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/assessment/service/AthenaFeedbackScheduler.java",
      "start": 11,
      "end": 11,
-     "why": "imports ResultWebsocketService.java"
+     "why": "imports ResultWebsocketService.java",
+     "action": "Breaks 'Service layer depends on web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.assessment.web.ResultWebsocketService;",
+     "uses": [
+      22,
+      24
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/assessment/service/ResultService.java",
+     "start": 55,
+     "end": 55,
+     "why": "imports ResultWebsocketService.java",
+     "action": "Breaks 'Service layer depends on web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.assessment.web.ResultWebsocketService;",
+     "uses": [
+      103,
+      150
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/exam/service/ExamDeletionService.java",
+     "start": 45,
+     "end": 45,
+     "why": "imports ExamWebsocketTopics.java",
+     "action": "Breaks 'Service layer depends on web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.exam.web.ExamWebsocketTopics;",
+     "uses": [
+      185,
+      229
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/exercise/service/ExerciseDeletionService.java",
+     "start": 43,
+     "end": 43,
+     "why": "imports ExerciseWebsocketTopics.java",
+     "action": "Breaks 'Service layer depends on web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.exercise.web.ExerciseWebsocketTopics;",
+     "uses": [
+      266
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/exercise/service/team/TeamService.java",
+     "start": 32,
+     "end": 32,
+     "why": "imports TeamResource.java",
+     "action": "Breaks 'Service layer depends on web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.exercise.web.TeamResource;",
+     "uses": [
+      129
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/iris/service/pyris/PyrisConnectorService.java",
+     "start": 53,
+     "end": 53,
+     "why": "imports PyrisInternalStatusUpdateResource.java",
+     "action": "Breaks 'Service layer depends on web layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.iris.web.internal.PyrisInternalStatusUpdateResource;",
+     "uses": []
     }
    ],
    "explanation": {
@@ -4375,31 +5953,112 @@
      "path": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/BonusStrategy.java",
      "start": 9,
      "end": 9,
-     "why": "imports GradingScaleRepository.java"
+     "why": "imports GradingScaleRepository.java",
+     "action": "Breaks 'Domain layer depends on service/web/repository layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.assessment.repository.GradingScaleRepository;",
+     "uses": [
+      17,
+      25,
+      56
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/IBonusStrategy.java",
      "start": 4,
      "end": 4,
-     "why": "imports GradingScaleRepository.java"
+     "why": "imports GradingScaleRepository.java",
+     "action": "Breaks 'Domain layer depends on service/web/repository layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.assessment.repository.GradingScaleRepository;",
+     "uses": [
+      8
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/ParticipantScore.java",
      "start": 28,
      "end": 28,
-     "why": "imports ParticipantScoreScheduleService.java"
+     "why": "imports ParticipantScoreScheduleService.java",
+     "action": "Breaks 'Domain layer depends on service/web/repository layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.assessment.service.ParticipantScoreScheduleService;",
+     "uses": []
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Result.java",
      "start": 53,
      "end": 53,
-     "why": "imports ExerciseDateService.java"
+     "why": "imports ExerciseDateService.java",
+     "action": "Breaks 'Domain layer depends on service/web/repository layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.exercise.service.ExerciseDateService;",
+     "uses": [
+      293
+     ]
     },
     {
      "path": "src/main/java/de/tum/cit/aet/artemis/core/domain/FileUpload.java",
      "start": 10,
      "end": 10,
-     "why": "imports FileUploadScheduleService.java"
+     "why": "imports FileUploadScheduleService.java",
+     "action": "Breaks 'Domain layer depends on service/web/repository layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.core.service.file.FileUploadScheduleService;",
+     "uses": []
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/exam/domain/event/ExamLiveEvent.java",
+     "start": 22,
+     "end": 22,
+     "why": "imports ExamLiveEventsService.java",
+     "action": "Breaks 'Domain layer depends on service/web/repository layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.exam.service.ExamLiveEventsService;",
+     "uses": []
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/exercise/domain/TeamAssignmentConfig.java",
+     "start": 18,
+     "end": 18,
+     "why": "imports TeamAssignmentConfigConstraints.java",
+     "action": "Breaks 'Domain layer depends on service/web/repository layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.exercise.web.TeamAssignmentConfigConstraints;",
+     "uses": [
+      25
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/fileupload/domain/FileUploadSubmission.java",
+     "start": 17,
+     "end": 17,
+     "why": "imports FileService.java",
+     "action": "Breaks 'Domain layer depends on service/web/repository layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.core.service.FileService;",
+     "uses": [
+      39
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/iris/domain/message/IrisMessage.java",
+     "start": 31,
+     "end": 31,
+     "why": "imports PyrisActivityDTO.java",
+     "action": "Breaks 'Domain layer depends on service/web/repository layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.iris.service.pyris.dto.status.PyrisActivityDTO;",
+     "uses": [
+      107,
+      211,
+      215
+     ]
+    },
+    {
+     "path": "src/main/java/de/tum/cit/aet/artemis/iris/domain/message/IrisMessageToolActivityConverter.java",
+     "start": 16,
+     "end": 16,
+     "why": "imports PyrisActivityDTO.java",
+     "action": "Breaks 'Domain layer depends on service/web/repository layer': remove this import or move the code to an allowed layer",
+     "code": "import de.tum.cit.aet.artemis.iris.service.pyris.dto.status.PyrisActivityDTO;",
+     "uses": [
+      19,
+      26,
+      39,
+      44
+     ]
     }
    ]
   }

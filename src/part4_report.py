@@ -241,14 +241,14 @@ def write_md(r, path):
               f"(high-impact: {it['high_impact_bugs']}; by type: {it['bug_types']})", "",
               ex.get("judgement", ""), "", f"**Why it matters:** {ex.get('why_it_matters', '')}",
               f"**Suggested action:** {ex.get('suggested_action', '')}", "", "Evidence:"]
-        L += [f"- `{l['path']}` lines {l['start']}-{l['end']}: {l['why']}" for l in it["locations"][:5]]
+        L += [f"- `{l['path']}` lines {l['start']}-{l['end']}: {l.get('action') or l['why']}" for l in it["locations"][:5]]
         L.append("")
     L += ["## Quick wins", ""]
     for it in r["quick_wins"]:
         ex = it.get("explanation", {})
         L += [f"### {it['title']}", ex.get("judgement", ""), "",
               f"**Suggested action:** {ex.get('suggested_action', '')}", "", "Evidence:"]
-        L += [f"- `{l['path']}` line {l['start']}: {l['why']}" for l in it["locations"][:5]]
+        L += [f"- `{l['path']}` line {l['start']}: {l.get('action') or l['why']}" for l in it["locations"][:5]]
         L.append("")
     L += ["## Sections", "", "| Module | Files | Bug fixes | Structure | Change risk | Knowledge | Rules |",
           "|---|---|---|---|---|---|---|"]

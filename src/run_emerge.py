@@ -11,7 +11,7 @@ IGNORE_DIRS = ["node_modules", "__pycache__", "__tests__", "__mocks__", "migrati
 IGNORE_FILES = [".spec.ts", ".test.ts", ".test.tsx", ".stories.tsx", ".d.ts", "_test.go"]
 
 def main(name):
-    analyses = yaml.safe_load(open(ROOT / "configs" / "analyses.yaml"))[name]
+    analyses = yaml.safe_load(open(ROOT / "configs" / "analyses.yaml"))[name.split("@")[0]]
     for part, cfg in analyses.items():
         lang, exts = EMERGE_LANG[cfg["lang"]]
         out = ROOT / "data" / name / "emerge" / part
