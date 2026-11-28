@@ -38,7 +38,7 @@ superset-frontend/scripts,8,1007,38,5,243,0.132,0,0,0.0,-1
 superset-frontend/scripts/internal,2,250,3,0,42,0.0,0,0,0.0,-1
 superset-frontend/spec/helpers,21,934,62,13,191,0.21,0,0,0.0,-1
 superset-frontend/src,7,494,53,11,70,0.208,10,6,0.375,0
-superset-frontend/src/SqlLab,61,12466,699,206,1888,0.295,7,13,0.65,0
+superset-frontend/src/SqlLab,61,12466,697,204,1888,0.293,7,13,0.65,0
 superset-frontend/src/chartCustomizations,29,1201,57,13,174,0.228,2,5,0.714,0
 superset-frontend/src/components,179,24597,1168,333,4170,0.285,13,19,0.594,0
 superset-frontend/src/core,24,2379,89,16,513,0.18,8,7,0.467,0
@@ -99,7 +99,7 @@ superset/queries,8,633,38,24,38,0.632,3,12,0.8,1
 superset/realtime,2,35,2,0,9,0.0,2,2,0.5,1
 superset/reports,21,3570,144,53,473,0.368,9,13,0.591,1
 superset/row_level_security,3,436,15,9,24,0.6,1,8,0.889,1
-superset/security,10,5724,207,122,1370,0.589,15,17,0.531,1
+superset/security,10,5724,206,121,1370,0.587,15,17,0.531,1
 superset/semantic_layers,28,6753,152,104,1611,0.684,15,14,0.483,1
 superset/sql,20,5810,191,123,1502,0.644,20,7,0.259,1
 superset/sql_validators,4,245,13,1,29,0.077,2,3,0.6,1

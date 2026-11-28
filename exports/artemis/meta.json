@@ -12,6 +12,58 @@
  "file_changes": 123754,
  "schema_version": 1,
  "bugfix_share": 0.185,
+ "maintenance_mix": {
+  "before": {
+   "perfective": 0.253,
+   "other": 0.221,
+   "corrective": 0.208,
+   "adaptive": 0.196,
+   "preventive": 0.122
+  },
+  "after": {
+   "perfective": 0.246,
+   "other": 0.243,
+   "corrective": 0.196,
+   "adaptive": 0.188,
+   "preventive": 0.127
+  },
+  "recent": {
+   "other": 0.405,
+   "perfective": 0.17,
+   "corrective": 0.157,
+   "preventive": 0.139,
+   "adaptive": 0.13
+  }
+ },
+ "bug_type_mix": {
+  "before": {
+   "other": 199,
+   "ui": 75,
+   "data": 36,
+   "performance": 7,
+   "concurrency": 7,
+   "crash": 7,
+   "security": 2
+  },
+  "after": {
+   "other": 163,
+   "ui": 62,
+   "data": 27,
+   "crash": 11,
+   "performance": 5,
+   "concurrency": 4,
+   "security": 2
+  },
+  "recent": {
+   "other": 154,
+   "ui": 67,
+   "data": 33,
+   "concurrency": 9,
+   "security": 9,
+   "crash": 6,
+   "performance": 6
+  }
+ },
  "web_url": "https://github.com/ls1intum/Artemis",
  "files": 6974,
  "modules": 71,

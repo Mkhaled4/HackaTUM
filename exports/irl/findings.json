@@ -40,13 +40,7 @@
      "end": 1,
      "why": "co-changed 6 times"
     }
-   ],
-   "explanation": {
-    "judgement": "`AbstractFieldEditorOverlayPage.java` and `RecordLangGenerator.xtend` were changed together six times, but static analysis found no dependency between them. The available excerpts show only their headers at line 1, so the evidence suggests possible hidden coupling but does not establish it.",
-    "why_it_matters": "Repeated co-changes may indicate a relationship that static dependency analysis does not capture, though the reported confidence is 0.67.",
-    "suggested_action": "Review the six paired changes to these files and determine whether they reflect a shared behavior that should be documented or tested.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "bf2f46e20b",
@@ -62,12 +56,19 @@
    "evidence": {
     "commits": 28,
     "bugfixes": 10,
+    "bugfix_share": 0.357,
+    "high_impact_bugs": 1,
     "churn": 2417,
     "authors": 2,
     "ccn_total": 81,
     "ccn_max": 8,
     "nloc": 539,
-    "functions": 32
+    "functions": 32,
+    "bug_types": {
+     "crash": 1,
+     "ui": 2,
+     "other": 7
+    }
    },
    "locations": [
     {
@@ -78,9 +79,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`KiekerArchitectureExecutionDiagramSynthesis.xtend` has substantial churn (2,417 lines across 28 commits), 81 total complexity points, and 88% of focused commits came from one author. Its most complex function, `createLinkInterComponentDataflowStorage`, handles read and write flow connections at lines 441\u2013476, while only 4% of file-changing commits included tests.",
-    "why_it_matters": "The combination of frequent, complex changes, concentrated ownership, and little test-associated churn increases the risk that changes to this visualization logic are difficult to review and verify.",
-    "suggested_action": "Add focused tests for the read- and write-flow connection behavior in `createLinkInterComponentDataflowStorage` (lines 441\u2013476).",
+    "judgement": "Treat `kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend` as a P2 review target: it has 28 commits, 2,417 lines of churn, and 10 bug fixes, while 88% of focused commits came from one author and only 4% changed tests. In `createLinkInterComponentDataflowStorage`, lines 452\u2013455 check `requiredPort` for null before creating a connection, but lines 471\u2013473 do not.",
+    "why_it_matters": "Frequent, largely untested changes to this hotspot increase the chance that defects in its dataflow connection logic go unnoticed.",
+    "suggested_action": "Add a regression test for the read-flow path where no matching `requiredPort` exists, and guard the `createConnection` call at line 473 accordingly.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -98,12 +99,18 @@
    "evidence": {
     "commits": 22,
     "bugfixes": 8,
+    "bugfix_share": 0.364,
+    "high_impact_bugs": 0,
     "churn": 937,
     "authors": 2,
     "ccn_total": 78,
     "ccn_max": 11,
     "nloc": 368,
-    "functions": 30
+    "functions": 30,
+    "bug_types": {
+     "ui": 2,
+     "other": 6
+    }
    },
    "locations": [
     {
@@ -114,9 +121,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`AbstractKiekerArchitectureDiagramSynthesis.xtend` is a maintenance hotspot: it has 22 commits, 937 lines of churn, and 8 bug fixes; its `lookupColor` function has complexity 11 (lines 432\u2013453). History also shows 95% of focused commits came from one author and only 5% of changes included tests.",
-    "why_it_matters": "Frequent, complex changes with concentrated ownership and little test coverage make regressions harder to catch and maintain.",
-    "suggested_action": "Add focused tests for `lookupColor` in the visualization test suite, covering its default-color and matching-rule branches (lines 432\u2013453).",
+    "judgement": "This file is a maintenance hotspot: it has 22 commits, 937 lines of churn, 8 bug fixes, and aggregate complexity of 78 (maximum 11) across 368 NLOC; its most complex function, `lookupColor`, contains nested fallback and rule-selection branches (lines 432\u2013453). Work is concentrated in one author (95% of focused commits), and only 5% of the file\u2019s 22 commits touched tests.",
+    "why_it_matters": "Frequent changes with limited test changes and concentrated ownership increase the maintenance burden for this code.",
+    "suggested_action": "Add focused tests for `lookupColor`\u2019s source, rules, and mapping fallbacks and its odd/even color results, covering the branches in lines 432\u2013453.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -134,12 +141,17 @@
    "evidence": {
     "commits": 13,
     "bugfixes": 6,
+    "bugfix_share": 0.462,
+    "high_impact_bugs": 0,
     "churn": 316,
     "authors": 1,
     "ccn_total": 68,
     "ccn_max": 12,
     "nloc": 324,
-    "functions": 20
+    "functions": 20,
+    "bug_types": {
+     "other": 6
+    }
    },
    "locations": [
     {
@@ -150,9 +162,9 @@
     }
    ],
    "explanation": {
-    "judgement": "JarModelResource.xtend is a hotspot, with 13 commits, 6 bugfixes, and 316 lines of churn; it has 324 NLOC, 20 functions, and total CCN 68. Its most complex function is createAttributes (CCN 12), which branches between constant and property creation and handles null types separately (JarModelResource.xtend:328\u2013363).",
-    "why_it_matters": "The repeated changes and concentrated branching make createAttributes a specific, evidence-backed place to review for maintainability.",
-    "suggested_action": "Refactor createAttributes (JarModelResource.xtend:328\u2013363) into separate helpers for constant and property creation.",
+    "judgement": "`kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend` is a maintenance hotspot: it had 13 commits, 316 lines of churn, and 6 bug fixes, while `createAttributes` has complexity 12 (lines 328\u2013363). The method branches between constant and property creation and handles null types with errors (lines 330\u2013360); the history reports no high-impact bugs.",
+    "why_it_matters": "Frequent changes and bug fixes in this complex method make it a reasonable target for focused review, even though the reported high-impact bug count is zero.",
+    "suggested_action": "Add focused tests for `createAttributes` covering its constant/property selection and null-type error paths (lines 330\u2013360).",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -170,12 +182,17 @@
    "evidence": {
     "commits": 11,
     "bugfixes": 2,
+    "bugfix_share": 0.182,
+    "high_impact_bugs": 0,
     "churn": 174,
     "authors": 1,
     "ccn_total": 88,
     "ccn_max": 23,
     "nloc": 295,
-    "functions": 26
+    "functions": 26,
+    "bug_types": {
+     "other": 2
+    }
    },
    "locations": [
     {
@@ -200,12 +217,17 @@
    "evidence": {
     "commits": 16,
     "bugfixes": 5,
+    "bugfix_share": 0.312,
+    "high_impact_bugs": 0,
     "churn": 1004,
     "authors": 1,
     "ccn_total": 30,
     "ccn_max": 6,
     "nloc": 177,
-    "functions": 14
+    "functions": 14,
+    "bug_types": {
+     "other": 5
+    }
    },
    "locations": [
     {
@@ -214,13 +236,7 @@
      "end": 108,
      "why": "most complex function AspectLangGenerator::runGenerators (complexity 6)"
     }
-   ],
-   "explanation": {
-    "judgement": "`kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend` is a hotspot: history records 16 commits, 5 bugfixes, and 1004 lines of churn, while only 19% of commits were shared with tests. In `runGenerators` (lines 77\u2013108), the code builds an intermediate model and dispatches advice and pointcut generators based on preferences (lines 82\u2013104).",
-    "why_it_matters": "Frequent changes with limited test overlap in code that coordinates multiple generation paths make regressions harder to detect.",
-    "suggested_action": "Add tests for `runGenerators` covering a missing aspect model and enabled versus disabled advice and configuration generators.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "77c054bb61",
@@ -236,12 +252,15 @@
    "evidence": {
     "commits": 11,
     "bugfixes": 0,
+    "bugfix_share": 0.0,
+    "high_impact_bugs": 0,
     "churn": 129,
     "authors": 2,
     "ccn_total": 40,
     "ccn_max": 8,
     "nloc": 286,
-    "functions": 19
+    "functions": 19,
+    "bug_types": {}
    },
    "locations": [
     {
@@ -266,12 +285,17 @@
    "evidence": {
     "commits": 14,
     "bugfixes": 3,
+    "bugfix_share": 0.214,
+    "high_impact_bugs": 0,
     "churn": 294,
     "authors": 1,
     "ccn_total": 27,
     "ccn_max": 8,
     "nloc": 107,
-    "functions": 7
+    "functions": 7,
+    "bug_types": {
+     "other": 3
+    }
    },
    "locations": [
     {
@@ -282,9 +306,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend` is a maintenance hotspot: it has 14 commits, 3 bugfixes, 294 lines of churn, and aggregate CCN 27 (maximum 8) across 107 NLOC and 7 functions. Its most complex function, `isSupported` (lines 53\u201387), handles malformed, open-ended, and bounded version ranges through multiple branches.",
-    "why_it_matters": "Changes to this version-range logic may be harder to review because `isSupported` has the file\u2019s highest reported complexity and the file has a history of bugfixes.",
-    "suggested_action": "Add focused tests for malformed ranges, open-ended ranges, bounded ranges, and version-boundary comparisons in `isSupported`.",
+    "judgement": "`kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend` is a P2 hotspot: it had 14 commits, 294 lines of churn, and 3 bug fixes (21.4% of commits), with one author. Its most complex function, `isSupported` (lines 53\u201387), handles open and closed version ranges with branching logic; the history reports no high-impact bugs.",
+    "why_it_matters": "Frequent changes and branching range parsing make `isSupported` a focused area to check for regressions when version-range behavior changes.",
+    "suggested_action": "Add focused tests for `isSupported` covering open-ended ranges, closed ranges, and malformed ranges.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -302,12 +326,18 @@
    "evidence": {
     "commits": 33,
     "bugfixes": 11,
+    "bugfix_share": 0.333,
+    "high_impact_bugs": 1,
     "churn": 671,
     "authors": 2,
     "ccn_total": 22,
     "ccn_max": 11,
     "nloc": 182,
-    "functions": 6
+    "functions": 6,
+    "bug_types": {
+     "crash": 1,
+     "other": 10
+    }
    },
    "locations": [
     {
@@ -318,9 +348,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`EventTypeGenerator.xtend` is a churn hotspot (33 commits, 671 lines of churn, and 11 bugfixes), and its most complex function, `createSizeConstant`, has complexity 11 (lines 234\u2013251). One author accounts for 93% of focused commits, and only 15% of the file\u2019s commits also changed tests.",
-    "why_it_matters": "Frequent, complex changes concentrated in one maintainer\u2019s work and rarely accompanied by test changes make this file a clear maintenance and verification risk.",
-    "suggested_action": "Add or update tests covering `createSizeConstant` for each supported base type and enumeration before the next change to `EventTypeGenerator.xtend`.",
+    "judgement": "`record/EventTypeGenerator.xtend` is a P2 hotspot: its history shows 33 commits, 11 bug fixes, and 671 lines of churn, while `createSizeConstant` has complexity 11 (`kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend:234-251`). The file is mostly maintained by one author, and only 15% of its changes include tests.",
+    "why_it_matters": "Frequent fixes and limited test coverage increase the risk that changes to this complex generator function introduce regressions.",
+    "suggested_action": "Add unit tests for `createSizeConstant` covering each supported base type and enumerations (`kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend:234-250`).",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -338,12 +368,17 @@
    "evidence": {
     "commits": 9,
     "bugfixes": 2,
+    "bugfix_share": 0.222,
+    "high_impact_bugs": 0,
     "churn": 210,
     "authors": 2,
     "ccn_total": 43,
     "ccn_max": 8,
     "nloc": 285,
-    "functions": 18
+    "functions": 18,
+    "bug_types": {
+     "other": 2
+    }
    },
    "locations": [
     {
@@ -352,7 +387,13 @@
      "end": 176,
      "why": "most complex function DisplayModelComponentCreator::createProvidedPorts4Operation2OperationDataflows (complexity 8)"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "`DisplayModelComponentCreator.xtend` is a P2 hotspot, with 9 commits, 210 lines of churn, and 2 bug fixes; no high-impact bugs are recorded. Its most complex function, `createProvidedPorts4Operation2OperationDataflows`, has complexity 8 and filters operations before creating or updating ports (`DisplayModelComponentCreator.xtend:145-173`).",
+    "why_it_matters": "The function combines operation filtering with port mutation, so its repeated changes and recorded bug fixes make this logic worth targeted review.",
+    "suggested_action": "Add focused tests for the existing-port update and new-port creation branches at `DisplayModelComponentCreator.xtend:163-172`.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "d4e8921371",
@@ -368,12 +409,17 @@
    "evidence": {
     "commits": 9,
     "bugfixes": 3,
+    "bugfix_share": 0.333,
+    "high_impact_bugs": 0,
     "churn": 286,
     "authors": 2,
     "ccn_total": 30,
     "ccn_max": 10,
     "nloc": 119,
-    "functions": 8
+    "functions": 8,
+    "bug_types": {
+     "other": 3
+    }
    },
    "locations": [
     {
@@ -382,7 +428,13 @@
      "end": 173,
      "why": "most complex function GenericDeserializationConstructorTemplate::createDefaultValue (complexity 10)"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "Treat `GenericDeserializationConstructorTemplate.xtend` as a P2 maintenance hotspot: it has 286 lines of churn across 9 commits, and 3 commits were bug fixes. Its most complex function, `createDefaultValue`, has complexity 10 and selects defaults for base types and the first enum literal (lines 158\u2013172).",
+    "why_it_matters": "The combination of repeated changes and concentrated complexity makes this file a reasonable target for focused review, although the findings report no high-impact bugs.",
+    "suggested_action": "Add focused tests for `createDefaultValue` covering each base type and enum default selection in `kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/GenericDeserializationConstructorTemplate.xtend`.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "4d901557d5",
@@ -398,12 +450,17 @@
    "evidence": {
     "commits": 13,
     "bugfixes": 3,
+    "bugfix_share": 0.231,
+    "high_impact_bugs": 0,
     "churn": 348,
     "authors": 1,
     "ccn_total": 13,
     "ccn_max": 3,
     "nloc": 218,
-    "functions": 8
+    "functions": 8,
+    "bug_types": {
+     "other": 3
+    }
    },
    "locations": [
     {
@@ -428,12 +485,17 @@
    "evidence": {
     "commits": 10,
     "bugfixes": 2,
+    "bugfix_share": 0.2,
+    "high_impact_bugs": 0,
     "churn": 461,
     "authors": 2,
     "ccn_total": 17,
     "ccn_max": 3,
     "nloc": 91,
-    "functions": 8
+    "functions": 8,
+    "bug_types": {
+     "other": 2
+    }
    },
    "locations": [
     {
@@ -458,12 +520,17 @@
    "evidence": {
     "commits": 10,
     "bugfixes": 1,
+    "bugfix_share": 0.1,
+    "high_impact_bugs": 0,
     "churn": 245,
     "authors": 2,
     "ccn_total": 17,
     "ccn_max": 10,
     "nloc": 89,
-    "functions": 5
+    "functions": 5,
+    "bug_types": {
+     "other": 1
+    }
    },
    "locations": [
     {
@@ -488,12 +555,17 @@
    "evidence": {
     "commits": 12,
     "bugfixes": 4,
+    "bugfix_share": 0.333,
+    "high_impact_bugs": 0,
     "churn": 126,
     "authors": 1,
     "ccn_total": 13,
     "ccn_max": 10,
     "nloc": 74,
-    "functions": 3
+    "functions": 3,
+    "bug_types": {
+     "other": 4
+    }
    },
    "locations": [
     {
@@ -504,9 +576,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`main/EventTypeGenerator.xtend` is a change hotspot, with 12 commits, 4 bugfixes, and 126 lines of churn; its three functions have a total CCN of 13 and maximum CCN of 10. Only 17% of its changes were shared with tests, and `valueSerializerName` is the most complex function (complexity 10; lines 105\u2013122).",
-    "why_it_matters": "Frequent, complex changes with little accompanying test activity make this file a focused area for review and verification.",
-    "suggested_action": "Add or update tests covering each type-to-serializer mapping in `valueSerializerName` at `main/EventTypeGenerator.xtend:105\u2013122`.",
+    "judgement": "`kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend` is a change hotspot: it had 12 commits, 126 lines of churn, and 4 bug-fix commits; its most complex function, `valueSerializerName`, has complexity 10 (lines 105\u2013122). Only 17% of its changes were shared with tests, so this warrants focused review but does not establish a specific defect.",
+    "why_it_matters": "The type-to-serializer mapping in `valueSerializerName` (lines 107\u2013121) handles multiple base types and enumerations, while the history indicates limited test changes alongside frequent edits.",
+    "suggested_action": "Add or update tests covering each base-type and enumeration branch in `valueSerializerName` (lines 107\u2013121).",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -524,12 +596,17 @@
    "evidence": {
     "commits": 7,
     "bugfixes": 2,
+    "bugfix_share": 0.286,
+    "high_impact_bugs": 0,
     "churn": 250,
     "authors": 1,
     "ccn_total": 29,
     "ccn_max": 4,
     "nloc": 102,
-    "functions": 15
+    "functions": 15,
+    "bug_types": {
+     "other": 2
+    }
    },
    "locations": [
     {
@@ -538,7 +615,13 @@
      "end": 206,
      "why": "most complex function PropertyResolution::containsProperty (complexity 4)"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "`kieker.develop.rl/src/kieker/develop/rl/typing/PropertyResolution.xtend` is a P2 hotspot with 7 commits, 250 lines of churn, and 2 bug fixes. Its `containsProperty` function returns true only when both property names and type names match (lines 200\u2013206).",
+    "why_it_matters": "Changes to this matching condition can affect whether a property is considered present (`PropertyResolution.xtend`, lines 201\u2013205).",
+    "suggested_action": "Add or review tests for `containsProperty` covering matching and differing property names and type names.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "b4b8a9c0be",
@@ -554,12 +637,17 @@
    "evidence": {
     "commits": 6,
     "bugfixes": 1,
+    "bugfix_share": 0.167,
+    "high_impact_bugs": 0,
     "churn": 473,
     "authors": 1,
     "ccn_total": 45,
     "ccn_max": 12,
     "nloc": 245,
-    "functions": 10
+    "functions": 10,
+    "bug_types": {
+     "other": 1
+    }
    },
    "locations": [
     {
@@ -584,12 +672,17 @@
    "evidence": {
     "commits": 6,
     "bugfixes": 2,
+    "bugfix_share": 0.333,
+    "high_impact_bugs": 0,
     "churn": 179,
     "authors": 1,
     "ccn_total": 43,
     "ccn_max": 12,
     "nloc": 225,
-    "functions": 13
+    "functions": 13,
+    "bug_types": {
+     "other": 2
+    }
    },
    "locations": [
     {
@@ -614,12 +707,15 @@
    "evidence": {
     "commits": 7,
     "bugfixes": 0,
+    "bugfix_share": 0.0,
+    "high_impact_bugs": 0,
     "churn": 104,
     "authors": 1,
     "ccn_total": 19,
     "ccn_max": 5,
     "nloc": 74,
-    "functions": 8
+    "functions": 8,
+    "bug_types": {}
    },
    "locations": [
     {
@@ -644,12 +740,17 @@
    "evidence": {
     "commits": 21,
     "bugfixes": 4,
+    "bugfix_share": 0.19,
+    "high_impact_bugs": 0,
     "churn": 389,
     "authors": 1,
     "ccn_total": 10,
     "ccn_max": 5,
     "nloc": 83,
-    "functions": 5
+    "functions": 5,
+    "bug_types": {
+     "other": 4
+    }
    },
    "locations": [
     {
@@ -660,9 +761,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend` is a maintenance hotspot: history records 21 commits, 4 bugfixes, and 389 lines of churn. Its `runGenerators` function has complexity 5 and handles preference and header setup, type collection, and generator dispatch (lines 66\u2013105).",
-    "why_it_matters": "Frequent changes and bugfixes in this function make it a focused area for careful review when modifying generation behavior.",
-    "suggested_action": "Add focused tests for `runGenerators` that verify active outlet configurations receive the expected types, header, and version parameters.",
+    "judgement": "`RecordLangGenerator.xtend` is a maintenance hotspot: it changed in 21 commits with 389 lines of churn, including 4 bug fixes, and `runGenerators` has complexity 5 (lines 66\u2013108). The function handles active configurations, builds a type list, and dispatches generation (lines 77\u2013105).",
+    "why_it_matters": "Repeated changes and bug fixes in this function make it a reasonable P2 candidate for focused maintenance, although the analysis reports no high-impact bugs.",
+    "suggested_action": "Refactor `runGenerators` by extracting type-list construction from generator dispatch in `kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend` (lines 91\u2013105).",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -680,12 +781,17 @@
    "evidence": {
     "commits": 9,
     "bugfixes": 4,
+    "bugfix_share": 0.444,
+    "high_impact_bugs": 0,
     "churn": 95,
     "authors": 1,
     "ccn_total": 12,
     "ccn_max": 4,
     "nloc": 66,
-    "functions": 4
+    "functions": 4,
+    "bug_types": {
+     "other": 4
+    }
    },
    "locations": [
     {
@@ -694,13 +800,7 @@
      "end": 66,
      "why": "most complex function ConstantConstructionTemplates::createDefaultConstants (complexity 4)"
     }
-   ],
-   "explanation": {
-    "judgement": "`record/ConstantConstructionTemplates.xtend` is a maintenance hotspot: it has 9 commits, 4 bugfixes, and 95 lines of churn. In `createDefaultConstants` (lines 53\u201366), the code filters properties by value or string type and size, then emits constants; its complexity is 4.",
-    "why_it_matters": "The repeated changes and bugfixes make this template a reasonable focus for preventing regressions in default-constant generation.",
-    "suggested_action": "Add focused tests for `createDefaultConstants` covering valued properties, unsized strings, and properties that should be excluded.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "c63a1cbc2c",
@@ -728,9 +828,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`AbstractKiekerArchitectureDiagramSynthesis.xtend` is a maintenance hotspot: it has 22 commits, 937 lines of churn, and 8 bug fixes; its `lookupColor` function has complexity 11 (lines 432\u2013453). History also shows 95% of focused commits came from one author and only 5% of changes included tests.",
-    "why_it_matters": "Frequent, complex changes with concentrated ownership and little test coverage make regressions harder to catch and maintain.",
-    "suggested_action": "Add focused tests for `lookupColor` in the visualization test suite, covering its default-color and matching-rule branches (lines 432\u2013453).",
+    "judgement": "This file is a maintenance hotspot: it has 22 commits, 937 lines of churn, 8 bug fixes, and aggregate complexity of 78 (maximum 11) across 368 NLOC; its most complex function, `lookupColor`, contains nested fallback and rule-selection branches (lines 432\u2013453). Work is concentrated in one author (95% of focused commits), and only 5% of the file\u2019s 22 commits touched tests.",
+    "why_it_matters": "Frequent changes with limited test changes and concentrated ownership increase the maintenance burden for this code.",
+    "suggested_action": "Add focused tests for `lookupColor`\u2019s source, rules, and mapping fallbacks and its odd/even color results, covering the branches in lines 432\u2013453.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -760,9 +860,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`KiekerArchitectureExecutionDiagramSynthesis.xtend` has substantial churn (2,417 lines across 28 commits), 81 total complexity points, and 88% of focused commits came from one author. Its most complex function, `createLinkInterComponentDataflowStorage`, handles read and write flow connections at lines 441\u2013476, while only 4% of file-changing commits included tests.",
-    "why_it_matters": "The combination of frequent, complex changes, concentrated ownership, and little test-associated churn increases the risk that changes to this visualization logic are difficult to review and verify.",
-    "suggested_action": "Add focused tests for the read- and write-flow connection behavior in `createLinkInterComponentDataflowStorage` (lines 441\u2013476).",
+    "judgement": "Treat `kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend` as a P2 review target: it has 28 commits, 2,417 lines of churn, and 10 bug fixes, while 88% of focused commits came from one author and only 4% changed tests. In `createLinkInterComponentDataflowStorage`, lines 452\u2013455 check `requiredPort` for null before creating a connection, but lines 471\u2013473 do not.",
+    "why_it_matters": "Frequent, largely untested changes to this hotspot increase the chance that defects in its dataflow connection logic go unnoticed.",
+    "suggested_action": "Add a regression test for the read-flow path where no matching `requiredPort` exists, and guard the `createConnection` call at line 473 accordingly.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -792,9 +892,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`EventTypeGenerator.xtend` is a churn hotspot (33 commits, 671 lines of churn, and 11 bugfixes), and its most complex function, `createSizeConstant`, has complexity 11 (lines 234\u2013251). One author accounts for 93% of focused commits, and only 15% of the file\u2019s commits also changed tests.",
-    "why_it_matters": "Frequent, complex changes concentrated in one maintainer\u2019s work and rarely accompanied by test changes make this file a clear maintenance and verification risk.",
-    "suggested_action": "Add or update tests covering `createSizeConstant` for each supported base type and enumeration before the next change to `EventTypeGenerator.xtend`.",
+    "judgement": "`record/EventTypeGenerator.xtend` is a P2 hotspot: its history shows 33 commits, 11 bug fixes, and 671 lines of churn, while `createSizeConstant` has complexity 11 (`kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend:234-251`). The file is mostly maintained by one author, and only 15% of its changes include tests.",
+    "why_it_matters": "Frequent fixes and limited test coverage increase the risk that changes to this complex generator function introduce regressions.",
+    "suggested_action": "Add unit tests for `createSizeConstant` covering each supported base type and enumerations (`kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend:234-250`).",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -848,9 +948,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`KiekerArchitectureExecutionDiagramSynthesis.xtend` has substantial churn (2,417 lines across 28 commits), 81 total complexity points, and 88% of focused commits came from one author. Its most complex function, `createLinkInterComponentDataflowStorage`, handles read and write flow connections at lines 441\u2013476, while only 4% of file-changing commits included tests.",
-    "why_it_matters": "The combination of frequent, complex changes, concentrated ownership, and little test-associated churn increases the risk that changes to this visualization logic are difficult to review and verify.",
-    "suggested_action": "Add focused tests for the read- and write-flow connection behavior in `createLinkInterComponentDataflowStorage` (lines 441\u2013476).",
+    "judgement": "Treat `kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend` as a P2 review target: it has 28 commits, 2,417 lines of churn, and 10 bug fixes, while 88% of focused commits came from one author and only 4% changed tests. In `createLinkInterComponentDataflowStorage`, lines 452\u2013455 check `requiredPort` for null before creating a connection, but lines 471\u2013473 do not.",
+    "why_it_matters": "Frequent, largely untested changes to this hotspot increase the chance that defects in its dataflow connection logic go unnoticed.",
+    "suggested_action": "Add a regression test for the read-flow path where no matching `requiredPort` exists, and guard the `createConnection` call at line 473 accordingly.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -878,9 +978,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`AbstractKiekerArchitectureDiagramSynthesis.xtend` is a maintenance hotspot: it has 22 commits, 937 lines of churn, and 8 bug fixes; its `lookupColor` function has complexity 11 (lines 432\u2013453). History also shows 95% of focused commits came from one author and only 5% of changes included tests.",
-    "why_it_matters": "Frequent, complex changes with concentrated ownership and little test coverage make regressions harder to catch and maintain.",
-    "suggested_action": "Add focused tests for `lookupColor` in the visualization test suite, covering its default-color and matching-rule branches (lines 432\u2013453).",
+    "judgement": "This file is a maintenance hotspot: it has 22 commits, 937 lines of churn, 8 bug fixes, and aggregate complexity of 78 (maximum 11) across 368 NLOC; its most complex function, `lookupColor`, contains nested fallback and rule-selection branches (lines 432\u2013453). Work is concentrated in one author (95% of focused commits), and only 5% of the file\u2019s 22 commits touched tests.",
+    "why_it_matters": "Frequent changes with limited test changes and concentrated ownership increase the maintenance burden for this code.",
+    "suggested_action": "Add focused tests for `lookupColor`\u2019s source, rules, and mapping fallbacks and its odd/even color results, covering the branches in lines 432\u2013453.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -956,9 +1056,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`EventTypeGenerator.xtend` is a churn hotspot (33 commits, 671 lines of churn, and 11 bugfixes), and its most complex function, `createSizeConstant`, has complexity 11 (lines 234\u2013251). One author accounts for 93% of focused commits, and only 15% of the file\u2019s commits also changed tests.",
-    "why_it_matters": "Frequent, complex changes concentrated in one maintainer\u2019s work and rarely accompanied by test changes make this file a clear maintenance and verification risk.",
-    "suggested_action": "Add or update tests covering `createSizeConstant` for each supported base type and enumeration before the next change to `EventTypeGenerator.xtend`.",
+    "judgement": "`record/EventTypeGenerator.xtend` is a P2 hotspot: its history shows 33 commits, 11 bug fixes, and 671 lines of churn, while `createSizeConstant` has complexity 11 (`kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend:234-251`). The file is mostly maintained by one author, and only 15% of its changes include tests.",
+    "why_it_matters": "Frequent fixes and limited test coverage increase the risk that changes to this complex generator function introduce regressions.",
+    "suggested_action": "Add unit tests for `createSizeConstant` covering each supported base type and enumerations (`kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend:234-250`).",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -984,13 +1084,7 @@
      "end": 108,
      "why": "complex code changed without test changes"
     }
-   ],
-   "explanation": {
-    "judgement": "`kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend` is a hotspot: history records 16 commits, 5 bugfixes, and 1004 lines of churn, while only 19% of commits were shared with tests. In `runGenerators` (lines 77\u2013108), the code builds an intermediate model and dispatches advice and pointcut generators based on preferences (lines 82\u2013104).",
-    "why_it_matters": "Frequent changes with limited test overlap in code that coordinates multiple generation paths make regressions harder to detect.",
-    "suggested_action": "Add tests for `runGenerators` covering a missing aspect model and enabled versus disabled advice and configuration generators.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "7ff21cbeb3",
@@ -1016,9 +1110,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`main/EventTypeGenerator.xtend` is a change hotspot, with 12 commits, 4 bugfixes, and 126 lines of churn; its three functions have a total CCN of 13 and maximum CCN of 10. Only 17% of its changes were shared with tests, and `valueSerializerName` is the most complex function (complexity 10; lines 105\u2013122).",
-    "why_it_matters": "Frequent, complex changes with little accompanying test activity make this file a focused area for review and verification.",
-    "suggested_action": "Add or update tests covering each type-to-serializer mapping in `valueSerializerName` at `main/EventTypeGenerator.xtend:105\u2013122`.",
+    "judgement": "`kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend` is a change hotspot: it had 12 commits, 126 lines of churn, and 4 bug-fix commits; its most complex function, `valueSerializerName`, has complexity 10 (lines 105\u2013122). Only 17% of its changes were shared with tests, so this warrants focused review but does not establish a specific defect.",
+    "why_it_matters": "The type-to-serializer mapping in `valueSerializerName` (lines 107\u2013121) handles multiple base types and enumerations, while the history indicates limited test changes alongside frequent edits.",
+    "suggested_action": "Add or update tests covering each base-type and enumeration branch in `valueSerializerName` (lines 107\u2013121).",
     "source": "llm:gpt-6-luna"
    }
   },

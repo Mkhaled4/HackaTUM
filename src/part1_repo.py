@@ -63,6 +63,50 @@ def parse_log(repo, since):
                          "added": int(added) if added != "-" else 0,
                          "deleted": int(deleted) if deleted != "-" else 0})
     return pd.DataFrame(rows)
+
+# Bug type: which kind of problem a bug-fix commit fixed (first match wins, most severe first)
+BUG_TYPES = [
+    ("security", re.compile(r"\b(?:security|vulnerab\w*|xss|csrf|injection|cve-\d+|exploit\w*|sanitiz\w*|privilege\w*|"
+                            r"unauthori[sz]ed|permissions?|access control|leak(?:s|ed|ing)? (?:of )?(?:sensitive|private|secret)\w*)\b", re.I)),
+    ("crash", re.compile(r"\b(?:crash\w*|exceptions?|null ?pointer|npe|nullpointer|undefined|typeerror|panics?|segfault|"
+                         r"stack ?trace|internal server error|500|not start\w*|fails? to (?:start|load|open)|freez\w*|hang\w*)\b", re.I)),
+    ("data", re.compile(r"\b(?:data ?loss|corrupt\w*|migrations?|database|db|quer(?:y|ies)|sql|persist\w*|sav(?:e|es|ed|ing)|"
+                        r"delet\w*|duplicat\w*|inconsisten\w*|incorrect|wrong|calculat\w*|scor(?:e|es|ing)|count\w*)\b", re.I)),
+    ("concurrency", re.compile(r"\b(?:race(?: condition)?|deadlock\w*|concurren\w*|threads?|lock(?:s|ing)?|synchroni[sz]\w*|"
+                               r"async\w*|websockets?|timing)\b", re.I)),
+    ("performance", re.compile(r"\b(?:performance|slow\w*|timeouts?|memory|oom|n\+1|latency|cpu|speed|cach(?:e|es|ing))\b", re.I)),
+    ("ui", re.compile(r"\b(?:ui|ux|display\w*|layout|buttons?|css|render\w*|modals?|dialogs?|tooltips?|icons?|align\w*|"
+                      r"scroll\w*|responsive|dark ?mode|visual\w*|labels?|styl\w*|navbar|sidebar|page|view|editor)\b", re.I)),
+]
+HIGH_IMPACT = {"security", "crash", "data", "concurrency"}
+
+def bug_type(subject):
+    s = str(subject)
+    for name, rx in BUG_TYPES:
+        if rx.search(s):
+            return name
+    return "other"
+
+# Maintenance type (Swanson + ISO/IEC/IEEE 14764): corrective / preventive / adaptive / perfective
+PREVENTIVE = re.compile(r"\b(?:tests?|testing|coverage|harden\w*|security|validat\w*|e2e|assert\w*)\b", re.I)
+ADAPTIVE = re.compile(r"\b(?:bump\w*|upgrad\w*|dependenc\w*|deps|ci|build|docker\w*|config\w*|version|migrat\w* to|"
+                      r"release|renovate|dependabot|gradle|maven|npm|pnpm|node)\b", re.I)
+PERFECTIVE = re.compile(r"\b(?:refactor\w*|clean\w*|simplif\w*|improv\w*|add\w*|feature\w*|support\w*|implement\w*|"
+                        r"docs?|documentation|renam\w*|perf|optimi[sz]\w*|enhanc\w*|introduc\w*|allow\w*|enabl\w*)\b", re.I)
+
+def maint_type(subject, bugfix):
+    s = str(subject)
+    if bugfix:
+        return "corrective"
+    if PREVENTIVE.search(s):
+        return "preventive"
+    if ADAPTIVE.search(s):
+        return "adaptive"
+    if PERFECTIVE.search(s):
+        return "perfective"
+    return "other"
+
+
 def merge_authors(df):
     """One id per person: identities sharing a name OR an email are merged (union-find).
     GitHub noreply addresses (123+user@users.noreply.github.com) are reduced to the user name."""
@@ -108,6 +152,8 @@ def main(name, since=SINCE):
     df["layer"] = df["path"].map(lambda p: layer_of(p, rules))
     df["is_test"] = df["layer"] == "test"
     df["is_bugfix"] = df["subject"].map(is_bugfix)
+    df["bug_type"] = [bug_type(sj) if b else "" for sj, b in zip(df["subject"], df["is_bugfix"])]
+    df["maint_type"] = [maint_type(sj, b) for sj, b in zip(df["subject"], df["is_bugfix"])]
     df["window"] = df["date"].str[:10].map(window)
     df.to_csv(out / "commits.csv", index=False)
 
@@ -116,7 +162,11 @@ def main(name, since=SINCE):
             "boundary_shas": {k: git(repo, "rev-list", "-1", f"--before={v}", "HEAD").strip()
                               for k, v in BOUNDARIES.items()},
             "commits": int(df["sha"].nunique()), "file_changes": len(df), "schema_version": 1,
-            "bugfix_share": round(float(df.drop_duplicates("sha")["is_bugfix"].mean()), 3)}
+            "bugfix_share": round(float(df.drop_duplicates("sha")["is_bugfix"].mean()), 3),
+            "maintenance_mix": {w: df[df["window"] == w].drop_duplicates("sha")["maint_type"].value_counts(normalize=True).round(3).to_dict()
+                                for w in ("before", "after", "recent")},
+            "bug_type_mix": {w: df[(df["window"] == w) & df["is_bugfix"]].drop_duplicates("sha")["bug_type"].value_counts().to_dict()
+                             for w in ("before", "after", "recent")}}
     json.dump(meta, open(out / "meta.json", "w"), indent=2)
 
     print(f"{name}: {meta['commits']} commits, {len(df)} file changes")
@@ -129,4 +179,3 @@ def main(name, since=SINCE):
 
 if __name__ == "__main__":
     main(sys.argv[1], "1970-01-01" if "--all" in sys.argv else SINCE)
-

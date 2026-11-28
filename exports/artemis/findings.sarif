@@ -76,7 +76,7 @@
      "ruleId": "cycle",
      "level": "warning",
      "message": {
-      "text": "app/foundation and app/programming depend on each other. The dependency cycle between `app/foundation` and `app/programming` is heavily asymmetric: the evidence reports 310 imports in one direction and 2 in the other. Two imports close the cycle: `file.service.ts:6` imports from `programming-exercise.model.ts`, and `navigation.utils.ts:6` imports from `code-editor.model.ts`."
+      "text": "app/foundation and app/programming depend on each other. There is a dependency cycle between `app/foundation` and `app/programming`: the reported directions contain 310 imports one way and 2 the other. `file.service.ts:6` and `navigation.utils.ts:6` contain imports from `app/programming` that the findings identify as closing the cycle."
      },
      "locations": [
       {
@@ -129,7 +129,7 @@
      "ruleId": "cycle",
      "level": "warning",
      "message": {
-      "text": "app/foundation and app/admin depend on each other. The dependency cycle is highly asymmetric: `app/foundation` imports `app/admin` 216 times, while the reverse direction occurs once. The back-edge is `src/main/webapp/app/foundation/service/base-api-http.service.ts:1`, which imports `HttpMethod` from `src/main/webapp/app/admin/metrics/metrics.model.ts` and is identified as the edge to cut."
+      "text": "app/foundation and app/admin depend on each other. `app/foundation` and `app/admin` form a dependency cycle; the reported import counts are 216 in one direction and 1 in the other. The cycle-closing import is `HttpMethod` from `app/admin/metrics/metrics.model` in `src/main/webapp/app/foundation/service/base-api-http.service.ts:1`."
      },
      "locations": [
       {
@@ -166,7 +166,7 @@
      "ruleId": "cycle",
      "level": "warning",
      "message": {
-      "text": "app/foundation and app/exam depend on each other. The dependency cycle is strongly asymmetric: `app/exam` imports `app/foundation` 295 times, while `app/foundation` imports `app/exam` once. The import at `src/main/webapp/app/foundation/types/sidebar.ts:7` of `StudentExam` from `src/main/webapp/app/exam/shared/entities/student-exam.model.ts` closes the cycle."
+      "text": "app/foundation and app/exam depend on each other. `app/foundation` and `app/exam` have a dependency cycle: imports go 295 ways from foundation to exam and once in the reverse direction. The back-edge is `src/main/webapp/app/foundation/types/sidebar.ts:7`, which imports `StudentExam` from `src/main/webapp/app/exam/shared/entities/student-exam.model`."
      },
      "locations": [
       {
@@ -286,7 +286,7 @@
      "ruleId": "cycle",
      "level": "warning",
      "message": {
-      "text": "artemis/core and artemis/assessment depend on each other. `artemis/core` and `artemis/assessment` form a dependency cycle: the main direction has 284 imports and the back direction has 4. The cycle-closing imports shown are in `AgentProgrammingTimelinePatchDeserializer.java:12`, `StaticCodeAnalysisConfigurer.java:8`, and `AuthorizationCheckService.java:26`."
+      "text": "artemis/core and artemis/assessment depend on each other. `artemis/core` and `artemis/assessment` form a dependency cycle: the main direction has 284 imports and the back direction has 4. The cycle-closing imports include `AssessmentType` in `AgentProgrammingTimelinePatchDeserializer.java:12`, `CategoryState` in `StaticCodeAnalysisConfigurer.java:8`, and `Result` in `AuthorizationCheckService.java:26`."
      },
      "locations": [
       {
@@ -369,7 +369,7 @@
      "ruleId": "cycle",
      "level": "warning",
      "message": {
-      "text": "app/foundation and app/course depend on each other. Static analysis reports a dependency cycle between `app/foundation` and `app/course`, with 333 imports in the main direction and 2 in the reverse direction. The cycle is closed by imports of `Course` in `src/main/webapp/app/foundation/util/course.util.ts:1` and `src/main/webapp/app/foundation/util/utils.ts:4`."
+      "text": "app/foundation and app/course depend on each other. `app/foundation` and `app/course` depend on each other: `course.util.ts` imports `Course` from `app/course` at line 1, and `utils.ts` does the same at line 4. The findings identify these two imports as the edges to cut in the cycle."
      },
      "locations": [
       {
@@ -505,7 +505,7 @@
      "ruleId": "cycle",
      "level": "warning",
      "message": {
-      "text": "artemis/core and artemis/exercise depend on each other"
+      "text": "artemis/core and artemis/exercise depend on each other. The reported dependency cycle between `artemis/core` and `artemis/exercise` has 290 imports in the main direction and 22 in the reverse direction. `MetricsBean` imports `ExerciseType`, `ExerciseTypeMetricsEntry`, and `ExerciseRepository` (`src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java:57-59`), providing concrete core-to-exercise dependencies."
      },
      "locations": [
       {
@@ -711,7 +711,7 @@
      "ruleId": "cycle",
      "level": "warning",
      "message": {
-      "text": "artemis/exercise and artemis/programming depend on each other"
+      "text": "artemis/exercise and artemis/programming depend on each other. The exercise and programming packages have a dependency cycle: `Exercise.java` imports `ProgrammingExercise` at line 68, and `ExerciseLifecycle.java` and `ExerciseType.java` do so at line 5 and line 9, respectively. The analysis identifies 212 imports in one direction and 134 in the other."
      },
      "locations": [
       {
@@ -814,7 +814,7 @@
      "ruleId": "cycle",
      "level": "warning",
      "message": {
-      "text": "artemis/core and artemis/lecture depend on each other"
+      "text": "artemis/core and artemis/lecture depend on each other. The dependency analysis identifies a cycle between `artemis/core` and `artemis/lecture`, with 201 imports in the main direction and 18 in the reverse direction. Examples closing the cycle are imports from `MigrationEntry20260907_175735.java:16-17` and `AuthorizationCheckService.java:41` into lecture types."
      },
      "locations": [
       {
@@ -917,7 +917,7 @@
      "ruleId": "cycle",
      "level": "warning",
      "message": {
-      "text": "artemis/core and artemis/exam depend on each other"
+      "text": "artemis/core and artemis/exam depend on each other. The dependency analysis finds a cycle between `artemis/core` and `artemis/exam`, with 235 imports in the main direction and 7 back. `MetricsBean` imports exam types at `src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java:55-56`, and `AuthorizationCheckService` imports `Exam` at `src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java:35`."
      },
      "locations": [
       {
@@ -1223,7 +1223,7 @@
      "ruleId": "cycle",
      "level": "warning",
      "message": {
-      "text": "artemis/core and artemis/course depend on each other"
+      "text": "artemis/core and artemis/course depend on each other. The analysis reports a dependency cycle between `artemis/core` and `artemis/course`, with 202 imports in one direction and 13 in the other. The code shows examples of core importing course types in `MetricsBean.java:53-54` and `UserCourseAssociation.java:12`."
      },
      "locations": [
       {
@@ -1635,7 +1635,7 @@
      "ruleId": "cycle",
      "level": "warning",
      "message": {
-      "text": "artemis/core and artemis/quiz depend on each other"
+      "text": "artemis/core and artemis/quiz depend on each other. The dependency analysis reports a cycle between `artemis/core` and `artemis/quiz`, with 190 imports in the main direction and 6 in the reverse direction. The listed reverse dependencies include `ScheduleService.java:48-49` and `InstanceMessageReceiveService.java:29`, which import quiz classes."
      },
      "locations": [
       {
@@ -1873,7 +1873,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "update/programming-exercise-update.component.ts is very large (1435 lines). `programming-exercise-update.component.ts` is a 1,435-line file with 165 functions, and its history shows 66 commits and 1,827 lines of churn. The excerpt at lines 1541\u20131598 shows package-name validation handling multiple languages, project types, and import/edit states within the component."
+      "text": "update/programming-exercise-update.component.ts is very large (1435 lines)"
      },
      "locations": [
       {
@@ -1945,7 +1945,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "service/ExamService.java is very large (1258 lines). `ExamService.java` is a 1,258-line file with 65 functions and is a change hotspot: it has 65 commits, 2,273 churn, and 18 authors. In `getStatsForChecklist` (`src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java:1405-1453`), the method gathers multiple categories of statistics through per-exercise repository calls, illustrating the service\u2019s broad responsibilities."
+      "text": "service/ExamService.java is very large (1258 lines). `src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java` is a P1 hotspot: it has 1,258 NLOC and 65 functions, with 65 commits and 2,273 lines of churn. In `getStatsForChecklist`, lines 1416\u20131453 collect several repository counts inside an exercise loop."
      },
      "locations": [
       {
@@ -1981,7 +1981,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "base-chatbot/iris-base-chatbot.component.ts is very large (1216 lines). `iris-base-chatbot.component.ts` is a high-priority maintainability hotspot: it has 1,216 lines and 191 functions, with 65 commits, 3,348 lines of churn, 17 authors, and total CCN 451. Its effect at `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:580-627` coordinates draft finalization, anchoring, scrolling, and timer cleanup through multiple branches."
+      "text": "base-chatbot/iris-base-chatbot.component.ts is very large (1216 lines)"
      },
      "locations": [
       {
@@ -2089,7 +2089,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "service/QuizExerciseService.java is very large (1039 lines). Prioritize `QuizExerciseService.java`: it is a 1,039-line file with 54 functions, and history shows 42 commits, 2,118 lines of churn, and 4 bug fixes. Its `applyShortAnswerSolutionsFromDTOs` method (lines 364\u2013423) combines input validation, solution matching, mutation, and recalculation tracking."
+      "text": "service/QuizExerciseService.java is very large (1039 lines)"
      },
      "locations": [
       {
@@ -2125,7 +2125,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "services/iris-chat.service.ts is very large (1038 lines). Static and history analysis identifies `iris-chat.service.ts` as a 1,038-line, 140-function hotspot with 53 commits and high dependency fan-in and fan-out. The point-out handling at `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` combines version checks, acknowledgments, alerts, and navigation."
+      "text": "services/iris-chat.service.ts is very large (1038 lines)"
      },
      "locations": [
       {
@@ -2197,7 +2197,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "exam-participation/exam-participation.component.ts is very large (1002 lines). `src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts` is a refactoring priority: it has 1,002 lines and 140 functions, and its history shows 43 commits with 1,297 lines of churn. The `examStarted` method illustrates the concentration of setup work, including date initialization, submission-state handling, and programming-exercise subscriptions (lines 518\u2013577)."
+      "text": "exam-participation/exam-participation.component.ts is very large (1002 lines)"
      },
      "locations": [
       {
@@ -2233,7 +2233,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "web/ExamResource.java is very large (999 lines). `src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java` is a 999-line file with 58 functions, and history shows 61 commits, 1,318 churn, and 15 authors. Its `updateExam` method (lines 305\u2013364) combines validation, persistence, audit logging, and follow-up scheduling work, making it a concrete candidate for decomposition."
+      "text": "web/ExamResource.java is very large (999 lines)"
      },
      "locations": [
       {
@@ -2341,7 +2341,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "participation/quiz-participation.component.ts is very large (919 lines). `quiz-participation.component.ts` is a hotspot: it has 919 lines of code and 104 functions, with 1,262 churn across 41 commits by 14 authors. The live-header logic at lines 1229\u20131252 also contains several nested conditions, illustrating some of the component\u2019s decision complexity."
+      "text": "participation/quiz-participation.component.ts is very large (919 lines)"
      },
      "locations": [
       {
@@ -2413,7 +2413,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "navbar/navbar.component.ts is very large (904 lines). `src/main/webapp/app/core/navbar/navbar.component.ts` is a substantial hotspot: it has 904 lines and 62 functions, with 1,179 lines of churn across 60 commits by 20 authors. Its breadcrumb handler contains multiple route-specific branches (`src/main/webapp/app/core/navbar/navbar.component.ts:565-624`), consistent with the reported complexity."
+      "text": "navbar/navbar.component.ts is very large (904 lines)"
      },
      "locations": [
       {
@@ -3557,7 +3557,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "update/programming-exercise-update.component.ts changes often and is complex. `programming-exercise-update.component.ts` is a 1,435-line file with 165 functions, and its history shows 66 commits and 1,827 lines of churn. The excerpt at lines 1541\u20131598 shows package-name validation handling multiple languages, project types, and import/edit states within the component."
+      "text": "update/programming-exercise-update.component.ts changes often and is complex"
      },
      "locations": [
       {
@@ -3584,12 +3584,18 @@
       "evidence": {
        "commits": 66,
        "bugfixes": 4,
+       "bugfix_share": 0.061,
+       "high_impact_bugs": 1,
        "churn": 1827,
        "authors": 26,
        "ccn_total": 456,
        "ccn_max": 17,
        "nloc": 1435,
-       "functions": 165
+       "functions": 165,
+       "bug_types": {
+        "data": 1,
+        "other": 3
+       }
       }
      }
     },
@@ -3597,7 +3603,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "base-chatbot/iris-base-chatbot.component.ts changes often and is complex. `iris-base-chatbot.component.ts` is a high-priority maintainability hotspot: it has 1,216 lines and 191 functions, with 65 commits, 3,348 lines of churn, 17 authors, and total CCN 451. Its effect at `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:580-627` coordinates draft finalization, anchoring, scrolling, and timer cleanup through multiple branches."
+      "text": "base-chatbot/iris-base-chatbot.component.ts changes often and is complex"
      },
      "locations": [
       {
@@ -3624,12 +3630,18 @@
       "evidence": {
        "commits": 65,
        "bugfixes": 4,
+       "bugfix_share": 0.062,
+       "high_impact_bugs": 0,
        "churn": 3348,
        "authors": 17,
        "ccn_total": 451,
        "ccn_max": 23,
        "nloc": 1216,
-       "functions": 191
+       "functions": 191,
+       "bug_types": {
+        "ui": 3,
+        "other": 1
+       }
       }
      }
     },
@@ -3637,7 +3649,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "service/ExamService.java changes often and is complex. `ExamService.java` is a 1,258-line file with 65 functions and is a change hotspot: it has 65 commits, 2,273 churn, and 18 authors. In `getStatsForChecklist` (`src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java:1405-1453`), the method gathers multiple categories of statistics through per-exercise repository calls, illustrating the service\u2019s broad responsibilities."
+      "text": "service/ExamService.java changes often and is complex. `src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java` is a P1 hotspot: it has 1,258 NLOC and 65 functions, with 65 commits and 2,273 lines of churn. In `getStatsForChecklist`, lines 1416\u20131453 collect several repository counts inside an exercise loop."
      },
      "locations": [
       {
@@ -3664,12 +3676,19 @@
       "evidence": {
        "commits": 65,
        "bugfixes": 9,
+       "bugfix_share": 0.138,
+       "high_impact_bugs": 2,
        "churn": 2273,
        "authors": 18,
        "ccn_total": 299,
        "ccn_max": 25,
        "nloc": 1258,
-       "functions": 65
+       "functions": 65,
+       "bug_types": {
+        "data": 2,
+        "ui": 1,
+        "other": 6
+       }
       }
      }
     },
@@ -3677,7 +3696,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "services/iris-chat.service.ts changes often and is complex. Static and history analysis identifies `iris-chat.service.ts` as a 1,038-line, 140-function hotspot with 53 commits and high dependency fan-in and fan-out. The point-out handling at `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` combines version checks, acknowledgments, alerts, and navigation."
+      "text": "services/iris-chat.service.ts changes often and is complex"
      },
      "locations": [
       {
@@ -3704,12 +3723,18 @@
       "evidence": {
        "commits": 53,
        "bugfixes": 4,
+       "bugfix_share": 0.075,
+       "high_impact_bugs": 0,
        "churn": 1895,
        "authors": 15,
        "ccn_total": 326,
        "ccn_max": 15,
        "nloc": 1038,
-       "functions": 140
+       "functions": 140,
+       "bug_types": {
+        "ui": 2,
+        "other": 2
+       }
       }
      }
     },
@@ -3744,12 +3769,19 @@
       "evidence": {
        "commits": 49,
        "bugfixes": 5,
+       "bugfix_share": 0.102,
+       "high_impact_bugs": 1,
        "churn": 1428,
        "authors": 16,
        "ccn_total": 259,
        "ccn_max": 21,
        "nloc": 808,
-       "functions": 98
+       "functions": 98,
+       "bug_types": {
+        "data": 1,
+        "ui": 1,
+        "other": 3
+       }
       }
      }
     },
@@ -3784,12 +3816,19 @@
       "evidence": {
        "commits": 44,
        "bugfixes": 6,
+       "bugfix_share": 0.136,
+       "high_impact_bugs": 3,
        "churn": 1597,
        "authors": 12,
        "ccn_total": 290,
        "ccn_max": 13,
        "nloc": 868,
-       "functions": 117
+       "functions": 117,
+       "bug_types": {
+        "security": 1,
+        "concurrency": 2,
+        "other": 3
+       }
       }
      }
     },
@@ -3797,7 +3836,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "exam-participation/exam-participation.component.ts changes often and is complex. `src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts` is a refactoring priority: it has 1,002 lines and 140 functions, and its history shows 43 commits with 1,297 lines of churn. The `examStarted` method illustrates the concentration of setup work, including date initialization, submission-state handling, and programming-exercise subscriptions (lines 518\u2013577)."
+      "text": "exam-participation/exam-participation.component.ts changes often and is complex"
      },
      "locations": [
       {
@@ -3824,12 +3863,18 @@
       "evidence": {
        "commits": 43,
        "bugfixes": 3,
+       "bugfix_share": 0.07,
+       "high_impact_bugs": 0,
        "churn": 1297,
        "authors": 10,
        "ccn_total": 304,
        "ccn_max": 12,
        "nloc": 1002,
-       "functions": 140
+       "functions": 140,
+       "bug_types": {
+        "ui": 1,
+        "other": 2
+       }
       }
      }
     },
@@ -3864,12 +3909,15 @@
       "evidence": {
        "commits": 41,
        "bugfixes": 0,
+       "bugfix_share": 0.0,
+       "high_impact_bugs": 0,
        "churn": 4929,
        "authors": 11,
        "ccn_total": 299,
        "ccn_max": 21,
        "nloc": 914,
-       "functions": 103
+       "functions": 103,
+       "bug_types": {}
       }
      }
     },
@@ -3877,7 +3925,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "participation/quiz-participation.component.ts changes often and is complex. `quiz-participation.component.ts` is a hotspot: it has 919 lines of code and 104 functions, with 1,262 churn across 41 commits by 14 authors. The live-header logic at lines 1229\u20131252 also contains several nested conditions, illustrating some of the component\u2019s decision complexity."
+      "text": "participation/quiz-participation.component.ts changes often and is complex"
      },
      "locations": [
       {
@@ -3904,12 +3952,18 @@
       "evidence": {
        "commits": 41,
        "bugfixes": 4,
+       "bugfix_share": 0.098,
+       "high_impact_bugs": 0,
        "churn": 1262,
        "authors": 14,
        "ccn_total": 281,
        "ccn_max": 16,
        "nloc": 919,
-       "functions": 104
+       "functions": 104,
+       "bug_types": {
+        "ui": 2,
+        "other": 2
+       }
       }
      }
     },
@@ -3917,7 +3971,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "service/QuizExerciseService.java changes often and is complex. Prioritize `QuizExerciseService.java`: it is a 1,039-line file with 54 functions, and history shows 42 commits, 2,118 lines of churn, and 4 bug fixes. Its `applyShortAnswerSolutionsFromDTOs` method (lines 364\u2013423) combines input validation, solution matching, mutation, and recalculation tracking."
+      "text": "service/QuizExerciseService.java changes often and is complex"
      },
      "locations": [
       {
@@ -3944,12 +3998,17 @@
       "evidence": {
        "commits": 42,
        "bugfixes": 4,
+       "bugfix_share": 0.095,
+       "high_impact_bugs": 0,
        "churn": 2118,
        "authors": 11,
        "ccn_total": 236,
        "ccn_max": 19,
        "nloc": 1039,
-       "functions": 54
+       "functions": 54,
+       "bug_types": {
+        "other": 4
+       }
       }
      }
     },
@@ -3957,7 +4016,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "navbar/navbar.component.ts changes often and is complex. `src/main/webapp/app/core/navbar/navbar.component.ts` is a substantial hotspot: it has 904 lines and 62 functions, with 1,179 lines of churn across 60 commits by 20 authors. Its breadcrumb handler contains multiple route-specific branches (`src/main/webapp/app/core/navbar/navbar.component.ts:565-624`), consistent with the reported complexity."
+      "text": "navbar/navbar.component.ts changes often and is complex"
      },
      "locations": [
       {
@@ -3984,12 +4043,17 @@
       "evidence": {
        "commits": 60,
        "bugfixes": 2,
+       "bugfix_share": 0.033,
+       "high_impact_bugs": 0,
        "churn": 1179,
        "authors": 20,
        "ccn_total": 202,
        "ccn_max": 34,
        "nloc": 904,
-       "functions": 62
+       "functions": 62,
+       "bug_types": {
+        "other": 2
+       }
       }
      }
     },
@@ -3997,7 +4061,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "service/ParticipationService.java changes often and is complex. `ParticipationService.java` is a maintenance hotspot: the supplied history reports 55 commits, 8 bug fixes, and 2,214 lines of churn, and identifies it as a dependency hub with fan-in 20 and fan-out 52. Its `mapToManagementDTO` method has complexity 28 and handles participant, submission, result, duration, and programming-participation data (`src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java:1282-1341`)."
+      "text": "service/ParticipationService.java changes often and is complex. `ParticipationService.java` is a change hotspot: it has 55 commits, 2,214 lines of churn, and 8 bug fixes, including 2 high-impact bugs. Its `mapToManagementDTO` function has complexity 28 and handles participant, submission, result, and duration mapping (`src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java:1282-1341`); the service is also a dependency hub with fan-in 20 and fan-out 52."
      },
      "locations": [
       {
@@ -4024,12 +4088,19 @@
       "evidence": {
        "commits": 55,
        "bugfixes": 8,
+       "bugfix_share": 0.145,
+       "high_impact_bugs": 2,
        "churn": 2214,
        "authors": 17,
        "ccn_total": 193,
        "ccn_max": 28,
        "nloc": 815,
-       "functions": 41
+       "functions": 41,
+       "bug_types": {
+        "data": 2,
+        "performance": 1,
+        "other": 5
+       }
       }
      }
     },
@@ -4037,7 +4108,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "web/ExamResource.java changes often and is complex. `src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java` is a 999-line file with 58 functions, and history shows 61 commits, 1,318 churn, and 15 authors. Its `updateExam` method (lines 305\u2013364) combines validation, persistence, audit logging, and follow-up scheduling work, making it a concrete candidate for decomposition."
+      "text": "web/ExamResource.java changes often and is complex"
      },
      "locations": [
       {
@@ -4064,12 +4135,18 @@
       "evidence": {
        "commits": 61,
        "bugfixes": 4,
+       "bugfix_share": 0.066,
+       "high_impact_bugs": 0,
        "churn": 1318,
        "authors": 15,
        "ccn_total": 162,
        "ccn_max": 22,
        "nloc": 999,
-       "functions": 58
+       "functions": 58,
+       "bug_types": {
+        "ui": 2,
+        "other": 2
+       }
       }
      }
     },
@@ -4104,12 +4181,18 @@
       "evidence": {
        "commits": 43,
        "bugfixes": 3,
+       "bugfix_share": 0.07,
+       "high_impact_bugs": 2,
        "churn": 1340,
        "authors": 15,
        "ccn_total": 204,
        "ccn_max": 11,
        "nloc": 856,
-       "functions": 113
+       "functions": 113,
+       "bug_types": {
+        "concurrency": 2,
+        "other": 1
+       }
       }
      }
     },
@@ -4144,12 +4227,18 @@
       "evidence": {
        "commits": 37,
        "bugfixes": 3,
+       "bugfix_share": 0.081,
+       "high_impact_bugs": 0,
        "churn": 1405,
        "authors": 14,
        "ccn_total": 230,
        "ccn_max": 30,
        "nloc": 730,
-       "functions": 95
+       "functions": 95,
+       "bug_types": {
+        "ui": 1,
+        "other": 2
+       }
       }
      }
     },
@@ -4184,12 +4273,20 @@
       "evidence": {
        "commits": 49,
        "bugfixes": 5,
+       "bugfix_share": 0.102,
+       "high_impact_bugs": 4,
        "churn": 2682,
        "authors": 6,
        "ccn_total": 172,
        "ccn_max": 21,
        "nloc": 824,
-       "functions": 41
+       "functions": 41,
+       "bug_types": {
+        "security": 1,
+        "crash": 1,
+        "concurrency": 2,
+        "other": 1
+       }
       }
      }
     },
@@ -4224,12 +4321,18 @@
       "evidence": {
        "commits": 42,
        "bugfixes": 3,
+       "bugfix_share": 0.071,
+       "high_impact_bugs": 0,
        "churn": 1106,
        "authors": 15,
        "ccn_total": 195,
        "ccn_max": 22,
        "nloc": 842,
-       "functions": 88
+       "functions": 88,
+       "bug_types": {
+        "ui": 1,
+        "other": 2
+       }
       }
      }
     },
@@ -4264,12 +4367,17 @@
       "evidence": {
        "commits": 38,
        "bugfixes": 2,
+       "bugfix_share": 0.053,
+       "high_impact_bugs": 0,
        "churn": 1127,
        "authors": 10,
        "ccn_total": 198,
        "ccn_max": 16,
        "nloc": 781,
-       "functions": 87
+       "functions": 87,
+       "bug_types": {
+        "other": 2
+       }
       }
      }
     },
@@ -4304,12 +4412,18 @@
       "evidence": {
        "commits": 36,
        "bugfixes": 6,
+       "bugfix_share": 0.167,
+       "high_impact_bugs": 0,
        "churn": 606,
        "authors": 11,
        "ccn_total": 228,
        "ccn_max": 14,
        "nloc": 711,
-       "functions": 105
+       "functions": 105,
+       "bug_types": {
+        "ui": 1,
+        "other": 5
+       }
       }
      }
     },
@@ -4344,12 +4458,19 @@
       "evidence": {
        "commits": 34,
        "bugfixes": 3,
+       "bugfix_share": 0.088,
+       "high_impact_bugs": 0,
        "churn": 1241,
        "authors": 11,
        "ccn_total": 253,
        "ccn_max": 17,
        "nloc": 805,
-       "functions": 95
+       "functions": 95,
+       "bug_types": {
+        "performance": 1,
+        "ui": 1,
+        "other": 1
+       }
       }
      }
     },
@@ -4433,7 +4554,7 @@
      "ruleId": "hub",
      "level": "warning",
      "message": {
-      "text": "domain/Exercise.java is a dependency hub"
+      "text": "domain/Exercise.java is a dependency hub. `src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java:1` is identified as a dependency hub, with 285 incoming and 24 outgoing dependencies, both above the stated thresholds. The supplied code shows only the package declaration, so it does not establish which responsibilities or dependencies should change."
      },
      "locations": [
       {
@@ -4471,7 +4592,7 @@
      "ruleId": "hub",
      "level": "warning",
      "message": {
-      "text": "service/ParticipationService.java is a dependency hub. `ParticipationService.java` is a maintenance hotspot: the supplied history reports 55 commits, 8 bug fixes, and 2,214 lines of churn, and identifies it as a dependency hub with fan-in 20 and fan-out 52. Its `mapToManagementDTO` method has complexity 28 and handles participant, submission, result, duration, and programming-participation data (`src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java:1282-1341`)."
+      "text": "service/ParticipationService.java is a dependency hub. `ParticipationService.java` is a change hotspot: it has 55 commits, 2,214 lines of churn, and 8 bug fixes, including 2 high-impact bugs. Its `mapToManagementDTO` function has complexity 28 and handles participant, submission, result, and duration mapping (`src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java:1282-1341`); the service is also a dependency hub with fan-in 20 and fan-out 52."
      },
      "locations": [
       {
@@ -4851,7 +4972,7 @@
      "ruleId": "hub",
      "level": "warning",
      "message": {
-      "text": "services/iris-chat.service.ts is a dependency hub. Static and history analysis identifies `iris-chat.service.ts` as a 1,038-line, 140-function hotspot with 53 commits and high dependency fan-in and fan-out. The point-out handling at `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` combines version checks, acknowledgments, alerts, and navigation."
+      "text": "services/iris-chat.service.ts is a dependency hub"
      },
      "locations": [
       {
@@ -5520,7 +5641,7 @@
      "ruleId": "violation",
      "level": "warning",
      "message": {
-      "text": "Service layer depends on web layer (28 imports)"
+      "text": "Service layer depends on web layer (28 imports). The reported 28 imports show service-layer classes depending on web-layer classes. Examples include `AccountService.java` importing `AccountResource` at line 21 and `PublicAccountResource` at line 28, and `AssessmentService.java` importing `ResultWebsocketService` at line 31."
      },
      "locations": [
       {

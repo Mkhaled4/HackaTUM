@@ -150,9 +150,9 @@
     }
    ],
    "explanation": {
-    "judgement": "The reported cycle is highly asymmetric, with 223 imports in the main direction and 2 in the reverse direction. The two identified cycle-closing imports are in `superset/utils/date_parser.py:45` and `superset/utils/pdf.py:21`.",
-    "why_it_matters": "These imports are the specific edges identified as closing the dependency cycle between `superset/utils` and `superset/commands`.",
-    "suggested_action": "Move the imported exceptions to a dependency-neutral module and update both imports to use it.",
+    "judgement": "The dependency is strongly asymmetric: imports run from `superset/utils` to `superset/commands` 2 times, versus 223 in the other direction. `superset/utils/date_parser.py:45` and `superset/utils/pdf.py:21` import command exception modules, closing the cycle.",
+    "why_it_matters": "These imports make `superset/utils` and `superset/commands` depend on each other.",
+    "suggested_action": "Move the exception definitions imported at `superset/utils/date_parser.py:45` and `superset/utils/pdf.py:21` into a module that does not create this dependency cycle.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -223,9 +223,9 @@
     }
    ],
    "explanation": {
-    "judgement": "The findings report a dependency cycle between `superset/models` and `superset/commands`, with 132 imports in one direction and 1 in the other, and identify `superset/models/core.py -> superset/commands/database/exceptions.py` as the edge to cut. However, the supplied `core.py` line 67 imports `marshmallow.exceptions.ValidationError`, so the provided code does not show that edge.",
-    "why_it_matters": "The cited code does not substantiate the proposed cycle-breaking change.",
-    "suggested_action": "Verify the actual import in `superset/models/core.py` that targets `superset/commands/database/exceptions.py` before making a change.",
+    "judgement": "The analysis reports 132 imports from `superset/models` toward `superset/commands` and one in the reverse direction, and identifies `superset/models/core.py -> superset/commands/database/exceptions.py` as the edge to cut. However, the supplied excerpt at `superset/models/core.py:67` imports `marshmallow.exceptions.ValidationError`, so it does not verify the reported edge.",
+    "why_it_matters": "The code excerpt and the reported cycle edge do not match, so the proposed dependency fix cannot be confirmed from the supplied code.",
+    "suggested_action": "Verify the import in `superset/models/core.py` that targets `superset/commands/database/exceptions.py` before changing it.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -304,9 +304,9 @@
     }
    ],
    "explanation": {
-    "judgement": "The analysis reports a dependency cycle between `superset` and `superset/views`, with 83 imports in one direction and 1 in the other. However, its proposed cut (`superset/jinja_context.py` \u2192 `superset/views/utils.py`) does not match the supplied code at `superset/jinja_context.py:42`, which imports `superset.common.utils.time_range_utils`.",
-    "why_it_matters": "The provided code does not substantiate the specific import edge identified for removal.",
-    "suggested_action": "Verify the imports in `superset/jinja_context.py` and confirm whether it directly imports `superset/views/utils.py` before changing the dependency.",
+    "judgement": "The findings report a dependency cycle between `superset` and `superset/views`, with 83 imports in one direction and one in the other. However, the cited `superset/jinja_context.py:42` imports `superset.common.utils.time_range_utils`, not `superset/views/utils.py`, so the supplied code does not substantiate the proposed edge.",
+    "why_it_matters": "The discrepancy means the proposed cycle-breaking change cannot be verified from the code provided.",
+    "suggested_action": "Verify the actual `superset/jinja_context.py` import of `superset/views/utils.py` before changing that dependency.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -339,9 +339,9 @@
     }
    ],
    "explanation": {
-    "judgement": "The reported cycle is strongly asymmetric: there are 80 imports from `src/components` to `src/pages` and one in the reverse direction. The identified edge is `src/components/MobileRouteGuard/index.tsx:21`, which imports `src/pages/MobileUnsupported`.",
-    "why_it_matters": "This import is the specific edge identified for cutting to break the reported dependency cycle.",
-    "suggested_action": "Remove the `MobileUnsupported` import from `src/components/MobileRouteGuard/index.tsx:21` and replace that dependency with a route-level mechanism.",
+    "judgement": "There is a dependency cycle between `src/components` and `src/pages`: imports go mainly from components to pages (80 versus 1 in the reverse direction). The closing edge is `src/components/MobileRouteGuard/index.tsx:21`, which imports `src/pages/MobileUnsupported`.",
+    "why_it_matters": "The two directories do not have a one-way dependency relationship.",
+    "suggested_action": "Remove or redirect the direct import at `superset-frontend/src/components/MobileRouteGuard/index.tsx:21` to break the cycle.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -380,7 +380,13 @@
      "end": 20,
      "why": "imports base.py, closing the cycle"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "The reported cycle has 59 imports from `superset/utils` to `superset/db_engine_specs` and 2 in the reverse direction. `superset/utils/hive.py:32` directly imports `TIME_LIMIT_EXCEPTIONS`; the findings also name `superset/utils/oauth2.py` as a reverse edge, but the supplied `oauth2.py:20` excerpt shows only `import base64`.",
+    "why_it_matters": "The two reported reverse imports are the identified edges to cut to break this dependency cycle.",
+    "suggested_action": "Verify the reported `oauth2.py` import and refactor the two identified reverse imports out of `superset/utils`.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "bc0e58898f",
@@ -411,9 +417,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`src/views` and `src/pages` depend on each other, with 56 imports in one direction and 1 in the other. `superset-frontend/src/views/routes.tsx:29` imports `Home` from `src/pages/Home`, closing the cycle.",
-    "why_it_matters": "The two directories are coupled in both directions, as reflected by the reported import counts.",
-    "suggested_action": "Remove or redirect the import from `superset-frontend/src/views/routes.tsx:29` to `src/pages/Home`.",
+    "judgement": "The dependency is strongly asymmetric: imports from `src/views` to `src/pages` number 56, while the reverse direction has 1. `src/views/routes.tsx:29` imports `src/pages/Home`, closing the cycle.",
+    "why_it_matters": "The cycle makes the dependency boundary between `src/views` and `src/pages` unclear.",
+    "suggested_action": "Remove the `src/views/routes.tsx:29` import of `src/pages/Home` to cut the identified cycle.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1046,7 +1052,13 @@
      "end": 74,
      "why": "imports logging_configurator.py, closing the cycle"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "The dependency analysis identifies a cycle between `superset` and `superset.utils`, with 56 imports in one direction and 22 in the other. `superset/config.py` imports `core`, `encrypt`, and `export_storage` from `superset.utils` at lines 70\u201372, matching three proposed cycle cuts.",
+    "why_it_matters": "The two-way dependency means changes to either package can affect the dependency structure of the other.",
+    "suggested_action": "Break the cycle by removing or redirecting the `superset/config.py` imports of `superset.utils.core`, `superset.utils.encrypt`, and `superset.utils.export_storage` at lines 70\u201372.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "419b2191ee",
@@ -1112,7 +1124,13 @@
      "end": 64,
      "why": "imports exceptions.py, closing the cycle"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "The reported dependency cycle is asymmetric: `superset/models` imports `superset/db_engine_specs` 54 times, while the reverse direction has 8 imports. `superset/models/helpers.py:132` imports `TimestampExpression` from `db_engine_specs.base`, and `superset/models/helpers.py:354` imports `ClickHouseBaseEngineSpec` from `db_engine_specs.clickhouse`.",
+    "why_it_matters": "The cycle couples the model and engine-spec modules in both directions, making their dependency boundary harder to maintain.",
+    "suggested_action": "Move shared types such as `TimestampExpression` out of `db_engine_specs` and remove the model-to-engine-spec imports identified in the cut list.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "627c3a3f44",
@@ -1211,9 +1229,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`superset/models/helpers.py` is a 5,500-line, 245-function file and a high-churn hotspot, with 180 commits, 125 bugfixes, and 8,814 lines of churn. It is also a dependency hub (fan-in 56, fan-out 32); its most complex method, `get_sqla_query`, spans lines 6970\u20138595 and has complexity-related lint suppressions at line 6970.",
-    "why_it_matters": "Frequent bug-fix activity and many dependencies make changes in this complex file more consequential to maintain.",
-    "suggested_action": "Begin by extracting focused helper functions from `get_sqla_query` in `superset/models/helpers.py` (lines 6970\u20138595).",
+    "judgement": "`superset/models/helpers.py` is a high-churn hotspot: its history records 180 commits, including 125 bug fixes, and it has fan-in 56 and fan-out 32. At `superset/models/helpers.py:6970`, `get_sqla_query` is explicitly marked as having too many arguments, locals, branches, and statements, and spans the provided excerpt through line 8595.",
+    "why_it_matters": "The combination of frequent bug fixes, high complexity, and many dependencies makes this file a strong candidate for focused maintenance.",
+    "suggested_action": "Extract one distinct query-building stage from `get_sqla_query` (`superset/models/helpers.py:6970`) into a focused helper and test it independently.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1243,9 +1261,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`superset/security/manager.py` is a maintenance hotspot: it has 4,648 NLOC and 241 functions, and its largest-complexity method, `raise_for_access`, spans many resource types and policy options (`superset/security/manager.py:5829-5888`). The method\u2019s `C901` and multiple \u201ctoo many\u201d suppressions at lines 5829-5830 reinforce the complexity finding.",
-    "why_it_matters": "Concentrating access checks for several resource types and policy options makes authorization changes harder to isolate and review.",
-    "suggested_action": "Extract the resource-specific access-check branches from `raise_for_access` into focused helper methods, starting with the branches handled by that method.",
+    "judgement": "`security/manager.py` is a hotspot: it has 4,648 lines and 241 functions, and its history includes 162 commits and 99 bug fixes. `raise_for_access` accepts many resource types and policy flags (superset/security/manager.py:5829-5846), with distinct access semantics documented for those flags (superset/security/manager.py:5859-5888).",
+    "why_it_matters": "The file\u2019s size and change history, together with the broad access-control surface of `raise_for_access`, make this security-sensitive area a clear maintenance priority.",
+    "suggested_action": "Extract resource-specific access checks from `raise_for_access` into focused helpers, preserving the documented flag semantics.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1273,13 +1291,7 @@
      "end": 5513,
      "why": "largest complexity in adapt_native_form_data"
     }
-   ],
-   "explanation": {
-    "judgement": "`superset/mcp_service/chart/schemas.py` is a substantial maintenance hotspot: it has 6,243 lines, 157 functions, and the history analysis records 130 commits and 66 bug fixes. The supplied code shows `adapt_native_form_data` handling several kinds of normalization and validation in one method (`superset/mcp_service/chart/schemas.py:5238-5297`), while the dependency analysis identifies the file as a hub with fan-in 60 and fan-out 20.",
-    "why_it_matters": "Changes to a large, frequently modified dependency hub may require careful regression testing because many parts of the repository depend on it.",
-    "suggested_action": "Extract the key-normalization loops at `superset/mcp_service/chart/schemas.py:5276-5297` into a focused helper and add or retain tests for their behavior.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "cae5ea670e",
@@ -1331,13 +1343,7 @@
      "end": 2452,
      "why": "largest complexity in redact_filter_state_data_model_metadata"
     }
-   ],
-   "explanation": {
-    "judgement": "Static and history findings identify `superset/mcp_service/dashboard/schemas.py` as a 3,237-line, 78-function file with 86 commits, 44 bugfixes, and fan-in/fan-out of 22/23. The `redact_filter_state_data_model_metadata` function at lines 2360\u20132452 illustrates the file\u2019s complexity, with multiple validation and filtering branches.",
-    "why_it_matters": "The file\u2019s size, change history, and dependency counts make it a strong candidate for focused maintainability work.",
-    "suggested_action": "Extract `redact_filter_state_data_model_metadata` and its supporting logic from `superset/mcp_service/dashboard/schemas.py` into a dedicated module, preserving its existing interface.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "d745d50c62",
@@ -1417,9 +1423,9 @@
     }
    ],
    "explanation": {
-    "judgement": "Treat `superset/connectors/sqla/models.py` as a high-priority maintainability target: the supplied analysis reports 2,527 lines, 153 functions, 123 commits, 66 bugfixes, and fan-in/fan-out of 135/24. Its `data_for_slices` method gathers metric and column dependencies across multiple form-data paths (`superset/connectors/sqla/models.py:943-1002`).",
-    "why_it_matters": "The file\u2019s reported dependency-hub status and change history make it a concentrated maintenance concern, while changes to it may affect many dependents.",
-    "suggested_action": "Refactor `data_for_slices` into focused helper methods, keeping its behavior covered by tests.",
+    "judgement": "`superset/connectors/sqla/models.py` is a 2,527-line, 153-function hotspot with 123 commits and 66 bug fixes; its complex `data_for_slices` implementation is visible at lines 943\u20131002. It is also a dependency hub, with fan-in 135 and fan-out 24.",
+    "why_it_matters": "Concentrating frequent bug fixes and many dependencies in one large file increases the risk and reach of changes to it.",
+    "suggested_action": "Refactor `data_for_slices` at `superset/connectors/sqla/models.py:943\u20131002` into smaller helpers, preserving behavior with tests.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1449,9 +1455,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`superset/sql/parse.py` is a 2,433-line file with 193 functions; its history shows 110 commits, 68 bugfixes, 6,324 lines of churn, and 34 authors. The code identifies `tokenize_kql` as the largest-complexity area, where string-state transitions, termination checks, and token emission are handled together (`superset/sql/parse.py:3254\u20133312`).",
-    "why_it_matters": "The file\u2019s size, complexity, and change history make it a concentrated maintenance hotspot.",
-    "suggested_action": "Extract the KQL scanning logic from `tokenize_kql` into a dedicated module.",
+    "judgement": "Treat `superset/sql/parse.py` as a P1 maintenance hotspot: it has 2,433 lines and 193 functions, and its history shows 110 commits with 68 bug fixes, including 45 high-impact fixes. The `tokenize_kql` state machine at lines 3254\u20133310 illustrates logic concentrated in the file, with multiple string-state and termination branches at lines 3264\u20133307.",
+    "why_it_matters": "The file\u2019s size, complexity, and repeated bug-fix history make it a high-priority target for reducing maintenance risk.",
+    "suggested_action": "Extract `tokenize_kql` and its state-handling logic from `superset/sql/parse.py` into a dedicated tokenizer module, preserving its current behavior with tests.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1609,13 +1615,7 @@
      "end": 2819,
      "why": "largest complexity in cache_dashboard_screenshot"
     }
-   ],
-   "explanation": {
-    "judgement": "`superset/dashboards/api.py` is 2,127 lines with 53 functions; its history records 105 commits, 59 bugfixes, and 3,600 lines of churn. Its largest-complexity function, `cache_dashboard_screenshot`, spans lines 2398\u20132819 and is marked `noqa: C901`.",
-    "why_it_matters": "The large, frequently changed module contains a 422-line high-complexity endpoint, concentrating maintenance risk in one file.",
-    "suggested_action": "Extract the screenshot-caching logic from `cache_dashboard_screenshot` (`superset/dashboards/api.py:2398\u20132819`) into a dedicated service module while preserving endpoint behavior.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "ae8e78deed",
@@ -1643,9 +1643,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`superset/db_engine_specs/base.py` is a 2,117-line file with 156 functions, and its history shows 128 commits, 66 bug fixes, and 3,058 lines of churn. `fetch_data` handles cursor setup, result-set checks, fetching, value normalization, and exception mapping in one method (lines 1806\u20131849).",
-    "why_it_matters": "With 89 incoming dependencies and 20 outgoing dependencies, changes to this frequently modified file can affect many parts of the codebase.",
-    "suggested_action": "Extract the column-mutator normalization block from `fetch_data` (lines 1826\u20131845) into a separate helper.",
+    "judgement": "Treat `superset/db_engine_specs/base.py` as a P1 maintainability hotspot: it is 2,117 lines with 156 functions, has changed in 128 commits, and has 89 dependents. Its `fetch_data` method combines cursor handling, result normalization, and exception mapping (`superset/db_engine_specs/base.py:1806-1849`), illustrating behavior concentrated in the file.",
+    "why_it_matters": "The file has 66 bug-fix commits, including 25 high-impact fixes, and its history includes 20 data-related bug fixes.",
+    "suggested_action": "Extract the column-mutator result normalization in `fetch_data` (`superset/db_engine_specs/base.py:1826-1845`) into a separately tested helper.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1751,13 +1751,7 @@
      "end": 2278,
      "why": "largest complexity in transformProps"
     }
-   ],
-   "explanation": {
-    "judgement": "`superset-frontend/plugins/plugin-chart-echarts/src/Timeseries/transformProps.ts` is a large, complex hotspot: it has 1,819 lines and 90 functions, with 95 commits and 58 bug-fix commits. The main `transformProps` function spans lines 373\u20132278, and the analysis reports a maximum function complexity of 185.",
-    "why_it_matters": "Its size and history of frequent changes make this file a concentrated maintenance concern.",
-    "suggested_action": "Extract cohesive parts of `transformProps` (lines 373\u20132278) into focused helper modules.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "51bbda4fd8",
@@ -1790,7 +1784,13 @@
      "end": 1,
      "why": "co-changed 21 times"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "`superset-frontend/packages/superset-ui-core/src/utils/featureFlags.ts` and `superset/config.py` changed together 21 times, but the analysis found no static dependency between them (both supplied code excerpts show only line 1). This suggests a possible hidden coupling, but the excerpts do not establish what that coupling is.",
+    "why_it_matters": "If the files rely on an undocumented relationship, changes to one may need coordinated changes to the other.",
+    "suggested_action": "Review the 21 co-changing commits and document any confirmed cross-file contract.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "5aa6bee652",
@@ -1955,7 +1955,13 @@
      "end": 1,
      "why": "co-changed 9 times"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "Git history reports that `superset/config.py` and `superset/tasks/scheduler.py` changed together nine times, while static analysis found no import dependency. The provided excerpts show only license headers at `superset/config.py:1` and `superset/tasks/scheduler.py:1`, so they do not establish a functional relationship.",
+    "why_it_matters": "Repeated co-changes may signal an implicit maintenance relationship, but the available evidence does not establish a defect.",
+    "suggested_action": "Review the nine paired diffs to determine whether the files share an undocumented contract.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "4128ac1a19",
@@ -2433,12 +2439,21 @@
    "evidence": {
     "commits": 180,
     "bugfixes": 125,
+    "bugfix_share": 0.694,
+    "high_impact_bugs": 38,
     "churn": 8814,
     "authors": 53,
     "ccn_total": 1512,
     "ccn_max": 313,
     "nloc": 5500,
-    "functions": 245
+    "functions": 245,
+    "bug_types": {
+     "security": 5,
+     "crash": 3,
+     "data": 30,
+     "ui": 7,
+     "other": 80
+    }
    },
    "locations": [
     {
@@ -2449,9 +2464,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`superset/models/helpers.py` is a 5,500-line, 245-function file and a high-churn hotspot, with 180 commits, 125 bugfixes, and 8,814 lines of churn. It is also a dependency hub (fan-in 56, fan-out 32); its most complex method, `get_sqla_query`, spans lines 6970\u20138595 and has complexity-related lint suppressions at line 6970.",
-    "why_it_matters": "Frequent bug-fix activity and many dependencies make changes in this complex file more consequential to maintain.",
-    "suggested_action": "Begin by extracting focused helper functions from `get_sqla_query` in `superset/models/helpers.py` (lines 6970\u20138595).",
+    "judgement": "`superset/models/helpers.py` is a high-churn hotspot: its history records 180 commits, including 125 bug fixes, and it has fan-in 56 and fan-out 32. At `superset/models/helpers.py:6970`, `get_sqla_query` is explicitly marked as having too many arguments, locals, branches, and statements, and spans the provided excerpt through line 8595.",
+    "why_it_matters": "The combination of frequent bug fixes, high complexity, and many dependencies makes this file a strong candidate for focused maintenance.",
+    "suggested_action": "Extract one distinct query-building stage from `get_sqla_query` (`superset/models/helpers.py:6970`) into a focused helper and test it independently.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2469,12 +2484,21 @@
    "evidence": {
     "commits": 130,
     "bugfixes": 66,
+    "bugfix_share": 0.508,
+    "high_impact_bugs": 10,
     "churn": 10772,
     "authors": 19,
     "ccn_total": 1189,
     "ccn_max": 73,
     "nloc": 6243,
-    "functions": 157
+    "functions": 157,
+    "bug_types": {
+     "security": 4,
+     "crash": 3,
+     "data": 3,
+     "ui": 3,
+     "other": 53
+    }
    },
    "locations": [
     {
@@ -2483,13 +2507,7 @@
      "end": 5513,
      "why": "most complex function adapt_native_form_data (complexity 73)"
     }
-   ],
-   "explanation": {
-    "judgement": "`superset/mcp_service/chart/schemas.py` is a substantial maintenance hotspot: it has 6,243 lines, 157 functions, and the history analysis records 130 commits and 66 bug fixes. The supplied code shows `adapt_native_form_data` handling several kinds of normalization and validation in one method (`superset/mcp_service/chart/schemas.py:5238-5297`), while the dependency analysis identifies the file as a hub with fan-in 60 and fan-out 20.",
-    "why_it_matters": "Changes to a large, frequently modified dependency hub may require careful regression testing because many parts of the repository depend on it.",
-    "suggested_action": "Extract the key-normalization loops at `superset/mcp_service/chart/schemas.py:5276-5297` into a focused helper and add or retain tests for their behavior.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "90cc8d4809",
@@ -2503,14 +2521,23 @@
     "superset/security"
    ],
    "evidence": {
-    "commits": 163,
-    "bugfixes": 100,
-    "churn": 7639,
+    "commits": 162,
+    "bugfixes": 99,
+    "bugfix_share": 0.611,
+    "high_impact_bugs": 46,
+    "churn": 7638,
     "authors": 45,
     "ccn_total": 1175,
     "ccn_max": 139,
     "nloc": 4648,
-    "functions": 241
+    "functions": 241,
+    "bug_types": {
+     "security": 35,
+     "data": 11,
+     "performance": 1,
+     "ui": 4,
+     "other": 48
+    }
    },
    "locations": [
     {
@@ -2521,9 +2548,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`superset/security/manager.py` is a maintenance hotspot: it has 4,648 NLOC and 241 functions, and its largest-complexity method, `raise_for_access`, spans many resource types and policy options (`superset/security/manager.py:5829-5888`). The method\u2019s `C901` and multiple \u201ctoo many\u201d suppressions at lines 5829-5830 reinforce the complexity finding.",
-    "why_it_matters": "Concentrating access checks for several resource types and policy options makes authorization changes harder to isolate and review.",
-    "suggested_action": "Extract the resource-specific access-check branches from `raise_for_access` into focused helper methods, starting with the branches handled by that method.",
+    "judgement": "`security/manager.py` is a hotspot: it has 4,648 lines and 241 functions, and its history includes 162 commits and 99 bug fixes. `raise_for_access` accepts many resource types and policy flags (superset/security/manager.py:5829-5846), with distinct access semantics documented for those flags (superset/security/manager.py:5859-5888).",
+    "why_it_matters": "The file\u2019s size and change history, together with the broad access-control surface of `raise_for_access`, make this security-sensitive area a clear maintenance priority.",
+    "suggested_action": "Extract resource-specific access checks from `raise_for_access` into focused helpers, preserving the documented flag semantics.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2541,12 +2568,20 @@
    "evidence": {
     "commits": 110,
     "bugfixes": 68,
+    "bugfix_share": 0.618,
+    "high_impact_bugs": 45,
     "churn": 6324,
     "authors": 34,
     "ccn_total": 804,
     "ccn_max": 19,
     "nloc": 2433,
-    "functions": 193
+    "functions": 193,
+    "bug_types": {
+     "security": 7,
+     "crash": 1,
+     "data": 37,
+     "other": 23
+    }
    },
    "locations": [
     {
@@ -2557,9 +2592,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`superset/sql/parse.py` is a 2,433-line file with 193 functions; its history shows 110 commits, 68 bugfixes, 6,324 lines of churn, and 34 authors. The code identifies `tokenize_kql` as the largest-complexity area, where string-state transitions, termination checks, and token emission are handled together (`superset/sql/parse.py:3254\u20133312`).",
-    "why_it_matters": "The file\u2019s size, complexity, and change history make it a concentrated maintenance hotspot.",
-    "suggested_action": "Extract the KQL scanning logic from `tokenize_kql` into a dedicated module.",
+    "judgement": "Treat `superset/sql/parse.py` as a P1 maintenance hotspot: it has 2,433 lines and 193 functions, and its history shows 110 commits with 68 bug fixes, including 45 high-impact fixes. The `tokenize_kql` state machine at lines 3254\u20133310 illustrates logic concentrated in the file, with multiple string-state and termination branches at lines 3264\u20133307.",
+    "why_it_matters": "The file\u2019s size, complexity, and repeated bug-fix history make it a high-priority target for reducing maintenance risk.",
+    "suggested_action": "Extract `tokenize_kql` and its state-handling logic from `superset/sql/parse.py` into a dedicated tokenizer module, preserving its current behavior with tests.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2577,12 +2612,22 @@
    "evidence": {
     "commits": 123,
     "bugfixes": 66,
+    "bugfix_share": 0.537,
+    "high_impact_bugs": 21,
     "churn": 3360,
     "authors": 36,
     "ccn_total": 630,
     "ccn_max": 47,
     "nloc": 2527,
-    "functions": 153
+    "functions": 153,
+    "bug_types": {
+     "security": 2,
+     "crash": 2,
+     "data": 17,
+     "performance": 4,
+     "ui": 1,
+     "other": 40
+    }
    },
    "locations": [
     {
@@ -2593,9 +2638,9 @@
     }
    ],
    "explanation": {
-    "judgement": "Treat `superset/connectors/sqla/models.py` as a high-priority maintainability target: the supplied analysis reports 2,527 lines, 153 functions, 123 commits, 66 bugfixes, and fan-in/fan-out of 135/24. Its `data_for_slices` method gathers metric and column dependencies across multiple form-data paths (`superset/connectors/sqla/models.py:943-1002`).",
-    "why_it_matters": "The file\u2019s reported dependency-hub status and change history make it a concentrated maintenance concern, while changes to it may affect many dependents.",
-    "suggested_action": "Refactor `data_for_slices` into focused helper methods, keeping its behavior covered by tests.",
+    "judgement": "`superset/connectors/sqla/models.py` is a 2,527-line, 153-function hotspot with 123 commits and 66 bug fixes; its complex `data_for_slices` implementation is visible at lines 943\u20131002. It is also a dependency hub, with fan-in 135 and fan-out 24.",
+    "why_it_matters": "Concentrating frequent bug fixes and many dependencies in one large file increases the risk and reach of changes to it.",
+    "suggested_action": "Refactor `data_for_slices` at `superset/connectors/sqla/models.py:943\u20131002` into smaller helpers, preserving behavior with tests.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2613,12 +2658,20 @@
    "evidence": {
     "commits": 95,
     "bugfixes": 58,
+    "bugfix_share": 0.611,
+    "high_impact_bugs": 6,
     "churn": 2637,
     "authors": 43,
     "ccn_total": 526,
     "ccn_max": 185,
     "nloc": 1819,
-    "functions": 90
+    "functions": 90,
+    "bug_types": {
+     "security": 1,
+     "data": 5,
+     "ui": 24,
+     "other": 28
+    }
    },
    "locations": [
     {
@@ -2627,13 +2680,7 @@
      "end": 2278,
      "why": "most complex function transformProps (complexity 185)"
     }
-   ],
-   "explanation": {
-    "judgement": "`superset-frontend/plugins/plugin-chart-echarts/src/Timeseries/transformProps.ts` is a large, complex hotspot: it has 1,819 lines and 90 functions, with 95 commits and 58 bug-fix commits. The main `transformProps` function spans lines 373\u20132278, and the analysis reports a maximum function complexity of 185.",
-    "why_it_matters": "Its size and history of frequent changes make this file a concentrated maintenance concern.",
-    "suggested_action": "Extract cohesive parts of `transformProps` (lines 373\u20132278) into focused helper modules.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "e4a8b2956a",
@@ -2649,12 +2696,21 @@
    "evidence": {
     "commits": 67,
     "bugfixes": 34,
+    "bugfix_share": 0.507,
+    "high_impact_bugs": 7,
     "churn": 6154,
     "authors": 17,
     "ccn_total": 1046,
     "ccn_max": 63,
     "nloc": 3541,
-    "functions": 118
+    "functions": 118,
+    "bug_types": {
+     "security": 1,
+     "crash": 1,
+     "data": 5,
+     "ui": 1,
+     "other": 26
+    }
    },
    "locations": [
     {
@@ -2679,12 +2735,22 @@
    "evidence": {
     "commits": 128,
     "bugfixes": 66,
+    "bugfix_share": 0.516,
+    "high_impact_bugs": 25,
     "churn": 3058,
     "authors": 43,
     "ccn_total": 359,
     "ccn_max": 12,
     "nloc": 2117,
-    "functions": 156
+    "functions": 156,
+    "bug_types": {
+     "security": 4,
+     "crash": 1,
+     "data": 20,
+     "performance": 2,
+     "ui": 1,
+     "other": 38
+    }
    },
    "locations": [
     {
@@ -2695,9 +2761,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`superset/db_engine_specs/base.py` is a 2,117-line file with 156 functions, and its history shows 128 commits, 66 bug fixes, and 3,058 lines of churn. `fetch_data` handles cursor setup, result-set checks, fetching, value normalization, and exception mapping in one method (lines 1806\u20131849).",
-    "why_it_matters": "With 89 incoming dependencies and 20 outgoing dependencies, changes to this frequently modified file can affect many parts of the codebase.",
-    "suggested_action": "Extract the column-mutator normalization block from `fetch_data` (lines 1826\u20131845) into a separate helper.",
+    "judgement": "Treat `superset/db_engine_specs/base.py` as a P1 maintainability hotspot: it is 2,117 lines with 156 functions, has changed in 128 commits, and has 89 dependents. Its `fetch_data` method combines cursor handling, result normalization, and exception mapping (`superset/db_engine_specs/base.py:1806-1849`), illustrating behavior concentrated in the file.",
+    "why_it_matters": "The file has 66 bug-fix commits, including 25 high-impact fixes, and its history includes 20 data-related bug fixes.",
+    "suggested_action": "Extract the column-mutator result normalization in `fetch_data` (`superset/db_engine_specs/base.py:1826-1845`) into a separately tested helper.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2715,12 +2781,20 @@
    "evidence": {
     "commits": 62,
     "bugfixes": 25,
+    "bugfix_share": 0.403,
+    "high_impact_bugs": 4,
     "churn": 5732,
     "authors": 26,
     "ccn_total": 639,
     "ccn_max": 119,
     "nloc": 3078,
-    "functions": 199
+    "functions": 199,
+    "bug_types": {
+     "crash": 2,
+     "data": 2,
+     "ui": 7,
+     "other": 14
+    }
    },
    "locations": [
     {
@@ -2745,12 +2819,20 @@
    "evidence": {
     "commits": 86,
     "bugfixes": 44,
+    "bugfix_share": 0.512,
+    "high_impact_bugs": 9,
     "churn": 6582,
     "authors": 16,
     "ccn_total": 429,
     "ccn_max": 27,
     "nloc": 3237,
-    "functions": 78
+    "functions": 78,
+    "bug_types": {
+     "security": 5,
+     "crash": 4,
+     "ui": 1,
+     "other": 34
+    }
    },
    "locations": [
     {
@@ -2759,13 +2841,7 @@
      "end": 2452,
      "why": "most complex function redact_filter_state_data_model_metadata (complexity 27)"
     }
-   ],
-   "explanation": {
-    "judgement": "Static and history findings identify `superset/mcp_service/dashboard/schemas.py` as a 3,237-line, 78-function file with 86 commits, 44 bugfixes, and fan-in/fan-out of 22/23. The `redact_filter_state_data_model_metadata` function at lines 2360\u20132452 illustrates the file\u2019s complexity, with multiple validation and filtering branches.",
-    "why_it_matters": "The file\u2019s size, change history, and dependency counts make it a strong candidate for focused maintainability work.",
-    "suggested_action": "Extract `redact_filter_state_data_model_metadata` and its supporting logic from `superset/mcp_service/dashboard/schemas.py` into a dedicated module, preserving its existing interface.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "10839449dc",
@@ -2781,12 +2857,21 @@
    "evidence": {
     "commits": 70,
     "bugfixes": 42,
+    "bugfix_share": 0.6,
+    "high_impact_bugs": 9,
     "churn": 3973,
     "authors": 28,
     "ccn_total": 479,
     "ccn_max": 33,
     "nloc": 2404,
-    "functions": 79
+    "functions": 79,
+    "bug_types": {
+     "security": 2,
+     "crash": 3,
+     "data": 3,
+     "concurrency": 1,
+     "other": 33
+    }
    },
    "locations": [
     {
@@ -2811,12 +2896,22 @@
    "evidence": {
     "commits": 103,
     "bugfixes": 44,
+    "bugfix_share": 0.427,
+    "high_impact_bugs": 22,
     "churn": 3012,
     "authors": 32,
     "ccn_total": 363,
     "ccn_max": 20,
     "nloc": 1746,
-    "functions": 140
+    "functions": 140,
+    "bug_types": {
+     "security": 1,
+     "crash": 1,
+     "data": 20,
+     "performance": 2,
+     "ui": 1,
+     "other": 19
+    }
    },
    "locations": [
     {
@@ -2825,13 +2920,7 @@
      "end": 1348,
      "why": "most complex function _get_sqla_engine (complexity 20)"
     }
-   ],
-   "explanation": {
-    "judgement": "`superset/models/core.py` is a high-churn, bugfix-heavy dependency hub (103 commits, 44 bugfixes, fan-in 140). Its most complex function, `_get_sqla_engine` (complexity 20), combines engine setup with embedded-guest and OAuth handling (`superset/models/core.py:1153-1205`).",
-    "why_it_matters": "Changes in this central, frequently modified code can affect many dependents, so the function\u2019s branching deserves focused review.",
-    "suggested_action": "Extract the embedded-guest/OAuth handling at `superset/models/core.py:1186-1205` into a dedicated helper.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "abfd79b571",
@@ -2847,12 +2936,22 @@
    "evidence": {
     "commits": 77,
     "bugfixes": 35,
+    "bugfix_share": 0.455,
+    "high_impact_bugs": 10,
     "churn": 1351,
     "authors": 37,
     "ccn_total": 448,
     "ccn_max": 22,
     "nloc": 1540,
-    "functions": 106
+    "functions": 106,
+    "bug_types": {
+     "security": 1,
+     "crash": 2,
+     "data": 7,
+     "performance": 1,
+     "ui": 2,
+     "other": 22
+    }
    },
    "locations": [
     {
@@ -2877,12 +2976,20 @@
    "evidence": {
     "commits": 75,
     "bugfixes": 38,
+    "bugfix_share": 0.507,
+    "high_impact_bugs": 5,
     "churn": 2323,
     "authors": 37,
     "ccn_total": 357,
     "ccn_max": 46,
     "nloc": 1556,
-    "functions": 104
+    "functions": 104,
+    "bug_types": {
+     "crash": 1,
+     "data": 4,
+     "ui": 12,
+     "other": 21
+    }
    },
    "locations": [
     {
@@ -2907,12 +3014,23 @@
    "evidence": {
     "commits": 105,
     "bugfixes": 59,
+    "bugfix_share": 0.562,
+    "high_impact_bugs": 9,
     "churn": 3600,
     "authors": 43,
     "ccn_total": 267,
     "ccn_max": 47,
     "nloc": 2127,
-    "functions": 53
+    "functions": 53,
+    "bug_types": {
+     "security": 4,
+     "crash": 2,
+     "data": 2,
+     "concurrency": 1,
+     "performance": 9,
+     "ui": 5,
+     "other": 36
+    }
    },
    "locations": [
     {
@@ -2921,13 +3039,7 @@
      "end": 2819,
      "why": "most complex function cache_dashboard_screenshot (complexity 47)"
     }
-   ],
-   "explanation": {
-    "judgement": "`superset/dashboards/api.py` is 2,127 lines with 53 functions; its history records 105 commits, 59 bugfixes, and 3,600 lines of churn. Its largest-complexity function, `cache_dashboard_screenshot`, spans lines 2398\u20132819 and is marked `noqa: C901`.",
-    "why_it_matters": "The large, frequently changed module contains a 422-line high-complexity endpoint, concentrating maintenance risk in one file.",
-    "suggested_action": "Extract the screenshot-caching logic from `cache_dashboard_screenshot` (`superset/dashboards/api.py:2398\u20132819`) into a dedicated service module while preserving endpoint behavior.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "6d144efaee",
@@ -2943,12 +3055,18 @@
    "evidence": {
     "commits": 57,
     "bugfixes": 19,
+    "bugfix_share": 0.333,
+    "high_impact_bugs": 0,
     "churn": 3839,
     "authors": 28,
     "ccn_total": 333,
     "ccn_max": 154,
     "nloc": 2234,
-    "functions": 75
+    "functions": 75,
+    "bug_types": {
+     "ui": 7,
+     "other": 12
+    }
    },
    "locations": [
     {
@@ -2973,12 +3091,20 @@
    "evidence": {
     "commits": 55,
     "bugfixes": 30,
+    "bugfix_share": 0.545,
+    "high_impact_bugs": 13,
     "churn": 3191,
     "authors": 20,
     "ccn_total": 357,
     "ccn_max": 44,
     "nloc": 1885,
-    "functions": 121
+    "functions": 121,
+    "bug_types": {
+     "security": 4,
+     "data": 9,
+     "ui": 8,
+     "other": 9
+    }
    },
    "locations": [
     {
@@ -3003,12 +3129,20 @@
    "evidence": {
     "commits": 65,
     "bugfixes": 40,
+    "bugfix_share": 0.615,
+    "high_impact_bugs": 13,
     "churn": 4420,
     "authors": 17,
     "ccn_total": 296,
     "ccn_max": 108,
     "nloc": 1603,
-    "functions": 42
+    "functions": 42,
+    "bug_types": {
+     "security": 1,
+     "crash": 4,
+     "data": 8,
+     "other": 27
+    }
    },
    "locations": [
     {
@@ -3033,12 +3167,19 @@
    "evidence": {
     "commits": 46,
     "bugfixes": 21,
+    "bugfix_share": 0.457,
+    "high_impact_bugs": 12,
     "churn": 1439,
     "authors": 20,
     "ccn_total": 411,
     "ccn_max": 84,
     "nloc": 2183,
-    "functions": 137
+    "functions": 137,
+    "bug_types": {
+     "data": 12,
+     "ui": 5,
+     "other": 4
+    }
    },
    "locations": [
     {
@@ -3063,12 +3204,20 @@
    "evidence": {
     "commits": 52,
     "bugfixes": 31,
+    "bugfix_share": 0.596,
+    "high_impact_bugs": 5,
     "churn": 4819,
     "authors": 13,
     "ccn_total": 297,
     "ccn_max": 35,
     "nloc": 1456,
-    "functions": 49
+    "functions": 49,
+    "bug_types": {
+     "security": 2,
+     "crash": 2,
+     "data": 1,
+     "other": 26
+    }
    },
    "locations": [
     {
@@ -3107,9 +3256,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`superset/models/helpers.py` is a 5,500-line, 245-function file and a high-churn hotspot, with 180 commits, 125 bugfixes, and 8,814 lines of churn. It is also a dependency hub (fan-in 56, fan-out 32); its most complex method, `get_sqla_query`, spans lines 6970\u20138595 and has complexity-related lint suppressions at line 6970.",
-    "why_it_matters": "Frequent bug-fix activity and many dependencies make changes in this complex file more consequential to maintain.",
-    "suggested_action": "Begin by extracting focused helper functions from `get_sqla_query` in `superset/models/helpers.py` (lines 6970\u20138595).",
+    "judgement": "`superset/models/helpers.py` is a high-churn hotspot: its history records 180 commits, including 125 bug fixes, and it has fan-in 56 and fan-out 32. At `superset/models/helpers.py:6970`, `get_sqla_query` is explicitly marked as having too many arguments, locals, branches, and statements, and spans the provided excerpt through line 8595.",
+    "why_it_matters": "The combination of frequent bug fixes, high complexity, and many dependencies makes this file a strong candidate for focused maintenance.",
+    "suggested_action": "Extract one distinct query-building stage from `get_sqla_query` (`superset/models/helpers.py:6970`) into a focused helper and test it independently.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -3139,13 +3288,7 @@
      "end": 1,
      "why": "imported by and importing many files"
     }
-   ],
-   "explanation": {
-    "judgement": "`superset/models/core.py` is a high-churn, bugfix-heavy dependency hub (103 commits, 44 bugfixes, fan-in 140). Its most complex function, `_get_sqla_engine` (complexity 20), combines engine setup with embedded-guest and OAuth handling (`superset/models/core.py:1153-1205`).",
-    "why_it_matters": "Changes in this central, frequently modified code can affect many dependents, so the function\u2019s branching deserves focused review.",
-    "suggested_action": "Extract the embedded-guest/OAuth handling at `superset/models/core.py:1186-1205` into a dedicated helper.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "5f15a3a8bd",
@@ -3175,9 +3318,9 @@
     }
    ],
    "explanation": {
-    "judgement": "Treat `superset/connectors/sqla/models.py` as a high-priority maintainability target: the supplied analysis reports 2,527 lines, 153 functions, 123 commits, 66 bugfixes, and fan-in/fan-out of 135/24. Its `data_for_slices` method gathers metric and column dependencies across multiple form-data paths (`superset/connectors/sqla/models.py:943-1002`).",
-    "why_it_matters": "The file\u2019s reported dependency-hub status and change history make it a concentrated maintenance concern, while changes to it may affect many dependents.",
-    "suggested_action": "Refactor `data_for_slices` into focused helper methods, keeping its behavior covered by tests.",
+    "judgement": "`superset/connectors/sqla/models.py` is a 2,527-line, 153-function hotspot with 123 commits and 66 bug fixes; its complex `data_for_slices` implementation is visible at lines 943\u20131002. It is also a dependency hub, with fan-in 135 and fan-out 24.",
+    "why_it_matters": "Concentrating frequent bug fixes and many dependencies in one large file increases the risk and reach of changes to it.",
+    "suggested_action": "Refactor `data_for_slices` at `superset/connectors/sqla/models.py:943\u20131002` into smaller helpers, preserving behavior with tests.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -3293,9 +3436,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`superset/db_engine_specs/base.py` is a 2,117-line file with 156 functions, and its history shows 128 commits, 66 bug fixes, and 3,058 lines of churn. `fetch_data` handles cursor setup, result-set checks, fetching, value normalization, and exception mapping in one method (lines 1806\u20131849).",
-    "why_it_matters": "With 89 incoming dependencies and 20 outgoing dependencies, changes to this frequently modified file can affect many parts of the codebase.",
-    "suggested_action": "Extract the column-mutator normalization block from `fetch_data` (lines 1826\u20131845) into a separate helper.",
+    "judgement": "Treat `superset/db_engine_specs/base.py` as a P1 maintainability hotspot: it is 2,117 lines with 156 functions, has changed in 128 commits, and has 89 dependents. Its `fetch_data` method combines cursor handling, result normalization, and exception mapping (`superset/db_engine_specs/base.py:1806-1849`), illustrating behavior concentrated in the file.",
+    "why_it_matters": "The file has 66 bug-fix commits, including 25 high-impact fixes, and its history includes 20 data-related bug fixes.",
+    "suggested_action": "Extract the column-mutator result normalization in `fetch_data` (`superset/db_engine_specs/base.py:1826-1845`) into a separately tested helper.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -3325,13 +3468,7 @@
      "end": 1,
      "why": "imported by and importing many files"
     }
-   ],
-   "explanation": {
-    "judgement": "`superset/mcp_service/chart/schemas.py` is a substantial maintenance hotspot: it has 6,243 lines, 157 functions, and the history analysis records 130 commits and 66 bug fixes. The supplied code shows `adapt_native_form_data` handling several kinds of normalization and validation in one method (`superset/mcp_service/chart/schemas.py:5238-5297`), while the dependency analysis identifies the file as a hub with fan-in 60 and fan-out 20.",
-    "why_it_matters": "Changes to a large, frequently modified dependency hub may require careful regression testing because many parts of the repository depend on it.",
-    "suggested_action": "Extract the key-normalization loops at `superset/mcp_service/chart/schemas.py:5276-5297` into a focused helper and add or retain tests for their behavior.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "f9eb0818f1",
@@ -3443,13 +3580,7 @@
      "end": 1,
      "why": "imported by and importing many files"
     }
-   ],
-   "explanation": {
-    "judgement": "Static and history findings identify `superset/mcp_service/dashboard/schemas.py` as a 3,237-line, 78-function file with 86 commits, 44 bugfixes, and fan-in/fan-out of 22/23. The `redact_filter_state_data_model_metadata` function at lines 2360\u20132452 illustrates the file\u2019s complexity, with multiple validation and filtering branches.",
-    "why_it_matters": "The file\u2019s size, change history, and dependency counts make it a strong candidate for focused maintainability work.",
-    "suggested_action": "Extract `redact_filter_state_data_model_metadata` and its supporting logic from `superset/mcp_service/dashboard/schemas.py` into a dedicated module, preserving its existing interface.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "efec1bc98f",

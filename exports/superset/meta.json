@@ -4,14 +4,66 @@
  "head_sha": "7810ec116b2be6b198b70a0c5b752711b03ee954",
  "since": "2024-03-01",
  "boundary_shas": {
-  "before_start": "7353055e452a417969c6e2a158ee342074579feb",
+  "before_start": "8a46694ce9a9ce272feac792fef8420d092a7d10",
   "ai_cutoff": "d79f7b28c272634c48cf13aace45ea2e376ae15e",
   "after_end": "d31a2f96c99b6ee89b7e0caf90972d1e918df27c"
  },
- "commits": 9858,
- "file_changes": 65015,
+ "commits": 9854,
+ "file_changes": 65006,
  "schema_version": 1,
  "bugfix_share": 0.395,
+ "maintenance_mix": {
+  "before": {
+   "adaptive": 0.397,
+   "corrective": 0.289,
+   "perfective": 0.181,
+   "other": 0.097,
+   "preventive": 0.037
+  },
+  "after": {
+   "adaptive": 0.379,
+   "corrective": 0.369,
+   "perfective": 0.143,
+   "other": 0.079,
+   "preventive": 0.03
+  },
+  "recent": {
+   "corrective": 0.442,
+   "adaptive": 0.371,
+   "perfective": 0.076,
+   "preventive": 0.06,
+   "other": 0.052
+  }
+ },
+ "bug_type_mix": {
+  "before": {
+   "other": 338,
+   "data": 100,
+   "ui": 56,
+   "performance": 15,
+   "crash": 10,
+   "security": 8,
+   "concurrency": 8
+  },
+  "after": {
+   "other": 497,
+   "ui": 181,
+   "data": 140,
+   "security": 24,
+   "concurrency": 16,
+   "crash": 14,
+   "performance": 8
+  },
+  "recent": {
+   "other": 1454,
+   "data": 432,
+   "ui": 312,
+   "security": 140,
+   "crash": 79,
+   "performance": 34,
+   "concurrency": 29
+  }
+ },
  "web_url": "https://github.com/apache/superset",
  "files": 3811,
  "modules": 117,

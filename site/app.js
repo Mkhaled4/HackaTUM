@@ -12,11 +12,31 @@ const short = (p, n = 2) => p.split("/").slice(-n).join("/");
 const dimTag = (d) => `<span class="dim ${d}">${({ structure: "Structure", change_risk: "Change risk", knowledge: "Knowledge", rules: "Rules" })[d]}</span>`;
 const LABELS = { nloc: "Lines of code", ccn_total: "Total complexity", ccn_max: "Highest function complexity",
   churn: "Lines changed", bugfixes: "Bug-fix commits", bugfix_share: "Share of commits fixing bugs", commits: "Commits", fan_in: "Files depending on it",
-  focused_commits: "Focused commits (≤30 files)", fan_out: "Files it depends on", hotspot_score: "Hotspot score", long_functions: "Functions over 60 lines",
+  fan_out: "Files it depends on", hotspot_score: "Hotspot score", long_functions: "Functions over 60 lines",
   threshold: "Size threshold", imports_main_direction: "Imports one way", imports_back_direction: "Imports back (to cut)",
   changed_together: "Changed together", confidence: "Co-change confidence", static_dependency: "Import between them",
   top_author_share: "Share of top author", share_with_tests: "Share of commits with tests", dependents: "Modules depending on it",
-  unstable_targets: "Less stable dependencies", violations: "Violating imports" };
+  unstable_targets: "Less stable dependencies", violations: "Violating imports",
+  high_impact_bugs: "High-impact bug fixes", focused_commits: "Focused commits (30 files or fewer)", bug_types: "Bug fixes by type" };
+const BUG_COLORS = { security: "#8E1F1F", crash: "#C8322A", data: "#E07A3F", concurrency: "#C7741A",
+  performance: "#6B5BD2", ui: "#2F8FB0", other: "#B9C1CB" };
+const TIER_TEXT = { P1: "Fix now: high-impact bugs with a structural cause", P2: "Plan: bug history and a structural cause",
+  P3: "Watch: structural smell, no bugs yet" };
+const tierTag = (t) => t ? `<span class="tier ${t}" title="${TIER_TEXT[t]}">${t}</span>` : "";
+function bugBar(bt) {
+  const total = Object.values(bt || {}).reduce((a, b) => a + b, 0);
+  if (!total) return '<p class="hint">No bug-fix commits recorded.</p>';
+  const order = Object.keys(BUG_COLORS).filter((k) => bt[k]);
+  return `<div class="bugbar">${order.map((k) => `<i style="flex:${bt[k]};background:${BUG_COLORS[k]}" title="${k}: ${bt[k]}"></i>`).join("")}</div>
+    <div class="bugkey">${order.map((k) => `<span><i style="background:${BUG_COLORS[k]}"></i>${k} ${bt[k]}</span>`).join("")}</div>`;
+}
+function bugCommits(list) {
+  if (!list || !list.length) return "";
+  return `<h3>Bug fixes behind this</h3>${list.map((b) => `<a class="loc bc" target="_blank" rel="noopener" href="${S.meta.web_url}/commit/${b.sha}">
+    <span class="bct"><i style="background:${BUG_COLORS[b.type] || BUG_COLORS.other}"></i>${esc(b.type || "not a bug")}<em>${b.date}</em></span>
+    <span class="bcs">${esc(b.subject)}</span>
+    ${b.reason ? `<span class="bcr">${b.source === "llm" ? "AI" : "Rule"}: ${esc(b.reason)}</span>` : ""}</a>`).join("")}`;
+}
 const typeName = (t) => LABELS[t] || t.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
 const getJSON = (f) => fetch(BASE + S.repo + "/" + f).then((r) => r.json());
 
@@ -70,11 +90,14 @@ async function load(repo) {
   }));
   renderList(); overview();
   const top = report.fix_now[0], win = report.quick_wins[0];
-  $("#summary h1").textContent = top ? `${S.findings.length} findings in ${meta.modules} modules. Start with ${short(top.files[0] || top.title, 1)}.` : `${S.findings.length} findings in ${meta.modules} modules.`;
+  const p1 = (report.tiers || {}).P1 || 0;
+  $("#summary h1").textContent = p1
+    ? `${p1} item${p1 > 1 ? "s" : ""} to fix now, out of ${S.findings.length} findings in ${meta.modules} modules.`
+    : `${S.findings.length} findings in ${meta.modules} modules. Nothing urgent; start with ${short(top.files[0] || top.title, 1)}.`;
   $("#summary p").textContent = `${meta.files.toLocaleString()} source files analysed at commit ${meta.head_sha.slice(0, 7)}` +
     (win ? `, ${report.quick_wins.length} quick wins available` : "") + ".";
   $("#detail").innerHTML = `<h2>How to read this</h2>
-    <p><b>Fix first</b> lists code that several independent signals flag at once, ordered by how many bug fixes it already needed.</p>
+    <p><b>Fix first</b> sorts problems into three tiers. <b>P1</b>: high-impact bugs (security, crash, data, concurrency) with a structural cause. <b>P2</b>: bug history with a structural cause. <b>P3</b>: structural smells without bugs yet.</p>
     <p><b>Quick wins</b> are cheap fixes: dependency cycles you can break by removing a handful of imports.</p>
     <p class="hint">Select an item or a module in the graph to see the evidence and the exact lines of code.</p>`;
 }
@@ -87,8 +110,8 @@ function renderList() {
   if (S.tab === "fix" || S.tab === "wins") {
     const items = S.tab === "fix" ? S.report.fix_now : S.report.quick_wins;
     html = items.map((it, i) => `<li data-kind="item" data-i="${i}">
-      <div class="t">${S.tab === "fix" ? `<span class="rank">${it.rank}</span>` : ""}${esc(it.title)}</div>
-      <div class="sub">${it.dimensions.map(dimTag).join("")}<span>${it.bugfixes} bug-fix commits</span></div></li>`).join("");
+      <div class="t">${S.tab === "fix" ? tierTag(it.tier) : ""}${esc(it.title)}</div>
+      <div class="sub">${it.dimensions.map(dimTag).join("")}<span>${it.high_impact_bugs || 0} high-impact of ${it.bugfixes} bug fixes</span></div></li>`).join("");
   } else if (S.tab === "sections") {
     html = S.report.sections.filter((s) => s.flagged).map((s) => `<li data-kind="section" data-m="${esc(s.module)}">
       <div class="t">${esc(short(s.module, 3))}</div>
@@ -217,15 +240,18 @@ function explanationBox(ex) {
 }
 
 function evidenceTable(ev) {
-  return `<table>${Object.entries(ev).filter(([k]) => !["cut_these", "examples", "thresholds"].includes(k)).map(([k, v]) =>
+  return `<table>${Object.entries(ev).filter(([k]) => !["cut_these", "examples", "thresholds", "bug_types"].includes(k)).map(([k, v]) =>
     `<tr><td>${esc(typeName(k))}</td><td>${esc(typeof v === "object" ? JSON.stringify(v) : v)}</td></tr>`).join("")}</table>`;
 }
 
 function showItem(it) {
   const fs = it.findings;
   $("#detail").innerHTML = `<h2>${esc(it.title)}</h2>
-    <div class="sub">${it.dimensions.map(dimTag).join("")}<span>${it.bugfixes} bug-fix commits</span></div>
+    <div class="sub">${tierTag(it.tier)}<span>${TIER_TEXT[it.tier] || ""}</span></div>
+    <div class="sub">${it.dimensions.map(dimTag).join("")}${it.hard_to_fix ? "<span>risky to change: single owner or few tests</span>" : ""}</div>
     ${explanationBox(it.explanation)}
+    <h3>Bug fixes by type</h3>${bugBar(it.bug_types)}
+    ${bugCommits(it.bug_commits)}
     <h3>Evidence</h3>${fs.map((f) => `<div class="ev"><b>${typeName(f.type)}</b>${evidenceTable(f.evidence)}</div>`).join("")}
     <h3>Code</h3>${it.locations.slice(0, 8).map(ghLink).join("")}`;
   const multi = fs.find((f) => ["cycle", "violation", "hidden_coupling", "unstable_dependency"].includes(f.type) && f.files.length);

@@ -26,6 +26,7 @@ def pct_rank(s):
 def short(p):
     """parent/name, e.g. 'charts/api.py' instead of 'api.py'"""
     return "/".join(Path(p).parts[-2:])
+
 def lizard_file(args):
     repo, path = args
     try:
@@ -135,6 +136,13 @@ def main(name):
         "commits_before": c[c["window"] == "before"].groupby("path")["sha"].nunique(),
         "commits_after": c[c["window"] == "after"].groupby("path")["sha"].nunique(),
     }).fillna({"bugfixes": 0, "commits_before": 0, "commits_after": 0})
+    BUG_TYPES = ["security", "crash", "data", "concurrency", "performance", "ui", "other"]
+    bt = c[c["is_bugfix"]].drop_duplicates(["sha", "path"]).pivot_table(index="path", columns="bug_type", values="sha",
+                                                                         aggfunc="count", fill_value=0)
+    for t in BUG_TYPES:
+        hist["bugs_" + t] = bt[t] if t in bt.columns else 0
+    hist[["bugs_" + t for t in BUG_TYPES]] = hist[["bugs_" + t for t in BUG_TYPES]].fillna(0)
+    hist["high_impact_bugs"] = hist[["bugs_security", "bugs_crash", "bugs_data", "bugs_concurrency"]].sum(axis=1)
 
     # ---- file metrics table
     rows = []
@@ -147,7 +155,8 @@ def main(name):
                      "instability": G.nodes[n]["instability"] if n else 0, **l})
     m = pd.DataFrame(rows).set_index("path").join(hist, how="left")
     m["top_author_share"] = m["top_author_share"].fillna(0)
-    for col in ("commits", "focused_commits", "bugfixes", "churn", "authors", "commits_before", "commits_after", "nloc",
+    for col in ("high_impact_bugs", "bugs_security", "bugs_crash", "bugs_data", "bugs_concurrency", "bugs_performance",
+                "bugs_ui", "bugs_other", "commits", "focused_commits", "bugfixes", "churn", "authors", "commits_before", "commits_after", "nloc",
                 "functions", "ccn_total", "ccn_max", "long_fns"):
         m[col] = m[col].fillna(0).astype(int)
     active = m["commits"] > 0
@@ -191,7 +200,8 @@ def main(name):
     for p, r in hs.iterrows():
         add("hotspot", f"{short(p)} changes often and is complex", [p], r["hotspot_score"],
             {k: (r[k].item() if hasattr(r[k], "item") else r[k]) for k in
-             ("commits", "bugfixes", "churn", "authors", "ccn_total", "ccn_max", "nloc", "functions")},
+             ("commits", "bugfixes", "bugfix_share", "high_impact_bugs", "churn", "authors", "ccn_total", "ccn_max", "nloc", "functions")}
+            | {"bug_types": {t: int(r["bugs_" + t]) for t in BUG_TYPES if r["bugs_" + t] > 0}},
             [{"path": p, "start": int(r["worst_fn_start"]), "end": int(r["worst_fn_end"]),
               "why": f"most complex function {r['worst_fn']} (complexity {int(r['ccn_max'])})"}],
             [r["module"]])
@@ -235,8 +245,7 @@ def main(name):
 
     # 4. god files: very large and many functions
     big_t = max(800, m["nloc"].quantile(.99))
-    for p, r in m[(m["nloc"] >= big_t) & (m["functions"] >= 10)].sort_values("nloc", ascending=False).head(
-            TOP_N).iterrows():
+    for p, r in m[(m["nloc"] >= big_t) & (m["functions"] >= 10)].sort_values("nloc", ascending=False).head(TOP_N).iterrows():
         add("god_file", f"{short(p)} is very large ({int(r['nloc'])} lines)", [p],
             min(1, r["nloc"] / (3 * big_t)),
             {"nloc": int(r["nloc"]), "functions": int(r["functions"]), "long_functions": int(r["long_fns"]),

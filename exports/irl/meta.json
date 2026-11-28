@@ -12,6 +12,35 @@
  "file_changes": 21691,
  "schema_version": 1,
  "bugfix_share": 0.237,
+ "maintenance_mix": {
+  "before": {
+   "other": 0.367,
+   "perfective": 0.279,
+   "corrective": 0.238,
+   "adaptive": 0.091,
+   "preventive": 0.026
+  },
+  "after": {
+   "other": 1.0
+  },
+  "recent": {
+   "other": 0.6,
+   "perfective": 0.2,
+   "corrective": 0.2
+  }
+ },
+ "bug_type_mix": {
+  "before": {
+   "other": 190,
+   "ui": 7,
+   "data": 4,
+   "crash": 2
+  },
+  "after": {},
+  "recent": {
+   "other": 1
+  }
+ },
  "web_url": "https://github.com/kieker-monitoring/instrumentation-languages",
  "files": 270,
  "modules": 22,

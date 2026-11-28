@@ -76,7 +76,7 @@
      "ruleId": "hidden_coupling",
      "level": "note",
      "message": {
-      "text": "preferences/AbstractFieldEditorOverlayPage.java and generator/RecordLangGenerator.xtend change together without an import. `AbstractFieldEditorOverlayPage.java` and `RecordLangGenerator.xtend` were changed together six times, but static analysis found no dependency between them. The available excerpts show only their headers at line 1, so the evidence suggests possible hidden coupling but does not establish it."
+      "text": "preferences/AbstractFieldEditorOverlayPage.java and generator/RecordLangGenerator.xtend change together without an import"
      },
      "locations": [
       {
@@ -126,7 +126,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend changes often and is complex. `KiekerArchitectureExecutionDiagramSynthesis.xtend` has substantial churn (2,417 lines across 28 commits), 81 total complexity points, and 88% of focused commits came from one author. Its most complex function, `createLinkInterComponentDataflowStorage`, handles read and write flow connections at lines 441\u2013476, while only 4% of file-changing commits included tests."
+      "text": "visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend changes often and is complex. Treat `kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend` as a P2 review target: it has 28 commits, 2,417 lines of churn, and 10 bug fixes, while 88% of focused commits came from one author and only 4% changed tests. In `createLinkInterComponentDataflowStorage`, lines 452\u2013455 check `requiredPort` for null before creating a connection, but lines 471\u2013473 do not."
      },
      "locations": [
       {
@@ -153,12 +153,19 @@
       "evidence": {
        "commits": 28,
        "bugfixes": 10,
+       "bugfix_share": 0.357,
+       "high_impact_bugs": 1,
        "churn": 2417,
        "authors": 2,
        "ccn_total": 81,
        "ccn_max": 8,
        "nloc": 539,
-       "functions": 32
+       "functions": 32,
+       "bug_types": {
+        "crash": 1,
+        "ui": 2,
+        "other": 7
+       }
       }
      }
     },
@@ -166,7 +173,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend changes often and is complex. `AbstractKiekerArchitectureDiagramSynthesis.xtend` is a maintenance hotspot: it has 22 commits, 937 lines of churn, and 8 bug fixes; its `lookupColor` function has complexity 11 (lines 432\u2013453). History also shows 95% of focused commits came from one author and only 5% of changes included tests."
+      "text": "visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend changes often and is complex. This file is a maintenance hotspot: it has 22 commits, 937 lines of churn, 8 bug fixes, and aggregate complexity of 78 (maximum 11) across 368 NLOC; its most complex function, `lookupColor`, contains nested fallback and rule-selection branches (lines 432\u2013453). Work is concentrated in one author (95% of focused commits), and only 5% of the file\u2019s 22 commits touched tests."
      },
      "locations": [
       {
@@ -193,12 +200,18 @@
       "evidence": {
        "commits": 22,
        "bugfixes": 8,
+       "bugfix_share": 0.364,
+       "high_impact_bugs": 0,
        "churn": 937,
        "authors": 2,
        "ccn_total": 78,
        "ccn_max": 11,
        "nloc": 368,
-       "functions": 30
+       "functions": 30,
+       "bug_types": {
+        "ui": 2,
+        "other": 6
+       }
       }
      }
     },
@@ -206,7 +219,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "jar/JarModelResource.xtend changes often and is complex. JarModelResource.xtend is a hotspot, with 13 commits, 6 bugfixes, and 316 lines of churn; it has 324 NLOC, 20 functions, and total CCN 68. Its most complex function is createAttributes (CCN 12), which branches between constant and property creation and handles null types separately (JarModelResource.xtend:328\u2013363)."
+      "text": "jar/JarModelResource.xtend changes often and is complex. `kieker.develop.rl/src/kieker/develop/rl/typing/jar/JarModelResource.xtend` is a maintenance hotspot: it had 13 commits, 316 lines of churn, and 6 bug fixes, while `createAttributes` has complexity 12 (lines 328\u2013363). The method branches between constant and property creation and handles null types with errors (lines 330\u2013360); the history reports no high-impact bugs."
      },
      "locations": [
       {
@@ -233,12 +246,17 @@
       "evidence": {
        "commits": 13,
        "bugfixes": 6,
+       "bugfix_share": 0.462,
+       "high_impact_bugs": 0,
        "churn": 316,
        "authors": 1,
        "ccn_total": 68,
        "ccn_max": 12,
        "nloc": 324,
-       "functions": 20
+       "functions": 20,
+       "bug_types": {
+        "other": 6
+       }
       }
      }
     },
@@ -273,12 +291,17 @@
       "evidence": {
        "commits": 11,
        "bugfixes": 2,
+       "bugfix_share": 0.182,
+       "high_impact_bugs": 0,
        "churn": 174,
        "authors": 1,
        "ccn_total": 88,
        "ccn_max": 23,
        "nloc": 295,
-       "functions": 26
+       "functions": 26,
+       "bug_types": {
+        "other": 2
+       }
       }
      }
     },
@@ -286,7 +309,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "generator/AspectLangGenerator.xtend changes often and is complex. `kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend` is a hotspot: history records 16 commits, 5 bugfixes, and 1004 lines of churn, while only 19% of commits were shared with tests. In `runGenerators` (lines 77\u2013108), the code builds an intermediate model and dispatches advice and pointcut generators based on preferences (lines 82\u2013104)."
+      "text": "generator/AspectLangGenerator.xtend changes often and is complex"
      },
      "locations": [
       {
@@ -313,12 +336,17 @@
       "evidence": {
        "commits": 16,
        "bugfixes": 5,
+       "bugfix_share": 0.312,
+       "high_impact_bugs": 0,
        "churn": 1004,
        "authors": 1,
        "ccn_total": 30,
        "ccn_max": 6,
        "nloc": 177,
-       "functions": 14
+       "functions": 14,
+       "bug_types": {
+        "other": 5
+       }
       }
      }
     },
@@ -353,12 +381,15 @@
       "evidence": {
        "commits": 11,
        "bugfixes": 0,
+       "bugfix_share": 0.0,
+       "high_impact_bugs": 0,
        "churn": 129,
        "authors": 2,
        "ccn_total": 40,
        "ccn_max": 8,
        "nloc": 286,
-       "functions": 19
+       "functions": 19,
+       "bug_types": {}
       }
      }
     },
@@ -366,7 +397,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "generator/AbstractTypeGenerator.xtend changes often and is complex. `kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend` is a maintenance hotspot: it has 14 commits, 3 bugfixes, 294 lines of churn, and aggregate CCN 27 (maximum 8) across 107 NLOC and 7 functions. Its most complex function, `isSupported` (lines 53\u201387), handles malformed, open-ended, and bounded version ranges through multiple branches."
+      "text": "generator/AbstractTypeGenerator.xtend changes often and is complex. `kieker.develop.rl/src/kieker/develop/rl/generator/AbstractTypeGenerator.xtend` is a P2 hotspot: it had 14 commits, 294 lines of churn, and 3 bug fixes (21.4% of commits), with one author. Its most complex function, `isSupported` (lines 53\u201387), handles open and closed version ranges with branching logic; the history reports no high-impact bugs."
      },
      "locations": [
       {
@@ -393,12 +424,17 @@
       "evidence": {
        "commits": 14,
        "bugfixes": 3,
+       "bugfix_share": 0.214,
+       "high_impact_bugs": 0,
        "churn": 294,
        "authors": 1,
        "ccn_total": 27,
        "ccn_max": 8,
        "nloc": 107,
-       "functions": 7
+       "functions": 7,
+       "bug_types": {
+        "other": 3
+       }
       }
      }
     },
@@ -406,7 +442,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "record/EventTypeGenerator.xtend changes often and is complex. `EventTypeGenerator.xtend` is a churn hotspot (33 commits, 671 lines of churn, and 11 bugfixes), and its most complex function, `createSizeConstant`, has complexity 11 (lines 234\u2013251). One author accounts for 93% of focused commits, and only 15% of the file\u2019s commits also changed tests."
+      "text": "record/EventTypeGenerator.xtend changes often and is complex. `record/EventTypeGenerator.xtend` is a P2 hotspot: its history shows 33 commits, 11 bug fixes, and 671 lines of churn, while `createSizeConstant` has complexity 11 (`kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend:234-251`). The file is mostly maintained by one author, and only 15% of its changes include tests."
      },
      "locations": [
       {
@@ -433,12 +469,18 @@
       "evidence": {
        "commits": 33,
        "bugfixes": 11,
+       "bugfix_share": 0.333,
+       "high_impact_bugs": 1,
        "churn": 671,
        "authors": 2,
        "ccn_total": 22,
        "ccn_max": 11,
        "nloc": 182,
-       "functions": 6
+       "functions": 6,
+       "bug_types": {
+        "crash": 1,
+        "other": 10
+       }
       }
      }
     },
@@ -446,7 +488,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "display/DisplayModelComponentCreator.xtend changes often and is complex"
+      "text": "display/DisplayModelComponentCreator.xtend changes often and is complex. `DisplayModelComponentCreator.xtend` is a P2 hotspot, with 9 commits, 210 lines of churn, and 2 bug fixes; no high-impact bugs are recorded. Its most complex function, `createProvidedPorts4Operation2OperationDataflows`, has complexity 8 and filters operations before creating or updating ports (`DisplayModelComponentCreator.xtend:145-173`)."
      },
      "locations": [
       {
@@ -473,12 +515,17 @@
       "evidence": {
        "commits": 9,
        "bugfixes": 2,
+       "bugfix_share": 0.222,
+       "high_impact_bugs": 0,
        "churn": 210,
        "authors": 2,
        "ccn_total": 43,
        "ccn_max": 8,
        "nloc": 285,
-       "functions": 18
+       "functions": 18,
+       "bug_types": {
+        "other": 2
+       }
       }
      }
     },
@@ -486,7 +533,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "record/GenericDeserializationConstructorTemplate.xtend changes often and is complex"
+      "text": "record/GenericDeserializationConstructorTemplate.xtend changes often and is complex. Treat `GenericDeserializationConstructorTemplate.xtend` as a P2 maintenance hotspot: it has 286 lines of churn across 9 commits, and 3 commits were bug fixes. Its most complex function, `createDefaultValue`, has complexity 10 and selects defaults for base types and the first enum literal (lines 158\u2013172)."
      },
      "locations": [
       {
@@ -513,12 +560,17 @@
       "evidence": {
        "commits": 9,
        "bugfixes": 3,
+       "bugfix_share": 0.333,
+       "high_impact_bugs": 0,
        "churn": 286,
        "authors": 2,
        "ccn_total": 30,
        "ccn_max": 10,
        "nloc": 119,
-       "functions": 8
+       "functions": 8,
+       "bug_types": {
+        "other": 3
+       }
       }
      }
     },
@@ -553,12 +605,17 @@
       "evidence": {
        "commits": 13,
        "bugfixes": 3,
+       "bugfix_share": 0.231,
+       "high_impact_bugs": 0,
        "churn": 348,
        "authors": 1,
        "ccn_total": 13,
        "ccn_max": 3,
        "nloc": 218,
-       "functions": 8
+       "functions": 8,
+       "bug_types": {
+        "other": 3
+       }
       }
      }
     },
@@ -593,12 +650,17 @@
       "evidence": {
        "commits": 10,
        "bugfixes": 2,
+       "bugfix_share": 0.2,
+       "high_impact_bugs": 0,
        "churn": 461,
        "authors": 2,
        "ccn_total": 17,
        "ccn_max": 3,
        "nloc": 91,
-       "functions": 8
+       "functions": 8,
+       "bug_types": {
+        "other": 2
+       }
       }
      }
     },
@@ -633,12 +695,17 @@
       "evidence": {
        "commits": 10,
        "bugfixes": 1,
+       "bugfix_share": 0.1,
+       "high_impact_bugs": 0,
        "churn": 245,
        "authors": 2,
        "ccn_total": 17,
        "ccn_max": 10,
        "nloc": 89,
-       "functions": 5
+       "functions": 5,
+       "bug_types": {
+        "other": 1
+       }
       }
      }
     },
@@ -646,7 +713,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "main/EventTypeGenerator.xtend changes often and is complex. `main/EventTypeGenerator.xtend` is a change hotspot, with 12 commits, 4 bugfixes, and 126 lines of churn; its three functions have a total CCN of 13 and maximum CCN of 10. Only 17% of its changes were shared with tests, and `valueSerializerName` is the most complex function (complexity 10; lines 105\u2013122)."
+      "text": "main/EventTypeGenerator.xtend changes often and is complex. `kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend` is a change hotspot: it had 12 commits, 126 lines of churn, and 4 bug-fix commits; its most complex function, `valueSerializerName`, has complexity 10 (lines 105\u2013122). Only 17% of its changes were shared with tests, so this warrants focused review but does not establish a specific defect."
      },
      "locations": [
       {
@@ -673,12 +740,17 @@
       "evidence": {
        "commits": 12,
        "bugfixes": 4,
+       "bugfix_share": 0.333,
+       "high_impact_bugs": 0,
        "churn": 126,
        "authors": 1,
        "ccn_total": 13,
        "ccn_max": 10,
        "nloc": 74,
-       "functions": 3
+       "functions": 3,
+       "bug_types": {
+        "other": 4
+       }
       }
      }
     },
@@ -686,7 +758,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "typing/PropertyResolution.xtend changes often and is complex"
+      "text": "typing/PropertyResolution.xtend changes often and is complex. `kieker.develop.rl/src/kieker/develop/rl/typing/PropertyResolution.xtend` is a P2 hotspot with 7 commits, 250 lines of churn, and 2 bug fixes. Its `containsProperty` function returns true only when both property names and type names match (lines 200\u2013206)."
      },
      "locations": [
       {
@@ -713,12 +785,17 @@
       "evidence": {
        "commits": 7,
        "bugfixes": 2,
+       "bugfix_share": 0.286,
+       "high_impact_bugs": 0,
        "churn": 250,
        "authors": 1,
        "ccn_total": 29,
        "ccn_max": 4,
        "nloc": 102,
-       "functions": 15
+       "functions": 15,
+       "bug_types": {
+        "other": 2
+       }
       }
      }
     },
@@ -753,12 +830,17 @@
       "evidence": {
        "commits": 6,
        "bugfixes": 1,
+       "bugfix_share": 0.167,
+       "high_impact_bugs": 0,
        "churn": 473,
        "authors": 1,
        "ccn_total": 45,
        "ccn_max": 12,
        "nloc": 245,
-       "functions": 10
+       "functions": 10,
+       "bug_types": {
+        "other": 1
+       }
       }
      }
     },
@@ -793,12 +875,17 @@
       "evidence": {
        "commits": 6,
        "bugfixes": 2,
+       "bugfix_share": 0.333,
+       "high_impact_bugs": 0,
        "churn": 179,
        "authors": 1,
        "ccn_total": 43,
        "ccn_max": 12,
        "nloc": 225,
-       "functions": 13
+       "functions": 13,
+       "bug_types": {
+        "other": 2
+       }
       }
      }
     },
@@ -833,12 +920,15 @@
       "evidence": {
        "commits": 7,
        "bugfixes": 0,
+       "bugfix_share": 0.0,
+       "high_impact_bugs": 0,
        "churn": 104,
        "authors": 1,
        "ccn_total": 19,
        "ccn_max": 5,
        "nloc": 74,
-       "functions": 8
+       "functions": 8,
+       "bug_types": {}
       }
      }
     },
@@ -846,7 +936,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "generator/RecordLangGenerator.xtend changes often and is complex. `kieker.develop.rl/src/kieker/develop/rl/generator/RecordLangGenerator.xtend` is a maintenance hotspot: history records 21 commits, 4 bugfixes, and 389 lines of churn. Its `runGenerators` function has complexity 5 and handles preference and header setup, type collection, and generator dispatch (lines 66\u2013105)."
+      "text": "generator/RecordLangGenerator.xtend changes often and is complex. `RecordLangGenerator.xtend` is a maintenance hotspot: it changed in 21 commits with 389 lines of churn, including 4 bug fixes, and `runGenerators` has complexity 5 (lines 66\u2013108). The function handles active configurations, builds a type list, and dispatches generation (lines 77\u2013105)."
      },
      "locations": [
       {
@@ -873,12 +963,17 @@
       "evidence": {
        "commits": 21,
        "bugfixes": 4,
+       "bugfix_share": 0.19,
+       "high_impact_bugs": 0,
        "churn": 389,
        "authors": 1,
        "ccn_total": 10,
        "ccn_max": 5,
        "nloc": 83,
-       "functions": 5
+       "functions": 5,
+       "bug_types": {
+        "other": 4
+       }
       }
      }
     },
@@ -886,7 +981,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "record/ConstantConstructionTemplates.xtend changes often and is complex. `record/ConstantConstructionTemplates.xtend` is a maintenance hotspot: it has 9 commits, 4 bugfixes, and 95 lines of churn. In `createDefaultConstants` (lines 53\u201366), the code filters properties by value or string type and size, then emits constants; its complexity is 4."
+      "text": "record/ConstantConstructionTemplates.xtend changes often and is complex"
      },
      "locations": [
       {
@@ -913,12 +1008,17 @@
       "evidence": {
        "commits": 9,
        "bugfixes": 4,
+       "bugfix_share": 0.444,
+       "high_impact_bugs": 0,
        "churn": 95,
        "authors": 1,
        "ccn_total": 12,
        "ccn_max": 4,
        "nloc": 66,
-       "functions": 4
+       "functions": 4,
+       "bug_types": {
+        "other": 4
+       }
       }
      }
     },
@@ -926,7 +1026,7 @@
      "ruleId": "knowledge_risk",
      "level": "warning",
      "message": {
-      "text": "visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend is mostly maintained by one person. `AbstractKiekerArchitectureDiagramSynthesis.xtend` is a maintenance hotspot: it has 22 commits, 937 lines of churn, and 8 bug fixes; its `lookupColor` function has complexity 11 (lines 432\u2013453). History also shows 95% of focused commits came from one author and only 5% of changes included tests."
+      "text": "visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend is mostly maintained by one person. This file is a maintenance hotspot: it has 22 commits, 937 lines of churn, 8 bug fixes, and aggregate complexity of 78 (maximum 11) across 368 NLOC; its most complex function, `lookupColor`, contains nested fallback and rule-selection branches (lines 432\u2013453). Work is concentrated in one author (95% of focused commits), and only 5% of the file\u2019s 22 commits touched tests."
      },
      "locations": [
       {
@@ -962,7 +1062,7 @@
      "ruleId": "knowledge_risk",
      "level": "warning",
      "message": {
-      "text": "visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend is mostly maintained by one person. `KiekerArchitectureExecutionDiagramSynthesis.xtend` has substantial churn (2,417 lines across 28 commits), 81 total complexity points, and 88% of focused commits came from one author. Its most complex function, `createLinkInterComponentDataflowStorage`, handles read and write flow connections at lines 441\u2013476, while only 4% of file-changing commits included tests."
+      "text": "visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend is mostly maintained by one person. Treat `kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend` as a P2 review target: it has 28 commits, 2,417 lines of churn, and 10 bug fixes, while 88% of focused commits came from one author and only 4% changed tests. In `createLinkInterComponentDataflowStorage`, lines 452\u2013455 check `requiredPort` for null before creating a connection, but lines 471\u2013473 do not."
      },
      "locations": [
       {
@@ -998,7 +1098,7 @@
      "ruleId": "knowledge_risk",
      "level": "warning",
      "message": {
-      "text": "record/EventTypeGenerator.xtend is mostly maintained by one person. `EventTypeGenerator.xtend` is a churn hotspot (33 commits, 671 lines of churn, and 11 bugfixes), and its most complex function, `createSizeConstant`, has complexity 11 (lines 234\u2013251). One author accounts for 93% of focused commits, and only 15% of the file\u2019s commits also changed tests."
+      "text": "record/EventTypeGenerator.xtend is mostly maintained by one person. `record/EventTypeGenerator.xtend` is a P2 hotspot: its history shows 33 commits, 11 bug fixes, and 671 lines of churn, while `createSizeConstant` has complexity 11 (`kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend:234-251`). The file is mostly maintained by one author, and only 15% of its changes include tests."
      },
      "locations": [
       {
@@ -1070,7 +1170,7 @@
      "ruleId": "untested_churn",
      "level": "warning",
      "message": {
-      "text": "visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend changes often without its tests. `KiekerArchitectureExecutionDiagramSynthesis.xtend` has substantial churn (2,417 lines across 28 commits), 81 total complexity points, and 88% of focused commits came from one author. Its most complex function, `createLinkInterComponentDataflowStorage`, handles read and write flow connections at lines 441\u2013476, while only 4% of file-changing commits included tests."
+      "text": "visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend changes often without its tests. Treat `kieker.architecture.visualization/src/kieker/architecture/visualization/KiekerArchitectureExecutionDiagramSynthesis.xtend` as a P2 review target: it has 28 commits, 2,417 lines of churn, and 10 bug fixes, while 88% of focused commits came from one author and only 4% changed tests. In `createLinkInterComponentDataflowStorage`, lines 452\u2013455 check `requiredPort` for null before creating a connection, but lines 471\u2013473 do not."
      },
      "locations": [
       {
@@ -1104,7 +1204,7 @@
      "ruleId": "untested_churn",
      "level": "warning",
      "message": {
-      "text": "visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend changes often without its tests. `AbstractKiekerArchitectureDiagramSynthesis.xtend` is a maintenance hotspot: it has 22 commits, 937 lines of churn, and 8 bug fixes; its `lookupColor` function has complexity 11 (lines 432\u2013453). History also shows 95% of focused commits came from one author and only 5% of changes included tests."
+      "text": "visualization/AbstractKiekerArchitectureDiagramSynthesis.xtend changes often without its tests. This file is a maintenance hotspot: it has 22 commits, 937 lines of churn, 8 bug fixes, and aggregate complexity of 78 (maximum 11) across 368 NLOC; its most complex function, `lookupColor`, contains nested fallback and rule-selection branches (lines 432\u2013453). Work is concentrated in one author (95% of focused commits), and only 5% of the file\u2019s 22 commits touched tests."
      },
      "locations": [
       {
@@ -1206,7 +1306,7 @@
      "ruleId": "untested_churn",
      "level": "warning",
      "message": {
-      "text": "record/EventTypeGenerator.xtend changes often without its tests. `EventTypeGenerator.xtend` is a churn hotspot (33 commits, 671 lines of churn, and 11 bugfixes), and its most complex function, `createSizeConstant`, has complexity 11 (lines 234\u2013251). One author accounts for 93% of focused commits, and only 15% of the file\u2019s commits also changed tests."
+      "text": "record/EventTypeGenerator.xtend changes often without its tests. `record/EventTypeGenerator.xtend` is a P2 hotspot: its history shows 33 commits, 11 bug fixes, and 671 lines of churn, while `createSizeConstant` has complexity 11 (`kieker.develop.rl.generator.java/src/kieker/develop/rl/generator/java/record/EventTypeGenerator.xtend:234-251`). The file is mostly maintained by one author, and only 15% of its changes include tests."
      },
      "locations": [
       {
@@ -1240,7 +1340,7 @@
      "ruleId": "untested_churn",
      "level": "warning",
      "message": {
-      "text": "generator/AspectLangGenerator.xtend changes often without its tests. `kieker.develop.al/src/kieker/develop/al/generator/AspectLangGenerator.xtend` is a hotspot: history records 16 commits, 5 bugfixes, and 1004 lines of churn, while only 19% of commits were shared with tests. In `runGenerators` (lines 77\u2013108), the code builds an intermediate model and dispatches advice and pointcut generators based on preferences (lines 82\u2013104)."
+      "text": "generator/AspectLangGenerator.xtend changes often without its tests"
      },
      "locations": [
       {
@@ -1274,7 +1374,7 @@
      "ruleId": "untested_churn",
      "level": "note",
      "message": {
-      "text": "main/EventTypeGenerator.xtend changes often without its tests. `main/EventTypeGenerator.xtend` is a change hotspot, with 12 commits, 4 bugfixes, and 126 lines of churn; its three functions have a total CCN of 13 and maximum CCN of 10. Only 17% of its changes were shared with tests, and `valueSerializerName` is the most complex function (complexity 10; lines 105\u2013122)."
+      "text": "main/EventTypeGenerator.xtend changes often without its tests. `kieker.develop.rl.generator.c/src/kieker/develop/rl/generator/c/main/EventTypeGenerator.xtend` is a change hotspot: it had 12 commits, 126 lines of churn, and 4 bug-fix commits; its most complex function, `valueSerializerName`, has complexity 10 (lines 105\u2013122). Only 17% of its changes were shared with tests, so this warrants focused review but does not establish a specific defect."
      },
      "locations": [
       {

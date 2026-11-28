@@ -4,14 +4,66 @@
  "head_sha": "bb899772282ba447d6c96b6c49045ca0f7ffba21",
  "since": "2024-03-01",
  "boundary_shas": {
-  "before_start": "02379b17ca4ca7eb990c5b263bd0e90bf8f1344a",
+  "before_start": "86f6a3c9378fc141a2d162f0c18701fd7bd8f944",
   "ai_cutoff": "7ab585e1324cf5e174e76a432e6099f41c58e9fc",
   "after_end": "8a4632e330fa0049046b9e11991a98bcd6a74135"
  },
- "commits": 5911,
- "file_changes": 60083,
+ "commits": 5910,
+ "file_changes": 60082,
  "schema_version": 1,
  "bugfix_share": 0.155,
+ "maintenance_mix": {
+  "before": {
+   "other": 0.509,
+   "corrective": 0.191,
+   "perfective": 0.173,
+   "adaptive": 0.068,
+   "preventive": 0.06
+  },
+  "after": {
+   "other": 0.57,
+   "perfective": 0.152,
+   "corrective": 0.128,
+   "adaptive": 0.08,
+   "preventive": 0.07
+  },
+  "recent": {
+   "other": 0.408,
+   "perfective": 0.227,
+   "corrective": 0.149,
+   "adaptive": 0.121,
+   "preventive": 0.094
+  }
+ },
+ "bug_type_mix": {
+  "before": {
+   "other": 266,
+   "ui": 51,
+   "data": 18,
+   "concurrency": 11,
+   "security": 7,
+   "crash": 5,
+   "performance": 2
+  },
+  "after": {
+   "other": 153,
+   "ui": 41,
+   "security": 17,
+   "data": 13,
+   "crash": 10,
+   "concurrency": 8,
+   "performance": 4
+  },
+  "recent": {
+   "other": 170,
+   "ui": 67,
+   "data": 33,
+   "security": 20,
+   "concurrency": 11,
+   "crash": 10,
+   "performance": 2
+  }
+ },
  "web_url": "https://github.com/mattermost/mattermost",
  "files": 4514,
  "modules": 362,

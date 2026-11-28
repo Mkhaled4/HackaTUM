@@ -3,160 +3,167 @@ Analysed commit `7810ec116b`.
 
 ## Fix first
 
-### 1. models/helpers.py: god file, hotspot, hub
-Dimensions: change_risk, structure · bug-fix commits: 125
+### 1. [P1] models/helpers.py: god file, hotspot, hub
+Dimensions: change_risk, structure · bug-fix commits: 119 (high-impact: 110; by type: {'security': 17, 'crash': 15, 'data': 78, 'performance': 1, 'ui': 3, 'other': 5})
 
-`superset/models/helpers.py` is a 5,500-line, 245-function file and a high-churn hotspot, with 180 commits, 125 bugfixes, and 8,814 lines of churn. It is also a dependency hub (fan-in 56, fan-out 32); its most complex method, `get_sqla_query`, spans lines 6970–8595 and has complexity-related lint suppressions at line 6970.
+`superset/models/helpers.py` is a high-churn hotspot: its history records 180 commits, including 125 bug fixes, and it has fan-in 56 and fan-out 32. At `superset/models/helpers.py:6970`, `get_sqla_query` is explicitly marked as having too many arguments, locals, branches, and statements, and spans the provided excerpt through line 8595.
 
-**Why it matters:** Frequent bug-fix activity and many dependencies make changes in this complex file more consequential to maintain.
-**Suggested action:** Begin by extracting focused helper functions from `get_sqla_query` in `superset/models/helpers.py` (lines 6970–8595).
+**Why it matters:** The combination of frequent bug fixes, high complexity, and many dependencies makes this file a strong candidate for focused maintenance.
+**Suggested action:** Extract one distinct query-building stage from `get_sqla_query` (`superset/models/helpers.py:6970`) into a focused helper and test it independently.
 
 Evidence:
 - `superset/models/helpers.py` lines 6970-8595: largest complexity in get_sqla_query
 - `superset/models/helpers.py` lines 1-1: imported by and importing many files
 
-### 2. security/manager.py: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 100
+### 2. [P1] superset/models and superset/db_engine_specs depend on each other
+Dimensions: structure · bug-fix commits: 119 (high-impact: 110; by type: {'security': 46, 'crash': 35, 'data': 146, 'concurrency': 5, 'performance': 7, 'ui': 12, 'other': 26})
 
-`superset/security/manager.py` is a maintenance hotspot: it has 4,648 NLOC and 241 functions, and its largest-complexity method, `raise_for_access`, spans many resource types and policy options (`superset/security/manager.py:5829-5888`). The method’s `C901` and multiple “too many” suppressions at lines 5829-5830 reinforce the complexity finding.
+The reported dependency cycle is asymmetric: `superset/models` imports `superset/db_engine_specs` 54 times, while the reverse direction has 8 imports. `superset/models/helpers.py:132` imports `TimestampExpression` from `db_engine_specs.base`, and `superset/models/helpers.py:354` imports `ClickHouseBaseEngineSpec` from `db_engine_specs.clickhouse`.
 
-**Why it matters:** Concentrating access checks for several resource types and policy options makes authorization changes harder to isolate and review.
-**Suggested action:** Extract the resource-specific access-check branches from `raise_for_access` into focused helper methods, starting with the branches handled by that method.
+**Why it matters:** The cycle couples the model and engine-spec modules in both directions, making their dependency boundary harder to maintain.
+**Suggested action:** Move shared types such as `TimestampExpression` out of `db_engine_specs` and remove the model-to-engine-spec imports identified in the cut list.
+
+Evidence:
+- `superset/models/core.py` lines 97-97: imports base.py, closing the cycle
+- `superset/models/helpers.py` lines 132-132: imports __init__.py, closing the cycle
+- `superset/models/helpers.py` lines 354-354: imports clickhouse.py, closing the cycle
+- `superset/models/helpers.py` lines 64-64: imports exceptions.py, closing the cycle
+
+### 3. [P1] security/manager.py: god file, hotspot
+Dimensions: change_risk, structure · bug-fix commits: 96 (high-impact: 87; by type: {'security': 78, 'crash': 5, 'data': 4, 'ui': 6, 'other': 3})
+
+`security/manager.py` is a hotspot: it has 4,648 lines and 241 functions, and its history includes 162 commits and 99 bug fixes. `raise_for_access` accepts many resource types and policy flags (superset/security/manager.py:5829-5846), with distinct access semantics documented for those flags (superset/security/manager.py:5859-5888).
+
+**Why it matters:** The file’s size and change history, together with the broad access-control surface of `raise_for_access`, make this security-sensitive area a clear maintenance priority.
+**Suggested action:** Extract resource-specific access checks from `raise_for_access` into focused helpers, preserving the documented flag semantics.
 
 Evidence:
 - `superset/security/manager.py` lines 5829-6616: largest complexity in raise_for_access
 
-### 3. sql/parse.py: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 68
+### 4. [P1] sql/parse.py: god file, hotspot
+Dimensions: change_risk, structure · bug-fix commits: 69 (high-impact: 59; by type: {'security': 24, 'crash': 5, 'data': 30, 'performance': 3, 'ui': 1, 'other': 6})
 
-`superset/sql/parse.py` is a 2,433-line file with 193 functions; its history shows 110 commits, 68 bugfixes, 6,324 lines of churn, and 34 authors. The code identifies `tokenize_kql` as the largest-complexity area, where string-state transitions, termination checks, and token emission are handled together (`superset/sql/parse.py:3254–3312`).
+Treat `superset/sql/parse.py` as a P1 maintenance hotspot: it has 2,433 lines and 193 functions, and its history shows 110 commits with 68 bug fixes, including 45 high-impact fixes. The `tokenize_kql` state machine at lines 3254–3310 illustrates logic concentrated in the file, with multiple string-state and termination branches at lines 3264–3307.
 
-**Why it matters:** The file’s size, complexity, and change history make it a concentrated maintenance hotspot.
-**Suggested action:** Extract the KQL scanning logic from `tokenize_kql` into a dedicated module.
+**Why it matters:** The file’s size, complexity, and repeated bug-fix history make it a high-priority target for reducing maintenance risk.
+**Suggested action:** Extract `tokenize_kql` and its state-handling logic from `superset/sql/parse.py` into a dedicated tokenizer module, preserving its current behavior with tests.
 
 Evidence:
 - `superset/sql/parse.py` lines 3254-3312: largest complexity in tokenize_kql
 
-### 4. chart/schemas.py: god file, hotspot, hub
-Dimensions: change_risk, structure · bug-fix commits: 66
+### 5. [P1] sqla/models.py: god file, hotspot, hub
+Dimensions: change_risk, structure · bug-fix commits: 64 (high-impact: 55; by type: {'security': 9, 'crash': 8, 'data': 38, 'performance': 1, 'ui': 5, 'other': 3})
 
-`superset/mcp_service/chart/schemas.py` is a substantial maintenance hotspot: it has 6,243 lines, 157 functions, and the history analysis records 130 commits and 66 bug fixes. The supplied code shows `adapt_native_form_data` handling several kinds of normalization and validation in one method (`superset/mcp_service/chart/schemas.py:5238-5297`), while the dependency analysis identifies the file as a hub with fan-in 60 and fan-out 20.
+`superset/connectors/sqla/models.py` is a 2,527-line, 153-function hotspot with 123 commits and 66 bug fixes; its complex `data_for_slices` implementation is visible at lines 943–1002. It is also a dependency hub, with fan-in 135 and fan-out 24.
 
-**Why it matters:** Changes to a large, frequently modified dependency hub may require careful regression testing because many parts of the repository depend on it.
-**Suggested action:** Extract the key-normalization loops at `superset/mcp_service/chart/schemas.py:5276-5297` into a focused helper and add or retain tests for their behavior.
-
-Evidence:
-- `superset/mcp_service/chart/schemas.py` lines 5238-5513: largest complexity in adapt_native_form_data
-- `superset/mcp_service/chart/schemas.py` lines 1-1: imported by and importing many files
-
-### 5. sqla/models.py: god file, hotspot, hub
-Dimensions: change_risk, structure · bug-fix commits: 66
-
-Treat `superset/connectors/sqla/models.py` as a high-priority maintainability target: the supplied analysis reports 2,527 lines, 153 functions, 123 commits, 66 bugfixes, and fan-in/fan-out of 135/24. Its `data_for_slices` method gathers metric and column dependencies across multiple form-data paths (`superset/connectors/sqla/models.py:943-1002`).
-
-**Why it matters:** The file’s reported dependency-hub status and change history make it a concentrated maintenance concern, while changes to it may affect many dependents.
-**Suggested action:** Refactor `data_for_slices` into focused helper methods, keeping its behavior covered by tests.
+**Why it matters:** Concentrating frequent bug fixes and many dependencies in one large file increases the risk and reach of changes to it.
+**Suggested action:** Refactor `data_for_slices` at `superset/connectors/sqla/models.py:943–1002` into smaller helpers, preserving behavior with tests.
 
 Evidence:
 - `superset/connectors/sqla/models.py` lines 943-1082: largest complexity in data_for_slices
 - `superset/connectors/sqla/models.py` lines 1-1: imported by and importing many files
 
-### 6. db_engine_specs/base.py: god file, hotspot, hub
-Dimensions: change_risk, structure · bug-fix commits: 66
+### 6. [P1] db_engine_specs/base.py: god file, hotspot, hub
+Dimensions: change_risk, structure · bug-fix commits: 64 (high-impact: 49; by type: {'security': 15, 'crash': 6, 'data': 26, 'concurrency': 2, 'performance': 1, 'ui': 4, 'other': 10})
 
-`superset/db_engine_specs/base.py` is a 2,117-line file with 156 functions, and its history shows 128 commits, 66 bug fixes, and 3,058 lines of churn. `fetch_data` handles cursor setup, result-set checks, fetching, value normalization, and exception mapping in one method (lines 1806–1849).
+Treat `superset/db_engine_specs/base.py` as a P1 maintainability hotspot: it is 2,117 lines with 156 functions, has changed in 128 commits, and has 89 dependents. Its `fetch_data` method combines cursor handling, result normalization, and exception mapping (`superset/db_engine_specs/base.py:1806-1849`), illustrating behavior concentrated in the file.
 
-**Why it matters:** With 89 incoming dependencies and 20 outgoing dependencies, changes to this frequently modified file can affect many parts of the codebase.
-**Suggested action:** Extract the column-mutator normalization block from `fetch_data` (lines 1826–1845) into a separate helper.
+**Why it matters:** The file has 66 bug-fix commits, including 25 high-impact fixes, and its history includes 20 data-related bug fixes.
+**Suggested action:** Extract the column-mutator result normalization in `fetch_data` (`superset/db_engine_specs/base.py:1826-1845`) into a separately tested helper.
 
 Evidence:
 - `superset/db_engine_specs/base.py` lines 1806-1849: largest complexity in fetch_data
 - `superset/db_engine_specs/base.py` lines 1-1: imported by and importing many files
 
-### 7. dashboards/api.py: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 59
+### 7. [P1] superset/utils and superset/db_engine_specs depend on each other
+Dimensions: structure · bug-fix commits: 64 (high-impact: 49; by type: {'security': 18, 'crash': 7, 'data': 27, 'concurrency': 3, 'performance': 1, 'ui': 4, 'other': 16})
 
-`superset/dashboards/api.py` is 2,127 lines with 53 functions; its history records 105 commits, 59 bugfixes, and 3,600 lines of churn. Its largest-complexity function, `cache_dashboard_screenshot`, spans lines 2398–2819 and is marked `noqa: C901`.
+The reported cycle has 59 imports from `superset/utils` to `superset/db_engine_specs` and 2 in the reverse direction. `superset/utils/hive.py:32` directly imports `TIME_LIMIT_EXCEPTIONS`; the findings also name `superset/utils/oauth2.py` as a reverse edge, but the supplied `oauth2.py:20` excerpt shows only `import base64`.
 
-**Why it matters:** The large, frequently changed module contains a 422-line high-complexity endpoint, concentrating maintenance risk in one file.
-**Suggested action:** Extract the screenshot-caching logic from `cache_dashboard_screenshot` (`superset/dashboards/api.py:2398–2819`) into a dedicated service module while preserving endpoint behavior.
-
-Evidence:
-- `superset/dashboards/api.py` lines 2398-2819: largest complexity in cache_dashboard_screenshot
-
-### 8. Timeseries/transformProps.ts: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 58
-
-`superset-frontend/plugins/plugin-chart-echarts/src/Timeseries/transformProps.ts` is a large, complex hotspot: it has 1,819 lines and 90 functions, with 95 commits and 58 bug-fix commits. The main `transformProps` function spans lines 373–2278, and the analysis reports a maximum function complexity of 185.
-
-**Why it matters:** Its size and history of frequent changes make this file a concentrated maintenance concern.
-**Suggested action:** Extract cohesive parts of `transformProps` (lines 373–2278) into focused helper modules.
+**Why it matters:** The two reported reverse imports are the identified edges to cut to break this dependency cycle.
+**Suggested action:** Verify the reported `oauth2.py` import and refactor the two identified reverse imports out of `superset/utils`.
 
 Evidence:
-- `superset-frontend/plugins/plugin-chart-echarts/src/Timeseries/transformProps.ts` lines 373-2278: largest complexity in transformProps
+- `superset/utils/hive.py` lines 32-32: imports base.py, closing the cycle
+- `superset/utils/oauth2.py` lines 20-20: imports base.py, closing the cycle
 
-### 9. dashboard/schemas.py: god file, hotspot, hub
-Dimensions: change_risk, structure · bug-fix commits: 44
+### 8. [P1] superset and superset/utils depend on each other
+Dimensions: structure · bug-fix commits: 77 (high-impact: 41; by type: {'security': 53, 'crash': 24, 'data': 66, 'concurrency': 10, 'performance': 15, 'ui': 19, 'other': 22})
 
-Static and history findings identify `superset/mcp_service/dashboard/schemas.py` as a 3,237-line, 78-function file with 86 commits, 44 bugfixes, and fan-in/fan-out of 22/23. The `redact_filter_state_data_model_metadata` function at lines 2360–2452 illustrates the file’s complexity, with multiple validation and filtering branches.
+The dependency analysis identifies a cycle between `superset` and `superset.utils`, with 56 imports in one direction and 22 in the other. `superset/config.py` imports `core`, `encrypt`, and `export_storage` from `superset.utils` at lines 70–72, matching three proposed cycle cuts.
 
-**Why it matters:** The file’s size, change history, and dependency counts make it a strong candidate for focused maintainability work.
-**Suggested action:** Extract `redact_filter_state_data_model_metadata` and its supporting logic from `superset/mcp_service/dashboard/schemas.py` into a dedicated module, preserving its existing interface.
-
-Evidence:
-- `superset/mcp_service/dashboard/schemas.py` lines 2360-2452: largest complexity in redact_filter_state_data_model_metadata
-- `superset/mcp_service/dashboard/schemas.py` lines 1-1: imported by and importing many files
-
-### 10. models/core.py: hotspot, hub
-Dimensions: change_risk, structure · bug-fix commits: 44
-
-`superset/models/core.py` is a high-churn, bugfix-heavy dependency hub (103 commits, 44 bugfixes, fan-in 140). Its most complex function, `_get_sqla_engine` (complexity 20), combines engine setup with embedded-guest and OAuth handling (`superset/models/core.py:1153-1205`).
-
-**Why it matters:** Changes in this central, frequently modified code can affect many dependents, so the function’s branching deserves focused review.
-**Suggested action:** Extract the embedded-guest/OAuth handling at `superset/models/core.py:1186-1205` into a dedicated helper.
+**Why it matters:** The two-way dependency means changes to either package can affect the dependency structure of the other.
+**Suggested action:** Break the cycle by removing or redirecting the `superset/config.py` imports of `superset.utils.core`, `superset.utils.encrypt`, and `superset.utils.export_storage` at lines 70–72.
 
 Evidence:
-- `superset/models/core.py` lines 1153-1348: most complex function _get_sqla_engine (complexity 20)
-- `superset/models/core.py` lines 1-1: imported by and importing many files
+- `superset/config.py` lines 70-70: imports __init__.py, closing the cycle
+- `superset/config.py` lines 71-71: imports encrypt.py, closing the cycle
+- `superset/config.py` lines 72-72: imports export_storage.py, closing the cycle
+- `superset/config.py` lines 31-31: imports log.py, closing the cycle
+- `superset/config.py` lines 74-74: imports logging_configurator.py, closing the cycle
+
+### 9. [P2] utils/featureFlags.ts and superset/config.py change together without an import
+Dimensions: change_risk · bug-fix commits: 77 (high-impact: 41; by type: {'security': 30, 'crash': 3, 'data': 6, 'concurrency': 2, 'performance': 11, 'ui': 16, 'other': 11})
+
+`superset-frontend/packages/superset-ui-core/src/utils/featureFlags.ts` and `superset/config.py` changed together 21 times, but the analysis found no static dependency between them (both supplied code excerpts show only line 1). This suggests a possible hidden coupling, but the excerpts do not establish what that coupling is.
+
+**Why it matters:** If the files rely on an undocumented relationship, changes to one may need coordinated changes to the other.
+**Suggested action:** Review the 21 co-changing commits and document any confirmed cross-file contract.
+
+Evidence:
+- `superset-frontend/packages/superset-ui-core/src/utils/featureFlags.ts` lines 1-1: co-changed 21 times
+- `superset/config.py` lines 1-1: co-changed 21 times
+
+### 10. [P2] superset/config.py and tasks/scheduler.py change together without an import
+Dimensions: change_risk · bug-fix commits: 77 (high-impact: 41; by type: {'security': 32, 'crash': 5, 'data': 7, 'concurrency': 2, 'performance': 11, 'ui': 15, 'other': 11})
+
+Git history reports that `superset/config.py` and `superset/tasks/scheduler.py` changed together nine times, while static analysis found no import dependency. The provided excerpts show only license headers at `superset/config.py:1` and `superset/tasks/scheduler.py:1`, so they do not establish a functional relationship.
+
+**Why it matters:** Repeated co-changes may signal an implicit maintenance relationship, but the available evidence does not establish a defect.
+**Suggested action:** Review the nine paired diffs to determine whether the files share an undocumented contract.
+
+Evidence:
+- `superset/config.py` lines 1-1: co-changed 9 times
+- `superset/tasks/scheduler.py` lines 1-1: co-changed 9 times
 
 ## Quick wins
 
 ### superset/models and superset/commands depend on each other
-The findings report a dependency cycle between `superset/models` and `superset/commands`, with 132 imports in one direction and 1 in the other, and identify `superset/models/core.py -> superset/commands/database/exceptions.py` as the edge to cut. However, the supplied `core.py` line 67 imports `marshmallow.exceptions.ValidationError`, so the provided code does not show that edge.
+The analysis reports 132 imports from `superset/models` toward `superset/commands` and one in the reverse direction, and identifies `superset/models/core.py -> superset/commands/database/exceptions.py` as the edge to cut. However, the supplied excerpt at `superset/models/core.py:67` imports `marshmallow.exceptions.ValidationError`, so it does not verify the reported edge.
 
-**Suggested action:** Verify the actual import in `superset/models/core.py` that targets `superset/commands/database/exceptions.py` before making a change.
+**Suggested action:** Verify the import in `superset/models/core.py` that targets `superset/commands/database/exceptions.py` before changing it.
 
 Evidence:
 - `superset/models/core.py` line 67: imports exceptions.py, closing the cycle
 
 ### superset and superset/views depend on each other
-The analysis reports a dependency cycle between `superset` and `superset/views`, with 83 imports in one direction and 1 in the other. However, its proposed cut (`superset/jinja_context.py` → `superset/views/utils.py`) does not match the supplied code at `superset/jinja_context.py:42`, which imports `superset.common.utils.time_range_utils`.
+The findings report a dependency cycle between `superset` and `superset/views`, with 83 imports in one direction and one in the other. However, the cited `superset/jinja_context.py:42` imports `superset.common.utils.time_range_utils`, not `superset/views/utils.py`, so the supplied code does not substantiate the proposed edge.
 
-**Suggested action:** Verify the imports in `superset/jinja_context.py` and confirm whether it directly imports `superset/views/utils.py` before changing the dependency.
+**Suggested action:** Verify the actual `superset/jinja_context.py` import of `superset/views/utils.py` before changing that dependency.
 
 Evidence:
 - `superset/jinja_context.py` line 42: imports utils.py, closing the cycle
 
 ### src/components and src/pages depend on each other
-The reported cycle is strongly asymmetric: there are 80 imports from `src/components` to `src/pages` and one in the reverse direction. The identified edge is `src/components/MobileRouteGuard/index.tsx:21`, which imports `src/pages/MobileUnsupported`.
+There is a dependency cycle between `src/components` and `src/pages`: imports go mainly from components to pages (80 versus 1 in the reverse direction). The closing edge is `src/components/MobileRouteGuard/index.tsx:21`, which imports `src/pages/MobileUnsupported`.
 
-**Suggested action:** Remove the `MobileUnsupported` import from `src/components/MobileRouteGuard/index.tsx:21` and replace that dependency with a route-level mechanism.
+**Suggested action:** Remove or redirect the direct import at `superset-frontend/src/components/MobileRouteGuard/index.tsx:21` to break the cycle.
 
 Evidence:
 - `superset-frontend/src/components/MobileRouteGuard/index.tsx` line 21: imports index.tsx, closing the cycle
 
 ### src/views and src/pages depend on each other
-`src/views` and `src/pages` depend on each other, with 56 imports in one direction and 1 in the other. `superset-frontend/src/views/routes.tsx:29` imports `Home` from `src/pages/Home`, closing the cycle.
+The dependency is strongly asymmetric: imports from `src/views` to `src/pages` number 56, while the reverse direction has 1. `src/views/routes.tsx:29` imports `src/pages/Home`, closing the cycle.
 
-**Suggested action:** Remove or redirect the import from `superset-frontend/src/views/routes.tsx:29` to `src/pages/Home`.
+**Suggested action:** Remove the `src/views/routes.tsx:29` import of `src/pages/Home` to cut the identified cycle.
 
 Evidence:
 - `superset-frontend/src/views/routes.tsx` line 29: imports index.tsx, closing the cycle
 
 ### superset/utils and superset/commands depend on each other
-The reported cycle is highly asymmetric, with 223 imports in the main direction and 2 in the reverse direction. The two identified cycle-closing imports are in `superset/utils/date_parser.py:45` and `superset/utils/pdf.py:21`.
+The dependency is strongly asymmetric: imports run from `superset/utils` to `superset/commands` 2 times, versus 223 in the other direction. `superset/utils/date_parser.py:45` and `superset/utils/pdf.py:21` import command exception modules, closing the cycle.
 
-**Suggested action:** Move the imported exceptions to a dependency-neutral module and update both imports to use it.
+**Suggested action:** Move the exception definitions imported at `superset/utils/date_parser.py:45` and `superset/utils/pdf.py:21` into a module that does not create this dependency cycle.
 
 Evidence:
 - `superset/utils/date_parser.py` line 45: imports exceptions.py, closing the cycle
@@ -185,13 +192,13 @@ Evidence:
 | `superset-frontend/src/explore` | 245 | 437 | 3 | 1 | 0 | 0 |
 | `superset/charts` | 11 | 119 | 2 | 2 | 0 | 0 |
 | `superset/sql` | 20 | 123 | 2 | 1 | 0 | 0 |
-| `superset/security` | 10 | 122 | 2 | 1 | 0 | 0 |
+| `superset/security` | 10 | 121 | 2 | 1 | 0 | 0 |
 | `superset/versioning` | 42 | 83 | 1 | 0 | 2 | 0 |
 | `superset-frontend/src/utils` | 43 | 63 | 3 | 0 | 0 | 0 |
 | `superset/queries` | 8 | 24 | 1 | 2 | 0 | 0 |
 | `superset-frontend/src/types` | 23 | 16 | 2 | 1 | 0 | 0 |
 | `superset-frontend/plugins/plugin-chart-echarts` | 222 | 490 | 1 | 1 | 0 | 0 |
-| `superset-frontend/src/SqlLab` | 61 | 206 | 2 | 0 | 0 | 0 |
+| `superset-frontend/src/SqlLab` | 61 | 204 | 2 | 0 | 0 | 0 |
 | `superset-frontend/plugins/plugin-chart-table` | 27 | 121 | 0 | 2 | 0 | 0 |
 | `superset/semantic_layers` | 28 | 104 | 2 | 0 | 0 | 0 |
 | `superset-frontend/packages/superset-ui-chart-controls` | 78 | 92 | 0 | 2 | 0 | 0 |

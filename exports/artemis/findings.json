@@ -98,9 +98,9 @@
     }
    ],
    "explanation": {
-    "judgement": "The dependency cycle between `app/foundation` and `app/programming` is heavily asymmetric: the evidence reports 310 imports in one direction and 2 in the other. Two imports close the cycle: `file.service.ts:6` imports from `programming-exercise.model.ts`, and `navigation.utils.ts:6` imports from `code-editor.model.ts`.",
-    "why_it_matters": "The cycle means the two application areas depend on each other rather than having a one-way dependency.",
-    "suggested_action": "Move the types used by these two foundation files into a module that neither area depends on, then update the imports.",
+    "judgement": "There is a dependency cycle between `app/foundation` and `app/programming`: the reported directions contain 310 imports one way and 2 the other. `file.service.ts:6` and `navigation.utils.ts:6` contain imports from `app/programming` that the findings identify as closing the cycle.",
+    "why_it_matters": "The cycle makes the dependency direction between these application areas unclear.",
+    "suggested_action": "Review the imports at `file.service.ts:6` and `navigation.utils.ts:6` and move the shared types they use into a module that does not depend on either area.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -133,9 +133,9 @@
     }
    ],
    "explanation": {
-    "judgement": "The dependency cycle is highly asymmetric: `app/foundation` imports `app/admin` 216 times, while the reverse direction occurs once. The back-edge is `src/main/webapp/app/foundation/service/base-api-http.service.ts:1`, which imports `HttpMethod` from `src/main/webapp/app/admin/metrics/metrics.model.ts` and is identified as the edge to cut.",
-    "why_it_matters": "This import makes `app/foundation` and `app/admin` depend on each other.",
-    "suggested_action": "Remove the back-edge by moving `HttpMethod` out of `app/admin/metrics/metrics.model.ts` and updating the import at `src/main/webapp/app/foundation/service/base-api-http.service.ts:1`.",
+    "judgement": "`app/foundation` and `app/admin` form a dependency cycle; the reported import counts are 216 in one direction and 1 in the other. The cycle-closing import is `HttpMethod` from `app/admin/metrics/metrics.model` in `src/main/webapp/app/foundation/service/base-api-http.service.ts:1`.",
+    "why_it_matters": "The cycle means the two modules are not dependency-independent, making their boundaries harder to maintain.",
+    "suggested_action": "Move `HttpMethod` to a module that does not depend on either side of the cycle, then update the import in `base-api-http.service.ts:1`.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -168,9 +168,9 @@
     }
    ],
    "explanation": {
-    "judgement": "The dependency cycle is strongly asymmetric: `app/exam` imports `app/foundation` 295 times, while `app/foundation` imports `app/exam` once. The import at `src/main/webapp/app/foundation/types/sidebar.ts:7` of `StudentExam` from `src/main/webapp/app/exam/shared/entities/student-exam.model.ts` closes the cycle.",
-    "why_it_matters": "This single reverse dependency makes the relationship between `app/foundation` and `app/exam` bidirectional rather than one-way.",
-    "suggested_action": "Remove or replace the `StudentExam` import at `src/main/webapp/app/foundation/types/sidebar.ts:7` to break the cycle.",
+    "judgement": "`app/foundation` and `app/exam` have a dependency cycle: imports go 295 ways from foundation to exam and once in the reverse direction. The back-edge is `src/main/webapp/app/foundation/types/sidebar.ts:7`, which imports `StudentExam` from `src/main/webapp/app/exam/shared/entities/student-exam.model`.",
+    "why_it_matters": "The cycle means these modules depend on each other.",
+    "suggested_action": "Break the back-edge by removing the `StudentExam` import from `src/main/webapp/app/foundation/types/sidebar.ts:7`.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -331,9 +331,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`artemis/core` and `artemis/assessment` form a dependency cycle: the main direction has 284 imports and the back direction has 4. The cycle-closing imports shown are in `AgentProgrammingTimelinePatchDeserializer.java:12`, `StaticCodeAnalysisConfigurer.java:8`, and `AuthorizationCheckService.java:26`.",
-    "why_it_matters": "The cycle makes these modules interdependent, as shown by the four back-direction imports identified in the findings.",
-    "suggested_action": "Refactor the four listed core-to-assessment references, starting with the imports at `AgentProgrammingTimelinePatchDeserializer.java:12`, `StaticCodeAnalysisConfigurer.java:8`, and `AuthorizationCheckService.java:26`.",
+    "judgement": "`artemis/core` and `artemis/assessment` form a dependency cycle: the main direction has 284 imports and the back direction has 4. The cycle-closing imports include `AssessmentType` in `AgentProgrammingTimelinePatchDeserializer.java:12`, `CategoryState` in `StaticCodeAnalysisConfigurer.java:8`, and `Result` in `AuthorizationCheckService.java:26`.",
+    "why_it_matters": "The cycle couples the two modules and makes changes to either module harder to isolate.",
+    "suggested_action": "Remove the core-to-assessment dependency by moving the shared types or functionality out of `artemis/assessment`, starting with the imports cited above.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -374,9 +374,9 @@
     }
    ],
    "explanation": {
-    "judgement": "Static analysis reports a dependency cycle between `app/foundation` and `app/course`, with 333 imports in the main direction and 2 in the reverse direction. The cycle is closed by imports of `Course` in `src/main/webapp/app/foundation/util/course.util.ts:1` and `src/main/webapp/app/foundation/util/utils.ts:4`.",
-    "why_it_matters": "The two foundation-to-course imports are identified as the edges to cut to break the cycle.",
-    "suggested_action": "Remove those two imports by moving the shared `Course` dependency out of `app/course`.",
+    "judgement": "`app/foundation` and `app/course` depend on each other: `course.util.ts` imports `Course` from `app/course` at line 1, and `utils.ts` does the same at line 4. The findings identify these two imports as the edges to cut in the cycle.",
+    "why_it_matters": "The dependency cycle makes the boundary between `app/foundation` and `app/course` less clear.",
+    "suggested_action": "Remove the two imports by moving the `Course` type to a module that both areas can depend on.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -514,7 +514,13 @@
      "end": 40,
      "why": "imports ExerciseRepository.java, closing the cycle"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "The reported dependency cycle between `artemis/core` and `artemis/exercise` has 290 imports in the main direction and 22 in the reverse direction. `MetricsBean` imports `ExerciseType`, `ExerciseTypeMetricsEntry`, and `ExerciseRepository` (`src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java:57-59`), providing concrete core-to-exercise dependencies.",
+    "why_it_matters": "The cycle couples the core and exercise modules in both directions, making their boundaries harder to maintain.",
+    "suggested_action": "Move exercise-specific metrics collection out of `MetricsBean` and have core depend on an abstraction rather than exercise types and repositories.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "39fc0ff353",
@@ -666,7 +672,13 @@
      "end": 39,
      "why": "imports ProgrammingExerciseStudentParticipation.java, closing the cycle"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "The exercise and programming packages have a dependency cycle: `Exercise.java` imports `ProgrammingExercise` at line 68, and `ExerciseLifecycle.java` and `ExerciseType.java` do so at line 5 and line 9, respectively. The analysis identifies 212 imports in one direction and 134 in the other.",
+    "why_it_matters": "The cycle couples the exercise and programming packages in both directions.",
+    "suggested_action": "Break the cycle by removing the exercise-to-programming imports identified in the findings, starting with the imports in `Exercise.java`, `ExerciseLifecycle.java`, and `ExerciseType.java`.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "54a79e7b9e",
@@ -746,7 +758,13 @@
      "end": 44,
      "why": "imports SlideLifecycleServiceApi.java, closing the cycle"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "The dependency analysis identifies a cycle between `artemis/core` and `artemis/lecture`, with 201 imports in the main direction and 18 in the reverse direction. Examples closing the cycle are imports from `MigrationEntry20260907_175735.java:16-17` and `AuthorizationCheckService.java:41` into lecture types.",
+    "why_it_matters": "The mutual dependency prevents these modules from having a one-way dependency boundary.",
+    "suggested_action": "Replace the listed core-to-lecture imports with core-owned interfaces or abstractions, starting with the imports in `AuthorizationCheckService.java:41`.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "616c50986b",
@@ -813,7 +831,13 @@
      "end": 72,
      "why": "imports ExamUserApi.java, closing the cycle"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "The dependency analysis finds a cycle between `artemis/core` and `artemis/exam`, with 235 imports in the main direction and 7 back. `MetricsBean` imports exam types at `src/main/java/de/tum/cit/aet/artemis/core/config/MetricsBean.java:55-56`, and `AuthorizationCheckService` imports `Exam` at `src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java:35`.",
+    "why_it_matters": "The cycle means core directly depends on exam types, undermining separation between the two modules.",
+    "suggested_action": "Break the `MetricsBean`-to-exam dependency by moving exam metric collection behind a core-owned interface.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "6312c089e8",
@@ -1045,7 +1069,13 @@
      "end": 10,
      "why": "imports Course.java, closing the cycle"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "The analysis reports a dependency cycle between `artemis/core` and `artemis/course`, with 202 imports in one direction and 13 in the other. The code shows examples of core importing course types in `MetricsBean.java:53-54` and `UserCourseAssociation.java:12`.",
+    "why_it_matters": "The cycle means these modules do not have a one-way dependency boundary.",
+    "suggested_action": "Refactor the listed core-to-course dependencies so `artemis/core` no longer imports types from `artemis/course`.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "cebba45c37",
@@ -1350,7 +1380,13 @@
      "end": 90,
      "why": "imports DragItem.java, closing the cycle"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "The dependency analysis reports a cycle between `artemis/core` and `artemis/quiz`, with 190 imports in the main direction and 6 in the reverse direction. The listed reverse dependencies include `ScheduleService.java:48-49` and `InstanceMessageReceiveService.java:29`, which import quiz classes.",
+    "why_it_matters": "This cycle couples core services to quiz-specific types and makes the module boundary harder to maintain.",
+    "suggested_action": "Remove the six listed core-to-quiz dependencies by moving quiz-specific integration out of core.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "559ffb16b8",
@@ -1482,13 +1518,7 @@
      "end": 1598,
      "why": "largest complexity in validateExercisePackageName"
     }
-   ],
-   "explanation": {
-    "judgement": "`programming-exercise-update.component.ts` is a 1,435-line file with 165 functions, and its history shows 66 commits and 1,827 lines of churn. The excerpt at lines 1541\u20131598 shows package-name validation handling multiple languages, project types, and import/edit states within the component.",
-    "why_it_matters": "The file\u2019s size and change history make it a concentrated maintenance hotspot.",
-    "suggested_action": "Extract package-name validation from `programming-exercise-update.component.ts` into a dedicated validator and add tests for its language and project-type branches.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "17645ecca6",
@@ -1542,9 +1572,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`ExamService.java` is a 1,258-line file with 65 functions and is a change hotspot: it has 65 commits, 2,273 churn, and 18 authors. In `getStatsForChecklist` (`src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java:1405-1453`), the method gathers multiple categories of statistics through per-exercise repository calls, illustrating the service\u2019s broad responsibilities.",
-    "why_it_matters": "A large, frequently changed, complex service concentrates maintenance effort and makes changes more likely to interact with existing responsibilities.",
-    "suggested_action": "Extract checklist-statistics collection from `ExamService` into a dedicated service, keeping `getStatsForChecklist` as a delegating entry point.",
+    "judgement": "`src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java` is a P1 hotspot: it has 1,258 NLOC and 65 functions, with 65 commits and 2,273 lines of churn. In `getStatsForChecklist`, lines 1416\u20131453 collect several repository counts inside an exercise loop.",
+    "why_it_matters": "The file\u2019s size and change history, including 9 bug fixes and 2 high-impact bugs, make this a concentrated maintenance hotspot.",
+    "suggested_action": "Extract the per-exercise statistics collection from `getStatsForChecklist` (lines 1416\u20131453) into a dedicated service.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -1572,13 +1602,7 @@
      "end": 647,
      "why": "largest complexity in (anonymous)"
     }
-   ],
-   "explanation": {
-    "judgement": "`iris-base-chatbot.component.ts` is a high-priority maintainability hotspot: it has 1,216 lines and 191 functions, with 65 commits, 3,348 lines of churn, 17 authors, and total CCN 451. Its effect at `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:580-627` coordinates draft finalization, anchoring, scrolling, and timer cleanup through multiple branches.",
-    "why_it_matters": "Frequently changing, complex behavior concentrated in this large component is harder to isolate and review.",
-    "suggested_action": "Extract the message-finalization and scroll-handling logic in `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:580-627` into a dedicated helper while preserving its existing behavior.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "c00e6c83f3",
@@ -1656,13 +1680,7 @@
      "end": 436,
      "why": "largest complexity in QuizExerciseService::applyShortAnswerSolutionsFromDTOs"
     }
-   ],
-   "explanation": {
-    "judgement": "Prioritize `QuizExerciseService.java`: it is a 1,039-line file with 54 functions, and history shows 42 commits, 2,118 lines of churn, and 4 bug fixes. Its `applyShortAnswerSolutionsFromDTOs` method (lines 364\u2013423) combines input validation, solution matching, mutation, and recalculation tracking.",
-    "why_it_matters": "The file\u2019s size, complexity, and change history make it a concentrated maintenance hotspot.",
-    "suggested_action": "Extract short-answer solution validation and update logic from `applyShortAnswerSolutionsFromDTOs` into a focused service or helper.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "76a7c63181",
@@ -1688,13 +1706,7 @@
      "end": 1326,
      "why": "largest complexity in next"
     }
-   ],
-   "explanation": {
-    "judgement": "Static and history analysis identifies `iris-chat.service.ts` as a 1,038-line, 140-function hotspot with 53 commits and high dependency fan-in and fan-out. The point-out handling at `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` combines version checks, acknowledgments, alerts, and navigation.",
-    "why_it_matters": "Concentrating frequently changed behavior in a large dependency hub makes changes harder to isolate and maintain.",
-    "suggested_action": "Extract point-out version validation and rejection handling from `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` into a dedicated service.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "493966495f",
@@ -1746,13 +1758,7 @@
      "end": 594,
      "why": "largest complexity in examStarted"
     }
-   ],
-   "explanation": {
-    "judgement": "`src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts` is a refactoring priority: it has 1,002 lines and 140 functions, and its history shows 43 commits with 1,297 lines of churn. The `examStarted` method illustrates the concentration of setup work, including date initialization, submission-state handling, and programming-exercise subscriptions (lines 518\u2013577).",
-    "why_it_matters": "High size, complexity, and change activity make this component a concentrated maintenance hotspot.",
-    "suggested_action": "Extract the submission initialization and programming-subscription setup from `examStarted` (lines 544\u2013575) into a focused method or service.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "7f8b6e9b5c",
@@ -1778,13 +1784,7 @@
      "end": 406,
      "why": "largest complexity in ExamResource::updateExam"
     }
-   ],
-   "explanation": {
-    "judgement": "`src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java` is a 999-line file with 58 functions, and history shows 61 commits, 1,318 churn, and 15 authors. Its `updateExam` method (lines 305\u2013364) combines validation, persistence, audit logging, and follow-up scheduling work, making it a concrete candidate for decomposition.",
-    "why_it_matters": "The file\u2019s size, complexity, and change history indicate that modifications may be difficult to isolate and review.",
-    "suggested_action": "Extract the post-save audit and follow-up scheduling logic from `updateExam` (lines 345\u2013364) into a focused service method.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "f80427a08a",
@@ -1862,13 +1862,7 @@
      "end": 1253,
      "why": "largest complexity in updateLiveHeaderInfo"
     }
-   ],
-   "explanation": {
-    "judgement": "`quiz-participation.component.ts` is a hotspot: it has 919 lines of code and 104 functions, with 1,262 churn across 41 commits by 14 authors. The live-header logic at lines 1229\u20131252 also contains several nested conditions, illustrating some of the component\u2019s decision complexity.",
-    "why_it_matters": "The file\u2019s size and change history indicate that changes are concentrated in a large, complex component.",
-    "suggested_action": "Extract the live-header decision logic from `updateLiveHeaderInfo` (lines 1229\u20131252) into a focused helper.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "843475ac5f",
@@ -1920,13 +1914,7 @@
      "end": 642,
      "why": "largest complexity in addBreadcrumbForUrlSegment"
     }
-   ],
-   "explanation": {
-    "judgement": "`src/main/webapp/app/core/navbar/navbar.component.ts` is a substantial hotspot: it has 904 lines and 62 functions, with 1,179 lines of churn across 60 commits by 20 authors. Its breadcrumb handler contains multiple route-specific branches (`src/main/webapp/app/core/navbar/navbar.component.ts:565-624`), consistent with the reported complexity.",
-    "why_it_matters": "Frequent changes in a large, complex component make this area a focused maintainability concern.",
-    "suggested_action": "Extract `addBreadcrumbForUrlSegment` and its route-specific cases into a dedicated breadcrumb service.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "bfde1d7262",
@@ -2680,12 +2668,18 @@
    "evidence": {
     "commits": 66,
     "bugfixes": 4,
+    "bugfix_share": 0.061,
+    "high_impact_bugs": 1,
     "churn": 1827,
     "authors": 26,
     "ccn_total": 456,
     "ccn_max": 17,
     "nloc": 1435,
-    "functions": 165
+    "functions": 165,
+    "bug_types": {
+     "data": 1,
+     "other": 3
+    }
    },
    "locations": [
     {
@@ -2694,13 +2688,7 @@
      "end": 1598,
      "why": "most complex function validateExercisePackageName (complexity 17)"
     }
-   ],
-   "explanation": {
-    "judgement": "`programming-exercise-update.component.ts` is a 1,435-line file with 165 functions, and its history shows 66 commits and 1,827 lines of churn. The excerpt at lines 1541\u20131598 shows package-name validation handling multiple languages, project types, and import/edit states within the component.",
-    "why_it_matters": "The file\u2019s size and change history make it a concentrated maintenance hotspot.",
-    "suggested_action": "Extract package-name validation from `programming-exercise-update.component.ts` into a dedicated validator and add tests for its language and project-type branches.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "dd929227d1",
@@ -2716,12 +2704,18 @@
    "evidence": {
     "commits": 65,
     "bugfixes": 4,
+    "bugfix_share": 0.062,
+    "high_impact_bugs": 0,
     "churn": 3348,
     "authors": 17,
     "ccn_total": 451,
     "ccn_max": 23,
     "nloc": 1216,
-    "functions": 191
+    "functions": 191,
+    "bug_types": {
+     "ui": 3,
+     "other": 1
+    }
    },
    "locations": [
     {
@@ -2730,13 +2724,7 @@
      "end": 647,
      "why": "most complex function (anonymous) (complexity 23)"
     }
-   ],
-   "explanation": {
-    "judgement": "`iris-base-chatbot.component.ts` is a high-priority maintainability hotspot: it has 1,216 lines and 191 functions, with 65 commits, 3,348 lines of churn, 17 authors, and total CCN 451. Its effect at `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:580-627` coordinates draft finalization, anchoring, scrolling, and timer cleanup through multiple branches.",
-    "why_it_matters": "Frequently changing, complex behavior concentrated in this large component is harder to isolate and review.",
-    "suggested_action": "Extract the message-finalization and scroll-handling logic in `src/main/webapp/app/iris/overview/base-chatbot/iris-base-chatbot.component.ts:580-627` into a dedicated helper while preserving its existing behavior.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "65e1f65e19",
@@ -2752,12 +2740,19 @@
    "evidence": {
     "commits": 65,
     "bugfixes": 9,
+    "bugfix_share": 0.138,
+    "high_impact_bugs": 2,
     "churn": 2273,
     "authors": 18,
     "ccn_total": 299,
     "ccn_max": 25,
     "nloc": 1258,
-    "functions": 65
+    "functions": 65,
+    "bug_types": {
+     "data": 2,
+     "ui": 1,
+     "other": 6
+    }
    },
    "locations": [
     {
@@ -2768,9 +2763,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`ExamService.java` is a 1,258-line file with 65 functions and is a change hotspot: it has 65 commits, 2,273 churn, and 18 authors. In `getStatsForChecklist` (`src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java:1405-1453`), the method gathers multiple categories of statistics through per-exercise repository calls, illustrating the service\u2019s broad responsibilities.",
-    "why_it_matters": "A large, frequently changed, complex service concentrates maintenance effort and makes changes more likely to interact with existing responsibilities.",
-    "suggested_action": "Extract checklist-statistics collection from `ExamService` into a dedicated service, keeping `getStatsForChecklist` as a delegating entry point.",
+    "judgement": "`src/main/java/de/tum/cit/aet/artemis/exam/service/ExamService.java` is a P1 hotspot: it has 1,258 NLOC and 65 functions, with 65 commits and 2,273 lines of churn. In `getStatsForChecklist`, lines 1416\u20131453 collect several repository counts inside an exercise loop.",
+    "why_it_matters": "The file\u2019s size and change history, including 9 bug fixes and 2 high-impact bugs, make this a concentrated maintenance hotspot.",
+    "suggested_action": "Extract the per-exercise statistics collection from `getStatsForChecklist` (lines 1416\u20131453) into a dedicated service.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -2788,12 +2783,18 @@
    "evidence": {
     "commits": 53,
     "bugfixes": 4,
+    "bugfix_share": 0.075,
+    "high_impact_bugs": 0,
     "churn": 1895,
     "authors": 15,
     "ccn_total": 326,
     "ccn_max": 15,
     "nloc": 1038,
-    "functions": 140
+    "functions": 140,
+    "bug_types": {
+     "ui": 2,
+     "other": 2
+    }
    },
    "locations": [
     {
@@ -2802,13 +2803,7 @@
      "end": 1326,
      "why": "most complex function next (complexity 15)"
     }
-   ],
-   "explanation": {
-    "judgement": "Static and history analysis identifies `iris-chat.service.ts` as a 1,038-line, 140-function hotspot with 53 commits and high dependency fan-in and fan-out. The point-out handling at `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` combines version checks, acknowledgments, alerts, and navigation.",
-    "why_it_matters": "Concentrating frequently changed behavior in a large dependency hub makes changes harder to isolate and maintain.",
-    "suggested_action": "Extract point-out version validation and rejection handling from `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` into a dedicated service.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "b0396f4434",
@@ -2824,12 +2819,19 @@
    "evidence": {
     "commits": 49,
     "bugfixes": 5,
+    "bugfix_share": 0.102,
+    "high_impact_bugs": 1,
     "churn": 1428,
     "authors": 16,
     "ccn_total": 259,
     "ccn_max": 21,
     "nloc": 808,
-    "functions": 98
+    "functions": 98,
+    "bug_types": {
+     "data": 1,
+     "ui": 1,
+     "other": 3
+    }
    },
    "locations": [
     {
@@ -2854,12 +2856,19 @@
    "evidence": {
     "commits": 44,
     "bugfixes": 6,
+    "bugfix_share": 0.136,
+    "high_impact_bugs": 3,
     "churn": 1597,
     "authors": 12,
     "ccn_total": 290,
     "ccn_max": 13,
     "nloc": 868,
-    "functions": 117
+    "functions": 117,
+    "bug_types": {
+     "security": 1,
+     "concurrency": 2,
+     "other": 3
+    }
    },
    "locations": [
     {
@@ -2884,12 +2893,18 @@
    "evidence": {
     "commits": 43,
     "bugfixes": 3,
+    "bugfix_share": 0.07,
+    "high_impact_bugs": 0,
     "churn": 1297,
     "authors": 10,
     "ccn_total": 304,
     "ccn_max": 12,
     "nloc": 1002,
-    "functions": 140
+    "functions": 140,
+    "bug_types": {
+     "ui": 1,
+     "other": 2
+    }
    },
    "locations": [
     {
@@ -2898,13 +2913,7 @@
      "end": 594,
      "why": "most complex function examStarted (complexity 12)"
     }
-   ],
-   "explanation": {
-    "judgement": "`src/main/webapp/app/exam/overview/exam-participation/exam-participation.component.ts` is a refactoring priority: it has 1,002 lines and 140 functions, and its history shows 43 commits with 1,297 lines of churn. The `examStarted` method illustrates the concentration of setup work, including date initialization, submission-state handling, and programming-exercise subscriptions (lines 518\u2013577).",
-    "why_it_matters": "High size, complexity, and change activity make this component a concentrated maintenance hotspot.",
-    "suggested_action": "Extract the submission initialization and programming-subscription setup from `examStarted` (lines 544\u2013575) into a focused method or service.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "e9df4bfaa3",
@@ -2920,12 +2929,15 @@
    "evidence": {
     "commits": 41,
     "bugfixes": 0,
+    "bugfix_share": 0.0,
+    "high_impact_bugs": 0,
     "churn": 4929,
     "authors": 11,
     "ccn_total": 299,
     "ccn_max": 21,
     "nloc": 914,
-    "functions": 103
+    "functions": 103,
+    "bug_types": {}
    },
    "locations": [
     {
@@ -2950,12 +2962,18 @@
    "evidence": {
     "commits": 41,
     "bugfixes": 4,
+    "bugfix_share": 0.098,
+    "high_impact_bugs": 0,
     "churn": 1262,
     "authors": 14,
     "ccn_total": 281,
     "ccn_max": 16,
     "nloc": 919,
-    "functions": 104
+    "functions": 104,
+    "bug_types": {
+     "ui": 2,
+     "other": 2
+    }
    },
    "locations": [
     {
@@ -2964,13 +2982,7 @@
      "end": 1253,
      "why": "most complex function updateLiveHeaderInfo (complexity 16)"
     }
-   ],
-   "explanation": {
-    "judgement": "`quiz-participation.component.ts` is a hotspot: it has 919 lines of code and 104 functions, with 1,262 churn across 41 commits by 14 authors. The live-header logic at lines 1229\u20131252 also contains several nested conditions, illustrating some of the component\u2019s decision complexity.",
-    "why_it_matters": "The file\u2019s size and change history indicate that changes are concentrated in a large, complex component.",
-    "suggested_action": "Extract the live-header decision logic from `updateLiveHeaderInfo` (lines 1229\u20131252) into a focused helper.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "231800dad8",
@@ -2986,12 +2998,17 @@
    "evidence": {
     "commits": 42,
     "bugfixes": 4,
+    "bugfix_share": 0.095,
+    "high_impact_bugs": 0,
     "churn": 2118,
     "authors": 11,
     "ccn_total": 236,
     "ccn_max": 19,
     "nloc": 1039,
-    "functions": 54
+    "functions": 54,
+    "bug_types": {
+     "other": 4
+    }
    },
    "locations": [
     {
@@ -3000,13 +3017,7 @@
      "end": 436,
      "why": "most complex function QuizExerciseService::applyShortAnswerSolutionsFromDTOs (complexity 19)"
     }
-   ],
-   "explanation": {
-    "judgement": "Prioritize `QuizExerciseService.java`: it is a 1,039-line file with 54 functions, and history shows 42 commits, 2,118 lines of churn, and 4 bug fixes. Its `applyShortAnswerSolutionsFromDTOs` method (lines 364\u2013423) combines input validation, solution matching, mutation, and recalculation tracking.",
-    "why_it_matters": "The file\u2019s size, complexity, and change history make it a concentrated maintenance hotspot.",
-    "suggested_action": "Extract short-answer solution validation and update logic from `applyShortAnswerSolutionsFromDTOs` into a focused service or helper.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "b51ae41901",
@@ -3022,12 +3033,17 @@
    "evidence": {
     "commits": 60,
     "bugfixes": 2,
+    "bugfix_share": 0.033,
+    "high_impact_bugs": 0,
     "churn": 1179,
     "authors": 20,
     "ccn_total": 202,
     "ccn_max": 34,
     "nloc": 904,
-    "functions": 62
+    "functions": 62,
+    "bug_types": {
+     "other": 2
+    }
    },
    "locations": [
     {
@@ -3036,13 +3052,7 @@
      "end": 642,
      "why": "most complex function addBreadcrumbForUrlSegment (complexity 34)"
     }
-   ],
-   "explanation": {
-    "judgement": "`src/main/webapp/app/core/navbar/navbar.component.ts` is a substantial hotspot: it has 904 lines and 62 functions, with 1,179 lines of churn across 60 commits by 20 authors. Its breadcrumb handler contains multiple route-specific branches (`src/main/webapp/app/core/navbar/navbar.component.ts:565-624`), consistent with the reported complexity.",
-    "why_it_matters": "Frequent changes in a large, complex component make this area a focused maintainability concern.",
-    "suggested_action": "Extract `addBreadcrumbForUrlSegment` and its route-specific cases into a dedicated breadcrumb service.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "6c115f0219",
@@ -3058,12 +3068,19 @@
    "evidence": {
     "commits": 55,
     "bugfixes": 8,
+    "bugfix_share": 0.145,
+    "high_impact_bugs": 2,
     "churn": 2214,
     "authors": 17,
     "ccn_total": 193,
     "ccn_max": 28,
     "nloc": 815,
-    "functions": 41
+    "functions": 41,
+    "bug_types": {
+     "data": 2,
+     "performance": 1,
+     "other": 5
+    }
    },
    "locations": [
     {
@@ -3074,9 +3091,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`ParticipationService.java` is a maintenance hotspot: the supplied history reports 55 commits, 8 bug fixes, and 2,214 lines of churn, and identifies it as a dependency hub with fan-in 20 and fan-out 52. Its `mapToManagementDTO` method has complexity 28 and handles participant, submission, result, duration, and programming-participation data (`src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java:1282-1341`).",
-    "why_it_matters": "Changes in a frequently modified dependency hub can affect many callers, while the complex mapping method concentrates several responsibilities in one place.",
-    "suggested_action": "Refactor `mapToManagementDTO` into smaller focused mapping methods, preserving its current behavior (`src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java:1282-1341`).",
+    "judgement": "`ParticipationService.java` is a change hotspot: it has 55 commits, 2,214 lines of churn, and 8 bug fixes, including 2 high-impact bugs. Its `mapToManagementDTO` function has complexity 28 and handles participant, submission, result, and duration mapping (`src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java:1282-1341`); the service is also a dependency hub with fan-in 20 and fan-out 52.",
+    "why_it_matters": "The combination of frequent changes, recorded bug fixes, function complexity, and many dependencies makes this service a high-priority target for focused maintenance.",
+    "suggested_action": "Review and refactor `mapToManagementDTO` into smaller, responsibility-focused methods, preserving its current behavior.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -3094,12 +3111,18 @@
    "evidence": {
     "commits": 61,
     "bugfixes": 4,
+    "bugfix_share": 0.066,
+    "high_impact_bugs": 0,
     "churn": 1318,
     "authors": 15,
     "ccn_total": 162,
     "ccn_max": 22,
     "nloc": 999,
-    "functions": 58
+    "functions": 58,
+    "bug_types": {
+     "ui": 2,
+     "other": 2
+    }
    },
    "locations": [
     {
@@ -3108,13 +3131,7 @@
      "end": 406,
      "why": "most complex function ExamResource::updateExam (complexity 22)"
     }
-   ],
-   "explanation": {
-    "judgement": "`src/main/java/de/tum/cit/aet/artemis/exam/web/ExamResource.java` is a 999-line file with 58 functions, and history shows 61 commits, 1,318 churn, and 15 authors. Its `updateExam` method (lines 305\u2013364) combines validation, persistence, audit logging, and follow-up scheduling work, making it a concrete candidate for decomposition.",
-    "why_it_matters": "The file\u2019s size, complexity, and change history indicate that modifications may be difficult to isolate and review.",
-    "suggested_action": "Extract the post-save audit and follow-up scheduling logic from `updateExam` (lines 345\u2013364) into a focused service method.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "e2b08c3c29",
@@ -3130,12 +3147,18 @@
    "evidence": {
     "commits": 43,
     "bugfixes": 3,
+    "bugfix_share": 0.07,
+    "high_impact_bugs": 2,
     "churn": 1340,
     "authors": 15,
     "ccn_total": 204,
     "ccn_max": 11,
     "nloc": 856,
-    "functions": 113
+    "functions": 113,
+    "bug_types": {
+     "concurrency": 2,
+     "other": 1
+    }
    },
    "locations": [
     {
@@ -3160,12 +3183,18 @@
    "evidence": {
     "commits": 37,
     "bugfixes": 3,
+    "bugfix_share": 0.081,
+    "high_impact_bugs": 0,
     "churn": 1405,
     "authors": 14,
     "ccn_total": 230,
     "ccn_max": 30,
     "nloc": 730,
-    "functions": 95
+    "functions": 95,
+    "bug_types": {
+     "ui": 1,
+     "other": 2
+    }
    },
    "locations": [
     {
@@ -3190,12 +3219,20 @@
    "evidence": {
     "commits": 49,
     "bugfixes": 5,
+    "bugfix_share": 0.102,
+    "high_impact_bugs": 4,
     "churn": 2682,
     "authors": 6,
     "ccn_total": 172,
     "ccn_max": 21,
     "nloc": 824,
-    "functions": 41
+    "functions": 41,
+    "bug_types": {
+     "security": 1,
+     "crash": 1,
+     "concurrency": 2,
+     "other": 1
+    }
    },
    "locations": [
     {
@@ -3220,12 +3257,18 @@
    "evidence": {
     "commits": 42,
     "bugfixes": 3,
+    "bugfix_share": 0.071,
+    "high_impact_bugs": 0,
     "churn": 1106,
     "authors": 15,
     "ccn_total": 195,
     "ccn_max": 22,
     "nloc": 842,
-    "functions": 88
+    "functions": 88,
+    "bug_types": {
+     "ui": 1,
+     "other": 2
+    }
    },
    "locations": [
     {
@@ -3250,12 +3293,17 @@
    "evidence": {
     "commits": 38,
     "bugfixes": 2,
+    "bugfix_share": 0.053,
+    "high_impact_bugs": 0,
     "churn": 1127,
     "authors": 10,
     "ccn_total": 198,
     "ccn_max": 16,
     "nloc": 781,
-    "functions": 87
+    "functions": 87,
+    "bug_types": {
+     "other": 2
+    }
    },
    "locations": [
     {
@@ -3280,12 +3328,18 @@
    "evidence": {
     "commits": 36,
     "bugfixes": 6,
+    "bugfix_share": 0.167,
+    "high_impact_bugs": 0,
     "churn": 606,
     "authors": 11,
     "ccn_total": 228,
     "ccn_max": 14,
     "nloc": 711,
-    "functions": 105
+    "functions": 105,
+    "bug_types": {
+     "ui": 1,
+     "other": 5
+    }
    },
    "locations": [
     {
@@ -3310,12 +3364,19 @@
    "evidence": {
     "commits": 34,
     "bugfixes": 3,
+    "bugfix_share": 0.088,
+    "high_impact_bugs": 0,
     "churn": 1241,
     "authors": 11,
     "ccn_total": 253,
     "ccn_max": 17,
     "nloc": 805,
-    "functions": 95
+    "functions": 95,
+    "bug_types": {
+     "performance": 1,
+     "ui": 1,
+     "other": 1
+    }
    },
    "locations": [
     {
@@ -3408,7 +3469,13 @@
      "end": 1,
      "why": "imported by and importing many files"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "`src/main/java/de/tum/cit/aet/artemis/exercise/domain/Exercise.java:1` is identified as a dependency hub, with 285 incoming and 24 outgoing dependencies, both above the stated thresholds. The supplied code shows only the package declaration, so it does not establish which responsibilities or dependencies should change.",
+    "why_it_matters": "Changes to a hub with this many dependents may have broad impact, so a refactor should be based on the actual dependency relationships.",
+    "suggested_action": "Map the 285 incoming and 24 outgoing dependencies of `Exercise.java`, then identify one cohesive responsibility to extract.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "0b67edd4be",
@@ -3438,9 +3505,9 @@
     }
    ],
    "explanation": {
-    "judgement": "`ParticipationService.java` is a maintenance hotspot: the supplied history reports 55 commits, 8 bug fixes, and 2,214 lines of churn, and identifies it as a dependency hub with fan-in 20 and fan-out 52. Its `mapToManagementDTO` method has complexity 28 and handles participant, submission, result, duration, and programming-participation data (`src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java:1282-1341`).",
-    "why_it_matters": "Changes in a frequently modified dependency hub can affect many callers, while the complex mapping method concentrates several responsibilities in one place.",
-    "suggested_action": "Refactor `mapToManagementDTO` into smaller focused mapping methods, preserving its current behavior (`src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java:1282-1341`).",
+    "judgement": "`ParticipationService.java` is a change hotspot: it has 55 commits, 2,214 lines of churn, and 8 bug fixes, including 2 high-impact bugs. Its `mapToManagementDTO` function has complexity 28 and handles participant, submission, result, and duration mapping (`src/main/java/de/tum/cit/aet/artemis/exercise/service/ParticipationService.java:1282-1341`); the service is also a dependency hub with fan-in 20 and fan-out 52.",
+    "why_it_matters": "The combination of frequent changes, recorded bug fixes, function complexity, and many dependencies makes this service a high-priority target for focused maintenance.",
+    "suggested_action": "Review and refactor `mapToManagementDTO` into smaller, responsibility-focused methods, preserving its current behavior.",
     "source": "llm:gpt-6-luna"
    }
   },
@@ -3722,13 +3789,7 @@
      "end": 1,
      "why": "imported by and importing many files"
     }
-   ],
-   "explanation": {
-    "judgement": "Static and history analysis identifies `iris-chat.service.ts` as a 1,038-line, 140-function hotspot with 53 commits and high dependency fan-in and fan-out. The point-out handling at `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` combines version checks, acknowledgments, alerts, and navigation.",
-    "why_it_matters": "Concentrating frequently changed behavior in a large dependency hub makes changes harder to isolate and maintain.",
-    "suggested_action": "Extract point-out version validation and rejection handling from `src/main/webapp/app/iris/overview/services/iris-chat.service.ts:1299-1326` into a dedicated service.",
-    "source": "llm:gpt-6-luna"
-   }
+   ]
   },
   {
    "id": "5d5b77a19f",
@@ -4246,7 +4307,13 @@
      "end": 11,
      "why": "imports ResultWebsocketService.java"
     }
-   ]
+   ],
+   "explanation": {
+    "judgement": "The reported 28 imports show service-layer classes depending on web-layer classes. Examples include `AccountService.java` importing `AccountResource` at line 21 and `PublicAccountResource` at line 28, and `AssessmentService.java` importing `ResultWebsocketService` at line 31.",
+    "why_it_matters": "This coupling makes the service layer depend on the web layer, contrary to the stated architectural rule.",
+    "suggested_action": "Refactor the service-to-web dependencies behind a lower-layer interface or component, starting with the imports in `AccountService.java` and `AssessmentService.java`.",
+    "source": "llm:gpt-6-luna"
+   }
   },
   {
    "id": "3d3d4e8c19",

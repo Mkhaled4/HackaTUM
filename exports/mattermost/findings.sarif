@@ -159,7 +159,7 @@
      "ruleId": "cycle",
      "level": "warning",
      "message": {
-      "text": "src/utils and components/post_view depend on each other. `src/utils` and `components/post_view` depend on each other, with 79 imports in the main direction and one in the reverse direction. The reverse dependency is closed by the import of `PostEditedIndicator` in `webapp/channels/src/utils/message_html_to_component.tsx:22`."
+      "text": "src/utils and components/post_view depend on each other. The dependency graph contains a cycle between `src/utils` and `components/post_view`. The import in `webapp/channels/src/utils/message_html_to_component.tsx:22` is identified as the edge that closes it; the graph has 79 imports in the main direction and one in the back direction."
      },
      "locations": [
       {
@@ -332,7 +332,7 @@
      "ruleId": "cycle",
      "level": "note",
      "message": {
-      "text": "src/utils and actions/views depend on each other. The dependency cycle is asymmetric: 31 imports run in one direction and one returns. The return edge is `webapp/channels/src/utils/channel_utils.tsx:15`, which imports `openModal` from `actions/views/modals` and is identified as the edge to cut."
+      "text": "src/utils and actions/views depend on each other. `src/utils` and `actions/views` form a dependency cycle, with 31 imports in one direction and one in the reverse direction. The reverse dependency is `channel_utils.tsx:15`, which imports `openModal` from `actions/views/modals`."
      },
      "locations": [
       {
@@ -369,7 +369,7 @@
      "ruleId": "cycle",
      "level": "note",
      "message": {
-      "text": "channels/jobs and channels/app depend on each other. A dependency cycle exists between `server/channels/jobs` and `server/channels/app`. `server/channels/jobs/import_process` imports `server/channels/app/imports` at line 1; the analysis reports 29 imports in the main direction and one in the reverse direction."
+      "text": "channels/jobs and channels/app depend on each other. `server/channels/jobs/import_process` imports `server/channels/app/imports` (line 1), closing a dependency cycle between `channels/jobs` and `channels/app`. The evidence reports 29 imports in the main direction and one in the reverse direction."
      },
      "locations": [
       {
@@ -406,7 +406,7 @@
      "ruleId": "cycle",
      "level": "note",
      "message": {
-      "text": "types/store and src/actions depend on each other. The dependency graph has a cycle between `webapp/channels/src/types/store` and `webapp/channels/src/actions`, with 28 imports in the main direction and one in the reverse direction. The identified edge closing the cycle is the type-only import in `webapp/channels/src/types/store/plugins.ts:23`."
+      "text": "types/store and src/actions depend on each other. `types/store` and `src/actions` form a dependency cycle, with 28 imports in one direction and one in the other. The cycle-closing import is `NewPostMessageProps` in `webapp/channels/src/types/store/plugins.ts:23`, which imports from `actions/new_post`."
      },
      "locations": [
       {
@@ -564,7 +564,7 @@
      "ruleId": "cycle",
      "level": "note",
      "message": {
-      "text": "src/utils and components/widgets depend on each other. There is a dependency cycle between `src/utils` and `components/widgets`, with 21 imports in the main direction and one in the reverse direction. The identified back-edge is the type-only import at `webapp/channels/src/utils/notification_sounds.tsx:9` from `react_select_item.tsx`."
+      "text": "src/utils and components/widgets depend on each other. The reported dependency cycle is primarily from `src/utils` to `components/widgets` (21 imports versus 1 back-direction import). `webapp/channels/src/utils/notification_sounds.tsx:9` closes the cycle by importing `SelectOption` from `react_select_item.tsx`."
      },
      "locations": [
       {
@@ -1210,7 +1210,7 @@
      "ruleId": "god_file",
      "level": "warning",
      "message": {
-      "text": "model/config.go is very large (4864 lines). `server/public/model/config.go` is a substantial hotspot: it has 4,864 lines and 127 functions, and its history records 176 commits, including 9 bug fixes, by 38 authors. `ServiceSettings.SetDefaults` (lines 549\u20131127) is identified as the largest-complexity area and contains many sequential defaulting branches."
+      "text": "model/config.go is very large (4864 lines). `server/public/model/config.go` is a substantial maintenance hotspot: it has 4,864 lines, 127 functions, and 16 long functions, against a 1,326-line threshold. Its history records 176 commits, 9 bug fixes, and 6 high-impact bugs; `SetDefaults` spans lines 549\u20131127, with default-setting logic visible at lines 549\u2013608."
      },
      "locations": [
       {
@@ -1246,7 +1246,7 @@
      "ruleId": "god_file",
      "level": "warning",
      "message": {
-      "text": "model/client4.go is very large (7068 lines). Static and history analysis flags `server/public/model/client4.go` as a large, frequently changed hotspot (7,068 lines, 812 functions, 123 commits). `GetUsersForReporting` builds many optional query parameters in one function (`server/public/model/client4.go:2088-2139`), illustrating one area to consider when addressing maintainability."
+      "text": "model/client4.go is very large (7068 lines)"
      },
      "locations": [
       {
@@ -1282,7 +1282,7 @@
      "ruleId": "god_file",
      "level": "warning",
      "message": {
-      "text": "src/client4.ts is very large (4751 lines). `src/client4.ts` is 4,751 lines\u2014well above the 1,326-line threshold\u2014with 692 functions; its history shows 139 commits and 3,063 lines of churn. In `doFetchWithResponse` (`src/client4.ts:4996-5055`), fetching, response parsing, version and cluster updates, and error handling are handled in one function."
+      "text": "src/client4.ts is very large (4751 lines)"
      },
      "locations": [
       {
@@ -1318,7 +1318,7 @@
      "ruleId": "god_file",
      "level": "warning",
      "message": {
-      "text": "sqlstore/channel_store.go is very large (3996 lines). `server/channels/store/sqlstore/channel_store.go` is a 3,996-line file with 166 functions, and its history shows 64 commits and 3,023 lines of churn. The `channelSearchQuery` function combines count selection, deletion filters, pagination, and policy joins (lines 3787\u20133835), illustrating the complexity concentrated in this file."
+      "text": "sqlstore/channel_store.go is very large (3996 lines). `server/channels/store/sqlstore/channel_store.go` is a P2 hotspot: it has 3,996 lines, 166 functions, and 64 commits, including 5 bug fixes. In `channelSearchQuery` (lines 3778\u20133837), one function builds the select, joins, pagination, and policy filters, illustrating the file\u2019s concentrated responsibilities."
      },
      "locations": [
       {
@@ -1426,7 +1426,7 @@
      "ruleId": "god_file",
      "level": "warning",
      "message": {
-      "text": "app/channel.go is very large (4083 lines). `server/channels/app/channel.go` is a 4,083-line file with 173 functions, including 14 long functions (god-file finding). It is also a hotspot with 97 commits, 9 bug-fix commits, and total cyclomatic complexity of 1,035; `SetChannelMembers` contains member diffing, validation, and batched removal logic at lines 4992\u20135051."
+      "text": "app/channel.go is very large (4083 lines). `server/channels/app/channel.go` is a P1 hotspot: it has 4,083 lines, 173 functions, and has seen 97 commits with 3,183 lines of churn. `SetChannelMembers` illustrates the concentration of responsibilities, handling membership differences, validation, and batched removals (`server/channels/app/channel.go:4992-5051`)."
      },
      "locations": [
       {
@@ -1462,7 +1462,7 @@
      "ruleId": "god_file",
      "level": "warning",
      "message": {
-      "text": "app/post.go is very large (3629 lines). `server/channels/app/post.go` is a god file at 3,629 lines with 156 functions, and a hotspot with 109 commits, 4,708 lines of churn, and 12 bugfixes. `CreatePost` includes feature checks, deduplication, and pending-ID cleanup in the shown code (`server/channels/app/post.go:174\u2013233`)."
+      "text": "app/post.go is very large (3629 lines). Treat `server/channels/app/post.go` as a P1 maintenance hotspot: it is 3,629 lines with 156 functions, and its history includes 109 commits and 12 bug fixes. `CreatePost` illustrates the concentration of responsibilities, handling validation, deduplication, and pending-ID cache cleanup in lines 174\u2013220."
      },
      "locations": [
       {
@@ -1498,7 +1498,7 @@
      "ruleId": "god_file",
      "level": "warning",
      "message": {
-      "text": "api4/user.go is very large (3551 lines)"
+      "text": "api4/user.go is very large (3551 lines). `server/channels/api4/user.go` is a substantial maintenance hotspot: it has 3,551 lines and 87 functions, with 77 commits and 1,911 lines of churn. The `getUsers` handler alone validates many query-parameter combinations (`server/channels/api4/user.go:852-910`), illustrating the complexity concentrated in the file."
      },
      "locations": [
       {
@@ -1534,7 +1534,7 @@
      "ruleId": "god_file",
      "level": "warning",
      "message": {
-      "text": "sqlstore/post_store.go is very large (3006 lines). `server/channels/store/sqlstore/post_store.go` is a 3,006-line file with 122 functions and a history of 50 commits, including 9 bug-fix commits. In `SaveMultiple` (lines 188\u2013247), validation, burn-on-read handling, and per-channel bookkeeping are interleaved; the file has aggregate cyclomatic complexity 592, with a maximum of 41."
+      "text": "sqlstore/post_store.go is very large (3006 lines). `server/channels/store/sqlstore/post_store.go` is a 3,006-line file with 122 functions, and its history shows 50 commits, 2,672 lines of churn, and 9 bug fixes. `SaveMultiple` contains validation, burn-on-read handling, and per-channel aggregation logic in its opening section (lines 188\u2013247), making it a concrete candidate for decomposition."
      },
      "locations": [
       {
@@ -1570,7 +1570,7 @@
      "ruleId": "god_file",
      "level": "warning",
      "message": {
-      "text": "api4/channel.go is very large (2910 lines)"
+      "text": "api4/channel.go is very large (2910 lines). `server/channels/api4/channel.go` is a 2,910-line file with 73 functions, and history identifies it as a frequent-change hotspot (70 commits, 3 bug fixes). Its `patchChannel` handler combines request parsing, auditing, change detection, feature checks, and permission checks in one flow (`server/channels/api4/channel.go:550-609`)."
      },
      "locations": [
       {
@@ -1606,7 +1606,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "app/user.go is very large (2781 lines). `server/channels/app/user.go` is 2,781 lines with 170 functions; its history records 77 commits, 1,580 churn, 30 authors, and six bugfixes. `UpdateUser` at lines 1566\u20131625 handles user retrieval and error mapping, username checks, domain restrictions, and email verification."
+      "text": "app/user.go is very large (2781 lines). `server/channels/app/user.go` is a 2,781-line file with 170 functions, and its history shows 77 commits, 1,580 lines of churn, and six bug-fix commits (analysis facts). `UpdateUser` is identified as the largest complexity hotspot; the shown code combines account lookup, username checks, email-domain validation, and email-verification handling (`server/channels/app/user.go:1566-1623`)."
      },
      "locations": [
       {
@@ -1678,7 +1678,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "actions/websocket_actions.ts is very large (2244 lines). `webapp/channels/src/actions/websocket_actions.ts` is a substantial maintenance hotspot: it has 2,244 lines and 183 functions, and its `handleEvent` dispatcher spans lines 461\u2013827. It has also seen 38 commits, including 5 bug fixes, with 1,649 lines of churn and a maximum function complexity of 97."
+      "text": "actions/websocket_actions.ts is very large (2244 lines)"
      },
      "locations": [
       {
@@ -1894,7 +1894,7 @@
      "ruleId": "god_file",
      "level": "note",
      "message": {
-      "text": "app/team.go is very large (1976 lines). server/channels/app/team.go is a 1,976-line file with 106 functions; its history shows 41 commits, 1,018 lines of churn, and 20 authors. The shown leaveTeam function (server/channels/app/team.go:1264-1318) handles membership and channel lookup, policy-removal audit setup, and channel-removal iteration."
+      "text": "app/team.go is very large (1976 lines)"
      },
      "locations": [
       {
@@ -1980,7 +1980,7 @@
      "ruleId": "hidden_coupling",
      "level": "warning",
      "message": {
-      "text": "model/config.go and src/config.ts change together without an import"
+      "text": "model/config.go and src/config.ts change together without an import. `server/public/model/config.go` and `webapp/platform/types/src/config.ts` co-changed 60 times, with 0.71 confidence, despite no detected static dependency. The supplied excerpts show only copyright headers at line 1, so they do not establish what shared contract, if any, needs coordination."
      },
      "locations": [
       {
@@ -2930,7 +2930,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "model/client4.go changes often and is complex. Static and history analysis flags `server/public/model/client4.go` as a large, frequently changed hotspot (7,068 lines, 812 functions, 123 commits). `GetUsersForReporting` builds many optional query parameters in one function (`server/public/model/client4.go:2088-2139`), illustrating one area to consider when addressing maintainability."
+      "text": "model/client4.go changes often and is complex"
      },
      "locations": [
       {
@@ -2957,12 +2957,17 @@
       "evidence": {
        "commits": 123,
        "bugfixes": 4,
+       "bugfix_share": 0.033,
+       "high_impact_bugs": 0,
        "churn": 10101,
        "authors": 32,
        "ccn_total": 1679,
        "ccn_max": 16,
        "nloc": 7068,
-       "functions": 812
+       "functions": 812,
+       "bug_types": {
+        "other": 4
+       }
       }
      }
     },
@@ -2970,7 +2975,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "model/config.go changes often and is complex. `server/public/model/config.go` is a substantial hotspot: it has 4,864 lines and 127 functions, and its history records 176 commits, including 9 bug fixes, by 38 authors. `ServiceSettings.SetDefaults` (lines 549\u20131127) is identified as the largest-complexity area and contains many sequential defaulting branches."
+      "text": "model/config.go changes often and is complex. `server/public/model/config.go` is a substantial maintenance hotspot: it has 4,864 lines, 127 functions, and 16 long functions, against a 1,326-line threshold. Its history records 176 commits, 9 bug fixes, and 6 high-impact bugs; `SetDefaults` spans lines 549\u20131127, with default-setting logic visible at lines 549\u2013608."
      },
      "locations": [
       {
@@ -2997,12 +3002,19 @@
       "evidence": {
        "commits": 176,
        "bugfixes": 9,
+       "bugfix_share": 0.051,
+       "high_impact_bugs": 6,
        "churn": 5897,
        "authors": 38,
        "ccn_total": 1445,
        "ccn_max": 147,
        "nloc": 4864,
-       "functions": 127
+       "functions": 127,
+       "bug_types": {
+        "security": 5,
+        "crash": 1,
+        "other": 3
+       }
       }
      }
     },
@@ -3010,7 +3022,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "src/client4.ts changes often and is complex. `src/client4.ts` is 4,751 lines\u2014well above the 1,326-line threshold\u2014with 692 functions; its history shows 139 commits and 3,063 lines of churn. In `doFetchWithResponse` (`src/client4.ts:4996-5055`), fetching, response parsing, version and cluster updates, and error handling are handled in one function."
+      "text": "src/client4.ts changes often and is complex"
      },
      "locations": [
       {
@@ -3037,12 +3049,19 @@
       "evidence": {
        "commits": 139,
        "bugfixes": 5,
+       "bugfix_share": 0.036,
+       "high_impact_bugs": 1,
        "churn": 3063,
        "authors": 36,
        "ccn_total": 1063,
        "ccn_max": 18,
        "nloc": 4751,
-       "functions": 692
+       "functions": 692,
+       "bug_types": {
+        "crash": 1,
+        "ui": 1,
+        "other": 3
+       }
       }
      }
     },
@@ -3050,7 +3069,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "app/post.go changes often and is complex. `server/channels/app/post.go` is a god file at 3,629 lines with 156 functions, and a hotspot with 109 commits, 4,708 lines of churn, and 12 bugfixes. `CreatePost` includes feature checks, deduplication, and pending-ID cleanup in the shown code (`server/channels/app/post.go:174\u2013233`)."
+      "text": "app/post.go changes often and is complex. Treat `server/channels/app/post.go` as a P1 maintenance hotspot: it is 3,629 lines with 156 functions, and its history includes 109 commits and 12 bug fixes. `CreatePost` illustrates the concentration of responsibilities, handling validation, deduplication, and pending-ID cache cleanup in lines 174\u2013220."
      },
      "locations": [
       {
@@ -3077,12 +3096,21 @@
       "evidence": {
        "commits": 109,
        "bugfixes": 12,
+       "bugfix_share": 0.11,
+       "high_impact_bugs": 3,
        "churn": 4708,
        "authors": 29,
        "ccn_total": 964,
        "ccn_max": 90,
        "nloc": 3629,
-       "functions": 156
+       "functions": 156,
+       "bug_types": {
+        "security": 1,
+        "data": 1,
+        "concurrency": 1,
+        "ui": 2,
+        "other": 7
+       }
       }
      }
     },
@@ -3090,7 +3118,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "api4/user.go changes often and is complex"
+      "text": "api4/user.go changes often and is complex. `server/channels/api4/user.go` is a substantial maintenance hotspot: it has 3,551 lines and 87 functions, with 77 commits and 1,911 lines of churn. The `getUsers` handler alone validates many query-parameter combinations (`server/channels/api4/user.go:852-910`), illustrating the complexity concentrated in the file."
      },
      "locations": [
       {
@@ -3117,12 +3145,18 @@
       "evidence": {
        "commits": 77,
        "bugfixes": 3,
+       "bugfix_share": 0.039,
+       "high_impact_bugs": 1,
        "churn": 1911,
        "authors": 33,
        "ccn_total": 839,
        "ccn_max": 90,
        "nloc": 3551,
-       "functions": 87
+       "functions": 87,
+       "bug_types": {
+        "data": 1,
+        "other": 2
+       }
       }
      }
     },
@@ -3130,7 +3164,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "app/channel.go changes often and is complex. `server/channels/app/channel.go` is a 4,083-line file with 173 functions, including 14 long functions (god-file finding). It is also a hotspot with 97 commits, 9 bug-fix commits, and total cyclomatic complexity of 1,035; `SetChannelMembers` contains member diffing, validation, and batched removal logic at lines 4992\u20135051."
+      "text": "app/channel.go changes often and is complex. `server/channels/app/channel.go` is a P1 hotspot: it has 4,083 lines, 173 functions, and has seen 97 commits with 3,183 lines of churn. `SetChannelMembers` illustrates the concentration of responsibilities, handling membership differences, validation, and batched removals (`server/channels/app/channel.go:4992-5051`)."
      },
      "locations": [
       {
@@ -3157,12 +3191,19 @@
       "evidence": {
        "commits": 97,
        "bugfixes": 9,
+       "bugfix_share": 0.093,
+       "high_impact_bugs": 1,
        "churn": 3183,
        "authors": 30,
        "ccn_total": 1035,
        "ccn_max": 52,
        "nloc": 4083,
-       "functions": 173
+       "functions": 173,
+       "bug_types": {
+        "concurrency": 1,
+        "ui": 1,
+        "other": 7
+       }
       }
      }
     },
@@ -3170,7 +3211,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "api4/channel.go changes often and is complex"
+      "text": "api4/channel.go changes often and is complex. `server/channels/api4/channel.go` is a 2,910-line file with 73 functions, and history identifies it as a frequent-change hotspot (70 commits, 3 bug fixes). Its `patchChannel` handler combines request parsing, auditing, change detection, feature checks, and permission checks in one flow (`server/channels/api4/channel.go:550-609`)."
      },
      "locations": [
       {
@@ -3197,12 +3238,18 @@
       "evidence": {
        "commits": 70,
        "bugfixes": 3,
+       "bugfix_share": 0.043,
+       "high_impact_bugs": 1,
        "churn": 2293,
        "authors": 26,
        "ccn_total": 777,
        "ccn_max": 76,
        "nloc": 2910,
-       "functions": 73
+       "functions": 73,
+       "bug_types": {
+        "security": 1,
+        "other": 2
+       }
       }
      }
     },
@@ -3210,7 +3257,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "app/user.go changes often and is complex. `server/channels/app/user.go` is 2,781 lines with 170 functions; its history records 77 commits, 1,580 churn, 30 authors, and six bugfixes. `UpdateUser` at lines 1566\u20131625 handles user retrieval and error mapping, username checks, domain restrictions, and email verification."
+      "text": "app/user.go changes often and is complex. `server/channels/app/user.go` is a 2,781-line file with 170 functions, and its history shows 77 commits, 1,580 lines of churn, and six bug-fix commits (analysis facts). `UpdateUser` is identified as the largest complexity hotspot; the shown code combines account lookup, username checks, email-domain validation, and email-verification handling (`server/channels/app/user.go:1566-1623`)."
      },
      "locations": [
       {
@@ -3237,12 +3284,19 @@
       "evidence": {
        "commits": 77,
        "bugfixes": 6,
+       "bugfix_share": 0.078,
+       "high_impact_bugs": 2,
        "churn": 1580,
        "authors": 30,
        "ccn_total": 770,
        "ccn_max": 38,
        "nloc": 2781,
-       "functions": 170
+       "functions": 170,
+       "bug_types": {
+        "crash": 1,
+        "concurrency": 1,
+        "other": 4
+       }
       }
      }
     },
@@ -3250,7 +3304,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "sqlstore/channel_store.go changes often and is complex. `server/channels/store/sqlstore/channel_store.go` is a 3,996-line file with 166 functions, and its history shows 64 commits and 3,023 lines of churn. The `channelSearchQuery` function combines count selection, deletion filters, pagination, and policy joins (lines 3787\u20133835), illustrating the complexity concentrated in this file."
+      "text": "sqlstore/channel_store.go changes often and is complex. `server/channels/store/sqlstore/channel_store.go` is a P2 hotspot: it has 3,996 lines, 166 functions, and 64 commits, including 5 bug fixes. In `channelSearchQuery` (lines 3778\u20133837), one function builds the select, joins, pagination, and policy filters, illustrating the file\u2019s concentrated responsibilities."
      },
      "locations": [
       {
@@ -3277,12 +3331,18 @@
       "evidence": {
        "commits": 64,
        "bugfixes": 5,
+       "bugfix_share": 0.078,
+       "high_impact_bugs": 1,
        "churn": 3023,
        "authors": 26,
        "ccn_total": 700,
        "ccn_max": 29,
        "nloc": 3996,
-       "functions": 166
+       "functions": 166,
+       "bug_types": {
+        "security": 1,
+        "other": 4
+       }
       }
      }
     },
@@ -3317,12 +3377,18 @@
       "evidence": {
        "commits": 68,
        "bugfixes": 3,
+       "bugfix_share": 0.044,
+       "high_impact_bugs": 0,
        "churn": 1401,
        "authors": 28,
        "ccn_total": 524,
        "ccn_max": 12,
        "nloc": 1818,
-       "functions": 296
+       "functions": 296,
+       "bug_types": {
+        "ui": 1,
+        "other": 2
+       }
       }
      }
     },
@@ -3357,12 +3423,17 @@
       "evidence": {
        "commits": 103,
        "bugfixes": 1,
+       "bugfix_share": 0.01,
+       "high_impact_bugs": 0,
        "churn": 1283,
        "authors": 28,
        "ccn_total": 387,
        "ccn_max": 50,
        "nloc": 1684,
-       "functions": 130
+       "functions": 130,
+       "bug_types": {
+        "other": 1
+       }
       }
      }
     },
@@ -3370,7 +3441,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "sqlstore/post_store.go changes often and is complex. `server/channels/store/sqlstore/post_store.go` is a 3,006-line file with 122 functions and a history of 50 commits, including 9 bug-fix commits. In `SaveMultiple` (lines 188\u2013247), validation, burn-on-read handling, and per-channel bookkeeping are interleaved; the file has aggregate cyclomatic complexity 592, with a maximum of 41."
+      "text": "sqlstore/post_store.go changes often and is complex. `server/channels/store/sqlstore/post_store.go` is a 3,006-line file with 122 functions, and its history shows 50 commits, 2,672 lines of churn, and 9 bug fixes. `SaveMultiple` contains validation, burn-on-read handling, and per-channel aggregation logic in its opening section (lines 188\u2013247), making it a concrete candidate for decomposition."
      },
      "locations": [
       {
@@ -3397,12 +3468,18 @@
       "evidence": {
        "commits": 50,
        "bugfixes": 9,
+       "bugfix_share": 0.18,
+       "high_impact_bugs": 1,
        "churn": 2672,
        "authors": 20,
        "ccn_total": 592,
        "ccn_max": 41,
        "nloc": 3006,
-       "functions": 122
+       "functions": 122,
+       "bug_types": {
+        "concurrency": 1,
+        "other": 8
+       }
       }
      }
     },
@@ -3437,12 +3514,18 @@
       "evidence": {
        "commits": 49,
        "bugfixes": 3,
+       "bugfix_share": 0.061,
+       "high_impact_bugs": 1,
        "churn": 4374,
        "authors": 11,
        "ccn_total": 602,
        "ccn_max": 27,
        "nloc": 2010,
-       "functions": 103
+       "functions": 103,
+       "bug_types": {
+        "security": 1,
+        "other": 2
+       }
       }
      }
     },
@@ -3450,7 +3533,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "api4/post.go changes often and is complex"
+      "text": "api4/post.go changes often and is complex. `server/channels/api4/post.go` is a P2 hotspot: it has 65 commits, 1,725 lines of churn, and 6 bug-fix commits, while the file contains 1,660 NLOC. Its most complex function, `getPostThread` (complexity 36), handles several query-parameter validation branches in `server/channels/api4/post.go:905-961`."
      },
      "locations": [
       {
@@ -3477,12 +3560,19 @@
       "evidence": {
        "commits": 65,
        "bugfixes": 6,
+       "bugfix_share": 0.092,
+       "high_impact_bugs": 3,
        "churn": 1725,
        "authors": 28,
        "ccn_total": 422,
        "ccn_max": 36,
        "nloc": 1660,
-       "functions": 36
+       "functions": 36,
+       "bug_types": {
+        "security": 1,
+        "concurrency": 2,
+        "other": 3
+       }
       }
      }
     },
@@ -3490,7 +3580,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "app/team.go changes often and is complex. server/channels/app/team.go is a 1,976-line file with 106 functions; its history shows 41 commits, 1,018 lines of churn, and 20 authors. The shown leaveTeam function (server/channels/app/team.go:1264-1318) handles membership and channel lookup, policy-removal audit setup, and channel-removal iteration."
+      "text": "app/team.go changes often and is complex"
      },
      "locations": [
       {
@@ -3517,12 +3607,17 @@
       "evidence": {
        "commits": 41,
        "bugfixes": 5,
+       "bugfix_share": 0.122,
+       "high_impact_bugs": 0,
        "churn": 1018,
        "authors": 20,
        "ccn_total": 515,
        "ccn_max": 24,
        "nloc": 1976,
-       "functions": 106
+       "functions": 106,
+       "bug_types": {
+        "other": 5
+       }
       }
      }
     },
@@ -3557,12 +3652,18 @@
       "evidence": {
        "commits": 42,
        "bugfixes": 2,
+       "bugfix_share": 0.048,
+       "high_impact_bugs": 1,
        "churn": 1222,
        "authors": 19,
        "ccn_total": 448,
        "ccn_max": 19,
        "nloc": 2104,
-       "functions": 107
+       "functions": 107,
+       "bug_types": {
+        "crash": 1,
+        "other": 1
+       }
       }
      }
     },
@@ -3570,7 +3671,7 @@
      "ruleId": "hotspot",
      "level": "warning",
      "message": {
-      "text": "actions/websocket_actions.ts changes often and is complex. `webapp/channels/src/actions/websocket_actions.ts` is a substantial maintenance hotspot: it has 2,244 lines and 183 functions, and its `handleEvent` dispatcher spans lines 461\u2013827. It has also seen 38 commits, including 5 bug fixes, with 1,649 lines of churn and a maximum function complexity of 97."
+      "text": "actions/websocket_actions.ts changes often and is complex"
      },
      "locations": [
       {
@@ -3597,12 +3698,20 @@
       "evidence": {
        "commits": 38,
        "bugfixes": 5,
+       "bugfix_share": 0.132,
+       "high_impact_bugs": 3,
        "churn": 1649,
        "authors": 21,
        "ccn_total": 572,
        "ccn_max": 97,
        "nloc": 2244,
-       "functions": 183
+       "functions": 183,
+       "bug_types": {
+        "security": 1,
+        "data": 1,
+        "concurrency": 1,
+        "ui": 2
+       }
       }
      }
     },
@@ -3637,12 +3746,18 @@
       "evidence": {
        "commits": 45,
        "bugfixes": 4,
+       "bugfix_share": 0.089,
+       "high_impact_bugs": 1,
        "churn": 2014,
        "authors": 20,
        "ccn_total": 373,
        "ccn_max": 125,
        "nloc": 1510,
-       "functions": 42
+       "functions": 42,
+       "bug_types": {
+        "data": 1,
+        "other": 3
+       }
       }
      }
     },
@@ -3677,12 +3792,18 @@
       "evidence": {
        "commits": 36,
        "bugfixes": 2,
+       "bugfix_share": 0.056,
+       "high_impact_bugs": 1,
        "churn": 1970,
        "authors": 12,
        "ccn_total": 748,
        "ccn_max": 145,
        "nloc": 2732,
-       "functions": 36
+       "functions": 36,
+       "bug_types": {
+        "crash": 1,
+        "other": 1
+       }
       }
      }
     },
@@ -3717,12 +3838,17 @@
       "evidence": {
        "commits": 43,
        "bugfixes": 2,
+       "bugfix_share": 0.047,
+       "high_impact_bugs": 0,
        "churn": 1185,
        "authors": 18,
        "ccn_total": 374,
        "ccn_max": 20,
        "nloc": 1518,
-       "functions": 122
+       "functions": 122,
+       "bug_types": {
+        "other": 2
+       }
       }
      }
     },

@@ -3,154 +3,155 @@ Analysed commit `bb89977228`.
 
 ## Fix first
 
-### 1. app/post.go: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 12
+### 1. [P1] app/post.go: god file, hotspot
+Dimensions: change_risk, structure · bug-fix commits: 32 (high-impact: 27; by type: {'security': 17, 'data': 9, 'concurrency': 1, 'ui': 3, 'other': 2})
 
-`server/channels/app/post.go` is a god file at 3,629 lines with 156 functions, and a hotspot with 109 commits, 4,708 lines of churn, and 12 bugfixes. `CreatePost` includes feature checks, deduplication, and pending-ID cleanup in the shown code (`server/channels/app/post.go:174–233`).
+Treat `server/channels/app/post.go` as a P1 maintenance hotspot: it is 3,629 lines with 156 functions, and its history includes 109 commits and 12 bug fixes. `CreatePost` illustrates the concentration of responsibilities, handling validation, deduplication, and pending-ID cache cleanup in lines 174–220.
 
-**Why it matters:** The file’s size and change history, alongside the responsibilities visible in `CreatePost`, make it a focused candidate for maintainability work.
-**Suggested action:** Extract the pending-post-ID cleanup and cache updates from `CreatePost` into a dedicated helper (`server/channels/app/post.go:201–220`).
+**Why it matters:** The file combines substantial complexity with a history of fixes across security, data, concurrency, and UI categories, making focused changes harder to assess.
+**Suggested action:** Extract the pending-post-ID cache lifecycle at `server/channels/app/post.go:201–220` into a helper and add focused tests for its success and error paths.
 
 Evidence:
 - `server/channels/app/post.go` lines 174-622: largest complexity in CreatePost
 
-### 2. app/channel.go: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 9
+### 2. [P1] app/user.go: god file, hotspot
+Dimensions: change_risk, structure · bug-fix commits: 30 (high-impact: 26; by type: {'security': 15, 'crash': 2, 'data': 7, 'concurrency': 2, 'performance': 2, 'ui': 1, 'other': 1})
 
-`server/channels/app/channel.go` is a 4,083-line file with 173 functions, including 14 long functions (god-file finding). It is also a hotspot with 97 commits, 9 bug-fix commits, and total cyclomatic complexity of 1,035; `SetChannelMembers` contains member diffing, validation, and batched removal logic at lines 4992–5051.
+`server/channels/app/user.go` is a 2,781-line file with 170 functions, and its history shows 77 commits, 1,580 lines of churn, and six bug-fix commits (analysis facts). `UpdateUser` is identified as the largest complexity hotspot; the shown code combines account lookup, username checks, email-domain validation, and email-verification handling (`server/channels/app/user.go:1566-1623`).
 
-**Why it matters:** The file’s size and change history, together with the complexity concentrated in `SetChannelMembers`, make it a clear maintenance hotspot.
-**Suggested action:** Extract the member-diffing and batch-processing logic from `SetChannelMembers` into focused helper functions in `server/channels/app/channel.go`.
-
-Evidence:
-- `server/channels/app/channel.go` lines 4992-5191: largest complexity in SetChannelMembers
-
-### 3. model/config.go: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 9
-
-`server/public/model/config.go` is a substantial hotspot: it has 4,864 lines and 127 functions, and its history records 176 commits, including 9 bug fixes, by 38 authors. `ServiceSettings.SetDefaults` (lines 549–1127) is identified as the largest-complexity area and contains many sequential defaulting branches.
-
-**Why it matters:** The file’s size, complexity, and change history make it a high-value target for reducing the scope of future changes.
-**Suggested action:** Split `SetDefaults` into focused helper functions for groups of related settings, preserving the existing defaults.
-
-Evidence:
-- `server/public/model/config.go` lines 549-1127: largest complexity in SetDefaults
-
-### 4. sqlstore/post_store.go: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 9
-
-`server/channels/store/sqlstore/post_store.go` is a 3,006-line file with 122 functions and a history of 50 commits, including 9 bug-fix commits. In `SaveMultiple` (lines 188–247), validation, burn-on-read handling, and per-channel bookkeeping are interleaved; the file has aggregate cyclomatic complexity 592, with a maximum of 41.
-
-**Why it matters:** The file’s size, complexity, and history of frequent changes make it a concentrated maintenance hotspot.
-**Suggested action:** Extract post validation and burn-on-read handling from `SaveMultiple` (`server/channels/store/sqlstore/post_store.go`, lines 196–229) into focused helper functions.
-
-Evidence:
-- `server/channels/store/sqlstore/post_store.go` lines 188-368: largest complexity in SaveMultiple
-
-### 5. app/user.go: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 6
-
-`server/channels/app/user.go` is 2,781 lines with 170 functions; its history records 77 commits, 1,580 churn, 30 authors, and six bugfixes. `UpdateUser` at lines 1566–1625 handles user retrieval and error mapping, username checks, domain restrictions, and email verification.
-
-**Why it matters:** The file combines substantial size and change history with a complex update path that handles several distinct checks.
-**Suggested action:** Extract the username, domain, and email validation blocks in `server/channels/app/user.go:1582–1623` into focused helper functions.
+**Why it matters:** Concentrating complex validation in a frequently changed file makes this code a priority for maintainability work, and the history records two high-impact bugs (analysis facts).
+**Suggested action:** Refactor `UpdateUser` by extracting its username and email validation blocks into focused helper functions (`server/channels/app/user.go:1582-1623`).
 
 Evidence:
 - `server/channels/app/user.go` lines 1566-1707: largest complexity in UpdateUser
 
-### 6. sqlstore/channel_store.go: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 5
+### 3. [P1] app/channel.go: god file, hotspot
+Dimensions: change_risk, structure · bug-fix commits: 27 (high-impact: 20; by type: {'security': 12, 'crash': 1, 'data': 6, 'concurrency': 1, 'performance': 2, 'ui': 2, 'other': 3})
 
-`server/channels/store/sqlstore/channel_store.go` is a 3,996-line file with 166 functions, and its history shows 64 commits and 3,023 lines of churn. The `channelSearchQuery` function combines count selection, deletion filters, pagination, and policy joins (lines 3787–3835), illustrating the complexity concentrated in this file.
+`server/channels/app/channel.go` is a P1 hotspot: it has 4,083 lines, 173 functions, and has seen 97 commits with 3,183 lines of churn. `SetChannelMembers` illustrates the concentration of responsibilities, handling membership differences, validation, and batched removals (`server/channels/app/channel.go:4992-5051`).
 
-**Why it matters:** The file’s size, complexity, and frequent changes make it a concentrated maintenance hotspot.
-**Suggested action:** Move `channelSearchQuery` into a focused source file, keeping its behavior unchanged.
+**Why it matters:** The file’s size, complexity, and history of bug-fix changes make it a higher-risk area to modify.
+**Suggested action:** Refactor `SetChannelMembers` into focused helpers for calculating membership changes, validating the request, and processing batches.
+
+Evidence:
+- `server/channels/app/channel.go` lines 4992-5191: largest complexity in SetChannelMembers
+
+### 4. [P1] model/config.go: god file, hotspot
+Dimensions: change_risk, structure · bug-fix commits: 23 (high-impact: 15; by type: {'security': 10, 'crash': 3, 'data': 2, 'performance': 3, 'ui': 1, 'other': 4})
+
+`server/public/model/config.go` is a substantial maintenance hotspot: it has 4,864 lines, 127 functions, and 16 long functions, against a 1,326-line threshold. Its history records 176 commits, 9 bug fixes, and 6 high-impact bugs; `SetDefaults` spans lines 549–1127, with default-setting logic visible at lines 549–608.
+
+**Why it matters:** The file’s size and change history, including security and crash bug fixes, make it a high-priority candidate for maintainability work.
+**Suggested action:** Extract the default assignments in `ServiceSettings.SetDefaults` (`server/public/model/config.go:549–608`) into focused helper functions, preserving the existing behavior.
+
+Evidence:
+- `server/public/model/config.go` lines 549-1127: largest complexity in SetDefaults
+
+### 5. [P1] api4/channel.go: god file, hotspot
+Dimensions: change_risk, structure · bug-fix commits: 15 (high-impact: 15; by type: {'security': 12, 'crash': 1, 'data': 2})
+
+`server/channels/api4/channel.go` is a 2,910-line file with 73 functions, and history identifies it as a frequent-change hotspot (70 commits, 3 bug fixes). Its `patchChannel` handler combines request parsing, auditing, change detection, feature checks, and permission checks in one flow (`server/channels/api4/channel.go:550-609`).
+
+**Why it matters:** The file’s size and change history, alongside the branching in `patchChannel` (`server/channels/api4/channel.go:575-607`), make this a high-priority maintainability target.
+**Suggested action:** Refactor `patchChannel` into focused helpers for change validation and discoverability checks, keeping behavior unchanged.
+
+Evidence:
+- `server/channels/api4/channel.go` lines 550-750: largest complexity in patchChannel
+
+### 6. [P2] api4/post.go: hotspot
+Dimensions: change_risk · bug-fix commits: 17 (high-impact: 17; by type: {'security': 13, 'crash': 1, 'data': 3})
+
+`server/channels/api4/post.go` is a P2 hotspot: it has 65 commits, 1,725 lines of churn, and 6 bug-fix commits, while the file contains 1,660 NLOC. Its most complex function, `getPostThread` (complexity 36), handles several query-parameter validation branches in `server/channels/api4/post.go:905-961`.
+
+**Why it matters:** The combination of frequent changes and high complexity makes this function a useful maintenance target, though the supplied evidence does not identify a specific defect in it.
+**Suggested action:** Extract the query-parameter parsing and validation in `server/channels/api4/post.go:911-961` into a helper and add tests for its validation cases.
+
+Evidence:
+- `server/channels/api4/post.go` lines 905-1061: most complex function getPostThread (complexity 36)
+
+### 7. [P2] model/config.go and src/config.ts change together without an import
+Dimensions: change_risk · bug-fix commits: 23 (high-impact: 15; by type: {'security': 11, 'crash': 3, 'data': 2, 'performance': 5, 'ui': 2, 'other': 5})
+
+`server/public/model/config.go` and `webapp/platform/types/src/config.ts` co-changed 60 times, with 0.71 confidence, despite no detected static dependency. The supplied excerpts show only copyright headers at line 1, so they do not establish what shared contract, if any, needs coordination.
+
+**Why it matters:** If these files encode the same configuration contract, changes may need to stay synchronized even though the code has no import connecting them.
+**Suggested action:** Review the full files and their paired change history, then add a contract-parity test if they define matching configuration fields.
+
+Evidence:
+- `server/public/model/config.go` lines 1-1: co-changed 60 times
+- `webapp/platform/types/src/config.ts` lines 1-1: co-changed 60 times
+
+### 8. [P2] api4/user.go: god file, hotspot
+Dimensions: change_risk, structure · bug-fix commits: 18 (high-impact: 14; by type: {'security': 12, 'data': 2, 'performance': 1, 'ui': 3})
+
+`server/channels/api4/user.go` is a substantial maintenance hotspot: it has 3,551 lines and 87 functions, with 77 commits and 1,911 lines of churn. The `getUsers` handler alone validates many query-parameter combinations (`server/channels/api4/user.go:852-910`), illustrating the complexity concentrated in the file.
+
+**Why it matters:** Frequent changes across a large, complex file can make future modifications harder to isolate and review.
+**Suggested action:** Extract `getUsers` query parsing and sort-parameter validation from `server/channels/api4/user.go:852-910` into focused helper functions.
+
+Evidence:
+- `server/channels/api4/user.go` lines 852-1184: largest complexity in getUsers
+
+### 9. [P2] sqlstore/post_store.go: god file, hotspot
+Dimensions: change_risk, structure · bug-fix commits: 16 (high-impact: 14; by type: {'security': 1, 'crash': 1, 'data': 12, 'performance': 2})
+
+`server/channels/store/sqlstore/post_store.go` is a 3,006-line file with 122 functions, and its history shows 50 commits, 2,672 lines of churn, and 9 bug fixes. `SaveMultiple` contains validation, burn-on-read handling, and per-channel aggregation logic in its opening section (lines 188–247), making it a concrete candidate for decomposition.
+
+**Why it matters:** The file is both large and frequently changed, with 9 recorded bug fixes, so concentrated complexity can make future changes harder to review.
+**Suggested action:** Extract the input-validation and burn-on-read handling in `SaveMultiple` into a helper in `server/channels/store/sqlstore/post_store.go` (lines 196–229).
+
+Evidence:
+- `server/channels/store/sqlstore/post_store.go` lines 188-368: largest complexity in SaveMultiple
+
+### 10. [P2] sqlstore/channel_store.go: god file, hotspot
+Dimensions: change_risk, structure · bug-fix commits: 18 (high-impact: 13; by type: {'security': 1, 'data': 11, 'concurrency': 1, 'performance': 4, 'other': 1})
+
+`server/channels/store/sqlstore/channel_store.go` is a P2 hotspot: it has 3,996 lines, 166 functions, and 64 commits, including 5 bug fixes. In `channelSearchQuery` (lines 3778–3837), one function builds the select, joins, pagination, and policy filters, illustrating the file’s concentrated responsibilities.
+
+**Why it matters:** The file’s size, complexity, and history of bug fixes make it a high-risk area for future changes.
+**Suggested action:** Extract the policy-filter and pagination logic from `channelSearchQuery` into focused helper functions.
 
 Evidence:
 - `server/channels/store/sqlstore/channel_store.go` lines 3778-3910: largest complexity in channelSearchQuery
 
-### 7. src/client4.ts: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 5
-
-`src/client4.ts` is 4,751 lines—well above the 1,326-line threshold—with 692 functions; its history shows 139 commits and 3,063 lines of churn. In `doFetchWithResponse` (`src/client4.ts:4996-5055`), fetching, response parsing, version and cluster updates, and error handling are handled in one function.
-
-**Why it matters:** The file combines high change activity with substantial complexity, making it a priority for targeted maintenance.
-**Suggested action:** Extract response-body parsing from `doFetchWithResponse` (`src/client4.ts:5000-5022`) into a separate helper.
-
-Evidence:
-- `webapp/platform/client/src/client4.ts` lines 4996-5060: largest complexity in async
-
-### 8. app/team.go: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 5
-
-server/channels/app/team.go is a 1,976-line file with 106 functions; its history shows 41 commits, 1,018 lines of churn, and 20 authors. The shown leaveTeam function (server/channels/app/team.go:1264-1318) handles membership and channel lookup, policy-removal audit setup, and channel-removal iteration.
-
-**Why it matters:** The file’s size, churn, and high complexity (total CCN 515, maximum 24) make changes harder to isolate and review.
-**Suggested action:** Extract the policy-removal audit setup and deferred logging from leaveTeam into a focused helper, preserving its current behavior.
-
-Evidence:
-- `server/channels/app/team.go` lines 1264-1381: largest complexity in leaveTeam
-
-### 9. actions/websocket_actions.ts: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 5
-
-`webapp/channels/src/actions/websocket_actions.ts` is a substantial maintenance hotspot: it has 2,244 lines and 183 functions, and its `handleEvent` dispatcher spans lines 461–827. It has also seen 38 commits, including 5 bug fixes, with 1,649 lines of churn and a maximum function complexity of 97.
-
-**Why it matters:** The file’s size, complexity, and repeated changes make it a focused area for maintenance attention (`webapp/channels/src/actions/websocket_actions.ts:461-827`).
-**Suggested action:** Extract event-specific handling from `handleEvent` into smaller modules, starting with one event group from the switch at `webapp/channels/src/actions/websocket_actions.ts:461-520`.
-
-Evidence:
-- `webapp/channels/src/actions/websocket_actions.ts` lines 461-827: largest complexity in handleEvent
-
-### 10. model/client4.go: god file, hotspot
-Dimensions: change_risk, structure · bug-fix commits: 4
-
-Static and history analysis flags `server/public/model/client4.go` as a large, frequently changed hotspot (7,068 lines, 812 functions, 123 commits). `GetUsersForReporting` builds many optional query parameters in one function (`server/public/model/client4.go:2088-2139`), illustrating one area to consider when addressing maintainability.
-
-**Why it matters:** The file’s size and change history make it a reasonable refactoring priority, while the shown function offers a bounded place to start.
-**Suggested action:** Extract the optional query-parameter construction in `GetUsersForReporting` into a helper and preserve its current request behavior.
-
-Evidence:
-- `server/public/model/client4.go` lines 2088-2139: largest complexity in GetUsersForReporting
-
 ## Quick wins
 
 ### src/utils and components/post_view depend on each other
-`src/utils` and `components/post_view` depend on each other, with 79 imports in the main direction and one in the reverse direction. The reverse dependency is closed by the import of `PostEditedIndicator` in `webapp/channels/src/utils/message_html_to_component.tsx:22`.
+The dependency graph contains a cycle between `src/utils` and `components/post_view`. The import in `webapp/channels/src/utils/message_html_to_component.tsx:22` is identified as the edge that closes it; the graph has 79 imports in the main direction and one in the back direction.
 
-**Suggested action:** Decouple `message_html_to_component.tsx` from `PostEditedIndicator` to break the cycle.
+**Suggested action:** Refactor `message_html_to_component.tsx` to remove its import of `PostEditedIndicator` from `components/post_view/post_edited_indicator` at line 22.
 
 Evidence:
 - `webapp/channels/src/utils/message_html_to_component.tsx` line 22: imports index.ts, closing the cycle
 
 ### src/utils and actions/views depend on each other
-The dependency cycle is asymmetric: 31 imports run in one direction and one returns. The return edge is `webapp/channels/src/utils/channel_utils.tsx:15`, which imports `openModal` from `actions/views/modals` and is identified as the edge to cut.
+`src/utils` and `actions/views` form a dependency cycle, with 31 imports in one direction and one in the reverse direction. The reverse dependency is `channel_utils.tsx:15`, which imports `openModal` from `actions/views/modals`.
 
-**Suggested action:** Remove or relocate the `openModal` dependency at `webapp/channels/src/utils/channel_utils.tsx:15` to break the cycle.
+**Suggested action:** Remove or restructure the `openModal` dependency at `webapp/channels/src/utils/channel_utils.tsx:15` to break the cycle.
 
 Evidence:
 - `webapp/channels/src/utils/channel_utils.tsx` line 15: imports modals.ts, closing the cycle
 
 ### channels/jobs and channels/app depend on each other
-A dependency cycle exists between `server/channels/jobs` and `server/channels/app`. `server/channels/jobs/import_process` imports `server/channels/app/imports` at line 1; the analysis reports 29 imports in the main direction and one in the reverse direction.
+`server/channels/jobs/import_process` imports `server/channels/app/imports` (line 1), closing a dependency cycle between `channels/jobs` and `channels/app`. The evidence reports 29 imports in the main direction and one in the reverse direction.
 
-**Suggested action:** Remove or redirect the import from `server/channels/jobs/import_process` to `server/channels/app/imports` at line 1.
+**Suggested action:** Remove or redirect the import from `server/channels/jobs/import_process` to `server/channels/app/imports`.
 
 Evidence:
 - `server/channels/jobs/import_process` line 1: imports imports, closing the cycle
 
 ### types/store and src/actions depend on each other
-The dependency graph has a cycle between `webapp/channels/src/types/store` and `webapp/channels/src/actions`, with 28 imports in the main direction and one in the reverse direction. The identified edge closing the cycle is the type-only import in `webapp/channels/src/types/store/plugins.ts:23`.
+`types/store` and `src/actions` form a dependency cycle, with 28 imports in one direction and one in the other. The cycle-closing import is `NewPostMessageProps` in `webapp/channels/src/types/store/plugins.ts:23`, which imports from `actions/new_post`.
 
-**Suggested action:** Remove or replace the import of `NewPostMessageProps` from `actions/new_post` in `webapp/channels/src/types/store/plugins.ts:23`.
+**Suggested action:** Move `NewPostMessageProps` to a shared types module and update `webapp/channels/src/types/store/plugins.ts:23` to import it from there.
 
 Evidence:
 - `webapp/channels/src/types/store/plugins.ts` line 23: imports new_post.ts, closing the cycle
 
 ### src/utils and components/widgets depend on each other
-There is a dependency cycle between `src/utils` and `components/widgets`, with 21 imports in the main direction and one in the reverse direction. The identified back-edge is the type-only import at `webapp/channels/src/utils/notification_sounds.tsx:9` from `react_select_item.tsx`.
+The reported dependency cycle is primarily from `src/utils` to `components/widgets` (21 imports versus 1 back-direction import). `webapp/channels/src/utils/notification_sounds.tsx:9` closes the cycle by importing `SelectOption` from `react_select_item.tsx`.
 
-**Suggested action:** Move `SelectOption` to a shared module outside these areas and update the import at `webapp/channels/src/utils/notification_sounds.tsx:9`.
+**Suggested action:** Move `SelectOption` to a module that does not depend on widgets, then update the import at `webapp/channels/src/utils/notification_sounds.tsx:9`.
 
 Evidence:
 - `webapp/channels/src/utils/notification_sounds.tsx` line 9: imports react_select_item.tsx, closing the cycle
