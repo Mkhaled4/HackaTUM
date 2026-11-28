@@ -1,0 +1,35 @@
+# Architecture rules: a file matching `from` must not import a file matching any `to` pattern.
+artemis:
+  - name: Domain layer depends on service/web/repository layer
+    from: "src/main/java/*/domain/*"
+    to: ["src/main/java/*/service/*", "src/main/java/*/web/*", "src/main/java/*/repository/*"]
+  - name: Repository layer depends on service/web layer
+    from: "src/main/java/*/repository/*"
+    to: ["src/main/java/*/service/*", "src/main/java/*/web/*"]
+  - name: Service layer depends on web layer
+    from: "src/main/java/*/service/*"
+    to: ["src/main/java/*/web/*"]
+  - name: Shared frontend code depends on a feature module
+    from: "src/main/webapp/app/shared/*"
+    to: ["src/main/webapp/app/exam/*", "src/main/webapp/app/programming/*", "src/main/webapp/app/quiz/*", "src/main/webapp/app/iris/*"]
+superset:
+  - name: Models depend on views/API/commands
+    from: "superset/models/*"
+    to: ["superset/views/*", "superset/*/api.py", "superset/commands/*"]
+  - name: DAOs depend on views/commands
+    from: "superset/daos/*"
+    to: ["superset/views/*", "superset/commands/*"]
+  - name: Commands depend on views/API
+    from: "superset/commands/*"
+    to: ["superset/views/*", "superset/*/api.py"]
+mattermost:
+  - name: Store layer depends on app/API layer
+    from: "server/channels/store*"
+    to: ["server/channels/app*", "server/channels/api4*", "server/channels/web*"]
+  - name: Public model depends on server internals
+    from: "server/public/*"
+    to: ["server/channels/*"]
+  - name: App layer depends on API/web layer
+    from: "server/channels/app*"
+    to: ["server/channels/api4*", "server/channels/web*"]
+irl: []

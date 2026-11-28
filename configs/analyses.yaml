@@ -2,16 +2,18 @@
 # source  = Emerge's source_directory, relative to the repo root
 # aliases = import prefix -> repo path (tsconfig "paths", Go module paths); '*' = wildcard
 # roots   = folders that bare imports are relative to (tsconfig baseUrl)
+# module_depth = how many folders below source form one module (for the module-level graph)
 irl:
-  backend: {source: ".", lang: java}
+  backend: {source: ".", lang: java, module_depth: 1}
 artemis:
-  backend:  {source: src/main/java, lang: java}
-  frontend: {source: src/main/webapp, lang: typescript, aliases: {"app/": "src/main/webapp/app/"}}
+  backend:  {source: src/main/java, lang: java, module_depth: 6}
+  frontend: {source: src/main/webapp, lang: typescript, module_depth: 2, aliases: {"app/": "src/main/webapp/app/"}}
 superset:
-  backend:  {source: superset, lang: python}
+  backend:  {source: superset, lang: python, module_depth: 1}
   frontend:
     source: superset-frontend
     lang: typescript
+    module_depth: 2
     roots: [superset-frontend]
     aliases:
       "@superset-ui/core": superset-frontend/packages/superset-ui-core/src
@@ -24,12 +26,14 @@ mattermost:
   backend:
     source: server
     lang: go
+    module_depth: 2
     aliases:
       "github.com/mattermost/mattermost/server/v8": server
       "github.com/mattermost/mattermost/server/public": server/public
   frontend:
     source: webapp
     lang: typescript
+    module_depth: 4
     roots: [webapp/channels/src]
     aliases:
       "mattermost-redux": webapp/channels/src/packages/mattermost-redux/src
