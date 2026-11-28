@@ -1,0 +1,8 @@
+# Per repo: which Emerge runs exist and how to resolve their imports.
+# source = Emerge's source_directory, relative to the repo root.
+irl:
+  backend: {source: ".", lang: java}
+artemis:
+  backend:  {source: src/main/java, lang: java}
+  frontend: {source: src/main/webapp, lang: typescript, aliases: {"app/": "src/main/webapp/app/"}}
+  
