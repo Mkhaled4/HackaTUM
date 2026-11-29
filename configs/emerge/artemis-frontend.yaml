@@ -2,7 +2,7 @@ project_name: artemis-frontend
 loglevel: error
 analyses:
 - analysis_name: frontend
-  source_directory: /home/mohamed/Desktop/HackaTUM/repo-judge/repos/artemis/src/main/webapp
+  source_directory: /Users/mustafaazizi/repos/HackaTUM/repos/artemis/src/main/webapp
   only_permit_languages:
   - typescript
   only_permit_file_extensions:
@@ -39,6 +39,6 @@ analyses:
   - fan_in_out
   - louvain_modularity
   export:
-  - directory: /home/mohamed/Desktop/HackaTUM/repo-judge/data/artemis/emerge/frontend
+  - directory: /Users/mustafaazizi/repos/HackaTUM/data/artemis/emerge/frontend
   - json
   - d3

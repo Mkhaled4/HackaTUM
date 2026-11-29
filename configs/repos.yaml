@@ -23,3 +23,7 @@ repos:
   gin:
     backend:
     - '*'
+  # auto-detected
+  caddy:
+    backend:
+    - '*'

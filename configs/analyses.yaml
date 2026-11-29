@@ -48,3 +48,12 @@ gin:
     module_depth: 1
     aliases:
       github.com/gin-gonic/gin: .
+
+# auto-detected by src/autoconfig.py
+caddy:
+  backend:
+    source: .
+    lang: go
+    module_depth: 2
+    aliases:
+      github.com/caddyserver/caddy/v2: .

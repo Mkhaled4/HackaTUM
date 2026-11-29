@@ -2,7 +2,7 @@ project_name: artemis@now-backend
 loglevel: error
 analyses:
 - analysis_name: backend
-  source_directory: /home/mohamed/Desktop/HackaTUM/repo-judge/data/artemis/snapshots/now/src/main/java
+  source_directory: /Users/mustafaazizi/repos/HackaTUM/data/artemis/snapshots/now/src/main/java
   only_permit_languages:
   - java
   only_permit_file_extensions:
@@ -38,6 +38,6 @@ analyses:
   - fan_in_out
   - louvain_modularity
   export:
-  - directory: /home/mohamed/Desktop/HackaTUM/repo-judge/data/artemis@now/emerge/backend
+  - directory: /Users/mustafaazizi/repos/HackaTUM/data/artemis@now/emerge/backend
   - json
   - d3

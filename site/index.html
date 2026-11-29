@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>repo-judge</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="structure.css">
 <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
 </head>
 <body>
 <header>
   <div class="brand">repo-judge <span>codebase review</span></div>
+  <nav id="views" aria-label="View"><button data-view="review" class="active">Review</button><button data-view="structure">Repo structure</button></nav>
   <select id="repo"></select>
   <a id="commit" target="_blank"></a>
   <div id="counts"></div>
@@ -39,5 +41,6 @@
   <aside id="detail"><p class="hint">Select an item on the left or a module in the graph.</p></aside>
 </main>
 <script src="app.js"></script>
+<script src="structure.js"></script>
 </body>
 </html>

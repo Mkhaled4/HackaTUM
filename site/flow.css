@@ -1,0 +1,55 @@
+#fleft, #fcenter { display: none; }
+body.structure.flow #stree-panel, body.structure.flow #scenter { display: none; }
+body.structure.flow #fleft, body.structure.flow #fcenter { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+#fleft { border-right: 1px solid var(--rule); overflow: hidden; order: 1; }
+#fcenter { order: 2; background: var(--paper); }
+body.structure.flow #sdetail { order: 3; }
+
+/* endpoint list */
+#flist { flex: 1; overflow: auto; padding: 6px 0; }
+#flist .f-over { display: block; width: 100%; text-align: left; border: 0; background: none; font: 500 13px var(--sans); color: var(--ink); padding: 8px 14px; cursor: pointer; }
+#flist .f-over:hover, #flist summary:hover, .f-ep:hover { background: var(--paper); }
+#flist .sel, #flist .f-over.sel { background: var(--select-bg); color: var(--select); }
+#flist h3 { margin: 12px 14px 4px; }
+#flist summary { padding: 4px 14px; cursor: pointer; font-size: 13px; overflow-wrap: anywhere; }
+#flist summary span { color: var(--faint); font-size: 12px; margin-left: 6px; }
+.f-ep { display: grid; grid-template-columns: 52px 1fr; gap: 0 6px; width: 100%; text-align: left; border: 0; background: none; padding: 5px 14px 5px 22px; cursor: pointer; font: 12.5px/1.4 var(--sans); color: var(--ink); }
+.f-ep .v { font: 600 11px/17px var(--mono); color: var(--muted); }
+.f-ep .u { overflow-wrap: anywhere; } .f-ep small { grid-column: 2; color: var(--muted); font-size: 11.5px; overflow-wrap: anywhere; }
+#flist button:focus-visible, #flist summary:focus-visible { outline-offset: -2px; }
+
+/* chart */
+#fbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 12px 20px; background: var(--surface); border-bottom: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
+#fbar h1 { flex: 1 1 100%; margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.35; overflow-wrap: anywhere; }
+#fbar h1 code { font-size: 14px; background: none; padding: 0 6px 0 0; color: var(--muted); }
+#fbar .f-levels { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; }
+#fbar .f-levels button { font: 500 12px var(--sans); min-width: 26px; padding: 3px 7px; border: 1px solid var(--rule); border-radius: 5px; background: var(--surface); color: var(--ink); cursor: pointer; }
+#fbar .f-levels button.active { background: var(--select-bg); border-color: var(--select); color: var(--select); }
+#fchart { flex: 1; min-height: 0; overflow: auto; padding: 16px 20px; }
+#fchart svg { display: block; font-family: var(--sans); }
+#fchart text { fill: var(--ink); font-size: 12.5px; }
+#fchart .mut { fill: var(--muted); font-size: 11.5px; }
+#fchart .head { font-weight: 600; font-size: 13px; }
+#fchart .lane { fill: var(--surface); opacity: .6; }
+#fchart .hit { cursor: pointer; } #fchart .hit:focus { outline: none; }
+#fchart .box { fill: var(--surface); stroke: var(--rule); }
+#fchart .hit:hover .box, #fchart .hit:focus-visible .box { stroke: var(--ink); }
+#fchart .hit.sel .box { stroke: var(--select); stroke-width: 2; }
+#fchart .again .box { stroke-dasharray: 4 3; }
+#fchart .meth { font: 500 12px var(--mono); }
+#fchart .wire { fill: none; stroke: #9AA5B1; stroke-width: 1.25; }
+#fchart .arrow { fill: none; stroke: #8A95A3; }
+#fchart .arrow.back { stroke: var(--cut); }
+#fchart .arrow.http { stroke: #8A95A3; stroke-dasharray: 6 5; stroke-width: 1.5; }
+#fchart .reach { fill: none; stroke: transparent; stroke-width: 16; }
+#fchart .hit:hover .arrow, #fchart .hit:focus-visible .arrow, #fchart .hit.sel .arrow { stroke: var(--select); }
+#fchart .cnt { font-size: 12px; font-weight: 500; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; font-variant-numeric: tabular-nums; }
+#fchart .cnt.back { fill: var(--cut); }
+#fchart .tog { cursor: pointer; } #fchart .tog circle { fill: var(--surface); stroke: var(--muted); } #fchart .tog:hover circle, #fchart .tog:focus-visible circle { stroke: var(--select); stroke-width: 2; }
+#fchart .tog text { font-size: 13px; text-anchor: middle; }
+#fnote { padding: 8px 20px 12px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule); background: var(--surface); }
+
+@media (max-width: 1100px) {
+  body.structure.flow #fleft { max-height: 340px; border-right: 0; border-bottom: 1px solid var(--rule); }
+  #fchart { flex: none; max-height: 70vh; min-height: 300px; }
+}

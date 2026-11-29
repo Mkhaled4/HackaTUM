@@ -60,6 +60,7 @@ def main():
     step("5 export", [PY, src / "part5_export.py", name])
     step(f"versions: {COMPARE_WITH[:7]} and now", [PY, src / "snapshots.py", name, f"--dates={COMPARE_WITH}"])
     step("5 export (with history)", [PY, src / "part5_export.py", name])
+    step("6 repo structure", [PY, src / "structure.py", name])
 
     print(f"\nDone. Results: exports/{name}/  Website: http://localhost:8000/site/  (pick '{name}' in the dropdown)")
     if "--serve" in args:
