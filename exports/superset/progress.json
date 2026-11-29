@@ -1,0 +1,4607 @@
+{
+ "repo": "superset",
+ "schema_version": 1,
+ "history_months_per_snapshot": 12,
+ "matching": "findings are matched across snapshots by type + file names",
+ "timeline": [
+  {
+   "label": "superset@2024-03",
+   "date": "2024-03-01",
+   "sha": "89d49e55bbf6dfa045fb11822ea5760ab28a1362",
+   "findings": 83,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 14,
+    "hidden_coupling": 9,
+    "hotspot": 20,
+    "hub": 10,
+    "knowledge_risk": 3,
+    "unstable_dependency": 2,
+    "violation": 3
+   },
+   "tiers": {
+    "P1": 3,
+    "P2": 48,
+    "P3": 13
+   },
+   "p1": 3,
+   "bugfix_share": 0.367,
+   "files": 2444
+  },
+  {
+   "label": "superset@2024-09",
+   "date": "2024-09-01",
+   "sha": "548d543efe81ecd6f0a6657550230b765ab4d955",
+   "findings": 84,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 20,
+    "hidden_coupling": 4,
+    "hotspot": 20,
+    "hub": 11,
+    "knowledge_risk": 2,
+    "unstable_dependency": 2,
+    "violation": 3
+   },
+   "tiers": {
+    "P1": 4,
+    "P2": 49,
+    "P3": 10
+   },
+   "p1": 4,
+   "bugfix_share": 0.316,
+   "files": 2324
+  },
+  {
+   "label": "superset@2025-03",
+   "date": "2025-03-01",
+   "sha": "d79f7b28c272634c48cf13aace45ea2e376ae15e",
+   "findings": 83,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 20,
+    "hidden_coupling": 4,
+    "hotspot": 20,
+    "hub": 12,
+    "unstable_dependency": 2,
+    "violation": 3
+   },
+   "tiers": {
+    "P1": 5,
+    "P2": 49,
+    "P3": 8
+   },
+   "p1": 5,
+   "bugfix_share": 0.29,
+   "files": 2384
+  },
+  {
+   "label": "superset@2025-09",
+   "date": "2025-09-01",
+   "sha": "077724c2d221f80b2023aa20de3e5a4fa71af024",
+   "findings": 86,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 20,
+    "hidden_coupling": 4,
+    "hotspot": 20,
+    "hub": 14,
+    "knowledge_risk": 2,
+    "unstable_dependency": 1,
+    "violation": 3
+   },
+   "tiers": {
+    "P1": 5,
+    "P2": 48,
+    "P3": 11
+   },
+   "p1": 5,
+   "bugfix_share": 0.349,
+   "files": 2880
+  },
+  {
+   "label": "superset@2026-03",
+   "date": "2026-03-01",
+   "sha": "d31a2f96c99b6ee89b7e0caf90972d1e918df27c",
+   "findings": 94,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 20,
+    "hidden_coupling": 7,
+    "hotspot": 20,
+    "hub": 17,
+    "knowledge_risk": 5,
+    "violation": 3
+   },
+   "tiers": {
+    "P1": 6,
+    "P2": 50,
+    "P3": 20
+   },
+   "p1": 6,
+   "bugfix_share": 0.369,
+   "files": 3315
+  },
+  {
+   "label": "superset@now",
+   "date": "2026-11-28",
+   "sha": "7810ec116b2be6b198b70a0c5b752711b03ee954",
+   "findings": 106,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 20,
+    "hidden_coupling": 12,
+    "hotspot": 20,
+    "hub": 20,
+    "knowledge_risk": 8,
+    "unstable_dependency": 1,
+    "violation": 3
+   },
+   "tiers": {
+    "P1": 7,
+    "P2": 67,
+    "P3": 12
+   },
+   "p1": 7,
+   "bugfix_share": 0.422,
+   "files": 4017
+  }
+ ],
+ "steps": [
+  {
+   "from": "2024-03-01",
+   "to": "2024-09-01",
+   "new": 22,
+   "resolved": 21,
+   "still_open": 55,
+   "new_items": [
+    {
+     "type": "cycle",
+     "title": "superset/utils and superset/commands depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/explore depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/SqlLab depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/dashboard depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/views and src/features depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "superset/utils and superset/db_engine_specs depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "superset and superset/examples depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "superset/key_value and superset/commands depend on each other"
+    },
+    {
+     "type": "god_file",
+     "title": "vendor/cal-heatmap.js is very large (2863 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "databases/schemas.py is very large (1145 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "databases/api.py is very large (1088 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "superset/sql_parse.py is very large (978 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "src/TableChart.tsx is very large (926 lines)"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "ChartContextMenu/ChartContextMenu.tsx and SliceHeaderControls/index.tsx change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "db_engine_specs/trino.py and superset/sql_lab.py change together without an import"
+    },
+    {
+     "type": "hotspot",
+     "title": "databases/api.py changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "src/TableChart.tsx changes often and is complex"
+    },
+    {
+     "type": "hub",
+     "title": "daos/database.py is a dependency hub"
+    },
+    {
+     "type": "hub",
+     "title": "databases/schemas.py is a dependency hub"
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module src/types depends on less stable modules"
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module superset depends on less stable modules"
+    },
+    {
+     "type": "violation",
+     "title": "Commands depend on views/API (6 imports)"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "cycle",
+     "title": "src/components and src/dashboard depend on each other",
+     "changed_by": [
+      {
+       "name": "Michael S. Molina",
+       "commits": 7
+      },
+      {
+       "name": "Kamil Gabryjelski",
+       "commits": 5
+      },
+      {
+       "name": "JUST.in DO IT",
+       "commits": 5
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/explore depend on each other",
+     "changed_by": [
+      {
+       "name": "JUST.in DO IT",
+       "commits": 20
+      },
+      {
+       "name": "Geido",
+       "commits": 11
+      },
+      {
+       "name": "Kamil Gabryjelski",
+       "commits": 9
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "superset/utils and superset/commands depend on each other",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 4
+      },
+      {
+       "name": "Geido",
+       "commits": 3
+      },
+      {
+       "name": "Daniel Vaz Gaspar",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "superset/key_value and superset/commands depend on each other",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 8
+      },
+      {
+       "name": "Geido",
+       "commits": 4
+      },
+      {
+       "name": "Daniel Vaz Gaspar",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/views and src/features depend on each other",
+     "changed_by": [
+      {
+       "name": "Michael S. Molina",
+       "commits": 8
+      },
+      {
+       "name": "Kamil Gabryjelski",
+       "commits": 5
+      },
+      {
+       "name": "JUST.in DO IT",
+       "commits": 5
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "superset/extensions and superset/commands depend on each other",
+     "changed_by": [
+      {
+       "name": "Ville Brofeldt",
+       "commits": 5
+      },
+      {
+       "name": "Beto Dealmeida",
+       "commits": 4
+      },
+      {
+       "name": "Geido",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "superset and superset/common depend on each other",
+     "changed_by": [
+      {
+       "name": "John Bodley",
+       "commits": 7
+      },
+      {
+       "name": "Beto Dealmeida",
+       "commits": 6
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/types and src/features depend on each other",
+     "changed_by": [
+      {
+       "name": "Matheus Batista",
+       "commits": 1
+      },
+      {
+       "name": "\u0110\u1ed7 Tr\u1ecdng H\u1ea3i",
+       "commits": 1
+      },
+      {
+       "name": "Daniel Vaz Gaspar",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "security/manager.py and views/core.py change together without an import",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 17
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 8
+      },
+      {
+       "name": "John Bodley",
+       "commits": 6
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "superset/config.py and initialization/__init__.py change together without an import",
+     "changed_by": [
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 15
+      },
+      {
+       "name": "Daniel Vaz Gaspar",
+       "commits": 7
+      },
+      {
+       "name": "Beto Dealmeida",
+       "commits": 7
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "superset/config.py and views/base.py change together without an import",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 14
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 14
+      },
+      {
+       "name": "Daniel Vaz Gaspar",
+       "commits": 6
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "Datasource/DatasourceModal.tsx and datasets/schemas.py change together without an import",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 8
+      },
+      {
+       "name": "Jack",
+       "commits": 4
+      },
+      {
+       "name": "Daniel Vaz Gaspar",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "daos/tag.py and tags/schemas.py change together without an import",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 8
+      },
+      {
+       "name": "Jack",
+       "commits": 4
+      },
+      {
+       "name": "Daniel Vaz Gaspar",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "charts/api.py and datasets/api.py change together without an import",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 8
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 5
+      },
+      {
+       "name": "Daniel Vaz Gaspar",
+       "commits": 5
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "charts/schemas.py and dashboards/schemas.py change together without an import",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 8
+      },
+      {
+       "name": "Jack",
+       "commits": 4
+      },
+      {
+       "name": "Daniel Vaz Gaspar",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "utils/series.ts changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Kamil Gabryjelski",
+       "commits": 1
+      },
+      {
+       "name": "Antonio Rivero",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "FiltersConfigForm/FiltersConfigForm.tsx changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 1
+      },
+      {
+       "name": "Michael S. Molina",
+       "commits": 1
+      },
+      {
+       "name": "\u0110\u1ed7 Tr\u1ecdng H\u1ea3i",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hub",
+     "title": "views/base_api.py is a dependency hub",
+     "changed_by": [
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 3
+      },
+      {
+       "name": "Vitor Avila",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module superset depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 16
+      },
+      {
+       "name": "Beto Dealmeida",
+       "commits": 12
+      },
+      {
+       "name": "John Bodley",
+       "commits": 8
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module superset/models depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 10
+      },
+      {
+       "name": "John Bodley",
+       "commits": 7
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 6
+      }
+     ]
+    },
+    {
+     "type": "violation",
+     "title": "Commands depend on views/API (5 imports)",
+     "changed_by": [
+      {
+       "name": "Ville Brofeldt",
+       "commits": 3
+      },
+      {
+       "name": "Geido",
+       "commits": 1
+      },
+      {
+       "name": "John Bodley",
+       "commits": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2024-09-01",
+   "to": "2025-03-01",
+   "new": 13,
+   "resolved": 14,
+   "still_open": 63,
+   "new_items": [
+    {
+     "type": "cycle",
+     "title": "src/components and src/features depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "17 modules form one dependency tangle"
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/dashboard depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/explore depend on each other"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "superset/config.py and initialization/__init__.py change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "charts/api.py and dashboards/api.py change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "components/index.ts and theme/index.ts change together without an import"
+    },
+    {
+     "type": "hotspot",
+     "title": "report/execute.py changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "actions/dashboardState.js changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "superset/jinja_context.py changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "FiltersConfigForm/FiltersConfigForm.tsx changes often and is complex"
+    },
+    {
+     "type": "hub",
+     "title": "views/base_api.py is a dependency hub"
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module superset depends on less stable modules"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "cycle",
+     "title": "src/components and src/features depend on each other",
+     "changed_by": [
+      {
+       "name": "Kamil Gabryjelski",
+       "commits": 3
+      },
+      {
+       "name": "Mehmet Salih Yavuz",
+       "commits": 3
+      },
+      {
+       "name": "\u0110\u1ed7 Tr\u1ecdng H\u1ea3i",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/explore depend on each other",
+     "changed_by": [
+      {
+       "name": "JUST.in DO IT",
+       "commits": 14
+      },
+      {
+       "name": "Mehmet Salih Yavuz",
+       "commits": 14
+      },
+      {
+       "name": "Kamil Gabryjelski",
+       "commits": 11
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "16 modules form one dependency tangle",
+     "changed_by": []
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/dashboard depend on each other",
+     "changed_by": [
+      {
+       "name": "Kamil Gabryjelski",
+       "commits": 7
+      },
+      {
+       "name": "Geido",
+       "commits": 6
+      },
+      {
+       "name": "Michael S. Molina",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "src/NVD3Vis.js is very large (1021 lines)",
+     "changed_by": [
+      {
+       "name": "Michael S. Molina",
+       "commits": 2
+      },
+      {
+       "name": "Mehmet Salih Yavuz",
+       "commits": 1
+      },
+      {
+       "name": "Geido",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "superset/sql_parse.py is very large (978 lines)",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 4
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 1
+      },
+      {
+       "name": "Michael S. Molina",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "db_engine_specs/base.py and superset/sql_lab.py change together without an import",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 9
+      },
+      {
+       "name": "Michael S. Molina",
+       "commits": 2
+      },
+      {
+       "name": "JUST.in DO IT",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "ChartContextMenu/ChartContextMenu.tsx and SliceHeaderControls/index.tsx change together without an import",
+     "changed_by": [
+      {
+       "name": "JUST.in DO IT",
+       "commits": 13
+      },
+      {
+       "name": "Mehmet Salih Yavuz",
+       "commits": 13
+      },
+      {
+       "name": "Kamil Gabryjelski",
+       "commits": 11
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "db_engine_specs/trino.py and superset/sql_lab.py change together without an import",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 5
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 3
+      },
+      {
+       "name": "Michael S. Molina",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "Datasource/DatasourceEditor.jsx changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Jack",
+       "commits": 1
+      },
+      {
+       "name": "yousoph",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "common/query_context_processor.py changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "reducers/sqlLab.js is mostly maintained by one person",
+     "changed_by": [
+      {
+       "name": "JUST.in DO IT",
+       "commits": 4
+      },
+      {
+       "name": "Damian Pendrak",
+       "commits": 1
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "ResultSet/index.tsx is mostly maintained by one person",
+     "changed_by": [
+      {
+       "name": "JUST.in DO IT",
+       "commits": 13
+      },
+      {
+       "name": "Mehmet Salih Yavuz",
+       "commits": 13
+      },
+      {
+       "name": "Kamil Gabryjelski",
+       "commits": 10
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module superset depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 10
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 8
+      },
+      {
+       "name": "Evan Rusackas",
+       "commits": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2025-03-01",
+   "to": "2025-09-01",
+   "new": 21,
+   "resolved": 20,
+   "still_open": 56,
+   "new_items": [
+    {
+     "type": "cycle",
+     "title": "19 modules form one dependency tangle"
+    },
+    {
+     "type": "cycle",
+     "title": "superset/daos and superset/commands depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "superset and superset/commands depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/features and src/pages depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/explore depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "superset/connectors and superset/commands depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "superset/commands and superset/databases depend on each other"
+    },
+    {
+     "type": "god_file",
+     "title": "common/query_context_processor.py is very large (925 lines)"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "superset/config.py and views/base.py change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "SliceHeaderControls/index.tsx and useExploreAdditionalActionsMenu/index.jsx change together without an import"
+    },
+    {
+     "type": "hotspot",
+     "title": "sql/parse.py changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "Datasource/DatasourceEditor.jsx changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "home/RightMenu.tsx changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "initialization/__init__.py changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "Header/index.jsx changes often and is complex"
+    },
+    {
+     "type": "hub",
+     "title": "views/store.ts is a dependency hub"
+    },
+    {
+     "type": "hub",
+     "title": "superset/jinja_context.py is a dependency hub"
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "sql/parse.py is mostly maintained by one person"
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "superset/sql_lab.py is mostly maintained by one person"
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module src/types depends on less stable modules"
+    },
+    {
+     "type": "violation",
+     "title": "DAOs depend on views/commands (5 imports)"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "cycle",
+     "title": "src/components and src/SqlLab depend on each other",
+     "changed_by": [
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 10
+      },
+      {
+       "name": "JUST.in DO IT",
+       "commits": 8
+      },
+      {
+       "name": "Enzo Martellucci",
+       "commits": 8
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "superset and superset/commands depend on each other",
+     "changed_by": [
+      {
+       "name": "Vitor Avila",
+       "commits": 5
+      },
+      {
+       "name": "Beto Dealmeida",
+       "commits": 4
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "superset/daos and superset/commands depend on each other",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 8
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 4
+      },
+      {
+       "name": "Vitor Avila",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "17 modules form one dependency tangle",
+     "changed_by": []
+    },
+    {
+     "type": "cycle",
+     "title": "src/features and src/pages depend on each other",
+     "changed_by": [
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 22
+      },
+      {
+       "name": "JUST.in DO IT",
+       "commits": 14
+      },
+      {
+       "name": "Enzo Martellucci",
+       "commits": 13
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/explore depend on each other",
+     "changed_by": [
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 22
+      },
+      {
+       "name": "JUST.in DO IT",
+       "commits": 16
+      },
+      {
+       "name": "Vitor Avila",
+       "commits": 15
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "superset and superset/examples depend on each other",
+     "changed_by": [
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 9
+      },
+      {
+       "name": "Enzo Martellucci",
+       "commits": 5
+      },
+      {
+       "name": "Michael S. Molina",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "superset/models and superset/daos depend on each other",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 9
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 6
+      },
+      {
+       "name": "Vitor Avila",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "parcoords/d3.parcoords.js is very large (1970 lines)",
+     "changed_by": [
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "superset/config.py and initialization/__init__.py change together without an import",
+     "changed_by": [
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 15
+      },
+      {
+       "name": "Beto Dealmeida",
+       "commits": 6
+      },
+      {
+       "name": "Michael S. Molina",
+       "commits": 5
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "components/index.ts and theme/index.ts change together without an import",
+     "changed_by": [
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 5
+      },
+      {
+       "name": "Geido",
+       "commits": 3
+      },
+      {
+       "name": "Mehmet Salih Yavuz",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "superset/sql_parse.py changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 4
+      },
+      {
+       "name": "JUST.in DO IT",
+       "commits": 2
+      },
+      {
+       "name": "Adalbert Makarovych",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "actions/sqlLab.js changes often and is complex",
+     "changed_by": [
+      {
+       "name": "JUST.in DO IT",
+       "commits": 3
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 1
+      },
+      {
+       "name": "ethan-l-geotab",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "db_engine_specs/presto.py changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 4
+      },
+      {
+       "name": "Elizabeth Thompson",
+       "commits": 1
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "report/execute.py changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Michael S. Molina",
+       "commits": 1
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 1
+      },
+      {
+       "name": "Beto Dealmeida",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "Timeseries/transformProps.ts changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 4
+      },
+      {
+       "name": "amaannawab923",
+       "commits": 4
+      },
+      {
+       "name": "Evan Rusackas",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "superset/viz.py changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Daniel Vaz Gaspar",
+       "commits": 1
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 1
+      },
+      {
+       "name": "Richard Fogaca Nienkotter",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module src/types depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 3
+      },
+      {
+       "name": "Gabriel Torres Ruiz",
+       "commits": 2
+      },
+      {
+       "name": "Richard Fogaca Nienkotter",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module superset depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 15
+      },
+      {
+       "name": "Beto Dealmeida",
+       "commits": 11
+      },
+      {
+       "name": "Michael S. Molina",
+       "commits": 7
+      }
+     ]
+    },
+    {
+     "type": "violation",
+     "title": "DAOs depend on views/commands (4 imports)",
+     "changed_by": [
+      {
+       "name": "Vitor Avila",
+       "commits": 3
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 2
+      },
+      {
+       "name": "\u0110\u1ed7 Tr\u1ecdng H\u1ea3i",
+       "commits": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2025-09-01",
+   "to": "2026-03-01",
+   "new": 32,
+   "resolved": 23,
+   "still_open": 54,
+   "new_items": [
+    {
+     "type": "cycle",
+     "title": "20 modules form one dependency tangle"
+    },
+    {
+     "type": "cycle",
+     "title": "superset/daos and superset/commands depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/utils and src/dashboard depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/utils and src/explore depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "superset/extensions and superset/commands depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/features depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/SqlLab depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/dashboard depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/explore depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/views and src/features depend on each other"
+    },
+    {
+     "type": "god_file",
+     "title": "DatasourceEditor/DatasourceEditor.tsx is very large (2163 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "tool/get_chart_preview.py is very large (1572 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "actions/sqlLab.ts is very large (1557 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "actions/dashboardState.ts is very large (1222 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "react-pivottable/TableRenderers.tsx is very large (1157 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "react-pivottable/utilities.ts is very large (1004 lines)"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "src/controlPanel.tsx and src/controlPanel.tsx change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "src/transformProps.ts and src/transformProps.ts change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "utils/getColorFormatters.ts and ConditionalFormattingControl/FormattingPopoverContent.tsx change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "src/types.ts and ConditionalFormattingControl/FormattingPopoverContent.tsx change together without an import"
+    },
+    {
+     "type": "hotspot",
+     "title": "Timeseries/transformProps.ts changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "components/ControlPanelsContainer.tsx changes often and is complex"
+    },
+    {
+     "type": "hub",
+     "title": "dashboard/types.ts is a dependency hub"
+    },
+    {
+     "type": "hub",
+     "title": "actions/sqlLab.ts is a dependency hub"
+    },
+    {
+     "type": "hub",
+     "title": "models/sql_lab.py is a dependency hub"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "cycle",
+     "title": "19 modules form one dependency tangle",
+     "changed_by": []
+    },
+    {
+     "type": "cycle",
+     "title": "superset/daos and superset/commands depend on each other",
+     "changed_by": [
+      {
+       "name": "Ville Brofeldt",
+       "commits": 5
+      },
+      {
+       "name": "Michael S. Molina",
+       "commits": 4
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/views and src/features depend on each other",
+     "changed_by": [
+      {
+       "name": "Gabriel Torres Ruiz",
+       "commits": 11
+      },
+      {
+       "name": "Evan Rusackas",
+       "commits": 10
+      },
+      {
+       "name": "SBIN2010",
+       "commits": 10
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/features depend on each other",
+     "changed_by": [
+      {
+       "name": "SBIN2010",
+       "commits": 9
+      },
+      {
+       "name": "Evan Rusackas",
+       "commits": 9
+      },
+      {
+       "name": "Gabriel Torres Ruiz",
+       "commits": 8
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "superset/utils and superset/views depend on each other",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 6
+      },
+      {
+       "name": "Ville Brofeldt",
+       "commits": 2
+      },
+      {
+       "name": "Elizabeth Thompson",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/explore depend on each other",
+     "changed_by": [
+      {
+       "name": "SBIN2010",
+       "commits": 9
+      },
+      {
+       "name": "Evan Rusackas",
+       "commits": 8
+      },
+      {
+       "name": "Gabriel Torres Ruiz",
+       "commits": 7
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "superset/connectors and superset/commands depend on each other",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 11
+      },
+      {
+       "name": "Ville Brofeldt",
+       "commits": 3
+      },
+      {
+       "name": "Richard Fogaca Nienkotter",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/dashboard depend on each other",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 10
+      },
+      {
+       "name": "SBIN2010",
+       "commits": 9
+      },
+      {
+       "name": "Gabriel Torres Ruiz",
+       "commits": 7
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "superset/commands and superset/databases depend on each other",
+     "changed_by": [
+      {
+       "name": "Amin Ghadersohi",
+       "commits": 29
+      },
+      {
+       "name": "Beto Dealmeida",
+       "commits": 9
+      },
+      {
+       "name": "Daniel Vaz Gaspar",
+       "commits": 8
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "vendor/cal-heatmap.js is very large (2863 lines)",
+     "changed_by": [
+      {
+       "name": "Mehmet Salih Yavuz",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "Datasource/DatasourceEditor.jsx is very large (1497 lines)",
+     "changed_by": [
+      {
+       "name": "Mehmet Salih Yavuz",
+       "commits": 4
+      },
+      {
+       "name": "Richard Fogaca Nienkotter",
+       "commits": 2
+      },
+      {
+       "name": "Kamil Gabryjelski",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "actions/sqlLab.js is very large (1210 lines)",
+     "changed_by": [
+      {
+       "name": "JUST.in DO IT",
+       "commits": 3
+      },
+      {
+       "name": "Michael S. Molina",
+       "commits": 2
+      },
+      {
+       "name": "Enzo Martellucci",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "db_engine_specs/presto.py is very large (946 lines)",
+     "changed_by": [
+      {
+       "name": "Elizabeth Thompson",
+       "commits": 1
+      },
+      {
+       "name": "Evan Rusackas",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "common/query_context_processor.py is very large (925 lines)",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 6
+      },
+      {
+       "name": "Evan Rusackas",
+       "commits": 1
+      },
+      {
+       "name": "Luis S\u00e1nchez",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "SliceHeaderControls/index.tsx and useExploreAdditionalActionsMenu/index.jsx change together without an import",
+     "changed_by": [
+      {
+       "name": "Mehmet Salih Yavuz",
+       "commits": 20
+      },
+      {
+       "name": "Evan Rusackas",
+       "commits": 15
+      },
+      {
+       "name": "Gabriel Torres Ruiz",
+       "commits": 14
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "Datasource/DatasourceEditor.jsx changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Mehmet Salih Yavuz",
+       "commits": 4
+      },
+      {
+       "name": "Richard Fogaca Nienkotter",
+       "commits": 2
+      },
+      {
+       "name": "Kamil Gabryjelski",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "actions/dashboardState.js changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Mehmet Salih Yavuz",
+       "commits": 4
+      },
+      {
+       "name": "Evan Rusackas",
+       "commits": 2
+      },
+      {
+       "name": "Alexandru Soare",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "Header/index.jsx changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Mehmet Salih Yavuz",
+       "commits": 5
+      },
+      {
+       "name": "Gabriel Torres Ruiz",
+       "commits": 2
+      },
+      {
+       "name": "Evan Rusackas",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hub",
+     "title": "views/base_api.py is a dependency hub",
+     "changed_by": [
+      {
+       "name": "Daniel Vaz Gaspar",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "sql/parse.py is mostly maintained by one person",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 5
+      },
+      {
+       "name": "Evan Rusackas",
+       "commits": 3
+      },
+      {
+       "name": "Michael S. Molina",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "superset/sql_lab.py is mostly maintained by one person",
+     "changed_by": [
+      {
+       "name": "Beto Dealmeida",
+       "commits": 2
+      },
+      {
+       "name": "Amin Ghadersohi",
+       "commits": 1
+      },
+      {
+       "name": "Daniel Vaz Gaspar",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module src/types depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Mehmet Salih Yavuz",
+       "commits": 2
+      },
+      {
+       "name": "Nikita Rybalchenko",
+       "commits": 1
+      },
+      {
+       "name": "Maxime Beauchemin",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "violation",
+     "title": "DAOs depend on views/commands (5 imports)",
+     "changed_by": [
+      {
+       "name": "Amin Ghadersohi",
+       "commits": 2
+      },
+      {
+       "name": "Ville Brofeldt",
+       "commits": 2
+      },
+      {
+       "name": "Kamil Gabryjelski",
+       "commits": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2026-03-01",
+   "to": "2026-11-28",
+   "new": 48,
+   "resolved": 37,
+   "still_open": 49,
+   "new_items": [
+    {
+     "type": "cycle",
+     "title": "51 modules form one dependency tangle"
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/pages depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "superset/utils and superset/db_engine_specs depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/utils and src/dashboard depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/features and src/pages depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "superset/key_value and superset/commands depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/features depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/explore depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/dashboard depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "superset and superset/utils depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "superset/models and superset/db_engine_specs depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/views and src/features depend on each other"
+    },
+    {
+     "type": "god_file",
+     "title": "chart/chart_utils.py is very large (3541 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "sql/parse.py is very large (2433 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "report/execute.py is very large (2404 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "chart/preview_utils.py is very large (2396 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "sqla/partition_mapping.py is very large (2377 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "chart/query_result.py is very large (1879 lines)"
+    },
+    {
+     "type": "god_file",
+     "title": "Timeseries/transformProps.ts is very large (1819 lines)"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "ResultSet/index.tsx and FilterableTable/index.tsx change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "alerts/AlertReportModal.tsx and report/execute.py change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "home/DashboardTable.tsx and DashboardList/index.tsx change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "src/buildQuery.ts and src/buildQuery.ts change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "theme/types.ts and utils/antdTokenNames.ts change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "superset/config.py and tasks/scheduler.py change together without an import"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "cycle",
+     "title": "44 modules form one dependency tangle",
+     "changed_by": []
+    },
+    {
+     "type": "cycle",
+     "title": "superset/utils and superset/db_engine_specs depend on each other",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 30
+      },
+      {
+       "name": "Amin Ghadersohi",
+       "commits": 25
+      },
+      {
+       "name": "Mike Bridge",
+       "commits": 11
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "superset/models and superset/db_engine_specs depend on each other",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 75
+      },
+      {
+       "name": "Amin Ghadersohi",
+       "commits": 73
+      },
+      {
+       "name": "Mike Bridge",
+       "commits": 41
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/features and src/pages depend on each other",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 75
+      },
+      {
+       "name": "Mike Bridge",
+       "commits": 55
+      },
+      {
+       "name": "Joe Li",
+       "commits": 45
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/utils and src/dashboard depend on each other",
+     "changed_by": [
+      {
+       "name": "\u0110\u1ed7 Tr\u1ecdng H\u1ea3i",
+       "commits": 1
+      },
+      {
+       "name": "Durgaprasad M L",
+       "commits": 1
+      },
+      {
+       "name": "Joe Li",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "superset/key_value and superset/commands depend on each other",
+     "changed_by": [
+      {
+       "name": "Mike Bridge",
+       "commits": 21
+      },
+      {
+       "name": "Evan Rusackas",
+       "commits": 8
+      },
+      {
+       "name": "Amin Ghadersohi",
+       "commits": 6
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/features depend on each other",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 74
+      },
+      {
+       "name": "Mike Bridge",
+       "commits": 57
+      },
+      {
+       "name": "Joe Li",
+       "commits": 56
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/SqlLab depend on each other",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 30
+      },
+      {
+       "name": "Mike Bridge",
+       "commits": 18
+      },
+      {
+       "name": "SBIN2010",
+       "commits": 15
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/dashboard depend on each other",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 78
+      },
+      {
+       "name": "Mike Bridge",
+       "commits": 61
+      },
+      {
+       "name": "Joe Li",
+       "commits": 58
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "superset and superset/utils depend on each other",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 86
+      },
+      {
+       "name": "Amin Ghadersohi",
+       "commits": 71
+      },
+      {
+       "name": "Mike Bridge",
+       "commits": 56
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and src/explore depend on each other",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 88
+      },
+      {
+       "name": "Joe Li",
+       "commits": 66
+      },
+      {
+       "name": "Mike Bridge",
+       "commits": 65
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/views and src/features depend on each other",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 76
+      },
+      {
+       "name": "Mike Bridge",
+       "commits": 55
+      },
+      {
+       "name": "Joe Li",
+       "commits": 51
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "superset/viz.py is very large (2236 lines)",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 2
+      },
+      {
+       "name": "Vitor Avila",
+       "commits": 2
+      },
+      {
+       "name": "Jean Massucatto",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "tool/get_chart_preview.py is very large (1572 lines)",
+     "changed_by": [
+      {
+       "name": "Amin Ghadersohi",
+       "commits": 22
+      },
+      {
+       "name": "Greg Neighbors",
+       "commits": 3
+      },
+      {
+       "name": "Gabriel Torres Ruiz",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "actions/sqlLab.ts is very large (1557 lines)",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 6
+      },
+      {
+       "name": "Joe Li",
+       "commits": 4
+      },
+      {
+       "name": "JUST.in DO IT",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "utils/core.py is very large (1333 lines)",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 15
+      },
+      {
+       "name": "Amin Ghadersohi",
+       "commits": 12
+      },
+      {
+       "name": "Mike Bridge",
+       "commits": 9
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "src/TableChart.tsx is very large (1276 lines)",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 5
+      },
+      {
+       "name": "SBIN2010",
+       "commits": 3
+      },
+      {
+       "name": "Joe Li",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "actions/dashboardState.ts is very large (1222 lines)",
+     "changed_by": [
+      {
+       "name": "Mike Bridge",
+       "commits": 3
+      },
+      {
+       "name": "Joe Li",
+       "commits": 3
+      },
+      {
+       "name": "Ville Brofeldt",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "react-pivottable/TableRenderers.tsx is very large (1157 lines)",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 7
+      },
+      {
+       "name": "Michael S. Molina",
+       "commits": 2
+      },
+      {
+       "name": "Rob Juffermans",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "react-pivottable/utilities.ts is very large (1004 lines)",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 4
+      },
+      {
+       "name": "Mafi",
+       "commits": 1
+      },
+      {
+       "name": "Joe Li",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "superset/config.py and views/base.py change together without an import",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 56
+      },
+      {
+       "name": "Mike Bridge",
+       "commits": 26
+      },
+      {
+       "name": "Amin Ghadersohi",
+       "commits": 24
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "utils/getColorFormatters.ts and ConditionalFormattingControl/FormattingPopoverContent.tsx change together without an import",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 2
+      },
+      {
+       "name": "SBIN2010",
+       "commits": 2
+      },
+      {
+       "name": "Priit Laes",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "src/types.ts and ConditionalFormattingControl/FormattingPopoverContent.tsx change together without an import",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 24
+      },
+      {
+       "name": "Mike Bridge",
+       "commits": 18
+      },
+      {
+       "name": "SBIN2010",
+       "commits": 15
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "SqlEditor/index.tsx changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Evan Rusackas",
+       "commits": 62
+      },
+      {
+       "name": "Mike Bridge",
+       "commits": 46
+      },
+      {
+       "name": "Joe Li",
+       "commits": 39
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "FiltersConfigForm/FiltersConfigForm.tsx changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Mike Bridge",
+       "commits": 7
+      },
+      {
+       "name": "Hugh A. Miles II",
+       "commits": 2
+      },
+      {
+       "name": "Evan Rusackas",
+       "commits": 2
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "first_seen": {
+  "02082cb9cd": "2026-03-01",
+  "463e9aabcc": "2026-11-28",
+  "632da4244e": "2024-09-01",
+  "be71ab2a74": "2025-09-01",
+  "ea7595aef4": "2024-03-01",
+  "6ba71e8e08": "2024-03-01",
+  "e4c37e2e20": "2024-03-01",
+  "1d281b2d39": "2026-11-28",
+  "ca9c0206ba": "2026-11-28",
+  "bc0e58898f": "2024-03-01",
+  "22c4033d35": "2026-03-01",
+  "b4578e596b": "2026-11-28",
+  "464c410464": "2026-11-28",
+  "27fc656b0f": "2026-03-01",
+  "1ad57c6587": "2026-03-01",
+  "62981f5cfd": "2026-11-28",
+  "9d7a0af9e5": "2026-11-28",
+  "717e0ebc4c": "2026-11-28",
+  "9e13bf53db": "2026-11-28",
+  "e82da16ca9": "2026-11-28",
+  "419b2191ee": "2026-11-28",
+  "627c3a3f44": "2026-11-28",
+  "34f6a5b140": "2024-03-01",
+  "56ce4de3ae": "2024-03-01",
+  "8b2ff37483": "2024-09-01",
+  "cae5ea670e": "2026-11-28",
+  "fa685e9bf8": "2024-09-01",
+  "d745d50c62": "2024-03-01",
+  "b912afa4d9": "2026-03-01",
+  "5ca4535bca": "2024-03-01",
+  "ac5c224dea": "2026-11-28",
+  "ed8dbd602a": "2026-11-28",
+  "6f6ac263bc": "2026-11-28",
+  "be3bb43035": "2026-11-28",
+  "53f8fb5c15": "2024-03-01",
+  "2e2d80ba2b": "2024-03-01",
+  "b3ec00ebee": "2024-09-01",
+  "ae8e78deed": "2024-03-01",
+  "ef0225a07e": "2024-09-01",
+  "105021a6cb": "2024-03-01",
+  "1a780356bf": "2026-11-28",
+  "df925bc584": "2026-11-28",
+  "51bbda4fd8": "2024-03-01",
+  "8f409e2232": "2026-03-01",
+  "5aa6bee652": "2024-03-01",
+  "0626047c94": "2026-11-28",
+  "8a075e12ea": "2026-11-28",
+  "34c7c93b85": "2026-11-28",
+  "43e87a620e": "2026-11-28",
+  "4372d6263a": "2026-11-28",
+  "44f0e26c7f": "2026-11-28",
+  "b6d986994d": "2026-11-28",
+  "a5edd0692f": "2026-11-28",
+  "4128ac1a19": "2026-11-28",
+  "db155cb46d": "2026-11-28",
+  "485bcb9cc4": "2024-09-01",
+  "fa7b4feae2": "2026-03-01",
+  "093c0cb931": "2026-11-28",
+  "a71f0ba080": "2026-11-28",
+  "04c62ca4a1": "2026-03-01",
+  "46936d56d2": "2026-11-28",
+  "9691103965": "2026-11-28",
+  "32f02477bb": "2024-03-01",
+  "7730b17da5": "2026-11-28",
+  "90cc8d4809": "2024-03-01",
+  "f45060fe0a": "2025-09-01",
+  "b00bdfe5c5": "2024-03-01",
+  "a8c9afeafc": "2024-03-01",
+  "e4a8b2956a": "2026-11-28",
+  "f9f4e4d364": "2024-03-01",
+  "c6162ebed5": "2024-03-01",
+  "0b3a73cc86": "2026-11-28",
+  "10839449dc": "2025-03-01",
+  "8918476c16": "2024-03-01",
+  "abfd79b571": "2024-03-01",
+  "f793b5ef89": "2024-09-01",
+  "cc88d9db9d": "2024-09-01",
+  "6d144efaee": "2024-03-01",
+  "7fa6f6c6c4": "2024-03-01",
+  "8156b5bdc0": "2026-11-28",
+  "f07b8501e9": "2024-03-01",
+  "f0e4ffda99": "2026-11-28",
+  "baeea84033": "2024-03-01",
+  "665a390852": "2024-03-01",
+  "5f15a3a8bd": "2024-03-01",
+  "c4950eb8fa": "2024-03-01",
+  "0dfd3c9a85": "2024-03-01",
+  "6eb47c2ba6": "2025-09-01",
+  "c53e4c9377": "2024-03-01",
+  "c9a497e3f6": "2024-09-01",
+  "f9eb0818f1": "2026-11-28",
+  "7817da39dd": "2024-03-01",
+  "50ba9394ff": "2024-03-01",
+  "05a68fe491": "2024-09-01",
+  "efec1bc98f": "2024-03-01",
+  "acd08735c5": "2026-03-01",
+  "5b8a1e85c8": "2026-03-01",
+  "76b0fef1a1": "2026-11-28",
+  "2bcabb72e0": "2026-11-28",
+  "0e09c3fa5a": "2026-11-28",
+  "6eadf347b4": "2026-03-01",
+  "800f19e084": "2025-09-01",
+  "470f95e3d1": "2026-11-28",
+  "7acd8f5e86": "2026-11-28",
+  "94ea5e9960": "2026-11-28",
+  "03b77fa825": "2026-11-28",
+  "2da3bd3ee0": "2026-11-28",
+  "7588a864e6": "2026-11-28",
+  "299cd44850": "2026-11-28",
+  "e56a14a62f": "2026-11-28",
+  "ab312ed437": "2025-09-01",
+  "4890ef4c85": "2026-03-01",
+  "886aca1f14": "2024-09-01",
+  "cd60763b93": "2024-03-01"
+ },
+ "validation": {
+  "at": "2025-03-01",
+  "window_end": "2026-03-01",
+  "flagged_files": 119,
+  "other_files": 2265,
+  "flagged_share_of_files": 0.05,
+  "high_impact_per_flagged_file": 0.69,
+  "high_impact_per_other_file": 0.084,
+  "share_of_high_impact_bugs_in_flagged": 0.301,
+  "bugfixes_per_flagged_file": 2.73,
+  "bugfixes_per_other_file": 0.494,
+  "lift_high_impact": 8.2,
+  "lift_all_bugs": 5.5
+ },
+ "before_after_ai": {
+  "before": {
+   "label": "superset@2025-03",
+   "date": "2025-03-01",
+   "sha": "d79f7b28c272634c48cf13aace45ea2e376ae15e",
+   "findings": 83,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 20,
+    "hidden_coupling": 4,
+    "hotspot": 20,
+    "hub": 12,
+    "unstable_dependency": 2,
+    "violation": 3
+   },
+   "tiers": {
+    "P1": 5,
+    "P2": 49,
+    "P3": 8
+   },
+   "p1": 5,
+   "bugfix_share": 0.29,
+   "files": 2384
+  },
+  "after": {
+   "label": "superset@2026-03",
+   "date": "2026-03-01",
+   "sha": "d31a2f96c99b6ee89b7e0caf90972d1e918df27c",
+   "findings": 94,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 20,
+    "hidden_coupling": 7,
+    "hotspot": 20,
+    "hub": 17,
+    "knowledge_risk": 5,
+    "violation": 3
+   },
+   "tiers": {
+    "P1": 6,
+    "P2": 50,
+    "P3": 20
+   },
+   "p1": 6,
+   "bugfix_share": 0.369,
+   "files": 3315
+  }
+ },
+ "module_compare": {
+  "before": "2025-03-01",
+  "after": "2026-03-01",
+  "counts": {
+   "worse": 28,
+   "better": 15,
+   "same": 16,
+   "new": 8
+  },
+  "modules": [
+   {
+    "module": "superset/cli",
+    "status": "both",
+    "before": {
+     "files": 10,
+     "nloc": 851,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 116.3,
+     "bugfix_share": 0.062,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 12,
+     "nloc": 1271,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 140.8,
+     "bugfix_share": 0.111,
+     "in_cycle": true,
+     "instability": 0.923
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 1
+    },
+    "score": 4,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset-frontend/plugins/plugin-chart-table",
+    "status": "both",
+    "before": {
+     "files": 27,
+     "nloc": 4031,
+     "findings": 2,
+     "urgent": 2,
+     "complexity_per_kloc": 188.8,
+     "bugfix_share": 0.125,
+     "in_cycle": false,
+     "instability": 0.667
+    },
+    "after": {
+     "files": 27,
+     "nloc": 4987,
+     "findings": 4,
+     "urgent": 2,
+     "complexity_per_kloc": 195.5,
+     "bugfix_share": 0.331,
+     "in_cycle": false,
+     "instability": 0.75
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset-frontend/src/features",
+    "status": "both",
+    "before": {
+     "files": 90,
+     "nloc": 15401,
+     "findings": 7,
+     "urgent": 6,
+     "complexity_per_kloc": 136.0,
+     "bugfix_share": 0.152,
+     "in_cycle": true,
+     "instability": 0.632
+    },
+    "after": {
+     "files": 109,
+     "nloc": 18604,
+     "findings": 9,
+     "urgent": 8,
+     "complexity_per_kloc": 135.2,
+     "bugfix_share": 0.221,
+     "in_cycle": true,
+     "instability": 0.64
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset-frontend/plugins/legacy-preset-chart-deckgl",
+    "status": "both",
+    "before": {
+     "files": 59,
+     "nloc": 4146,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 105.6,
+     "bugfix_share": 0.111,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 89,
+     "nloc": 9077,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 158.5,
+     "bugfix_share": 0.154,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset-frontend/scripts",
+    "status": "both",
+    "before": {
+     "files": 4,
+     "nloc": 257,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 124.5,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "after": {
+     "files": 7,
+     "nloc": 1084,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 206.6,
+     "bugfix_share": 0.1,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset-frontend/src/filters",
+    "status": "both",
+    "before": {
+     "files": 34,
+     "nloc": 1919,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 151.6,
+     "bugfix_share": 0.077,
+     "in_cycle": true,
+     "instability": 0.833
+    },
+    "after": {
+     "files": 34,
+     "nloc": 2394,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 162.9,
+     "bugfix_share": 0.257,
+     "in_cycle": true,
+     "instability": 0.667
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset-frontend/src/hooks",
+    "status": "both",
+    "before": {
+     "files": 22,
+     "nloc": 1236,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 148.1,
+     "bugfix_share": 0.189,
+     "in_cycle": true,
+     "instability": 0.533
+    },
+    "after": {
+     "files": 27,
+     "nloc": 1641,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 156.0,
+     "bugfix_share": 0.469,
+     "in_cycle": true,
+     "instability": 0.562
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset-frontend/src/visualizations",
+    "status": "both",
+    "before": {
+     "files": 12,
+     "nloc": 861,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 138.2,
+     "bugfix_share": 0.077,
+     "in_cycle": true,
+     "instability": 0.667
+    },
+    "after": {
+     "files": 41,
+     "nloc": 1244,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 160.8,
+     "bugfix_share": 0.75,
+     "in_cycle": true,
+     "instability": 0.875
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset/datasets",
+    "status": "both",
+    "before": {
+     "files": 8,
+     "nloc": 1063,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 86.5,
+     "bugfix_share": 0.25,
+     "in_cycle": true,
+     "instability": 0.778
+    },
+    "after": {
+     "files": 9,
+     "nloc": 1399,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 99.4,
+     "bugfix_share": 0.385,
+     "in_cycle": true,
+     "instability": 0.8
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset/initialization",
+    "status": "both",
+    "before": {
+     "files": 1,
+     "nloc": 539,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 139.1,
+     "bugfix_share": 0.176,
+     "in_cycle": true,
+     "instability": 0.963
+    },
+    "after": {
+     "files": 1,
+     "nloc": 751,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 146.5,
+     "bugfix_share": 0.276,
+     "in_cycle": true,
+     "instability": 0.966
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset/reports",
+    "status": "both",
+    "before": {
+     "files": 16,
+     "nloc": 1545,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 80.3,
+     "bugfix_share": 0.118,
+     "in_cycle": true,
+     "instability": 0.6
+    },
+    "after": {
+     "files": 17,
+     "nloc": 1777,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 101.3,
+     "bugfix_share": 0.467,
+     "in_cycle": true,
+     "instability": 0.562
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset-frontend/packages/superset-ui-chart-controls",
+    "status": "both",
+    "before": {
+     "files": 71,
+     "nloc": 4037,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 129.8,
+     "bugfix_share": 0.329,
+     "in_cycle": false,
+     "instability": 0.037
+    },
+    "after": {
+     "files": 73,
+     "nloc": 4849,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 139.2,
+     "bugfix_share": 0.177,
+     "in_cycle": false,
+     "instability": 0.067
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset-frontend/src/SqlLab",
+    "status": "both",
+    "before": {
+     "files": 48,
+     "nloc": 9592,
+     "findings": 6,
+     "urgent": 4,
+     "complexity_per_kloc": 149.3,
+     "bugfix_share": 0.179,
+     "in_cycle": true,
+     "instability": 0.688
+    },
+    "after": {
+     "files": 58,
+     "nloc": 11760,
+     "findings": 7,
+     "urgent": 6,
+     "complexity_per_kloc": 145.3,
+     "bugfix_share": 0.209,
+     "in_cycle": true,
+     "instability": 0.667
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset-frontend/src/components",
+    "status": "both",
+    "before": {
+     "files": 218,
+     "nloc": 20921,
+     "findings": 7,
+     "urgent": 4,
+     "complexity_per_kloc": 146.5,
+     "bugfix_share": 0.122,
+     "in_cycle": true,
+     "instability": 0.538
+    },
+    "after": {
+     "files": 162,
+     "nloc": 19616,
+     "findings": 6,
+     "urgent": 5,
+     "complexity_per_kloc": 159.8,
+     "bugfix_share": 0.211,
+     "in_cycle": true,
+     "instability": 0.6
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset-frontend/src/theme",
+    "status": "both",
+    "before": {
+     "files": 2,
+     "nloc": 258,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 11.6,
+     "bugfix_share": 0.05,
+     "in_cycle": true,
+     "instability": 0.667
+    },
+    "after": {
+     "files": 5,
+     "nloc": 1012,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 246.0,
+     "bugfix_share": 0.2,
+     "in_cycle": true,
+     "instability": 0.444
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset-frontend/src/views",
+    "status": "both",
+    "before": {
+     "files": 11,
+     "nloc": 1958,
+     "findings": 3,
+     "urgent": 2,
+     "complexity_per_kloc": 159.3,
+     "bugfix_share": 0.16,
+     "in_cycle": true,
+     "instability": 0.714
+    },
+    "after": {
+     "files": 11,
+     "nloc": 2144,
+     "findings": 4,
+     "urgent": 2,
+     "complexity_per_kloc": 158.1,
+     "bugfix_share": 0.148,
+     "in_cycle": true,
+     "instability": 0.714
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset/daos",
+    "status": "both",
+    "before": {
+     "files": 17,
+     "nloc": 1738,
+     "findings": 6,
+     "urgent": 4,
+     "complexity_per_kloc": 173.2,
+     "bugfix_share": 0.194,
+     "in_cycle": true,
+     "instability": 0.441
+    },
+    "after": {
+     "files": 19,
+     "nloc": 2586,
+     "findings": 5,
+     "urgent": 3,
+     "complexity_per_kloc": 189.9,
+     "bugfix_share": 0.265,
+     "in_cycle": true,
+     "instability": 0.425
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset/examples",
+    "status": "both",
+    "before": {
+     "files": 22,
+     "nloc": 7048,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 21.4,
+     "bugfix_share": 0.024,
+     "in_cycle": true,
+     "instability": 0.714
+    },
+    "after": {
+     "files": 9,
+     "nloc": 4315,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 40.3,
+     "bugfix_share": 0.409,
+     "in_cycle": true,
+     "instability": 0.7
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset/sql",
+    "status": "both",
+    "before": {
+     "files": 4,
+     "nloc": 518,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 278.0,
+     "bugfix_share": 0.176,
+     "in_cycle": true,
+     "instability": 0.125
+    },
+    "after": {
+     "files": 10,
+     "nloc": 2193,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 204.7,
+     "bugfix_share": 0.357,
+     "in_cycle": true,
+     "instability": 0.25
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset-frontend/plugins/legacy-plugin-chart-map-box",
+    "status": "both",
+    "before": {
+     "files": 8,
+     "nloc": 784,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 94.4,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 9,
+     "nloc": 1021,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 109.7,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset-frontend/plugins/plugin-chart-cartodiagram",
+    "status": "both",
+    "before": {
+     "files": 20,
+     "nloc": 1474,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 138.4,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 20,
+     "nloc": 1507,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 138.0,
+     "bugfix_share": 0.312,
+     "in_cycle": false,
+     "instability": 0.75
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset-frontend/src/pages",
+    "status": "both",
+    "before": {
+     "files": 21,
+     "nloc": 7474,
+     "findings": 3,
+     "urgent": 2,
+     "complexity_per_kloc": 117.1,
+     "bugfix_share": 0.225,
+     "in_cycle": true,
+     "instability": 0.786
+    },
+    "after": {
+     "files": 35,
+     "nloc": 12384,
+     "findings": 3,
+     "urgent": 2,
+     "complexity_per_kloc": 115.0,
+     "bugfix_share": 0.367,
+     "in_cycle": true,
+     "instability": 0.812
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset/commands",
+    "status": "both",
+    "before": {
+     "files": 180,
+     "nloc": 9374,
+     "findings": 8,
+     "urgent": 7,
+     "complexity_per_kloc": 177.2,
+     "bugfix_share": 0.219,
+     "in_cycle": true,
+     "instability": 0.462
+    },
+    "after": {
+     "files": 202,
+     "nloc": 12214,
+     "findings": 8,
+     "urgent": 5,
+     "complexity_per_kloc": 182.7,
+     "bugfix_share": 0.369,
+     "in_cycle": true,
+     "instability": 0.466
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset/connectors",
+    "status": "both",
+    "before": {
+     "files": 5,
+     "nloc": 1763,
+     "findings": 4,
+     "urgent": 3,
+     "complexity_per_kloc": 228.6,
+     "bugfix_share": 0.4,
+     "in_cycle": true,
+     "instability": 0.286
+    },
+    "after": {
+     "files": 4,
+     "nloc": 1713,
+     "findings": 4,
+     "urgent": 3,
+     "complexity_per_kloc": 223.6,
+     "bugfix_share": 0.5,
+     "in_cycle": true,
+     "instability": 0.29
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset/explore",
+    "status": "both",
+    "before": {
+     "files": 13,
+     "nloc": 594,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 85.9,
+     "bugfix_share": 0.333,
+     "in_cycle": true,
+     "instability": 0.7
+    },
+    "after": {
+     "files": 13,
+     "nloc": 599,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 86.8,
+     "bugfix_share": 1.0,
+     "in_cycle": true,
+     "instability": 0.7
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset/migrations",
+    "status": "both",
+    "before": {
+     "files": 24,
+     "nloc": 822,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 96.1,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "after": {
+     "files": 272,
+     "nloc": 8715,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 149.7,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset/queries",
+    "status": "both",
+    "before": {
+     "files": 8,
+     "nloc": 576,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 48.6,
+     "bugfix_share": 0.455,
+     "in_cycle": true,
+     "instability": 0.769
+    },
+    "after": {
+     "files": 8,
+     "nloc": 579,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 48.4,
+     "bugfix_share": 0.75,
+     "in_cycle": true,
+     "instability": 0.786
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset/sqllab",
+    "status": "both",
+    "before": {
+     "files": 17,
+     "nloc": 1108,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 102.9,
+     "bugfix_share": 0.341,
+     "in_cycle": true,
+     "instability": 0.75
+    },
+    "after": {
+     "files": 17,
+     "nloc": 1221,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 105.7,
+     "bugfix_share": 0.5,
+     "in_cycle": true,
+     "instability": 0.706
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "superset/db_engine_specs",
+    "status": "both",
+    "before": {
+     "files": 59,
+     "nloc": 9503,
+     "findings": 9,
+     "urgent": 8,
+     "complexity_per_kloc": 134.5,
+     "bugfix_share": 0.27,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "after": {
+     "files": 72,
+     "nloc": 14653,
+     "findings": 7,
+     "urgent": 6,
+     "complexity_per_kloc": 112.8,
+     "bugfix_share": 0.148,
+     "in_cycle": true,
+     "instability": 0.55
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": -1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -3,
+    "verdict": "better"
+   },
+   {
+    "module": "superset-frontend/plugins/legacy-plugin-chart-parallel-coordinates",
+    "status": "both",
+    "before": {
+     "files": 7,
+     "nloc": 2325,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 209.0,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 8,
+     "nloc": 386,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 59.6,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": -2,
+    "verdict": "better"
+   },
+   {
+    "module": "superset-frontend/plugins/legacy-plugin-chart-partition",
+    "status": "both",
+    "before": {
+     "files": 6,
+     "nloc": 825,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 118.8,
+     "bugfix_share": 0.333,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 7,
+     "nloc": 890,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 112.4,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": -1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -2,
+    "verdict": "better"
+   },
+   {
+    "module": "superset-frontend/plugins/legacy-plugin-chart-rose",
+    "status": "both",
+    "before": {
+     "files": 5,
+     "nloc": 941,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 124.3,
+     "bugfix_share": 0.5,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 6,
+     "nloc": 999,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 117.1,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": -1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -2,
+    "verdict": "better"
+   },
+   {
+    "module": "superset",
+    "status": "both",
+    "before": {
+     "files": 17,
+     "nloc": 5463,
+     "findings": 13,
+     "urgent": 12,
+     "complexity_per_kloc": 189.5,
+     "bugfix_share": 0.27,
+     "in_cycle": true,
+     "instability": 0.315
+    },
+    "after": {
+     "files": 17,
+     "nloc": 5785,
+     "findings": 10,
+     "urgent": 9,
+     "complexity_per_kloc": 178.4,
+     "bugfix_share": 0.321,
+     "in_cycle": true,
+     "instability": 0.328
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "superset-frontend/src/utils",
+    "status": "both",
+    "before": {
+     "files": 32,
+     "nloc": 1122,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 274.5,
+     "bugfix_share": 0.429,
+     "in_cycle": true,
+     "instability": 0.35
+    },
+    "after": {
+     "files": 37,
+     "nloc": 1752,
+     "findings": 3,
+     "urgent": 1,
+     "complexity_per_kloc": 245.4,
+     "bugfix_share": 0.147,
+     "in_cycle": true,
+     "instability": 0.407
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": -1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "superset-frontend/plugins/legacy-plugin-chart-calendar",
+    "status": "both",
+    "before": {
+     "files": 7,
+     "nloc": 3449,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 215.7,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 7,
+     "nloc": 622,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 41.8,
+     "bugfix_share": 0.25,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "superset/models",
+    "status": "both",
+    "before": {
+     "files": 14,
+     "nloc": 3870,
+     "findings": 12,
+     "urgent": 11,
+     "complexity_per_kloc": 210.3,
+     "bugfix_share": 0.374,
+     "in_cycle": true,
+     "instability": 0.341
+    },
+    "after": {
+     "files": 17,
+     "nloc": 5095,
+     "findings": 11,
+     "urgent": 10,
+     "complexity_per_kloc": 211.8,
+     "bugfix_share": 0.375,
+     "in_cycle": true,
+     "instability": 0.327
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "superset-frontend/plugins/legacy-plugin-chart-paired-t-test",
+    "status": "both",
+    "before": {
+     "files": 5,
+     "nloc": 482,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 101.7,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 6,
+     "nloc": 551,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 92.6,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "superset-frontend/plugins/legacy-plugin-chart-world-map",
+    "status": "both",
+    "before": {
+     "files": 6,
+     "nloc": 504,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 81.3,
+     "bugfix_share": 0.2,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 7,
+     "nloc": 616,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 82.8,
+     "bugfix_share": 0.143,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "superset-frontend/plugins/legacy-preset-chart-nvd3",
+    "status": "both",
+    "before": {
+     "files": 20,
+     "nloc": 2638,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 139.1,
+     "bugfix_share": 0.211,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 19,
+     "nloc": 2610,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 134.9,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "superset-frontend/plugins/plugin-chart-handlebars",
+    "status": "both",
+    "before": {
+     "files": 23,
+     "nloc": 799,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 102.6,
+     "bugfix_share": 0.143,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 22,
+     "nloc": 713,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 105.2,
+     "bugfix_share": 0.074,
+     "in_cycle": false,
+     "instability": 0.75
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "superset/security",
+    "status": "both",
+    "before": {
+     "files": 5,
+     "nloc": 1870,
+     "findings": 3,
+     "urgent": 2,
+     "complexity_per_kloc": 212.8,
+     "bugfix_share": 0.514,
+     "in_cycle": true,
+     "instability": 0.588
+    },
+    "after": {
+     "files": 5,
+     "nloc": 2252,
+     "findings": 3,
+     "urgent": 2,
+     "complexity_per_kloc": 211.4,
+     "bugfix_share": 0.405,
+     "in_cycle": true,
+     "instability": 0.632
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "superset/tags",
+    "status": "both",
+    "before": {
+     "files": 7,
+     "nloc": 790,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 102.5,
+     "bugfix_share": 0.625,
+     "in_cycle": true,
+     "instability": 0.444
+    },
+    "after": {
+     "files": 7,
+     "nloc": 789,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 102.7,
+     "bugfix_share": 0.5,
+     "in_cycle": true,
+     "instability": 0.4
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "superset/tasks",
+    "status": "both",
+    "before": {
+     "files": 10,
+     "nloc": 680,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 176.5,
+     "bugfix_share": 0.357,
+     "in_cycle": true,
+     "instability": 0.571
+    },
+    "after": {
+     "files": 21,
+     "nloc": 2676,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 156.2,
+     "bugfix_share": 0.333,
+     "in_cycle": true,
+     "instability": 0.519
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "superset-frontend/src/explore",
+    "status": "both",
+    "before": {
+     "files": 203,
+     "nloc": 25186,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 152.3,
+     "bugfix_share": 0.207,
+     "in_cycle": true,
+     "instability": 0.571
+    },
+    "after": {
+     "files": 212,
+     "nloc": 30596,
+     "findings": 7,
+     "urgent": 3,
+     "complexity_per_kloc": 158.6,
+     "bugfix_share": 0.153,
+     "in_cycle": true,
+     "instability": 0.542
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset-frontend/plugins/plugin-chart-pivot-table",
+    "status": "both",
+    "before": {
+     "files": 13,
+     "nloc": 2953,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 184.9,
+     "bugfix_share": 0.167,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 13,
+     "nloc": 3702,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 178.8,
+     "bugfix_share": 0.115,
+     "in_cycle": false,
+     "instability": 0.75
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset-frontend/src/dashboard",
+    "status": "both",
+    "before": {
+     "files": 253,
+     "nloc": 27140,
+     "findings": 5,
+     "urgent": 4,
+     "complexity_per_kloc": 151.8,
+     "bugfix_share": 0.215,
+     "in_cycle": true,
+     "instability": 0.609
+    },
+    "after": {
+     "files": 316,
+     "nloc": 38785,
+     "findings": 7,
+     "urgent": 4,
+     "complexity_per_kloc": 152.1,
+     "bugfix_share": 0.158,
+     "in_cycle": true,
+     "instability": 0.533
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset/databases",
+    "status": "both",
+    "before": {
+     "files": 9,
+     "nloc": 2350,
+     "findings": 5,
+     "urgent": 4,
+     "complexity_per_kloc": 93.6,
+     "bugfix_share": 0.143,
+     "in_cycle": true,
+     "instability": 0.409
+    },
+    "after": {
+     "files": 9,
+     "nloc": 2344,
+     "findings": 4,
+     "urgent": 3,
+     "complexity_per_kloc": 96.4,
+     "bugfix_share": 0.263,
+     "in_cycle": true,
+     "instability": 0.435
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset/extensions",
+    "status": "both",
+    "before": {
+     "files": 6,
+     "nloc": 583,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 211.0,
+     "bugfix_share": 0.235,
+     "in_cycle": true,
+     "instability": 0.216
+    },
+    "after": {
+     "files": 13,
+     "nloc": 1062,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 204.3,
+     "bugfix_share": 0.182,
+     "in_cycle": true,
+     "instability": 0.25
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset/utils",
+    "status": "both",
+    "before": {
+     "files": 57,
+     "nloc": 5364,
+     "findings": 8,
+     "urgent": 7,
+     "complexity_per_kloc": 231.9,
+     "bugfix_share": 0.289,
+     "in_cycle": true,
+     "instability": 0.239
+    },
+    "after": {
+     "files": 63,
+     "nloc": 6525,
+     "findings": 7,
+     "urgent": 6,
+     "complexity_per_kloc": 227.7,
+     "bugfix_share": 0.426,
+     "in_cycle": true,
+     "instability": 0.283
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset-frontend",
+    "status": "both",
+    "before": {
+     "files": 8,
+     "nloc": 1172,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 46.1,
+     "bugfix_share": 0.22,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "after": {
+     "files": 10,
+     "nloc": 1603,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 49.9,
+     "bugfix_share": 0.172,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset-frontend/packages/superset-ui-core",
+    "status": "both",
+    "before": {
+     "files": 234,
+     "nloc": 10593,
+     "findings": 1,
+     "urgent": 1,
+     "complexity_per_kloc": 153.8,
+     "bugfix_share": 0.205,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "after": {
+     "files": 428,
+     "nloc": 23042,
+     "findings": 1,
+     "urgent": 1,
+     "complexity_per_kloc": 149.2,
+     "bugfix_share": 0.201,
+     "in_cycle": false,
+     "instability": 0.023
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset-frontend/plugins/legacy-plugin-chart-country-map",
+    "status": "both",
+    "before": {
+     "files": 7,
+     "nloc": 826,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 52.1,
+     "bugfix_share": 0.125,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 8,
+     "nloc": 866,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 60.0,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset-frontend/plugins/plugin-chart-echarts",
+    "status": "both",
+    "before": {
+     "files": 154,
+     "nloc": 18218,
+     "findings": 1,
+     "urgent": 1,
+     "complexity_per_kloc": 104.5,
+     "bugfix_share": 0.294,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 166,
+     "nloc": 21220,
+     "findings": 1,
+     "urgent": 1,
+     "complexity_per_kloc": 114.6,
+     "bugfix_share": 0.25,
+     "in_cycle": false,
+     "instability": 0.75
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset-frontend/plugins/plugin-chart-word-cloud",
+    "status": "both",
+    "before": {
+     "files": 9,
+     "nloc": 454,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 136.6,
+     "bugfix_share": 0.3,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 13,
+     "nloc": 913,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 201.5,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.75
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset/annotation_layers",
+    "status": "both",
+    "before": {
+     "files": 8,
+     "nloc": 564,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 78.0,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.857
+    },
+    "after": {
+     "files": 8,
+     "nloc": 564,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 78.0,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.857
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset/charts",
+    "status": "both",
+    "before": {
+     "files": 8,
+     "nloc": 2697,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 71.6,
+     "bugfix_share": 0.417,
+     "in_cycle": true,
+     "instability": 0.619
+    },
+    "after": {
+     "files": 8,
+     "nloc": 2937,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 84.1,
+     "bugfix_share": 0.25,
+     "in_cycle": true,
+     "instability": 0.591
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset/common",
+    "status": "both",
+    "before": {
+     "files": 15,
+     "nloc": 2143,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 177.8,
+     "bugfix_share": 0.533,
+     "in_cycle": true,
+     "instability": 0.429
+    },
+    "after": {
+     "files": 15,
+     "nloc": 2107,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 195.5,
+     "bugfix_share": 0.396,
+     "in_cycle": true,
+     "instability": 0.407
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset/dashboards",
+    "status": "both",
+    "before": {
+     "files": 11,
+     "nloc": 1706,
+     "findings": 4,
+     "urgent": 3,
+     "complexity_per_kloc": 92.0,
+     "bugfix_share": 0.48,
+     "in_cycle": true,
+     "instability": 0.583
+    },
+    "after": {
+     "files": 11,
+     "nloc": 1954,
+     "findings": 4,
+     "urgent": 2,
+     "complexity_per_kloc": 97.7,
+     "bugfix_share": 0.286,
+     "in_cycle": true,
+     "instability": 0.583
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset/views",
+    "status": "both",
+    "before": {
+     "files": 40,
+     "nloc": 3518,
+     "findings": 6,
+     "urgent": 4,
+     "complexity_per_kloc": 160.6,
+     "bugfix_share": 0.191,
+     "in_cycle": true,
+     "instability": 0.37
+    },
+    "after": {
+     "files": 51,
+     "nloc": 4049,
+     "findings": 6,
+     "urgent": 5,
+     "complexity_per_kloc": 163.3,
+     "bugfix_share": 0.2,
+     "in_cycle": true,
+     "instability": 0.388
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "superset/mcp_service",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 93,
+     "nloc": 14477,
+     "findings": 7,
+     "urgent": 2,
+     "complexity_per_kloc": 165.8,
+     "bugfix_share": 0.261,
+     "in_cycle": true,
+     "instability": 0.846
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "superset-frontend/plugins/plugin-chart-ag-grid-table",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 37,
+     "nloc": 5811,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 199.6,
+     "bugfix_share": 0.236,
+     "in_cycle": false,
+     "instability": 0.6
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "superset-frontend/src/chartCustomizations",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 28,
+     "nloc": 1095,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 119.6,
+     "bugfix_share": 0.033,
+     "in_cycle": true,
+     "instability": 0.833
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "superset-frontend/src/core",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 12,
+     "nloc": 1396,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 214.9,
+     "bugfix_share": 0.176,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "superset/themes",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 6,
+     "nloc": 620,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 183.9,
+     "bugfix_share": 0.125,
+     "in_cycle": true,
+     "instability": 0.6
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "superset-frontend/packages/superset-core",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 29,
+     "nloc": 1485,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 75.4,
+     "bugfix_share": 0.115,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "superset-frontend/playwright/components",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 22,
+     "nloc": 997,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 197.6,
+     "bugfix_share": 0.074,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "superset-frontend/playwright/helpers",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 6,
+     "nloc": 533,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 138.8,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   }
+  ]
+ }
+}

@@ -95,6 +95,7 @@ td:last-child { font-variant-numeric: tabular-nums; }
 
 @media (max-width: 1100px) { main { grid-template-columns: 1fr; grid-auto-rows: auto; overflow: auto; } #cy { min-height: 480px; } aside { max-height: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
 /* priority tiers + bug-type breakdown */
 .tier { display: inline-block; font: 600 11px var(--sans); padding: 1px 7px; border-radius: 4px; margin-right: 8px; vertical-align: 1px; }
 .tier.P1 { background: #C8322A; color: #fff; } .tier.P2 { background: #F3C9BF; color: #8E1F1F; } .tier.P3 { background: var(--rule); color: var(--muted); }
@@ -121,3 +122,63 @@ code { font: 12px var(--mono); background: var(--paper); padding: 1px 4px; borde
 .chg code.line { display: block; margin: 6px 0; padding: 4px 6px; white-space: pre-wrap; word-break: break-all; border-left: 3px solid var(--cut); }
 .chg p { margin: 4px 0 0; font-size: 13px; } .chg .uses { color: var(--muted); font-size: 12px; }
 .chg .uses a { font-family: var(--mono); color: var(--select); }
+
+
+/* detail header: compact, file names as links */
+.dhead { padding-bottom: 14px; border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
+.dmeta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.dmeta .tier { margin-right: 0; }
+.dmeta .kind { font-weight: 500; color: var(--ink); }
+.dhead h2 { font-size: 18px; line-height: 1.35; margin: 0 0 10px; }
+.pathlink { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--select) 55%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.pathlink:hover { color: var(--select); text-decoration-color: var(--select); }
+.filechips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.filechip { display: inline-flex; align-items: baseline; gap: 6px; max-width: 100%; padding: 4px 9px; border: 1px solid var(--rule); border-radius: 6px;
+            background: var(--surface); text-decoration: none; color: var(--ink); font-size: 12px; line-height: 1.4; }
+.filechip:hover { border-color: var(--select); background: var(--select-bg); }
+.filechip .fn { font: 500 12px var(--mono); white-space: nowrap; }
+.filechip .dir { color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.filechip .ext { width: 10px; height: 10px; color: var(--faint); flex: none; align-self: center; }
+.filechip:hover .ext { color: var(--select); }
+.filechips .more { font-size: 12px; color: var(--faint); align-self: center; }
+.sub .warn { color: var(--cut); }
+.explain { border-left: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; margin: 16px 0; }
+.explain .label { font-size: 11.5px; font-weight: 600; color: var(--muted); margin: 0 0 4px; }
+.explain .lead { font-size: 14px; line-height: 1.55; }
+.chg .where, .chg p { overflow-wrap: anywhere; }
+.infolder { font: 12px var(--mono); color: var(--faint); margin: -4px 0 10px; overflow-wrap: anywhere; }
+.chg .where { display: flex; align-items: baseline; gap: 2px 6px; flex-wrap: wrap; }
+.chg .where .fn { font: 500 12.5px var(--mono); color: var(--ink); }
+.chg .where b { font: 600 12.5px var(--mono); margin-left: -6px; }
+.chg .where .dir { font-size: 12px; color: var(--faint); }
+.chg .where .ext { width: 10px; height: 10px; color: var(--faint); align-self: center; }
+.chg .where:hover .fn, .chg .where:hover .ext { color: var(--select); }
+
+/* side-by-side module comparison */
+#compare { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--surface); }
+.cmphead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding: 16px 24px 12px; border-bottom: 1px solid var(--rule); }
+.cmphead h2 { margin: 0 0 4px; } .cmphead .hint { margin: 0; font-size: 12.5px; max-width: 70ch; }
+.cmpfilters { display: flex; gap: 4px; flex-wrap: wrap; }
+.cmpfilters button { font: 500 12px var(--sans); background: var(--surface); color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.cmpfilters button b { color: var(--ink); font-weight: 600; margin-left: 2px; }
+.cmpfilters button.on { border-color: var(--select); color: var(--select); background: var(--select-bg); }
+.cmpwrap { overflow: auto; flex: 1; }
+table.cmp { margin: 0; font-size: 13px; }
+table.cmp th { position: sticky; top: 0; background: var(--paper); text-align: left; font-weight: 600; font-size: 12px; color: var(--muted); padding: 8px 12px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+table.cmp td { padding: 8px 12px; width: auto; color: var(--ink); }
+table.cmp td:first-child { width: auto; }
+table.cmp tbody tr { cursor: pointer; } table.cmp tbody tr:hover { background: var(--paper); } table.cmp tbody tr.sel { background: var(--select-bg); }
+.cmp .mod { font: 12.5px var(--mono); max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cmp .was { color: var(--faint); } .cmp .arrow { color: var(--faint); margin: 0 5px; }
+td.worse, td.worse b, b.worse { color: var(--cut); } td.better, td.better b { color: #1F8A5B; }
+.verdict { display: inline-block; font: 600 11.5px var(--sans); padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.verdict.worse { background: #FBE5E1; color: #A32A22; } .verdict.better { background: #DDF2E7; color: #17704A; }
+.verdict.same { background: var(--paper); color: var(--muted); } .verdict.new, .verdict.removed { background: var(--select-bg); color: var(--select); }
+table.side th { text-align: right; font-size: 12px; color: var(--muted); padding: 4px 0; } table.side th:first-child { text-align: left; }
+table.side td:first-child { width: 46%; }
+[hidden] { display: none !important; }
+table.cmp th, table.cmp td { padding: 7px 8px; } table.cmp th:first-child, table.cmp td:first-child { padding-left: 24px; }
+table.cmp td { font-size: 12.5px; } .cmp .mod { max-width: 200px; } .cmp .arrow { margin: 0 3px; }
+.cmpback { font: 500 12px var(--sans); background: var(--surface); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 10px; cursor: pointer; margin-bottom: 10px; }
+.cmpback:hover { border-color: var(--ink); }

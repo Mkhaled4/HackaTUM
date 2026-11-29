@@ -1,5 +1,9 @@
-repos/
+configs/emerge/
 data/
-.venv/
+.DS_Store
 .env
+*.pyc
 __pycache__/
+.pytest_cache/
+repos/
+.venv/

@@ -10,6 +10,7 @@ Output: data/<repo>/progress.json"""
 import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
+from datetime import date
 from pathlib import Path
 import pandas as pd
 import yaml
@@ -115,6 +116,55 @@ def summary(label, d, sha, snap):
             "bugfix_share": m.get("bugfix_share"), "files": int(len(snap["metrics"]))}
 
 
+# ------------------------------------------------------------------ module comparison
+def module_stats(label, snap):
+    """Per module of one snapshot: size, complexity density, bug-fix share, cycle, findings (all + P1/P2)."""
+    mods = pd.read_csv(ROOT / "data" / label / "modules.csv", index_col="module")
+    tiers = tier_of(snap["report"])
+    found, urgent = Counter(), Counter()
+    for f in snap["findings"]:
+        for m in set(f["modules"]) or {"/".join(Path(p).parts[:-1]) for p in f["files"]}:
+            found[m] += 1
+            if tiers.get(f["id"]) in ("P1", "P2"):
+                urgent[m] += 1
+    out = {}
+    for m, r in mods.iterrows():
+        nloc = int(r["nloc"])
+        out[m] = {"files": int(r["files"]), "nloc": nloc, "findings": found[m], "urgent": urgent[m],
+                  "complexity_per_kloc": round(float(1000 * r["ccn_total"] / nloc), 1) if nloc else 0.0,
+                  "bugfix_share": round(float(r["bugfix_share"]), 3), "in_cycle": bool(r["cycle_group"] >= 0),
+                  "instability": round(float(r["instability"]), 3)}
+    return out
+
+def compare_modules(before, after, min_nloc=500):
+    """Side by side per module: each metric before -> after, and whether the module got better or worse.
+    A metric counts as changed only past a threshold, so noise does not flip the verdict."""
+    rows = []
+    for m in sorted(set(before) | set(after)):
+        a, b = before.get(m), after.get(m)
+        if max((a or {}).get("nloc", 0), (b or {}).get("nloc", 0)) < min_nloc:
+            continue
+        if not a or not b:
+            rows.append({"module": m, "status": "added" if b else "removed", "before": a, "after": b,
+                         "verdict": "new" if b else "removed", "score": 0, "signals": {}})
+            continue
+        sig = {}
+        d = b["findings"] - a["findings"]
+        sig["findings"] = int(d > 0) - int(d < 0)
+        rel = (b["complexity_per_kloc"] - a["complexity_per_kloc"]) / max(a["complexity_per_kloc"], 1)
+        sig["complexity_per_kloc"] = int(rel > 0.05) - int(rel < -0.05)
+        dbf = b["bugfix_share"] - a["bugfix_share"]
+        sig["bugfix_share"] = int(dbf > 0.03) - int(dbf < -0.03)
+        sig["in_cycle"] = int(b["in_cycle"]) - int(a["in_cycle"])
+        score = sum(sig.values())                       # > 0 worse, < 0 better
+        rows.append({"module": m, "status": "both", "before": a, "after": b, "signals": sig, "score": score,
+                     "verdict": "worse" if score > 0 else "better" if score < 0 else "same"})
+    order = {"worse": 0, "better": 1, "same": 2, "new": 3, "removed": 4}
+    rows.sort(key=lambda r: (order[r["verdict"]], -abs(r["score"]),
+                             -abs(((r["after"] or {}).get("findings", 0)) - ((r["before"] or {}).get("findings", 0))), r["module"]))
+    return rows
+
+
 # ------------------------------------------------------------------ validation
 def validate(snap, commits, start, end):
     """Flagged (P1/P2) files at `start` vs the rest: high-impact bug fixes in [start, end)."""
@@ -191,11 +241,19 @@ def main(name, quick=False, dates=None):
     val_label = next((lbl for lbl, d, _ in snaps if d == VALIDATE_AT), None)
     validation = validate(loaded[val_label], commits, VALIDATE_AT, "2026-03-01") if val_label else None
 
+    ba = {"before": next((t for t in timeline if t["date"] == "2025-03-01"), None),
+          "after": next((t for t in timeline if t["date"] == "2026-03-01"), timeline[-1] if timeline else None)}
+    module_compare = None
+    if ba["before"] and ba["after"] and ba["before"]["label"] != ba["after"]["label"]:
+        bl, al = ba["before"]["label"], ba["after"]["label"]
+        rows = compare_modules(module_stats(bl, loaded[bl]), module_stats(al, loaded[al]))
+        module_compare = {"before": ba["before"]["date"], "after": ba["after"]["date"],
+                          "counts": dict(Counter(r["verdict"] for r in rows)), "modules": rows}
+
     out = {"repo": name, "schema_version": 1, "history_months_per_snapshot": HISTORY_MONTHS,
            "matching": "findings are matched across snapshots by type + file names",
            "timeline": timeline, "steps": steps, "first_seen": first_seen, "validation": validation,
-           "before_after_ai": {"before": next((t for t in timeline if t["date"] == "2025-03-01"), None),
-                               "after": next((t for t in timeline if t["date"] == "2026-03-01"), timeline[-1] if timeline else None)}}
+           "before_after_ai": ba, "module_compare": module_compare}
     json.dump(out, open(ROOT / "data" / name / "progress.json", "w"), indent=1)
 
     print(f"{name}: {len(snaps)} snapshots")
@@ -203,6 +261,8 @@ def main(name, quick=False, dates=None):
         print(f"  {t['date']}  findings {t['findings']:4d}  P1 {t['p1']:3d}  files {t['files']}")
     for s in steps:
         print(f"  {s['from']} -> {s['to']}: +{s['new']} new, -{s['resolved']} resolved, {s['still_open']} still open")
+    if module_compare:
+        print(f"  modules {module_compare['before']} -> {module_compare['after']}: {module_compare['counts']}")
     if validation:
         v = validation
         print(f"  validation @ {v['at']}: flagged files ({v['flagged_share_of_files']:.0%} of files) got "

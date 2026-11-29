@@ -20,7 +20,7 @@ const LABELS = { nloc: "Lines of code", ccn_total: "Total complexity", ccn_max: 
   high_impact_bugs: "High-impact bug fixes", focused_commits: "Focused commits (30 files or fewer)", bug_types: "Bug fixes by type" };
 const BUG_COLORS = { security: "#8E1F1F", crash: "#C8322A", data: "#E07A3F", concurrency: "#C7741A",
   performance: "#6B5BD2", ui: "#2F8FB0", other: "#B9C1CB" };
-const TIER_TEXT = { P1: "Fix now: high-impact bugs with a structural cause", P2: "Plan: bug history and a structural cause",
+const TIER_TEXT = { P1: "Fix now: high-impact bugs with a structural cause", P2: "Plan: bug history and a structural cause or hotspot",
   P3: "Watch: structural smell, no bugs yet" };
 const tierTag = (t) => t ? `<span class="tier ${t}" title="${TIER_TEXT[t]}">${t}</span>` : "";
 function bugBar(bt) {
@@ -98,7 +98,7 @@ async function load(repo) {
   $("#summary p").textContent = `${meta.files.toLocaleString()} source files analysed at commit ${meta.head_sha.slice(0, 7)}` +
     (win ? `, ${report.quick_wins.length} quick wins available` : "") + ".";
   $("#detail").innerHTML = `<h2>How to read this</h2>
-    <p><b>Fix first</b> sorts problems into three tiers. <b>P1</b>: high-impact bugs (security, crash, data, concurrency) with a structural cause. <b>P2</b>: bug history with a structural cause. <b>P3</b>: structural smells without bugs yet.</p>
+    <p><b>Fix first</b> sorts problems into three tiers. <b>P1</b>: high-impact bugs (security, crash, data, concurrency) with a structural cause. <b>P2</b>: bug history with a structural cause or a hotspot. <b>P3</b>: structural smells without bugs yet.</p>
     <p><b>Quick wins</b> are cheap fixes: dependency cycles you can break by removing a handful of imports.</p>
     <p class="hint">Select an item or a module in the graph to see the evidence and the exact lines of code.</p>`;
 }
@@ -156,13 +156,14 @@ function renderProgressList(L) {
   const v = P.validation, rows = [];
   rows.push(`<li data-p="timeline"><div class="t">Findings over time</div><div class="sub"><span>${P.timeline.length} snapshots, ${month(P.timeline[0].date)} to ${month(P.timeline.at(-1).date)}</span></div></li>`);
   if (v) rows.push(`<li data-p="validation"><div class="t">Do the findings predict bugs?</div><div class="sub"><span>${Math.round(v.flagged_share_of_files * 100)}% of files flagged in ${month(v.at)} got ${Math.round(v.share_of_high_impact_bugs_in_flagged * 100)}% of the next year's high-impact bug fixes</span></div></li>`);
+  if (P.module_compare) rows.push(`<li data-p="compare"><div class="t">Compare parts of the code</div><div class="sub"><span class="minus">${P.module_compare.counts.worse || 0} worse</span><span class="plus">${P.module_compare.counts.better || 0} better</span><span>${month(P.module_compare.before)} vs ${month(P.module_compare.after)}</span></div></li>`);
   if (P.before_after_ai.before && P.before_after_ai.after) rows.push(`<li data-p="ai"><div class="t">Before and after March 2025</div><div class="sub"><span>${P.before_after_ai.before.findings} findings then, ${P.before_after_ai.after.findings} a year later</span></div></li>`);
   P.steps.forEach((st, i) => rows.push(`<li data-p="step" data-i="${i}"><div class="t">${month(st.from)} to ${month(st.to)}</div>
     <div class="sub"><span class="plus">${st.new} new</span><span class="minus">${st.resolved} resolved</span><span>${st.still_open} still open</span></div></li>`));
   L.innerHTML = rows.join("");
   L.querySelectorAll("li[data-p]").forEach((li) => (li.onclick = () => {
     L.querySelectorAll("li").forEach((x) => x.classList.toggle("sel", x === li));
-    ({ timeline: showTimeline, validation: showValidation, ai: showBeforeAfter })[li.dataset.p]?.() || (li.dataset.p === "step" && showStep(P.steps[+li.dataset.i]));
+    ({ timeline: showTimeline, validation: showValidation, ai: showBeforeAfter, compare: showCompare })[li.dataset.p]?.() || (li.dataset.p === "step" && showStep(P.steps[+li.dataset.i]));
   }));
 }
 
@@ -227,6 +228,73 @@ function showStep(st) {
     <h3>New</h3>${st.new_items.map((f) => item(f)).join("") || '<p class="hint">Nothing new.</p>'}`;
 }
 
+// ------------------------------------------------------------ module comparison (side by side)
+const VERDICT = { worse: "Worse", better: "Better", same: "Unchanged", new: "New", removed: "Removed" };
+function hideCompare() {
+  const c = $("#compare"); if (!c) return;
+  c.hidden = true; $("#cy").hidden = false; if ($("#legend")) $("#legend").hidden = false; if ($("#graphbar")) $("#graphbar").hidden = false;
+}
+function leaveCompare() {
+  overview();                                       // hides the table and redraws the module graph
+  document.querySelectorAll("#list li").forEach((x) => x.classList.remove("sel"));
+  $("#detail").innerHTML = '<p class="hint">Select an item on the left or a module in the graph.</p>';
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#compare") && !$("#compare").hidden) leaveCompare(); });
+function showCompare(filter = S.cmpFilter || "all") {
+  const C = S.progress.module_compare; S.cmpFilter = filter;
+  let box = $("#compare");
+  if (!box) { box = document.createElement("div"); box.id = "compare"; $("#cy").before(box); }
+  box.hidden = false; $("#cy").hidden = true; if ($("#legend")) $("#legend").hidden = true; if ($("#graphbar")) $("#graphbar").hidden = true;
+  const rows = C.modules.filter((r) => filter === "all" || r.verdict === filter || (filter === "moved" && (r.verdict === "new" || r.verdict === "removed")));
+  const cell = (r, key, fmt, lowerIsBetter = true) => {
+    const a = r.before?.[key], b = r.after?.[key];
+    if (a == null || b == null) return `<td class="num">${a != null ? fmt(a) : b != null ? fmt(b) : "–"}</td>`;
+    const sg = r.signals?.[key] || 0, cls = sg > 0 ? "worse" : sg < 0 ? "better" : "";
+    return `<td class="num ${cls}"><span class="was">${fmt(a)}</span><span class="arrow">→</span><b>${fmt(b)}</b></td>`;
+  };
+  const pct = (x) => Math.round(x * 100) + "%", n = (x) => (typeof x === "number" ? x.toLocaleString() : x);
+  const cyc = (x) => (x ? "yes" : "no");
+  box.innerHTML = `<div class="cmphead">
+      <div><button class="cmpback" id="cmpback">← Back to graph</button><h2>Parts of the code: ${month(C.before)} vs ${month(C.after)}</h2>
+      <p class="hint">Same method and 12-month window for both. Red = got worse, green = got better. A change counts only past a threshold (complexity ±5%, bug-fix share ±3 points).</p></div>
+      <div class="cmpfilters">${["all", "worse", "better", "same", "moved"].map((f) => `<button data-f="${f}" class="${f === filter ? "on" : ""}">${
+        { all: "All", worse: "Worse", better: "Better", same: "Unchanged", moved: "New / removed" }[f]} <b>${
+        f === "all" ? C.modules.length : f === "moved" ? (C.counts.new || 0) + (C.counts.removed || 0) : C.counts[f] || 0}</b></button>`).join("")}</div></div>
+    <div class="cmpwrap"><table class="cmp"><thead><tr><th>Module</th><th>Verdict</th><th class="num">Lines</th><th class="num">Findings</th>
+      <th class="num" title="Cyclomatic complexity per 1,000 lines">Complexity/kloc</th><th class="num" title="Share of commits that fix bugs">Bug-fix share</th></tr></thead>
+    <tbody>${rows.map((r, i) => `<tr data-i="${C.modules.indexOf(r)}">
+      <td class="mod" title="${esc(r.module)}">${esc(short(r.module, 2))}</td>
+      <td><span class="verdict ${r.verdict}">${VERDICT[r.verdict]}</span></td>
+      ${cell(r, "nloc", n)}${cell(r, "findings", n)}${cell(r, "complexity_per_kloc", n)}${cell(r, "bugfix_share", pct)}</tr>`).join("") || '<tr><td colspan="6" class="hint">Nothing in this group.</td></tr>'}</tbody></table></div>`;
+  box.querySelectorAll(".cmpfilters button").forEach((b) => (b.onclick = () => showCompare(b.dataset.f)));
+  $("#cmpback").onclick = leaveCompare;
+  box.querySelectorAll("tbody tr[data-i]").forEach((tr) => (tr.onclick = () => {
+    box.querySelectorAll("tbody tr").forEach((x) => x.classList.toggle("sel", x === tr));
+    showModuleCompare(C.modules[+tr.dataset.i], C);
+  }));
+  $("#detail").innerHTML = `<h2>How to read the comparison</h2>
+    <p>Each part of the code (module) is measured at both dates with the same method. A module is <b class="worse">worse</b> when more of its signals went up than down:</p>
+    <table><tr><td>Findings</td><td>any increase or decrease</td></tr><tr><td>Complexity / 1,000 lines</td><td>change over 5%</td></tr>
+    <tr><td>Commits fixing bugs</td><td>change over 3 points</td></tr><tr><td>In a cycle</td><td>entered or left a cycle</td></tr></table>
+    <p class="hint">Lines of code is shown for context only. Select a row to see that module side by side.</p>`;
+}
+function showModuleCompare(r, C) {
+  const a = r.before || {}, b = r.after || {};
+  const row = (label, key, fmt) => {
+    const sg = r.signals?.[key] || 0;
+    return `<tr><td>${label}</td><td class="num">${a[key] != null ? fmt(a[key]) : "–"}</td><td class="num ${sg > 0 ? "worse" : sg < 0 ? "better" : ""}">${b[key] != null ? fmt(b[key]) : "–"}</td></tr>`;
+  };
+  const pct = (x) => Math.round(x * 100) + "%", n = (x) => x.toLocaleString(), cyc = (x) => (x ? "yes" : "no");
+  $("#detail").innerHTML = `<div class="dhead"><div class="dmeta"><span class="verdict ${r.verdict}">${VERDICT[r.verdict]}</span></div>
+      <h2>${esc(short(r.module, 2))}</h2><p class="infolder">${esc(r.module)}</p></div>
+    <table class="side"><tr><th></th><th class="num">${month(C.before)}</th><th class="num">${month(C.after)}</th></tr>
+      ${row("Files", "files", n)}${row("Lines of code", "nloc", n)}${row("Findings", "findings", n)}${row("Of which P1/P2", "urgent", n)}
+      ${row("Complexity / 1,000 lines", "complexity_per_kloc", n)}${row("Commits fixing bugs", "bugfix_share", pct)}
+      ${row("In a cycle", "in_cycle", cyc)}${row("Instability", "instability", (x) => x.toFixed(2))}</table>
+    ${S.sections[r.module] ? `<p><a href="#" id="tomod">Open this module in the graph</a></p>` : ""}`;
+  $("#tomod")?.addEventListener("click", (e) => { e.preventDefault(); showSection(r.module); });
+}
+
 // ------------------------------------------------------------ graph
 const STYLE = [
   { selector: "node", style: { "background-color": "data(color)", width: "data(size)", height: "data(size)",
@@ -256,6 +324,7 @@ function draw(elements, layout) {
 }
 
 function overview() {
+  hideCompare();
   $("#mode").textContent = "Module overview"; $("#back").hidden = true;
   const strong = $("#strong").checked;
   const mods = S.report.sections;
@@ -284,6 +353,7 @@ function highlightModules(mods) {
 
 // file-level view for findings that name concrete files (cycles, violations, coupling)
 function fileView(f) {
+  hideCompare();
   const files = new Set(f.files);
   const cutEdges = new Set((f.evidence.cut_these || f.evidence.examples || []).map((s) => s.replace(" -> ", ">")));
   const node = (id) => ({ data: { id, label: short(id), size: 16, color: "#FFFFFF" }, classes: "file" });
@@ -325,19 +395,50 @@ function lineURL(path, a, b) { return `${S.meta.web_url}/blob/${S.meta.head_sha}
 function changeList(locs) {
   if (!locs || !locs.length) return '<p class="hint">Module-level finding: no single line to change.</p>';
   return locs.map((l) => `<div class="chg">
-    <a class="where" target="_blank" rel="noopener" href="${lineURL(l.path, l.start, l.end)}">${esc(short(l.path, 3))}${l.start > 1 ? `<b>:${l.start}${l.end > l.start ? "–" + l.end : ""}</b>` : ""}</a>
+    <a class="where" target="_blank" rel="noopener" title="${esc(l.path)}" href="${lineURL(l.path, l.start, l.end)}"><span class="fn">${esc(short(l.path, 1))}</span>${l.start > 1 ? `<b>:${l.start}${l.end > l.start ? "–" + l.end : ""}</b>` : ""}<span class="dir">${esc(l.path.split("/").slice(-3, -1).join("/"))}</span>${EXT}</a>
     ${l.code ? `<code class="line">${esc(l.code)}</code>` : ""}
     <p>${esc(l.action || l.why)}</p>
     ${l.uses && l.uses.length ? `<p class="uses">Also rewrite the uses on line${l.uses.length > 1 ? "s" : ""} ${l.uses.map((u) => `<a target="_blank" rel="noopener" href="${lineURL(l.path, u, u)}">${u}</a>`).join(", ")}</p>` : ""}
   </div>`).join("");
 }
 
-function explanationBox(ex) {
+// file paths in a text -> links to the file on GitHub (longest match first: "charts/api.py" before "api.py")
+function linkPaths(text, files) {
+  const html = esc(text), keys = {};
+  for (const p of files || []) for (const k of [p, short(p, 3), short(p, 2), short(p, 1)]) keys[k] ??= p;
+  const ks = Object.keys(keys).sort((a, b) => b.length - a.length);
+  if (!ks.length) return html;
+  const rx = new RegExp(`(?<![\\w/.-])(${ks.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\w/-])`, "g");
+  return html.replace(rx, (m) => `<a class="pathlink" target="_blank" rel="noopener" title="${esc(keys[m])}" href="${S.meta.web_url}/blob/${S.meta.head_sha}/${keys[m]}">${esc(short(keys[m], 1))}</a>`);
+}
+
+// compact header: tier + category, headline with linked file names, file chips (name + folder), dimensions
+const EXT = '<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h-2v7h7v-2M7 2.5h2.5V5M9.5 2.5 5.5 6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+function fileChips(files, max = 3) {
+  if (!files.length) return "";
+  if (files.length === 1) {
+    const dirs = files[0].split("/").slice(0, -1);
+    return `<p class="infolder" title="${esc(files[0])}">in ${dirs.length > 3 ? "…/" : ""}${esc(dirs.slice(-3).join("/") || "repository root")}</p>`;
+  }
+  const chip = (p) => `<a class="filechip" target="_blank" rel="noopener" title="${esc(p)}" href="${S.meta.web_url}/blob/${S.meta.head_sha}/${p}">
+    <span class="fn">${esc(short(p, 1))}</span><span class="dir">${esc(p.split("/").slice(-3, -1).join("/"))}</span>${EXT}</a>`;
+  return `<div class="filechips">${files.slice(0, max).map(chip).join("")}${files.length > max ? `<span class="more">+${files.length - max} more</span>` : ""}</div>`;
+}
+function detailHeader({ title, files, tier, kind, dims, extra }) {
+  return `<div class="dhead">
+    <div class="dmeta">${tier ? tierTag(tier) + `<span>${esc(TIER_TEXT[tier] || "")}</span>` : ""}${kind ? `<span class="kind">${esc(kind)}</span>` : ""}</div>
+    <h2>${linkPaths(title, files)}</h2>
+    ${fileChips(files)}
+    <div class="sub">${(dims || []).map(dimTag).join("")}${extra || ""}</div>
+  </div>`;
+}
+
+function explanationBox(ex, files) {
   if (!ex) return "";
   const ai = ex.source && ex.source.startsWith("llm");
-  return `<div class="explain"><p class="lead">${esc(ex.judgement)}</p>
-    ${ex.why_it_matters ? `<p><b>Why it matters.</b> ${esc(ex.why_it_matters)}</p>` : ""}
-    ${ex.suggested_action ? `<p><b>Next step.</b> ${esc(ex.suggested_action)}</p>` : ""}
+  return `<div class="explain"><p class="label">Summary</p><p class="lead">${linkPaths(ex.judgement, files)}</p>
+    ${ex.why_it_matters ? `<p><b>Why it matters.</b> ${linkPaths(ex.why_it_matters, files)}</p>` : ""}
+    ${ex.suggested_action ? `<p><b>Next step.</b> ${linkPaths(ex.suggested_action, files)}</p>` : ""}
     <p class="src">${ai ? "Written by " + esc(ex.source.slice(4)) + " from the evidence below" : "Summary generated without a language model"}</p></div>`;
 }
 
@@ -348,26 +449,26 @@ function evidenceTable(ev) {
 
 function showItem(it) {
   const fs = it.findings;
-  $("#detail").innerHTML = `<h2>${esc(it.title)}</h2>
-    <div class="sub">${tierTag(it.tier)}<span>${TIER_TEXT[it.tier] || ""}</span></div>
-    <div class="sub">${it.dimensions.map(dimTag).join("")}${it.hard_to_fix ? "<span>risky to change: single owner or few tests</span>" : ""}</div>
-    ${explanationBox(it.explanation)}
+  const itFiles = [...new Set([...(it.files || []), ...fs.flatMap((f) => f.files || []), ...(it.locations || []).map((l) => l.path)])];
+  $("#detail").innerHTML = `${detailHeader({ title: it.title, files: itFiles, tier: it.tier, dims: it.dimensions,
+      extra: it.hard_to_fix ? '<span class="warn">Risky to change: single owner or few tests</span>' : "" })}
+    ${explanationBox(it.explanation, itFiles)}
+    <h3>What to change</h3>${changeList(it.locations.slice(0, 10))}
     <h3>Bug fixes by type</h3>${bugBar(it.bug_types)}
     ${bugCommits(it.bug_commits)}
-    <h3>Evidence</h3>${fs.map((f) => `<div class="ev"><b>${typeName(f.type)}</b>${evidenceTable(f.evidence)}</div>`).join("")}
-    <h3>What to change</h3>${changeList(it.locations.slice(0, 10))}`;
+    <h3>Evidence</h3>${fs.map((f) => `<div class="ev"><b>${typeName(f.type)}</b>${evidenceTable(f.evidence)}</div>`).join("")}`;
   const multi = fs.find((f) => ["cycle", "violation", "hidden_coupling", "unstable_dependency"].includes(f.type) && f.files.length);
   multi ? fileView(multi) : highlightModules(it.modules);
 }
 
 function showFinding(f) {
-  $("#detail").innerHTML = `<h2>${esc(f.title)}</h2>
-    <div class="sub">${dimTag(DIM_OF[f.type])}<span>${typeName(f.type)}</span></div>
+  const fFiles = [...new Set([...(f.files || []), ...(f.locations || []).map((l) => l.path)])];
+  $("#detail").innerHTML = `${detailHeader({ title: f.title, files: fFiles, kind: typeName(f.type), dims: [DIM_OF[f.type]] })}
     <div class="sev"><div class="bar"><div style="width:${f.severity * 100}%"></div></div>severity ${f.severity}</div>
-    ${explanationBox(f.explanation)}
+    ${explanationBox(f.explanation, fFiles)}
+    <h3>What to change</h3>${changeList(f.locations)}
     <h3>Evidence</h3>${evidenceTable(f.evidence)}
-    ${(f.evidence.cut_these || f.evidence.examples) ? `<h3>Imports to remove</h3><div class="imports">${(f.evidence.cut_these || f.evidence.examples).map((e) => `<div>${esc(e.split(" -> ").map((p) => short(p)).join(" imports "))}</div>`).join("")}</div>` : ""}
-    <h3>What to change</h3>${changeList(f.locations)}`;
+    ${(f.evidence.cut_these || f.evidence.examples) ? `<h3>Imports to remove</h3><div class="imports">${(f.evidence.cut_these || f.evidence.examples).map((e) => `<div>${esc(e.split(" -> ").map((p) => short(p)).join(" imports "))}</div>`).join("")}</div>` : ""}`;
   (["cycle", "violation", "hidden_coupling", "unstable_dependency"].includes(f.type) && f.files.length) ? fileView(f) : highlightModules(f.modules);
 }
 
