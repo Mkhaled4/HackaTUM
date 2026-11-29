@@ -1,0 +1,160 @@
+{
+ "repo": "artemis",
+ "base": "1bb1f31906ab0134e5174f7f1700d5fef691504d",
+ "challenges": {
+  "7c3a2ace6b": {
+   "status": "solved",
+   "removed": 1,
+   "total": 1,
+   "imports": [
+    {
+     "source": "src/main/webapp/app/foundation/types/sidebar.ts",
+     "target": "src/main/webapp/app/exam/shared/entities/student-exam.model.ts",
+     "state": "removed",
+     "note": "import removed",
+     "line_before": 7,
+     "line_now": null,
+     "code_now": null
+    }
+   ],
+   "warnings": [],
+   "title": "app/foundation and app/exam depend on each other",
+   "branch": "demo-fixed",
+   "commit": "578855f686e79268f436f087535bfa564d53e02b",
+   "checked_at": "2026-11-29T08:13:34+00:00"
+  },
+  "1d39d54227": {
+   "status": "open",
+   "removed": 0,
+   "total": 1,
+   "imports": [
+    {
+     "source": "src/main/webapp/app/foundation/service/base-api-http.service.ts",
+     "target": "src/main/webapp/app/admin/metrics/metrics.model.ts",
+     "state": "present",
+     "note": "still imported",
+     "line_before": 1,
+     "line_now": 1,
+     "code_now": "import { HttpMethod } from 'app/admin/metrics/metrics.model';"
+    }
+   ],
+   "warnings": [],
+   "title": "app/foundation and app/admin depend on each other",
+   "branch": "demo-fixed",
+   "commit": "578855f686e79268f436f087535bfa564d53e02b",
+   "checked_at": "2026-11-29T08:13:34+00:00"
+  },
+  "ddfc8285fe": {
+   "status": "open",
+   "removed": 0,
+   "total": 2,
+   "imports": [
+    {
+     "source": "src/main/webapp/app/foundation/util/course.util.ts",
+     "target": "src/main/webapp/app/course/shared/entities/course.model.ts",
+     "state": "present",
+     "note": "still imported",
+     "line_before": 1,
+     "line_now": 1,
+     "code_now": "import { Course } from 'app/course/shared/entities/course.model';"
+    },
+    {
+     "source": "src/main/webapp/app/foundation/util/utils.ts",
+     "target": "src/main/webapp/app/course/shared/entities/course.model.ts",
+     "state": "present",
+     "note": "still imported",
+     "line_before": 4,
+     "line_now": 4,
+     "code_now": "import { Course } from 'app/course/shared/entities/course.model';"
+    }
+   ],
+   "warnings": [],
+   "title": "app/foundation and app/course depend on each other",
+   "branch": "demo-fixed",
+   "commit": "578855f686e79268f436f087535bfa564d53e02b",
+   "checked_at": "2026-11-29T08:13:34+00:00"
+  },
+  "0941bf4ca4": {
+   "status": "open",
+   "removed": 0,
+   "total": 2,
+   "imports": [
+    {
+     "source": "src/main/webapp/app/foundation/service/file.service.ts",
+     "target": "src/main/webapp/app/programming/shared/entities/programming-exercise.model.ts",
+     "state": "present",
+     "note": "still imported",
+     "line_before": 6,
+     "line_now": 6,
+     "code_now": "import { ProgrammingLanguage, ProjectType } from 'app/programming/shared/entities/programming-exercise.model';"
+    },
+    {
+     "source": "src/main/webapp/app/foundation/util/navigation.utils.ts",
+     "target": "src/main/webapp/app/programming/shared/code-editor/model/code-editor.model.ts",
+     "state": "present",
+     "note": "still imported",
+     "line_before": 6,
+     "line_now": 6,
+     "code_now": "import { RepositoryType } from 'app/programming/shared/code-editor/model/code-editor.model';"
+    }
+   ],
+   "warnings": [],
+   "title": "app/foundation and app/programming depend on each other",
+   "branch": "demo-fixed",
+   "commit": "578855f686e79268f436f087535bfa564d53e02b",
+   "checked_at": "2026-11-29T08:13:34+00:00"
+  },
+  "d07530a05e": {
+   "status": "open",
+   "removed": 0,
+   "total": 4,
+   "imports": [
+    {
+     "source": "src/main/java/de/tum/cit/aet/artemis/core/config/AgentProgrammingTimelinePatchDeserializer.java",
+     "target": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/AssessmentType.java",
+     "state": "present",
+     "note": "still imported",
+     "line_before": 12,
+     "line_now": 12,
+     "code_now": "import de.tum.cit.aet.artemis.assessment.domain.AssessmentType;"
+    },
+    {
+     "source": "src/main/java/de/tum/cit/aet/artemis/core/config/StaticCodeAnalysisConfigurer.java",
+     "target": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/CategoryState.java",
+     "state": "present",
+     "note": "still imported",
+     "line_before": 8,
+     "line_now": 8,
+     "code_now": "import de.tum.cit.aet.artemis.assessment.domain.CategoryState;"
+    },
+    {
+     "source": "src/main/java/de/tum/cit/aet/artemis/core/service/AuthorizationCheckService.java",
+     "target": "src/main/java/de/tum/cit/aet/artemis/assessment/domain/Result.java",
+     "state": "present",
+     "note": "still imported",
+     "line_before": 26,
+     "line_now": 26,
+     "code_now": "import de.tum.cit.aet.artemis.assessment.domain.Result;"
+    },
+    {
+     "source": "src/main/java/de/tum/cit/aet/artemis/core/service/messaging/InstanceMessageReceiveService.java",
+     "target": "src/main/java/de/tum/cit/aet/artemis/assessment/service/ParticipantScoreScheduleService.java",
+     "state": "present",
+     "note": "still imported",
+     "line_before": 18,
+     "line_now": 18,
+     "code_now": "import de.tum.cit.aet.artemis.assessment.service.ParticipantScoreScheduleService;"
+    }
+   ],
+   "warnings": [],
+   "title": "artemis/core and artemis/assessment depend on each other",
+   "branch": "demo-fixed",
+   "commit": "578855f686e79268f436f087535bfa564d53e02b",
+   "checked_at": "2026-11-29T08:13:34+00:00"
+  }
+ },
+ "solved": [
+  "7c3a2ace6b"
+ ],
+ "total": 5
+}
