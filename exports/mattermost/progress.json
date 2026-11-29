@@ -1,0 +1,5162 @@
+{
+ "repo": "mattermost",
+ "schema_version": 1,
+ "history_months_per_snapshot": 12,
+ "matching": "findings are matched across snapshots by type + file names",
+ "timeline": [
+  {
+   "label": "mattermost@2024-03",
+   "date": "2024-03-01",
+   "sha": "75e32051c4be157511dc15ccce6a9d89325d206e",
+   "findings": 97,
+   "by_type": {
+    "cycle": 23,
+    "god_file": 20,
+    "hidden_coupling": 10,
+    "hotspot": 20,
+    "hub": 16,
+    "knowledge_risk": 3,
+    "unstable_dependency": 5
+   },
+   "tiers": {
+    "P1": 0,
+    "P2": 44,
+    "P3": 38
+   },
+   "p1": 0,
+   "bugfix_share": 0.125,
+   "files": 3276
+  },
+  {
+   "label": "mattermost@2024-09",
+   "date": "2024-09-01",
+   "sha": "eb5c746a2475adfa4389ebc5200f9d92eba4667e",
+   "findings": 90,
+   "by_type": {
+    "cycle": 23,
+    "god_file": 20,
+    "hidden_coupling": 7,
+    "hotspot": 20,
+    "hub": 16,
+    "unstable_dependency": 4
+   },
+   "tiers": {
+    "P1": 1,
+    "P2": 45,
+    "P3": 28
+   },
+   "p1": 1,
+   "bugfix_share": 0.11,
+   "files": 3280
+  },
+  {
+   "label": "mattermost@2025-03",
+   "date": "2025-03-01",
+   "sha": "7ab585e1324cf5e174e76a432e6099f41c58e9fc",
+   "findings": 90,
+   "by_type": {
+    "cycle": 23,
+    "god_file": 20,
+    "hidden_coupling": 6,
+    "hotspot": 20,
+    "hub": 17,
+    "knowledge_risk": 1,
+    "unstable_dependency": 3
+   },
+   "tiers": {
+    "P1": 0,
+    "P2": 43,
+    "P3": 32
+   },
+   "p1": 0,
+   "bugfix_share": 0.192,
+   "files": 3448
+  },
+  {
+   "label": "mattermost@2025-09",
+   "date": "2025-09-01",
+   "sha": "f56d02406c36618268b413f71a0183b157de9944",
+   "findings": 95,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 20,
+    "hidden_coupling": 9,
+    "hotspot": 20,
+    "hub": 19,
+    "knowledge_risk": 1,
+    "unstable_dependency": 4
+   },
+   "tiers": {
+    "P1": 0,
+    "P2": 44,
+    "P3": 38
+   },
+   "p1": 0,
+   "bugfix_share": 0.193,
+   "files": 3587
+  },
+  {
+   "label": "mattermost@2026-03",
+   "date": "2026-03-01",
+   "sha": "e6cd18c90be8638efb7f3b28268b50d0eb4f7a1e",
+   "findings": 95,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 20,
+    "hidden_coupling": 7,
+    "hotspot": 20,
+    "hub": 19,
+    "knowledge_risk": 2,
+    "unstable_dependency": 3,
+    "violation": 2
+   },
+   "tiers": {
+    "P1": 1,
+    "P2": 38,
+    "P3": 42
+   },
+   "p1": 1,
+   "bugfix_share": 0.127,
+   "files": 3786
+  },
+  {
+   "label": "mattermost@now",
+   "date": "2026-11-27",
+   "sha": "bb899772282ba447d6c96b6c49045ca0f7ffba21",
+   "findings": 101,
+   "by_type": {
+    "cycle": 23,
+    "god_file": 20,
+    "hidden_coupling": 10,
+    "hotspot": 20,
+    "hub": 20,
+    "knowledge_risk": 3,
+    "unstable_dependency": 4,
+    "violation": 1
+   },
+   "tiers": {
+    "P1": 2,
+    "P2": 39,
+    "P3": 45
+   },
+   "p1": 2,
+   "bugfix_share": 0.151,
+   "files": 4514
+  }
+ ],
+ "steps": [
+  {
+   "from": "2024-03-01",
+   "to": "2024-09-01",
+   "new": 12,
+   "resolved": 17,
+   "still_open": 72,
+   "new_items": [
+    {
+     "type": "cycle",
+     "title": "components/widgets and src/components depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "types/store and src/utils depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "components/markdown and components/post_view depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "4 modules form one dependency tangle"
+    },
+    {
+     "type": "god_file",
+     "title": "metrics/metrics.go is very large (1622 lines)"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "app/metrics.go and metrics/metrics.go change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "api4/system.go and opentracing/opentracing_layer.go change together without an import"
+    },
+    {
+     "type": "hotspot",
+     "title": "app/import_functions.go changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "admin_console/admin_definition.tsx changes often and is complex"
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module components/common depends on less stable modules"
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module src/components depends on less stable modules"
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module src/actions depends on less stable modules"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "cycle",
+     "title": "components/common and components/self_hosted_purchases depend on each other",
+     "changed_by": [
+      {
+       "name": "M-ZubairAhmed",
+       "commits": 10
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 6
+      },
+      {
+       "name": "Nick Misasi",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "components/widgets and src/components depend on each other",
+     "changed_by": [
+      {
+       "name": "M-ZubairAhmed",
+       "commits": 3
+      },
+      {
+       "name": "Rita Anene",
+       "commits": 3
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "platform/services and channels/jobs depend on each other",
+     "changed_by": []
+    },
+    {
+     "type": "cycle",
+     "title": "3 modules form one dependency tangle",
+     "changed_by": []
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "overage_users_banner/index.tsx and overage_users_banner_notice/index.tsx change together without an import",
+     "changed_by": [
+      {
+       "name": "M-ZubairAhmed",
+       "commits": 10
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 6
+      },
+      {
+       "name": "Nick Misasi",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "actions/channel_actions.ts and actions/index.ts change together without an import",
+     "changed_by": [
+      {
+       "name": "Harrison Healey",
+       "commits": 11
+      },
+      {
+       "name": "M-ZubairAhmed",
+       "commits": 10
+      },
+      {
+       "name": "Daniel Espino Garc\u00eda",
+       "commits": 7
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "constants/permissions.ts and utils/constants.tsx change together without an import",
+     "changed_by": [
+      {
+       "name": "Harrison Healey",
+       "commits": 4
+      },
+      {
+       "name": "M-ZubairAhmed",
+       "commits": 3
+      },
+      {
+       "name": "Jes\u00fas Espino",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "enterprise_edition/enterprise_edition_left_panel.tsx and self_hosted_expansion_modal/index.tsx change together without an import",
+     "changed_by": [
+      {
+       "name": "M-ZubairAhmed",
+       "commits": 10
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 6
+      },
+      {
+       "name": "Nick Misasi",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "model/client4.go and src/client4.ts change together without an import",
+     "changed_by": [
+      {
+       "name": "Harshil Sharma",
+       "commits": 4
+      },
+      {
+       "name": "Miguel de la Cruz",
+       "commits": 2
+      },
+      {
+       "name": "Ben Cooke",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "sqlstore/user_store.go changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Devin Binnie",
+       "commits": 2
+      },
+      {
+       "name": "Agniva De Sarker",
+       "commits": 1
+      },
+      {
+       "name": "Scott Bishel",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "app/file.go changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Devin Binnie",
+       "commits": 1
+      },
+      {
+       "name": "enzowritescode",
+       "commits": 1
+      },
+      {
+       "name": "Ben Schumacher",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "overage_users_banner_notice/index.tsx is mostly maintained by one person",
+     "changed_by": [
+      {
+       "name": "M-ZubairAhmed",
+       "commits": 10
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 6
+      },
+      {
+       "name": "Nick Misasi",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "enterprise_edition/enterprise_edition_left_panel.tsx is mostly maintained by one person",
+     "changed_by": [
+      {
+       "name": "Nick Misasi",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module components/common depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Daniel Espino Garc\u00eda",
+       "commits": 1
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 1
+      },
+      {
+       "name": "Nick Misasi",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module src/components depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "M-ZubairAhmed",
+       "commits": 1
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 1
+      },
+      {
+       "name": "Asaad Mahmood",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module src/actions depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Daniel Espino Garc\u00eda",
+       "commits": 3
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 2
+      },
+      {
+       "name": "Caleb Roseland",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module components/widgets depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Nick Misasi",
+       "commits": 2
+      },
+      {
+       "name": "Rita Anene",
+       "commits": 1
+      },
+      {
+       "name": "M-ZubairAhmed",
+       "commits": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2024-09-01",
+   "to": "2025-03-01",
+   "new": 9,
+   "resolved": 11,
+   "still_open": 73,
+   "new_items": [
+    {
+     "type": "cycle",
+     "title": "src/utils and src/selectors depend on each other"
+    },
+    {
+     "type": "god_file",
+     "title": "opensearch/opensearch.go is very large (1682 lines)"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "app/metrics.go and performance_telemetry/reporter.ts change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "config/client.go and admin_console/admin_definition.tsx change together without an import"
+    },
+    {
+     "type": "hotspot",
+     "title": "sqlstore/user_store.go changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "entities/channels.ts changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "app/file.go changes often and is complex"
+    },
+    {
+     "type": "hub",
+     "title": "store/plugins.ts is a dependency hub"
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "performance_telemetry/reporter.ts is mostly maintained by one person"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "cycle",
+     "title": "src/utils and src/selectors depend on each other",
+     "changed_by": [
+      {
+       "name": "Harrison Healey",
+       "commits": 5
+      },
+      {
+       "name": "Daniel Espino Garc\u00eda",
+       "commits": 3
+      },
+      {
+       "name": "M-ZubairAhmed",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "opentracing/opentracing_layer.go is very large (15222 lines)",
+     "changed_by": [
+      {
+       "name": "Ben Schumacher",
+       "commits": 4
+      },
+      {
+       "name": "Agniva De Sarker",
+       "commits": 3
+      },
+      {
+       "name": "Miguel de la Cruz",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "advanced_create_comment/advanced_create_comment.tsx and advanced_create_post/advanced_create_post.tsx change together without an import",
+     "changed_by": []
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "api4/system.go and opentracing/opentracing_layer.go change together without an import",
+     "changed_by": [
+      {
+       "name": "Ben Schumacher",
+       "commits": 5
+      },
+      {
+       "name": "Agniva De Sarker",
+       "commits": 3
+      },
+      {
+       "name": "Miguel de la Cruz",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "telemetry/telemetry.go and src/config.ts change together without an import",
+     "changed_by": [
+      {
+       "name": "Saturnino Abril",
+       "commits": 4
+      },
+      {
+       "name": "Guillermo Vay\u00e1",
+       "commits": 4
+      },
+      {
+       "name": "Miguel de la Cruz",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "api4/user.go and opentracing/opentracing_layer.go change together without an import",
+     "changed_by": [
+      {
+       "name": "Agniva De Sarker",
+       "commits": 6
+      },
+      {
+       "name": "Ben Schumacher",
+       "commits": 6
+      },
+      {
+       "name": "Harshil Sharma",
+       "commits": 4
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "opentracing/opentracing_layer.go changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Ben Schumacher",
+       "commits": 4
+      },
+      {
+       "name": "Agniva De Sarker",
+       "commits": 3
+      },
+      {
+       "name": "Miguel de la Cruz",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "app/plugin_api.go changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Harshil Sharma",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "app/team.go changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Scott Bishel",
+       "commits": 2
+      },
+      {
+       "name": "Ben Schumacher",
+       "commits": 2
+      },
+      {
+       "name": "Jes\u00fas Espino",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "plugin/client_rpc_generated.go changes often and is complex",
+     "changed_by": []
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module src/actions depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Harrison Healey",
+       "commits": 3
+      },
+      {
+       "name": "Daniel Espino Garc\u00eda",
+       "commits": 1
+      },
+      {
+       "name": "Arya Khochare",
+       "commits": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2025-03-01",
+   "to": "2025-09-01",
+   "new": 14,
+   "resolved": 9,
+   "still_open": 73,
+   "new_items": [
+    {
+     "type": "cycle",
+     "title": "src/utils and components/widgets depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "components/advanced_text_editor and components/drafts depend on each other"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "model/config.go and admin_console/admin_definition.tsx change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "profile_popover/profile_popover_custom_attributes.tsx and general/user_settings_general.tsx change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "properties/property_value.go and sqlstore/property_value_store.go change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "properties/property_field.go and sqlstore/property_field_store.go change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "actions/users.ts and src/client4.ts change together without an import"
+    },
+    {
+     "type": "hotspot",
+     "title": "api4/team.go changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "api4/apitestlib.go changes often and is complex"
+    },
+    {
+     "type": "hub",
+     "title": "admin_console/schema_admin_settings.tsx is a dependency hub"
+    },
+    {
+     "type": "hub",
+     "title": "utils/channel_utils.tsx is a dependency hub"
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "platform/web_hub.go is mostly maintained by one person"
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module components/common depends on less stable modules"
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module components/widgets depends on less stable modules"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "cycle",
+     "title": "components/common and components/pricing_modal depend on each other",
+     "changed_by": [
+      {
+       "name": "Nick Misasi",
+       "commits": 6
+      },
+      {
+       "name": "Devin Binnie",
+       "commits": 4
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "components/announcement_bar and components/admin_console depend on each other",
+     "changed_by": [
+      {
+       "name": "Nick Misasi",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "3 modules form one dependency tangle",
+     "changed_by": []
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "app/metrics.go and performance_telemetry/reporter.ts change together without an import",
+     "changed_by": [
+      {
+       "name": "Agniva De Sarker",
+       "commits": 3
+      },
+      {
+       "name": "Ibrahim Serdar Acikgoz",
+       "commits": 2
+      },
+      {
+       "name": "M-ZubairAhmed",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "admin_console/admin_definition.tsx changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Ibrahim Serdar Acikgoz",
+       "commits": 4
+      },
+      {
+       "name": "Nick Misasi",
+       "commits": 2
+      },
+      {
+       "name": "Jesse Hallam",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "entities/channels.ts changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Devin Binnie",
+       "commits": 3
+      },
+      {
+       "name": "Pablo V\u00e9lez",
+       "commits": 2
+      },
+      {
+       "name": "Saturn Abril",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "utils/utils.tsx changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Harrison Healey",
+       "commits": 2
+      },
+      {
+       "name": "Miguel de la Cruz",
+       "commits": 1
+      },
+      {
+       "name": "Daniel Espino Garc\u00eda",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "performance_telemetry/reporter.ts is mostly maintained by one person",
+     "changed_by": [
+      {
+       "name": "M-ZubairAhmed",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module components/common depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Harrison Healey",
+       "commits": 1
+      },
+      {
+       "name": "Nick Misasi",
+       "commits": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2025-09-01",
+   "to": "2026-03-01",
+   "new": 21,
+   "resolved": 21,
+   "still_open": 66,
+   "new_items": [
+    {
+     "type": "cycle",
+     "title": "15 modules form one dependency tangle"
+    },
+    {
+     "type": "cycle",
+     "title": "src/utils and src/actions depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "public/model and channels/app depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "components/post_view and components/post depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/utils and src/selectors depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "channels/store and channels/app depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "components/common and components/widgets depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "types/store and src/utils depend on each other"
+    },
+    {
+     "type": "god_file",
+     "title": "actions/websocket_actions.ts is very large (1734 lines)"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "permissions_tree/permissions_tree.tsx and utils/constants.tsx change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "telemetry/telemetry.go and src/config.ts change together without an import"
+    },
+    {
+     "type": "hotspot",
+     "title": "app/plugin_api.go changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "utils/utils.tsx changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "app/oauth.go changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "app/content_flagging.go changes often and is complex"
+    },
+    {
+     "type": "hub",
+     "title": "actions/threads.ts is a dependency hub"
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "channel_settings_modal/channel_settings_access_rules_tab.tsx is mostly maintained by one person"
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "app/content_flagging.go is mostly maintained by one person"
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module components/common depends on less stable modules"
+    },
+    {
+     "type": "violation",
+     "title": "Public model depends on server internals (1 imports)"
+    },
+    {
+     "type": "violation",
+     "title": "Store layer depends on app/API layer (1 imports)"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "cycle",
+     "title": "src/utils and src/actions depend on each other",
+     "changed_by": [
+      {
+       "name": "Harrison Healey",
+       "commits": 2
+      },
+      {
+       "name": "Devin Binnie",
+       "commits": 2
+      },
+      {
+       "name": "Scott Bishel",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/utils and src/selectors depend on each other",
+     "changed_by": [
+      {
+       "name": "Harrison Healey",
+       "commits": 2
+      },
+      {
+       "name": "Pablo V\u00e9lez",
+       "commits": 2
+      },
+      {
+       "name": "Devin Binnie",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "components/post_view and components/post depend on each other",
+     "changed_by": [
+      {
+       "name": "sabril",
+       "commits": 11
+      },
+      {
+       "name": "Pablo V\u00e9lez",
+       "commits": 10
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 10
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "components/common and components/widgets depend on each other",
+     "changed_by": [
+      {
+       "name": "sabril",
+       "commits": 11
+      },
+      {
+       "name": "Pablo V\u00e9lez",
+       "commits": 10
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 9
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "types/store and src/utils depend on each other",
+     "changed_by": [
+      {
+       "name": "Daniel Espino Garc\u00eda",
+       "commits": 5
+      },
+      {
+       "name": "Maria A Nunez",
+       "commits": 4
+      },
+      {
+       "name": "Nick Misasi",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "components/markdown and components/post_view depend on each other",
+     "changed_by": [
+      {
+       "name": "sabril",
+       "commits": 11
+      },
+      {
+       "name": "Pablo V\u00e9lez",
+       "commits": 10
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 9
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "components/advanced_text_editor and components/drafts depend on each other",
+     "changed_by": []
+    },
+    {
+     "type": "cycle",
+     "title": "4 modules form one dependency tangle",
+     "changed_by": []
+    },
+    {
+     "type": "god_file",
+     "title": "sqlstore/group_store.go is very large (1667 lines)",
+     "changed_by": [
+      {
+       "name": "Alejandro Garc\u00eda Montoro",
+       "commits": 1
+      },
+      {
+       "name": "Ben Schumacher",
+       "commits": 1
+      },
+      {
+       "name": "Angel Mendez",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "profile_popover/profile_popover_custom_attributes.tsx and general/user_settings_general.tsx change together without an import",
+     "changed_by": [
+      {
+       "name": "Harrison Healey",
+       "commits": 2
+      },
+      {
+       "name": "David Krauser",
+       "commits": 1
+      },
+      {
+       "name": "Caleb Roseland",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "app/metrics.go and metrics/metrics.go change together without an import",
+     "changed_by": [
+      {
+       "name": "Ben Cooke",
+       "commits": 2
+      },
+      {
+       "name": "M-ZubairAhmed",
+       "commits": 1
+      },
+      {
+       "name": "Harshil Sharma",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "properties/property_value.go and sqlstore/property_value_store.go change together without an import",
+     "changed_by": [
+      {
+       "name": "Harshil Sharma",
+       "commits": 2
+      },
+      {
+       "name": "Jesse Hallam",
+       "commits": 1
+      },
+      {
+       "name": "Guillermo Vay\u00e1",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "actions/users.ts and src/client4.ts change together without an import",
+     "changed_by": [
+      {
+       "name": "Pablo V\u00e9lez",
+       "commits": 4
+      },
+      {
+       "name": "Harshil Sharma",
+       "commits": 4
+      },
+      {
+       "name": "Jesse Hallam",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "actions/websocket_actions.jsx changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Nick Misasi",
+       "commits": 1
+      },
+      {
+       "name": "Ibrahim Serdar Acikgoz",
+       "commits": 1
+      },
+      {
+       "name": "Harshil Sharma",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "app/notification.go changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Jesse Hallam",
+       "commits": 2
+      },
+      {
+       "name": "Ben Schumacher",
+       "commits": 2
+      },
+      {
+       "name": "Daniel Espino Garc\u00eda",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "app/import_functions.go changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Pablo V\u00e9lez",
+       "commits": 1
+      },
+      {
+       "name": "Ben Schumacher",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "api4/apitestlib.go changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Ben Schumacher",
+       "commits": 2
+      },
+      {
+       "name": "Christopher Poile",
+       "commits": 1
+      },
+      {
+       "name": "Doug Lauder",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hub",
+     "title": "actions/users.ts is a dependency hub",
+     "changed_by": [
+      {
+       "name": "Harrison Healey",
+       "commits": 2
+      },
+      {
+       "name": "Ben Schumacher",
+       "commits": 1
+      },
+      {
+       "name": "JG Heithcock",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "platform/web_hub.go is mostly maintained by one person",
+     "changed_by": [
+      {
+       "name": "Daniel Espino Garc\u00eda",
+       "commits": 1
+      },
+      {
+       "name": "Ibrahim Serdar Acikgoz",
+       "commits": 1
+      },
+      {
+       "name": "catalintomai",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module components/common depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Caleb Roseland",
+       "commits": 1
+      },
+      {
+       "name": "Jesse Hallam",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module src/components depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Harrison Healey",
+       "commits": 3
+      },
+      {
+       "name": "Felipe Martin",
+       "commits": 1
+      },
+      {
+       "name": "Daniel Espino Garc\u00eda",
+       "commits": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": "2026-03-01",
+   "to": "2026-11-27",
+   "new": 31,
+   "resolved": 24,
+   "still_open": 63,
+   "new_items": [
+    {
+     "type": "cycle",
+     "title": "components/common and components/admin_console depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "channels/jobs and channels/app depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/utils and src/components depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/selectors and components/admin_console depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "src/hooks and components/admin_console depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "channels/store and channels/app depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "components/property_fields and components/admin_console depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "components/admin_console and components/channel_settings_modal depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "actions/views and src/actions depend on each other"
+    },
+    {
+     "type": "cycle",
+     "title": "5 modules form one dependency tangle"
+    },
+    {
+     "type": "cycle",
+     "title": "4 modules form one dependency tangle"
+    },
+    {
+     "type": "god_file",
+     "title": "app/access_control.go is very large (2010 lines)"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "actions/websocket_actions.ts and src/websocket_messages.ts change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "plugins/registry.ts and plugins/index.ts change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "policy_details/policy_details.tsx and team_access_policies_tab/team_policy_editor.tsx change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "model/integration_action.go and apps_form/apps_form_component.tsx change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "sqlstore/access_control_policy_store.go and policy_details/policy_details.tsx change together without an import"
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "policy_details/policy_details.tsx and channel_settings_modal/channel_settings_access_rules_tab.tsx change together without an import"
+    },
+    {
+     "type": "hotspot",
+     "title": "app/access_control.go changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "actions/websocket_actions.ts changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "attribute_details/attribute_details.tsx changes often and is complex"
+    },
+    {
+     "type": "hotspot",
+     "title": "plugin/client_rpc_generated.go changes often and is complex"
+    },
+    {
+     "type": "hub",
+     "title": "actions/admin_actions.ts is a dependency hub"
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "platform/support_packet.go is mostly maintained by one person"
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "sharedchannel/sync_send_remote.go is mostly maintained by one person"
+    }
+   ],
+   "resolved_items": [
+    {
+     "type": "cycle",
+     "title": "15 modules form one dependency tangle",
+     "changed_by": []
+    },
+    {
+     "type": "cycle",
+     "title": "public/model and channels/app depend on each other",
+     "changed_by": []
+    },
+    {
+     "type": "cycle",
+     "title": "src/utils and src/components depend on each other",
+     "changed_by": [
+      {
+       "name": "Christopher Poile",
+       "commits": 2
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 1
+      },
+      {
+       "name": "Ibrahim Serdar Acikgoz",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "channels/store and channels/app depend on each other",
+     "changed_by": []
+    },
+    {
+     "type": "cycle",
+     "title": "components/common and components/widgets depend on each other",
+     "changed_by": [
+      {
+       "name": "sabril",
+       "commits": 24
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 19
+      },
+      {
+       "name": "cursor[bot]",
+       "commits": 17
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and components/post_view depend on each other",
+     "changed_by": [
+      {
+       "name": "sabril",
+       "commits": 24
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 19
+      },
+      {
+       "name": "cursor[bot]",
+       "commits": 17
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "components/common and components/cloud_usage_modal depend on each other",
+     "changed_by": [
+      {
+       "name": "Eva Sarafianou",
+       "commits": 12
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 12
+      },
+      {
+       "name": "cursor[bot]",
+       "commits": 11
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "actions/views and src/actions depend on each other",
+     "changed_by": [
+      {
+       "name": "Harrison Healey",
+       "commits": 3
+      },
+      {
+       "name": "cursor[bot]",
+       "commits": 2
+      },
+      {
+       "name": "sabril",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/components and components/file_preview_modal depend on each other",
+     "changed_by": [
+      {
+       "name": "Ben Schumacher",
+       "commits": 5
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 5
+      },
+      {
+       "name": "Matthew Birtch",
+       "commits": 3
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "src/utils and utils/markdown depend on each other",
+     "changed_by": [
+      {
+       "name": "sabril",
+       "commits": 24
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 22
+      },
+      {
+       "name": "cursor[bot]",
+       "commits": 18
+      }
+     ]
+    },
+    {
+     "type": "god_file",
+     "title": "app_command_parser/app_command_parser.ts is very large (1738 lines)",
+     "changed_by": [
+      {
+       "name": "Harrison Healey",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "model/config.go and admin_console/admin_definition.tsx change together without an import",
+     "changed_by": [
+      {
+       "name": "Jesse Hallam",
+       "commits": 32
+      },
+      {
+       "name": "cursor[bot]",
+       "commits": 31
+      },
+      {
+       "name": "Alejandro Garc\u00eda Montoro",
+       "commits": 11
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "properties/property_field.go and sqlstore/property_field_store.go change together without an import",
+     "changed_by": [
+      {
+       "name": "David Krauser",
+       "commits": 12
+      },
+      {
+       "name": "Julien Tant",
+       "commits": 6
+      },
+      {
+       "name": "Miguel de la Cruz",
+       "commits": 6
+      }
+     ]
+    },
+    {
+     "type": "hidden_coupling",
+     "title": "telemetry/telemetry.go and src/config.ts change together without an import",
+     "changed_by": [
+      {
+       "name": "Jesse Hallam",
+       "commits": 9
+      },
+      {
+       "name": "cursor[bot]",
+       "commits": 6
+      },
+      {
+       "name": "Ibrahim Serdar Acikgoz",
+       "commits": 5
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "utils/utils.tsx changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Harrison Healey",
+       "commits": 6
+      },
+      {
+       "name": "nang2049",
+       "commits": 1
+      },
+      {
+       "name": "Daniel Espino Garc\u00eda",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "app/oauth.go changes often and is complex",
+     "changed_by": [
+      {
+       "name": "cursor[bot]",
+       "commits": 3
+      },
+      {
+       "name": "Alejandro Garc\u00eda Montoro",
+       "commits": 2
+      },
+      {
+       "name": "Jesse Hallam",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "hotspot",
+     "title": "app/content_flagging.go changes often and is complex",
+     "changed_by": [
+      {
+       "name": "Harshil Sharma",
+       "commits": 9
+      },
+      {
+       "name": "Jesse Hallam",
+       "commits": 2
+      },
+      {
+       "name": "Ben Schumacher",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "channel_settings_modal/channel_settings_access_rules_tab.tsx is mostly maintained by one person",
+     "changed_by": [
+      {
+       "name": "Ibrahim Serdar Acikgoz",
+       "commits": 6
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 2
+      },
+      {
+       "name": "Harshil Sharma",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "knowledge_risk",
+     "title": "app/content_flagging.go is mostly maintained by one person",
+     "changed_by": [
+      {
+       "name": "Harshil Sharma",
+       "commits": 9
+      },
+      {
+       "name": "Jesse Hallam",
+       "commits": 2
+      },
+      {
+       "name": "Ben Schumacher",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module src/utils depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Harrison Healey",
+       "commits": 8
+      },
+      {
+       "name": "Jesse Hallam",
+       "commits": 4
+      },
+      {
+       "name": "cursor[bot]",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module components/common depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Nick Misasi",
+       "commits": 2
+      },
+      {
+       "name": "Matthew Birtch",
+       "commits": 1
+      },
+      {
+       "name": "M-ZubairAhmed",
+       "commits": 1
+      }
+     ]
+    },
+    {
+     "type": "unstable_dependency",
+     "title": "Stable module components/widgets depends on less stable modules",
+     "changed_by": [
+      {
+       "name": "Jesse Hallam",
+       "commits": 3
+      },
+      {
+       "name": "Nick Misasi",
+       "commits": 2
+      },
+      {
+       "name": "Harrison Healey",
+       "commits": 2
+      }
+     ]
+    },
+    {
+     "type": "violation",
+     "title": "Public model depends on server internals (1 imports)",
+     "changed_by": []
+    },
+    {
+     "type": "violation",
+     "title": "Store layer depends on app/API layer (1 imports)",
+     "changed_by": []
+    }
+   ]
+  }
+ ],
+ "first_seen": {
+  "97ccf9f003": "2024-03-01",
+  "bf65e552b7": "2024-03-01",
+  "4ff70f17ab": "2024-03-01",
+  "ccbc64a6d1": "2026-11-27",
+  "57333caeec": "2026-03-01",
+  "0e55bf7346": "2024-03-01",
+  "325ab05544": "2026-11-27",
+  "485d51fec5": "2024-03-01",
+  "93f0b68b58": "2026-11-27",
+  "65b6dfb320": "2026-03-01",
+  "065d355672": "2025-09-01",
+  "cd217a8649": "2026-11-27",
+  "f449f9af05": "2026-03-01",
+  "3e7752d1a7": "2026-03-01",
+  "d93a4cadfc": "2026-11-27",
+  "c064490073": "2026-11-27",
+  "d028250a40": "2024-09-01",
+  "e134477a74": "2026-11-27",
+  "99d8c55d4e": "2026-11-27",
+  "d8a6f0ab0f": "2024-03-01",
+  "62bcb5182f": "2026-11-27",
+  "7543f65f9f": "2026-11-27",
+  "5471db1f3e": "2024-09-01",
+  "7d6061c91e": "2024-03-01",
+  "875c846caa": "2024-03-01",
+  "a8ce934c8b": "2024-03-01",
+  "c478c677ac": "2024-03-01",
+  "c9a49d90b7": "2024-03-01",
+  "cb6143d364": "2024-03-01",
+  "cc9d5064b8": "2024-03-01",
+  "9adb9e7ad4": "2024-03-01",
+  "c017a6c834": "2024-03-01",
+  "956d532e52": "2024-03-01",
+  "ea546c400b": "2024-03-01",
+  "4f9b2c047b": "2024-03-01",
+  "05fc30fdff": "2024-03-01",
+  "7b6ca77a59": "2026-03-01",
+  "4a19dc745a": "2024-03-01",
+  "020776478e": "2024-09-01",
+  "b640439bc1": "2024-03-01",
+  "02a7703d19": "2026-11-27",
+  "ce2cb2f9a4": "2025-03-01",
+  "c1f55e9757": "2024-03-01",
+  "b97065adff": "2024-03-01",
+  "8ef126fddb": "2024-03-01",
+  "d21d7fff2d": "2025-03-01",
+  "5ef7269a36": "2024-09-01",
+  "e717527236": "2026-11-27",
+  "9f56f29eb8": "2026-11-27",
+  "367b9292a4": "2025-03-01",
+  "4ccca40545": "2025-09-01",
+  "76c1452af5": "2026-03-01",
+  "d66ceb5793": "2026-11-27",
+  "2903264c27": "2026-11-27",
+  "e6ae5f2441": "2026-11-27",
+  "c5bbf667b7": "2026-11-27",
+  "c21c48dc29": "2026-11-27",
+  "c963fdbf70": "2024-03-01",
+  "415c5bce8f": "2025-09-01",
+  "72830a2ee2": "2026-11-27",
+  "f42cf1d7b7": "2026-11-27",
+  "f0565a7378": "2025-09-01",
+  "ad705293cf": "2026-11-27",
+  "044db9af2a": "2024-03-01",
+  "7aff45b31c": "2024-03-01",
+  "2e49666d4a": "2024-03-01",
+  "cd698a507c": "2024-03-01",
+  "1cf288e407": "2024-03-01",
+  "82401efc7e": "2024-03-01",
+  "20f10ea99a": "2024-03-01",
+  "279437b4b7": "2024-03-01",
+  "585a628ad8": "2024-03-01",
+  "b143ab7f8a": "2024-03-01",
+  "043a92a973": "2024-03-01",
+  "44ce706634": "2024-03-01",
+  "951342257e": "2026-11-27",
+  "06782f6d6b": "2024-03-01",
+  "61492665c9": "2024-03-01",
+  "65c90d2c29": "2024-03-01",
+  "56a697e537": "2026-11-27",
+  "c5949e16a9": "2024-03-01",
+  "d6fb78e0a2": "2024-09-01",
+  "ee0dbfb402": "2024-03-01",
+  "7ee5019fa5": "2024-03-01",
+  "702e6db30b": "2024-03-01",
+  "87b1b78edb": "2024-03-01",
+  "82235587d6": "2024-03-01",
+  "090847189c": "2024-03-01",
+  "5d6a104262": "2024-03-01",
+  "4c78c752b7": "2024-03-01",
+  "83d67dc47e": "2024-03-01",
+  "19ba65d305": "2024-03-01",
+  "f02d297ed8": "2024-03-01",
+  "22ef4f7be9": "2024-03-01",
+  "2ade5eb207": "2025-09-01",
+  "89a758ccaa": "2026-11-27",
+  "8be7c6ced2": "2024-03-01",
+  "7f25788386": "2024-03-01",
+  "409cf4a467": "2024-03-01",
+  "d8bdefab0a": "2025-03-01",
+  "10a5e9b341": "2024-03-01",
+  "60d90a0c9d": "2025-09-01",
+  "7348b24615": "2026-03-01",
+  "fbba864260": "2026-11-27",
+  "e38205cb94": "2026-11-27",
+  "cee6c316ed": "2026-03-01",
+  "ffea696b22": "2026-03-01",
+  "669e1dd88b": "2026-11-27",
+  "cf53853655": "2026-11-27",
+  "5617c8c3bc": "2026-11-27",
+  "29e96d24fa": "2026-11-27",
+  "319899269b": "2026-11-27",
+  "203ffb7f34": "2026-11-27",
+  "d1e20ca072": "2026-11-27"
+ },
+ "validation": {
+  "at": "2025-03-01",
+  "window_end": "2026-03-01",
+  "flagged_files": 90,
+  "other_files": 3358,
+  "flagged_share_of_files": 0.026,
+  "high_impact_per_flagged_file": 0.14,
+  "high_impact_per_other_file": 0.02,
+  "share_of_high_impact_bugs_in_flagged": 0.165,
+  "bugfixes_per_flagged_file": 0.6,
+  "bugfixes_per_other_file": 0.102,
+  "lift_high_impact": 7.0,
+  "lift_all_bugs": 5.9
+ },
+ "before_after_ai": {
+  "before": {
+   "label": "mattermost@2025-03",
+   "date": "2025-03-01",
+   "sha": "7ab585e1324cf5e174e76a432e6099f41c58e9fc",
+   "findings": 90,
+   "by_type": {
+    "cycle": 23,
+    "god_file": 20,
+    "hidden_coupling": 6,
+    "hotspot": 20,
+    "hub": 17,
+    "knowledge_risk": 1,
+    "unstable_dependency": 3
+   },
+   "tiers": {
+    "P1": 0,
+    "P2": 43,
+    "P3": 32
+   },
+   "p1": 0,
+   "bugfix_share": 0.192,
+   "files": 3448
+  },
+  "after": {
+   "label": "mattermost@2026-03",
+   "date": "2026-03-01",
+   "sha": "e6cd18c90be8638efb7f3b28268b50d0eb4f7a1e",
+   "findings": 95,
+   "by_type": {
+    "cycle": 22,
+    "god_file": 20,
+    "hidden_coupling": 7,
+    "hotspot": 20,
+    "hub": 19,
+    "knowledge_risk": 2,
+    "unstable_dependency": 3,
+    "violation": 2
+   },
+   "tiers": {
+    "P1": 1,
+    "P2": 38,
+    "P3": 42
+   },
+   "p1": 1,
+   "bugfix_share": 0.127,
+   "files": 3786
+  }
+ },
+ "module_compare": {
+  "before": "2025-03-01",
+  "after": "2026-03-01",
+  "counts": {
+   "worse": 36,
+   "better": 25,
+   "same": 32,
+   "new": 8,
+   "removed": 3
+  },
+  "modules": [
+   {
+    "module": "webapp/channels/src/utils",
+    "status": "both",
+    "before": {
+     "files": 63,
+     "nloc": 10392,
+     "findings": 13,
+     "urgent": 7,
+     "complexity_per_kloc": 197.3,
+     "bugfix_share": 0.069,
+     "in_cycle": true,
+     "instability": 0.109
+    },
+    "after": {
+     "files": 70,
+     "nloc": 11512,
+     "findings": 16,
+     "urgent": 10,
+     "complexity_per_kloc": 213.7,
+     "bugfix_share": 0.102,
+     "in_cycle": true,
+     "instability": 0.112
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 3,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/widgets",
+    "status": "both",
+    "before": {
+     "files": 134,
+     "nloc": 5504,
+     "findings": 3,
+     "urgent": 0,
+     "complexity_per_kloc": 138.3,
+     "bugfix_share": 0.056,
+     "in_cycle": true,
+     "instability": 0.149
+    },
+    "after": {
+     "files": 138,
+     "nloc": 5924,
+     "findings": 5,
+     "urgent": 3,
+     "complexity_per_kloc": 149.4,
+     "bugfix_share": 0.208,
+     "in_cycle": true,
+     "instability": 0.157
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 3,
+    "verdict": "worse"
+   },
+   {
+    "module": "server/channels/utils",
+    "status": "both",
+    "before": {
+     "files": 22,
+     "nloc": 2247,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 181.1,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.2
+    },
+    "after": {
+     "files": 22,
+     "nloc": 2269,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 181.6,
+     "bugfix_share": 0.333,
+     "in_cycle": true,
+     "instability": 0.214
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 1
+    },
+    "score": 3,
+    "verdict": "worse"
+   },
+   {
+    "module": "server/platform/shared",
+    "status": "both",
+    "before": {
+     "files": 9,
+     "nloc": 1916,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 198.3,
+     "bugfix_share": 0.05,
+     "in_cycle": false,
+     "instability": 0.25
+    },
+    "after": {
+     "files": 9,
+     "nloc": 1838,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 197.0,
+     "bugfix_share": 0.125,
+     "in_cycle": true,
+     "instability": 0.25
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 1
+    },
+    "score": 3,
+    "verdict": "worse"
+   },
+   {
+    "module": "server/config",
+    "status": "both",
+    "before": {
+     "files": 12,
+     "nloc": 2030,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 209.4,
+     "bugfix_share": 0.042,
+     "in_cycle": false,
+     "instability": 0.571
+    },
+    "after": {
+     "files": 12,
+     "nloc": 2084,
+     "findings": 3,
+     "urgent": 0,
+     "complexity_per_kloc": 209.2,
+     "bugfix_share": 0.059,
+     "in_cycle": true,
+     "instability": 0.625
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 1
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "server/platform/services",
+    "status": "both",
+    "before": {
+     "files": 53,
+     "nloc": 9463,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 188.9,
+     "bugfix_share": 0.084,
+     "in_cycle": true,
+     "instability": 0.571
+    },
+    "after": {
+     "files": 50,
+     "nloc": 7850,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 206.0,
+     "bugfix_share": 0.097,
+     "in_cycle": true,
+     "instability": 0.545
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/custom_status",
+    "status": "both",
+    "before": {
+     "files": 7,
+     "nloc": 903,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 171.7,
+     "bugfix_share": 0.136,
+     "in_cycle": true,
+     "instability": 0.552
+    },
+    "after": {
+     "files": 6,
+     "nloc": 703,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 187.8,
+     "bugfix_share": 0.2,
+     "in_cycle": true,
+     "instability": 0.538
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/file_preview_modal",
+    "status": "both",
+    "before": {
+     "files": 11,
+     "nloc": 871,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 144.7,
+     "bugfix_share": 0.235,
+     "in_cycle": true,
+     "instability": 0.611
+    },
+    "after": {
+     "files": 11,
+     "nloc": 905,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 153.6,
+     "bugfix_share": 0.273,
+     "in_cycle": true,
+     "instability": 0.611
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/search",
+    "status": "both",
+    "before": {
+     "files": 5,
+     "nloc": 736,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 194.3,
+     "bugfix_share": 0.083,
+     "in_cycle": true,
+     "instability": 0.889
+    },
+    "after": {
+     "files": 3,
+     "nloc": 593,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 219.2,
+     "bugfix_share": 0.333,
+     "in_cycle": true,
+     "instability": 0.875
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/search_results",
+    "status": "both",
+    "before": {
+     "files": 7,
+     "nloc": 824,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 214.8,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.941
+    },
+    "after": {
+     "files": 7,
+     "nloc": 727,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 229.7,
+     "bugfix_share": 0.062,
+     "in_cycle": true,
+     "instability": 0.947
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/team_sidebar",
+    "status": "both",
+    "before": {
+     "files": 3,
+     "nloc": 520,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 155.8,
+     "bugfix_share": 0.167,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 3,
+     "nloc": 495,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 163.6,
+     "bugfix_share": 0.333,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/user_settings",
+    "status": "both",
+    "before": {
+     "files": 57,
+     "nloc": 9862,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 117.5,
+     "bugfix_share": 0.079,
+     "in_cycle": true,
+     "instability": 0.741
+    },
+    "after": {
+     "files": 59,
+     "nloc": 10309,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 123.4,
+     "bugfix_share": 0.117,
+     "in_cycle": true,
+     "instability": 0.75
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "server/channels/app",
+    "status": "both",
+    "before": {
+     "files": 256,
+     "nloc": 54876,
+     "findings": 14,
+     "urgent": 10,
+     "complexity_per_kloc": 237.0,
+     "bugfix_share": 0.112,
+     "in_cycle": false,
+     "instability": 0.609
+    },
+    "after": {
+     "files": 272,
+     "nloc": 61841,
+     "findings": 19,
+     "urgent": 13,
+     "complexity_per_kloc": 240.1,
+     "bugfix_share": 0.073,
+     "in_cycle": true,
+     "instability": 0.56
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 1
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "server/channels/store",
+    "status": "both",
+    "before": {
+     "files": 87,
+     "nloc": 35121,
+     "findings": 9,
+     "urgent": 6,
+     "complexity_per_kloc": 177.4,
+     "bugfix_share": 0.048,
+     "in_cycle": true,
+     "instability": 0.438
+    },
+    "after": {
+     "files": 103,
+     "nloc": 38148,
+     "findings": 11,
+     "urgent": 5,
+     "complexity_per_kloc": 174.2,
+     "bugfix_share": 0.074,
+     "in_cycle": true,
+     "instability": 0.471
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "server/public/model",
+    "status": "both",
+    "before": {
+     "files": 159,
+     "nloc": 36979,
+     "findings": 7,
+     "urgent": 4,
+     "complexity_per_kloc": 173.3,
+     "bugfix_share": 0.051,
+     "in_cycle": true,
+     "instability": 0.077
+    },
+    "after": {
+     "files": 179,
+     "nloc": 39461,
+     "findings": 9,
+     "urgent": 6,
+     "complexity_per_kloc": 172.9,
+     "bugfix_share": 0.034,
+     "in_cycle": true,
+     "instability": 0.107
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/admin_console",
+    "status": "both",
+    "before": {
+     "files": 362,
+     "nloc": 47232,
+     "findings": 6,
+     "urgent": 3,
+     "complexity_per_kloc": 120.5,
+     "bugfix_share": 0.09,
+     "in_cycle": true,
+     "instability": 0.883
+    },
+    "after": {
+     "files": 439,
+     "nloc": 58793,
+     "findings": 7,
+     "urgent": 3,
+     "complexity_per_kloc": 128.6,
+     "bugfix_share": 0.04,
+     "in_cycle": true,
+     "instability": 0.864
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/announcement_bar",
+    "status": "both",
+    "before": {
+     "files": 26,
+     "nloc": 1664,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 133.4,
+     "bugfix_share": 0.022,
+     "in_cycle": true,
+     "instability": 0.773
+    },
+    "after": {
+     "files": 28,
+     "nloc": 1841,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 152.1,
+     "bugfix_share": 0.091,
+     "in_cycle": true,
+     "instability": 0.75
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/common",
+    "status": "both",
+    "before": {
+     "files": 108,
+     "nloc": 6457,
+     "findings": 5,
+     "urgent": 1,
+     "complexity_per_kloc": 75.0,
+     "bugfix_share": 0.017,
+     "in_cycle": true,
+     "instability": 0.288
+    },
+    "after": {
+     "files": 121,
+     "nloc": 4791,
+     "findings": 4,
+     "urgent": 0,
+     "complexity_per_kloc": 133.0,
+     "bugfix_share": 0.078,
+     "in_cycle": true,
+     "instability": 0.239
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/toast_wrapper",
+    "status": "both",
+    "before": {
+     "files": 2,
+     "nloc": 507,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 276.1,
+     "bugfix_share": 0.167,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 2,
+     "nloc": 507,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 276.1,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.9
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 1
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/platform/types/src",
+    "status": "both",
+    "before": {
+     "files": 53,
+     "nloc": 3988,
+     "findings": 3,
+     "urgent": 0,
+     "complexity_per_kloc": 62.9,
+     "bugfix_share": 0.01,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "after": {
+     "files": 57,
+     "nloc": 4470,
+     "findings": 4,
+     "urgent": 1,
+     "complexity_per_kloc": 61.7,
+     "bugfix_share": 0.032,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "server/channels/jobs",
+    "status": "both",
+    "before": {
+     "files": 52,
+     "nloc": 3199,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 200.4,
+     "bugfix_share": 0.174,
+     "in_cycle": true,
+     "instability": 0.6
+    },
+    "after": {
+     "files": 55,
+     "nloc": 3367,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 198.7,
+     "bugfix_share": 0.281,
+     "in_cycle": true,
+     "instability": 0.714
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "server/cmd/mattermost",
+    "status": "both",
+    "before": {
+     "files": 13,
+     "nloc": 1230,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 161.0,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 13,
+     "nloc": 1206,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 160.9,
+     "bugfix_share": 0.091,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "server/enterprise/elasticsearch",
+    "status": "both",
+    "before": {
+     "files": 22,
+     "nloc": 6377,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 168.4,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.9
+    },
+    "after": {
+     "files": 25,
+     "nloc": 7272,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 166.1,
+     "bugfix_share": 0.083,
+     "in_cycle": false,
+     "instability": 0.9
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "server/enterprise/message_export",
+    "status": "both",
+    "before": {
+     "files": 17,
+     "nloc": 4315,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 123.5,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.917
+    },
+    "after": {
+     "files": 3,
+     "nloc": 918,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 151.4,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.8
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "server/public/shared",
+    "status": "both",
+    "before": {
+     "files": 35,
+     "nloc": 6210,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 146.1,
+     "bugfix_share": 0.1,
+     "in_cycle": true,
+     "instability": 0.074
+    },
+    "after": {
+     "files": 35,
+     "nloc": 6337,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 144.2,
+     "bugfix_share": 0.15,
+     "in_cycle": true,
+     "instability": 0.077
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/channel_layout",
+    "status": "both",
+    "before": {
+     "files": 7,
+     "nloc": 679,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 231.2,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.938
+    },
+    "after": {
+     "files": 7,
+     "nloc": 672,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 233.6,
+     "bugfix_share": 0.2,
+     "in_cycle": false,
+     "instability": 0.938
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/edit_scheduled_post",
+    "status": "both",
+    "before": {
+     "files": 3,
+     "nloc": 652,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 197.9,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.923
+    },
+    "after": {
+     "files": 3,
+     "nloc": 651,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 198.2,
+     "bugfix_share": 0.333,
+     "in_cycle": true,
+     "instability": 0.923
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/emoji_picker",
+    "status": "both",
+    "before": {
+     "files": 18,
+     "nloc": 1774,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 149.9,
+     "bugfix_share": 0.036,
+     "in_cycle": true,
+     "instability": 0.688
+    },
+    "after": {
+     "files": 19,
+     "nloc": 1799,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 150.1,
+     "bugfix_share": 0.286,
+     "in_cycle": true,
+     "instability": 0.688
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/file_attachment",
+    "status": "both",
+    "before": {
+     "files": 6,
+     "nloc": 479,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 164.9,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.75
+    },
+    "after": {
+     "files": 6,
+     "nloc": 515,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 167.0,
+     "bugfix_share": 0.182,
+     "in_cycle": true,
+     "instability": 0.75
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/integrations",
+    "status": "both",
+    "before": {
+     "files": 53,
+     "nloc": 6364,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 117.2,
+     "bugfix_share": 0.057,
+     "in_cycle": true,
+     "instability": 0.882
+    },
+    "after": {
+     "files": 53,
+     "nloc": 6485,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 118.4,
+     "bugfix_share": 0.143,
+     "in_cycle": true,
+     "instability": 0.882
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/multiselect",
+    "status": "both",
+    "before": {
+     "files": 2,
+     "nloc": 656,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 202.7,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.25
+    },
+    "after": {
+     "files": 2,
+     "nloc": 688,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 209.3,
+     "bugfix_share": 0.222,
+     "in_cycle": true,
+     "instability": 0.25
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/preparing_workspace",
+    "status": "both",
+    "before": {
+     "files": 16,
+     "nloc": 1889,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 121.8,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.875
+    },
+    "after": {
+     "files": 16,
+     "nloc": 1448,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 132.6,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.875
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/profile_popover",
+    "status": "both",
+    "before": {
+     "files": 22,
+     "nloc": 1246,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 135.6,
+     "bugfix_share": 0.071,
+     "in_cycle": true,
+     "instability": 0.727
+    },
+    "after": {
+     "files": 26,
+     "nloc": 1486,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 154.1,
+     "bugfix_share": 0.053,
+     "in_cycle": true,
+     "instability": 0.75
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/signup",
+    "status": "both",
+    "before": {
+     "files": 1,
+     "nloc": 741,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 229.4,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 1,
+     "nloc": 663,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 236.8,
+     "bugfix_share": 0.167,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/tours",
+    "status": "both",
+    "before": {
+     "files": 20,
+     "nloc": 994,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 116.7,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.684
+    },
+    "after": {
+     "files": 14,
+     "nloc": 639,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 131.5,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.714
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "webapp/channels/src/components/view_user_group_modal",
+    "status": "both",
+    "before": {
+     "files": 8,
+     "nloc": 666,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 87.1,
+     "bugfix_share": 0.429,
+     "in_cycle": true,
+     "instability": 0.846
+    },
+    "after": {
+     "files": 8,
+     "nloc": 681,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 91.0,
+     "bugfix_share": 0.75,
+     "in_cycle": true,
+     "instability": 0.867
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "server/enterprise/metrics",
+    "status": "both",
+    "before": {
+     "files": 3,
+     "nloc": 2016,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 101.2,
+     "bugfix_share": 0.077,
+     "in_cycle": false,
+     "instability": 0.8
+    },
+    "after": {
+     "files": 3,
+     "nloc": 2145,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 101.2,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.8
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -2,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/post_view",
+    "status": "both",
+    "before": {
+     "files": 86,
+     "nloc": 7173,
+     "findings": 5,
+     "urgent": 2,
+     "complexity_per_kloc": 142.9,
+     "bugfix_share": 0.183,
+     "in_cycle": true,
+     "instability": 0.789
+    },
+    "after": {
+     "files": 100,
+     "nloc": 8178,
+     "findings": 4,
+     "urgent": 1,
+     "complexity_per_kloc": 145.8,
+     "bugfix_share": 0.087,
+     "in_cycle": true,
+     "instability": 0.769
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -2,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/post",
+    "status": "both",
+    "before": {
+     "files": 6,
+     "nloc": 1167,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 258.8,
+     "bugfix_share": 0.227,
+     "in_cycle": true,
+     "instability": 0.885
+    },
+    "after": {
+     "files": 7,
+     "nloc": 1441,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 109.6,
+     "bugfix_share": 0.115,
+     "in_cycle": true,
+     "instability": 0.867
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": -1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -2,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components",
+    "status": "both",
+    "before": {
+     "files": 48,
+     "nloc": 4165,
+     "findings": 6,
+     "urgent": 3,
+     "complexity_per_kloc": 152.7,
+     "bugfix_share": 0.145,
+     "in_cycle": true,
+     "instability": 0.218
+    },
+    "after": {
+     "files": 50,
+     "nloc": 4397,
+     "findings": 5,
+     "urgent": 2,
+     "complexity_per_kloc": 159.7,
+     "bugfix_share": 0.154,
+     "in_cycle": true,
+     "instability": 0.214
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/packages/mattermost-redux",
+    "status": "both",
+    "before": {
+     "files": 190,
+     "nloc": 25814,
+     "findings": 9,
+     "urgent": 6,
+     "complexity_per_kloc": 234.5,
+     "bugfix_share": 0.099,
+     "in_cycle": false,
+     "instability": 0.01
+    },
+    "after": {
+     "files": 212,
+     "nloc": 27769,
+     "findings": 8,
+     "urgent": 3,
+     "complexity_per_kloc": 235.8,
+     "bugfix_share": 0.071,
+     "in_cycle": false,
+     "instability": 0.009
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "server/public/pluginapi",
+    "status": "both",
+    "before": {
+     "files": 75,
+     "nloc": 5030,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 206.0,
+     "bugfix_share": 0.059,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 72,
+     "nloc": 4934,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 208.4,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/actions/views",
+    "status": "both",
+    "before": {
+     "files": 25,
+     "nloc": 2254,
+     "findings": 5,
+     "urgent": 4,
+     "complexity_per_kloc": 220.9,
+     "bugfix_share": 0.159,
+     "in_cycle": true,
+     "instability": 0.105
+    },
+    "after": {
+     "files": 24,
+     "nloc": 2234,
+     "findings": 5,
+     "urgent": 1,
+     "complexity_per_kloc": 227.8,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.102
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/backstage",
+    "status": "both",
+    "before": {
+     "files": 8,
+     "nloc": 677,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 116.7,
+     "bugfix_share": 0.286,
+     "in_cycle": true,
+     "instability": 0.75
+    },
+    "after": {
+     "files": 8,
+     "nloc": 685,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 119.7,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.769
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/channel_info_rhs",
+    "status": "both",
+    "before": {
+     "files": 11,
+     "nloc": 1156,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 72.7,
+     "bugfix_share": 0.267,
+     "in_cycle": false,
+     "instability": 0.95
+    },
+    "after": {
+     "files": 11,
+     "nloc": 1322,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 70.3,
+     "bugfix_share": 0.067,
+     "in_cycle": false,
+     "instability": 0.96
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/emoji",
+    "status": "both",
+    "before": {
+     "files": 10,
+     "nloc": 812,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 114.5,
+     "bugfix_share": 0.25,
+     "in_cycle": true,
+     "instability": 0.667
+    },
+    "after": {
+     "files": 10,
+     "nloc": 757,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 116.2,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.667
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/file_upload",
+    "status": "both",
+    "before": {
+     "files": 2,
+     "nloc": 590,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 208.5,
+     "bugfix_share": 0.286,
+     "in_cycle": true,
+     "instability": 0.917
+    },
+    "after": {
+     "files": 2,
+     "nloc": 590,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 208.5,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.917
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/forward_post_modal",
+    "status": "both",
+    "before": {
+     "files": 4,
+     "nloc": 726,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 227.3,
+     "bugfix_share": 0.286,
+     "in_cycle": true,
+     "instability": 0.895
+    },
+    "after": {
+     "files": 4,
+     "nloc": 727,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 225.6,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.895
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/invitation_modal",
+    "status": "both",
+    "before": {
+     "files": 9,
+     "nloc": 1324,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 139.7,
+     "bugfix_share": 0.227,
+     "in_cycle": true,
+     "instability": 0.571
+    },
+    "after": {
+     "files": 9,
+     "nloc": 1362,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 146.1,
+     "bugfix_share": 0.045,
+     "in_cycle": true,
+     "instability": 0.571
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/keyboard_shortcuts",
+    "status": "both",
+    "before": {
+     "files": 4,
+     "nloc": 780,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 34.6,
+     "bugfix_share": 0.143,
+     "in_cycle": true,
+     "instability": 0.25
+    },
+    "after": {
+     "files": 4,
+     "nloc": 780,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 34.6,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.273
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/login",
+    "status": "both",
+    "before": {
+     "files": 2,
+     "nloc": 812,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 225.4,
+     "bugfix_share": 0.125,
+     "in_cycle": true,
+     "instability": 0.941
+    },
+    "after": {
+     "files": 4,
+     "nloc": 1056,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 212.1,
+     "bugfix_share": 0.143,
+     "in_cycle": true,
+     "instability": 0.941
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/menu",
+    "status": "both",
+    "before": {
+     "files": 10,
+     "nloc": 880,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 173.9,
+     "bugfix_share": 0.25,
+     "in_cycle": true,
+     "instability": 0.381
+    },
+    "after": {
+     "files": 11,
+     "nloc": 917,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 172.3,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.31
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/post_markdown",
+    "status": "both",
+    "before": {
+     "files": 3,
+     "nloc": 590,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 188.1,
+     "bugfix_share": 0.571,
+     "in_cycle": true,
+     "instability": 0.75
+    },
+    "after": {
+     "files": 3,
+     "nloc": 624,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 185.9,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.667
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/suggestion",
+    "status": "both",
+    "before": {
+     "files": 31,
+     "nloc": 5936,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 232.8,
+     "bugfix_share": 0.179,
+     "in_cycle": true,
+     "instability": 0.481
+    },
+    "after": {
+     "files": 33,
+     "nloc": 6375,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 223.8,
+     "bugfix_share": 0.062,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/threading",
+    "status": "both",
+    "before": {
+     "files": 39,
+     "nloc": 2591,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 165.2,
+     "bugfix_share": 0.182,
+     "in_cycle": true,
+     "instability": 0.861
+    },
+    "after": {
+     "files": 39,
+     "nloc": 2781,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 165.0,
+     "bugfix_share": 0.105,
+     "in_cycle": true,
+     "instability": 0.854
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/user_account_menu",
+    "status": "both",
+    "before": {
+     "files": 13,
+     "nloc": 957,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 102.4,
+     "bugfix_share": 0.067,
+     "in_cycle": true,
+     "instability": 0.842
+    },
+    "after": {
+     "files": 13,
+     "nloc": 962,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 102.9,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.8
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/components/user_group_popover",
+    "status": "both",
+    "before": {
+     "files": 6,
+     "nloc": 766,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 83.6,
+     "bugfix_share": 0.231,
+     "in_cycle": true,
+     "instability": 0.933
+    },
+    "after": {
+     "files": 6,
+     "nloc": 766,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 83.6,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.933
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/plugins",
+    "status": "both",
+    "before": {
+     "files": 8,
+     "nloc": 1272,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 137.6,
+     "bugfix_share": 0.1,
+     "in_cycle": false,
+     "instability": 0.958
+    },
+    "after": {
+     "files": 9,
+     "nloc": 1377,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 135.1,
+     "bugfix_share": 0.048,
+     "in_cycle": false,
+     "instability": 0.962
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/selectors",
+    "status": "both",
+    "before": {
+     "files": 17,
+     "nloc": 1101,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 317.0,
+     "bugfix_share": 0.143,
+     "in_cycle": true,
+     "instability": 0.103
+    },
+    "after": {
+     "files": 20,
+     "nloc": 1253,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 315.2,
+     "bugfix_share": 0.091,
+     "in_cycle": true,
+     "instability": 0.103
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/channels/src/selectors/views",
+    "status": "both",
+    "before": {
+     "files": 16,
+     "nloc": 527,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 309.3,
+     "bugfix_share": 0.333,
+     "in_cycle": true,
+     "instability": 0.078
+    },
+    "after": {
+     "files": 18,
+     "nloc": 620,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 311.3,
+     "bugfix_share": 0.143,
+     "in_cycle": true,
+     "instability": 0.092
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "webapp/platform/client/src",
+    "status": "both",
+    "before": {
+     "files": 6,
+     "nloc": 4074,
+     "findings": 2,
+     "urgent": 2,
+     "complexity_per_kloc": 228.0,
+     "bugfix_share": 0.054,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "after": {
+     "files": 8,
+     "nloc": 5185,
+     "findings": 2,
+     "urgent": 2,
+     "complexity_per_kloc": 203.5,
+     "bugfix_share": 0.057,
+     "in_cycle": false,
+     "instability": 0.083
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "server/channels/api4",
+    "status": "both",
+    "before": {
+     "files": 78,
+     "nloc": 22570,
+     "findings": 5,
+     "urgent": 5,
+     "complexity_per_kloc": 221.8,
+     "bugfix_share": 0.153,
+     "in_cycle": false,
+     "instability": 0.842
+    },
+    "after": {
+     "files": 85,
+     "nloc": 26042,
+     "findings": 6,
+     "urgent": 4,
+     "complexity_per_kloc": 222.9,
+     "bugfix_share": 0.055,
+     "in_cycle": false,
+     "instability": 0.882
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "server/channels/web",
+    "status": "both",
+    "before": {
+     "files": 10,
+     "nloc": 2427,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 218.4,
+     "bugfix_share": 0.098,
+     "in_cycle": false,
+     "instability": 0.667
+    },
+    "after": {
+     "files": 11,
+     "nloc": 2704,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 219.7,
+     "bugfix_share": 0.083,
+     "in_cycle": false,
+     "instability": 0.667
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "server/cmd/mmctl",
+    "status": "both",
+    "before": {
+     "files": 59,
+     "nloc": 10888,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 182.2,
+     "bugfix_share": 0.109,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 65,
+     "nloc": 11686,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 185.5,
+     "bugfix_share": 0.11,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "server/public/plugin",
+    "status": "both",
+    "before": {
+     "files": 28,
+     "nloc": 10975,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 171.3,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.333
+    },
+    "after": {
+     "files": 29,
+     "nloc": 12709,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 168.4,
+     "bugfix_share": 0.022,
+     "in_cycle": true,
+     "instability": 0.333
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels",
+    "status": "both",
+    "before": {
+     "files": 3,
+     "nloc": 493,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 22.3,
+     "bugfix_share": 0.083,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "after": {
+     "files": 5,
+     "nloc": 544,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 18.4,
+     "bugfix_share": 0.158,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/actions",
+    "status": "both",
+    "before": {
+     "files": 23,
+     "nloc": 5977,
+     "findings": 8,
+     "urgent": 5,
+     "complexity_per_kloc": 267.5,
+     "bugfix_share": 0.082,
+     "in_cycle": true,
+     "instability": 0.231
+    },
+    "after": {
+     "files": 25,
+     "nloc": 6170,
+     "findings": 8,
+     "urgent": 3,
+     "complexity_per_kloc": 268.1,
+     "bugfix_share": 0.111,
+     "in_cycle": true,
+     "instability": 0.224
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/actions_menu",
+    "status": "both",
+    "before": {
+     "files": 5,
+     "nloc": 466,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 38.6,
+     "bugfix_share": 0.286,
+     "in_cycle": true,
+     "instability": 0.933
+    },
+    "after": {
+     "files": 8,
+     "nloc": 608,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 44.4,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.938
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/advanced_text_editor",
+    "status": "both",
+    "before": {
+     "files": 36,
+     "nloc": 3671,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 192.9,
+     "bugfix_share": 0.149,
+     "in_cycle": true,
+     "instability": 0.861
+    },
+    "after": {
+     "files": 43,
+     "nloc": 4244,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 193.0,
+     "bugfix_share": 0.161,
+     "in_cycle": true,
+     "instability": 0.829
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/analytics",
+    "status": "both",
+    "before": {
+     "files": 11,
+     "nloc": 1143,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 119.0,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 11,
+     "nloc": 1148,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 119.3,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/apps_form",
+    "status": "both",
+    "before": {
+     "files": 9,
+     "nloc": 1117,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 167.4,
+     "bugfix_share": 0.125,
+     "in_cycle": true,
+     "instability": 0.9
+    },
+    "after": {
+     "files": 13,
+     "nloc": 1502,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 196.4,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.923
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/audit_table",
+    "status": "both",
+    "before": {
+     "files": 10,
+     "nloc": 967,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 114.8,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.667
+    },
+    "after": {
+     "files": 10,
+     "nloc": 955,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 115.2,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.667
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/channel_bookmarks",
+    "status": "both",
+    "before": {
+     "files": 10,
+     "nloc": 1552,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 158.5,
+     "bugfix_share": 0.192,
+     "in_cycle": false,
+     "instability": 0.842
+    },
+    "after": {
+     "files": 10,
+     "nloc": 1565,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 160.4,
+     "bugfix_share": 0.167,
+     "in_cycle": false,
+     "instability": 0.889
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/channel_header",
+    "status": "both",
+    "before": {
+     "files": 10,
+     "nloc": 999,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 152.2,
+     "bugfix_share": 0.118,
+     "in_cycle": false,
+     "instability": 0.952
+    },
+    "after": {
+     "files": 10,
+     "nloc": 987,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 153.0,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.913
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 1
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/channel_invite_modal",
+    "status": "both",
+    "before": {
+     "files": 6,
+     "nloc": 828,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 152.2,
+     "bugfix_share": 0.286,
+     "in_cycle": true,
+     "instability": 0.636
+    },
+    "after": {
+     "files": 6,
+     "nloc": 903,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 167.2,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.667
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/channel_members_rhs",
+    "status": "both",
+    "before": {
+     "files": 7,
+     "nloc": 919,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 72.9,
+     "bugfix_share": 0.1,
+     "in_cycle": true,
+     "instability": 0.905
+    },
+    "after": {
+     "files": 7,
+     "nloc": 855,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 86.5,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.909
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/channel_notifications_modal",
+    "status": "both",
+    "before": {
+     "files": 4,
+     "nloc": 703,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 156.5,
+     "bugfix_share": 0.077,
+     "in_cycle": true,
+     "instability": 0.667
+    },
+    "after": {
+     "files": 4,
+     "nloc": 759,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 147.6,
+     "bugfix_share": 0.2,
+     "in_cycle": true,
+     "instability": 0.7
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/claim",
+    "status": "both",
+    "before": {
+     "files": 7,
+     "nloc": 634,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 127.8,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.833
+    },
+    "after": {
+     "files": 7,
+     "nloc": 634,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 127.8,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.833
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/dot_menu",
+    "status": "both",
+    "before": {
+     "files": 4,
+     "nloc": 759,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 43.5,
+     "bugfix_share": 0.273,
+     "in_cycle": true,
+     "instability": 0.938
+    },
+    "after": {
+     "files": 3,
+     "nloc": 884,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 62.2,
+     "bugfix_share": 0.133,
+     "in_cycle": true,
+     "instability": 0.947
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/drafts",
+    "status": "both",
+    "before": {
+     "files": 23,
+     "nloc": 1815,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 129.5,
+     "bugfix_share": 0.184,
+     "in_cycle": true,
+     "instability": 0.913
+    },
+    "after": {
+     "files": 29,
+     "nloc": 2167,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 148.6,
+     "bugfix_share": 0.125,
+     "in_cycle": true,
+     "instability": 0.917
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/global_header",
+    "status": "both",
+    "before": {
+     "files": 25,
+     "nloc": 1256,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 90.8,
+     "bugfix_share": 0.172,
+     "in_cycle": true,
+     "instability": 0.852
+    },
+    "after": {
+     "files": 27,
+     "nloc": 1259,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 99.3,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.88
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/more_direct_channels",
+    "status": "both",
+    "before": {
+     "files": 9,
+     "nloc": 771,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 162.1,
+     "bugfix_share": 0.444,
+     "in_cycle": true,
+     "instability": 0.824
+    },
+    "after": {
+     "files": 9,
+     "nloc": 849,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 172.0,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.833
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/new_search",
+    "status": "both",
+    "before": {
+     "files": 11,
+     "nloc": 1341,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 169.3,
+     "bugfix_share": 0.214,
+     "in_cycle": true,
+     "instability": 0.857
+    },
+    "after": {
+     "files": 11,
+     "nloc": 1367,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 150.7,
+     "bugfix_share": 0.294,
+     "in_cycle": true,
+     "instability": 0.846
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/onboarding_tasklist",
+    "status": "both",
+    "before": {
+     "files": 6,
+     "nloc": 762,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 80.1,
+     "bugfix_share": 0.125,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 6,
+     "nloc": 760,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 82.9,
+     "bugfix_share": 0.143,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/plugin_marketplace",
+    "status": "both",
+    "before": {
+     "files": 8,
+     "nloc": 1000,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 114.0,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.75
+    },
+    "after": {
+     "files": 8,
+     "nloc": 966,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 113.9,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.75
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/root",
+    "status": "both",
+    "before": {
+     "files": 8,
+     "nloc": 811,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 203.5,
+     "bugfix_share": 0.108,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": {
+     "files": 9,
+     "nloc": 755,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 201.3,
+     "bugfix_share": 0.083,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/sidebar",
+    "status": "both",
+    "before": {
+     "files": 47,
+     "nloc": 3658,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 124.4,
+     "bugfix_share": 0.295,
+     "in_cycle": true,
+     "instability": 0.897
+    },
+    "after": {
+     "files": 46,
+     "nloc": 3897,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 133.4,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.886
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/team_settings",
+    "status": "both",
+    "before": {
+     "files": 12,
+     "nloc": 863,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 127.5,
+     "bugfix_share": 0.417,
+     "in_cycle": true,
+     "instability": 0.875
+    },
+    "after": {
+     "files": 12,
+     "nloc": 794,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 136.0,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.875
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/user_groups_modal",
+    "status": "both",
+    "before": {
+     "files": 9,
+     "nloc": 699,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 98.7,
+     "bugfix_share": 0.143,
+     "in_cycle": true,
+     "instability": 0.875
+    },
+    "after": {
+     "files": 7,
+     "nloc": 684,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 49.7,
+     "bugfix_share": 0.833,
+     "in_cycle": true,
+     "instability": 0.889
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/i18n",
+    "status": "both",
+    "before": {
+     "files": 3,
+     "nloc": 1134,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 7.9,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "after": {
+     "files": 3,
+     "nloc": 1134,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 7.9,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/reducers/views",
+    "status": "both",
+    "before": {
+     "files": 25,
+     "nloc": 1572,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 295.8,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.714
+    },
+    "after": {
+     "files": 25,
+     "nloc": 1615,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 295.4,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.714
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/types/store",
+    "status": "both",
+    "before": {
+     "files": 8,
+     "nloc": 716,
+     "findings": 4,
+     "urgent": 2,
+     "complexity_per_kloc": 8.4,
+     "bugfix_share": 0.059,
+     "in_cycle": true,
+     "instability": 0.04
+    },
+    "after": {
+     "files": 8,
+     "nloc": 748,
+     "findings": 4,
+     "urgent": 1,
+     "complexity_per_kloc": 14.7,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.037
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/utils/markdown",
+    "status": "both",
+    "before": {
+     "files": 8,
+     "nloc": 808,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 267.3,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.25
+    },
+    "after": {
+     "files": 8,
+     "nloc": 860,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 253.5,
+     "bugfix_share": 1.0,
+     "in_cycle": true,
+     "instability": 0.25
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "webapp/channels/src/components/channel_settings_modal",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 7,
+     "nloc": 1847,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 230.6,
+     "bugfix_share": 0.082,
+     "in_cycle": true,
+     "instability": 0.842
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "webapp/channels/src/components/properties_card_view",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 10,
+     "nloc": 542,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 127.3,
+     "bugfix_share": 0.156,
+     "in_cycle": true,
+     "instability": 0.9
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "webapp/channels/src/components/channel_header_menu",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 26,
+     "nloc": 1525,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 112.1,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.929
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "webapp/channels/src/components/cloud_preview_modal",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 4,
+     "nloc": 587,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 115.8,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.889
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "webapp/channels/src/components/dialog_router",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 3,
+     "nloc": 550,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 201.8,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.9
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "webapp/channels/src/components/dynamic_virtualized_list",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 4,
+     "nloc": 835,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 213.2,
+     "bugfix_share": 0.143,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "webapp/channels/src/components/help",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 11,
+     "nloc": 1200,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 56.7,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.8
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "webapp/channels/src/components/recaps",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 8,
+     "nloc": 583,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 150.9,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "webapp/channels/src/components/pricing_modal",
+    "status": "removed",
+    "before": {
+     "files": 9,
+     "nloc": 821,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 112.1,
+     "bugfix_share": 0.091,
+     "in_cycle": true,
+     "instability": 0.8
+    },
+    "after": null,
+    "verdict": "removed",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "webapp/channels/src/components/main_menu",
+    "status": "removed",
+    "before": {
+     "files": 3,
+     "nloc": 523,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 22.9,
+     "bugfix_share": 0.667,
+     "in_cycle": true,
+     "instability": 0.864
+    },
+    "after": null,
+    "verdict": "removed",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "webapp/channels/src/components/channel_header_dropdown",
+    "status": "removed",
+    "before": {
+     "files": 21,
+     "nloc": 942,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 139.1,
+     "bugfix_share": 0.25,
+     "in_cycle": false,
+     "instability": 0.929
+    },
+    "after": null,
+    "verdict": "removed",
+    "score": 0,
+    "signals": {}
+   }
+  ]
+ }
+}

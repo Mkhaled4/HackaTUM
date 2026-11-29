@@ -7,7 +7,7 @@
   {
    "label": "artemis@2024-03",
    "date": "2024-03-01",
-   "sha": "649bddcfd05f53e5e4281e655005b60918921455",
+   "sha": "57c79016dcf072c9687672150d07ae0752f02336",
    "findings": 76,
    "by_type": {
     "cycle": 22,
@@ -30,7 +30,7 @@
   {
    "label": "artemis@2024-09",
    "date": "2024-09-01",
-   "sha": "aa17b0c2d57fc75a530130d414f1ce59f0f19746",
+   "sha": "81f93f52ed7f5a7288cac4afbcd7d8ecb4730497",
    "findings": 71,
    "by_type": {
     "cycle": 22,
@@ -77,7 +77,7 @@
   {
    "label": "artemis@2025-09",
    "date": "2025-09-01",
-   "sha": "f335ea15223bd0ca756b7c0b53c1bfaf7ceac91d",
+   "sha": "6b53b178be0d79168748800f16bc09c95fae4f19",
    "findings": 65,
    "by_type": {
     "cycle": 22,
@@ -2932,5 +2932,1300 @@
    "bugfix_share": 0.196,
    "files": 4277
   }
+ },
+ "module_compare": {
+  "before": "2025-03-01",
+  "after": "2026-03-01",
+  "counts": {
+   "worse": 12,
+   "better": 3,
+   "same": 11,
+   "new": 13,
+   "removed": 12
+  },
+  "modules": [
+   {
+    "module": "src/main/webapp/app/iris",
+    "status": "both",
+    "before": {
+     "files": 22,
+     "nloc": 1867,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 223.4,
+     "bugfix_share": 0.038,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "after": {
+     "files": 38,
+     "nloc": 3223,
+     "findings": 3,
+     "urgent": 2,
+     "complexity_per_kloc": 235.2,
+     "bugfix_share": 0.076,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 3,
+    "verdict": "worse"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/atlas",
+    "status": "both",
+    "before": {
+     "files": 117,
+     "nloc": 6836,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 131.2,
+     "bugfix_share": 0.027,
+     "in_cycle": true,
+     "instability": 0.524
+    },
+    "after": {
+     "files": 163,
+     "nloc": 9669,
+     "findings": 3,
+     "urgent": 2,
+     "complexity_per_kloc": 141.2,
+     "bugfix_share": 0.133,
+     "in_cycle": true,
+     "instability": 0.478
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 3,
+    "verdict": "worse"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/buildagent",
+    "status": "both",
+    "before": {
+     "files": 31,
+     "nloc": 2503,
+     "findings": 3,
+     "urgent": 0,
+     "complexity_per_kloc": 157.4,
+     "bugfix_share": 0.032,
+     "in_cycle": true,
+     "instability": 0.571
+    },
+    "after": {
+     "files": 35,
+     "nloc": 3537,
+     "findings": 4,
+     "urgent": 1,
+     "complexity_per_kloc": 189.1,
+     "bugfix_share": 0.163,
+     "in_cycle": true,
+     "instability": 0.571
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 3,
+    "verdict": "worse"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/lecture",
+    "status": "both",
+    "before": {
+     "files": 41,
+     "nloc": 3460,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 128.0,
+     "bugfix_share": 0.057,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "after": {
+     "files": 91,
+     "nloc": 6093,
+     "findings": 3,
+     "urgent": 2,
+     "complexity_per_kloc": 147.2,
+     "bugfix_share": 0.182,
+     "in_cycle": true,
+     "instability": 0.333
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 3,
+    "verdict": "worse"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/exam",
+    "status": "both",
+    "before": {
+     "files": 57,
+     "nloc": 6878,
+     "findings": 5,
+     "urgent": 2,
+     "complexity_per_kloc": 155.7,
+     "bugfix_share": 0.011,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "after": {
+     "files": 97,
+     "nloc": 9192,
+     "findings": 7,
+     "urgent": 5,
+     "complexity_per_kloc": 155.9,
+     "bugfix_share": 0.085,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "src/main/webapp/app/lecture",
+    "status": "both",
+    "before": {
+     "files": 44,
+     "nloc": 4443,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 206.2,
+     "bugfix_share": 0.055,
+     "in_cycle": true,
+     "instability": 0.786
+    },
+    "after": {
+     "files": 67,
+     "nloc": 7021,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 217.1,
+     "bugfix_share": 0.063,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/lti",
+    "status": "both",
+    "before": {
+     "files": 32,
+     "nloc": 1980,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 126.8,
+     "bugfix_share": 0.255,
+     "in_cycle": true,
+     "instability": 0.4
+    },
+    "after": {
+     "files": 39,
+     "nloc": 2318,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 136.8,
+     "bugfix_share": 0.301,
+     "in_cycle": true,
+     "instability": 0.455
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 2,
+    "verdict": "worse"
+   },
+   {
+    "module": "src/main/webapp/app/assessment",
+    "status": "both",
+    "before": {
+     "files": 15,
+     "nloc": 948,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 182.5,
+     "bugfix_share": 0.139,
+     "in_cycle": true,
+     "instability": 0.667
+    },
+    "after": {
+     "files": 64,
+     "nloc": 6119,
+     "findings": 3,
+     "urgent": 1,
+     "complexity_per_kloc": 208.2,
+     "bugfix_share": 0.022,
+     "in_cycle": true,
+     "instability": 0.55
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/tutorialgroup",
+    "status": "both",
+    "before": {
+     "files": 35,
+     "nloc": 3327,
+     "findings": 3,
+     "urgent": 1,
+     "complexity_per_kloc": 159.6,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.333
+    },
+    "after": {
+     "files": 42,
+     "nloc": 3726,
+     "findings": 4,
+     "urgent": 3,
+     "complexity_per_kloc": 149.8,
+     "bugfix_share": 0.038,
+     "in_cycle": true,
+     "instability": 0.333
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "src/main/webapp/app/shared",
+    "status": "both",
+    "before": {
+     "files": 387,
+     "nloc": 24205,
+     "findings": 12,
+     "urgent": 7,
+     "complexity_per_kloc": 208.3,
+     "bugfix_share": 0.059,
+     "in_cycle": true,
+     "instability": 0.4
+    },
+    "after": {
+     "files": 301,
+     "nloc": 16475,
+     "findings": 13,
+     "urgent": 11,
+     "complexity_per_kloc": 207.8,
+     "bugfix_share": 0.072,
+     "in_cycle": true,
+     "instability": 0.382
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/fileupload",
+    "status": "both",
+    "before": {
+     "files": 19,
+     "nloc": 1361,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 119.0,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.538
+    },
+    "after": {
+     "files": 20,
+     "nloc": 1553,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 124.9,
+     "bugfix_share": 0.032,
+     "in_cycle": true,
+     "instability": 0.643
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/iris",
+    "status": "both",
+    "before": {
+     "files": 165,
+     "nloc": 6192,
+     "findings": 3,
+     "urgent": 2,
+     "complexity_per_kloc": 131.8,
+     "bugfix_share": 0.006,
+     "in_cycle": true,
+     "instability": 0.562
+    },
+    "after": {
+     "files": 170,
+     "nloc": 6314,
+     "findings": 3,
+     "urgent": 2,
+     "complexity_per_kloc": 125.3,
+     "bugfix_share": 0.087,
+     "in_cycle": true,
+     "instability": 0.6
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 1,
+    "verdict": "worse"
+   },
+   {
+    "module": "src/main/webapp/app/exam",
+    "status": "both",
+    "before": {
+     "files": 87,
+     "nloc": 11254,
+     "findings": 6,
+     "urgent": 4,
+     "complexity_per_kloc": 221.6,
+     "bugfix_share": 0.079,
+     "in_cycle": true,
+     "instability": 0.609
+    },
+    "after": {
+     "files": 108,
+     "nloc": 12580,
+     "findings": 5,
+     "urgent": 2,
+     "complexity_per_kloc": 223.0,
+     "bugfix_share": 0.035,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": -2,
+    "verdict": "better"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/assessment",
+    "status": "both",
+    "before": {
+     "files": 119,
+     "nloc": 9891,
+     "findings": 7,
+     "urgent": 4,
+     "complexity_per_kloc": 136.9,
+     "bugfix_share": 0.065,
+     "in_cycle": true,
+     "instability": 0.483
+    },
+    "after": {
+     "files": 122,
+     "nloc": 10022,
+     "findings": 5,
+     "urgent": 4,
+     "complexity_per_kloc": 137.8,
+     "bugfix_share": 0.08,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/modeling",
+    "status": "both",
+    "before": {
+     "files": 130,
+     "nloc": 8459,
+     "findings": 3,
+     "urgent": 1,
+     "complexity_per_kloc": 177.3,
+     "bugfix_share": 0.025,
+     "in_cycle": true,
+     "instability": 0.533
+    },
+    "after": {
+     "files": 32,
+     "nloc": 2098,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 120.1,
+     "bugfix_share": 0.079,
+     "in_cycle": true,
+     "instability": 0.6
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": -1,
+    "verdict": "better"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/programming",
+    "status": "both",
+    "before": {
+     "files": 333,
+     "nloc": 29071,
+     "findings": 17,
+     "urgent": 4,
+     "complexity_per_kloc": 153.6,
+     "bugfix_share": 0.023,
+     "in_cycle": true,
+     "instability": 0.522
+    },
+    "after": {
+     "files": 350,
+     "nloc": 29905,
+     "findings": 11,
+     "urgent": 8,
+     "complexity_per_kloc": 149.9,
+     "bugfix_share": 0.073,
+     "in_cycle": true,
+     "instability": 0.522
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "src/main/webapp/app/core",
+    "status": "both",
+    "before": {
+     "files": 41,
+     "nloc": 2214,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 231.3,
+     "bugfix_share": 0.051,
+     "in_cycle": true,
+     "instability": 0.267
+    },
+    "after": {
+     "files": 357,
+     "nloc": 28323,
+     "findings": 7,
+     "urgent": 6,
+     "complexity_per_kloc": 197.4,
+     "bugfix_share": 0.046,
+     "in_cycle": true,
+     "instability": 0.487
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/core",
+    "status": "both",
+    "before": {
+     "files": 337,
+     "nloc": 22182,
+     "findings": 18,
+     "urgent": 14,
+     "complexity_per_kloc": 154.5,
+     "bugfix_share": 0.04,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "after": {
+     "files": 551,
+     "nloc": 34438,
+     "findings": 16,
+     "urgent": 14,
+     "complexity_per_kloc": 154.4,
+     "bugfix_share": 0.101,
+     "in_cycle": true,
+     "instability": 0.475
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/quiz",
+    "status": "both",
+    "before": {
+     "files": 85,
+     "nloc": 6812,
+     "findings": 3,
+     "urgent": 1,
+     "complexity_per_kloc": 191.7,
+     "bugfix_share": 0.05,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "after": {
+     "files": 174,
+     "nloc": 9975,
+     "findings": 5,
+     "urgent": 4,
+     "complexity_per_kloc": 174.8,
+     "bugfix_share": 0.059,
+     "in_cycle": true,
+     "instability": 0.571
+    },
+    "signals": {
+     "findings": 1,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/exercise",
+    "status": "both",
+    "before": {
+     "files": 81,
+     "nloc": 9258,
+     "findings": 12,
+     "urgent": 7,
+     "complexity_per_kloc": 149.3,
+     "bugfix_share": 0.037,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "after": {
+     "files": 133,
+     "nloc": 11791,
+     "findings": 11,
+     "urgent": 10,
+     "complexity_per_kloc": 146.6,
+     "bugfix_share": 0.105,
+     "in_cycle": true,
+     "instability": 0.485
+    },
+    "signals": {
+     "findings": -1,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/athena",
+    "status": "both",
+    "before": {
+     "files": 25,
+     "nloc": 1213,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 129.4,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "after": {
+     "files": 30,
+     "nloc": 1520,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 129.6,
+     "bugfix_share": 0.016,
+     "in_cycle": true,
+     "instability": 0.538
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/communication",
+    "status": "both",
+    "before": {
+     "files": 176,
+     "nloc": 11877,
+     "findings": 3,
+     "urgent": 2,
+     "complexity_per_kloc": 149.4,
+     "bugfix_share": 0.096,
+     "in_cycle": true,
+     "instability": 0.458
+    },
+    "after": {
+     "files": 232,
+     "nloc": 13032,
+     "findings": 3,
+     "urgent": 2,
+     "complexity_per_kloc": 144.6,
+     "bugfix_share": 0.105,
+     "in_cycle": true,
+     "instability": 0.417
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/plagiarism",
+    "status": "both",
+    "before": {
+     "files": 42,
+     "nloc": 2996,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 133.5,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.438
+    },
+    "after": {
+     "files": 48,
+     "nloc": 3121,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 135.9,
+     "bugfix_share": 0.008,
+     "in_cycle": true,
+     "instability": 0.333
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/text",
+    "status": "both",
+    "before": {
+     "files": 24,
+     "nloc": 2323,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 134.3,
+     "bugfix_share": 0.036,
+     "in_cycle": true,
+     "instability": 0.556
+    },
+    "after": {
+     "files": 37,
+     "nloc": 2806,
+     "findings": 2,
+     "urgent": 1,
+     "complexity_per_kloc": 128.3,
+     "bugfix_share": 0.009,
+     "in_cycle": true,
+     "instability": 0.556
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 0,
+     "bugfix_share": 0,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "src/main/webapp/app",
+    "status": "both",
+    "before": {
+     "files": 7,
+     "nloc": 474,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 198.3,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.292
+    },
+    "after": {
+     "files": 8,
+     "nloc": 683,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 143.5,
+     "bugfix_share": 0.043,
+     "in_cycle": true,
+     "instability": 0.261
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": -1,
+     "bugfix_share": 1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "src/main/webapp/app/lti",
+    "status": "both",
+    "before": {
+     "files": 8,
+     "nloc": 480,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 193.8,
+     "bugfix_share": 0.121,
+     "in_cycle": true,
+     "instability": 0.857
+    },
+    "after": {
+     "files": 11,
+     "nloc": 604,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 203.6,
+     "bugfix_share": 0.03,
+     "in_cycle": true,
+     "instability": 0.833
+    },
+    "signals": {
+     "findings": 0,
+     "complexity_per_kloc": 1,
+     "bugfix_share": -1,
+     "in_cycle": 0
+    },
+    "score": 0,
+    "verdict": "same"
+   },
+   {
+    "module": "src/main/webapp/app/communication",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 119,
+     "nloc": 12090,
+     "findings": 5,
+     "urgent": 4,
+     "complexity_per_kloc": 220.8,
+     "bugfix_share": 0.064,
+     "in_cycle": true,
+     "instability": 0.444
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/programming",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 191,
+     "nloc": 18165,
+     "findings": 5,
+     "urgent": 4,
+     "complexity_per_kloc": 217.8,
+     "bugfix_share": 0.048,
+     "in_cycle": true,
+     "instability": 0.591
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/exercise",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 155,
+     "nloc": 13852,
+     "findings": 3,
+     "urgent": 2,
+     "complexity_per_kloc": 235.8,
+     "bugfix_share": 0.058,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/quiz",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 115,
+     "nloc": 10119,
+     "findings": 3,
+     "urgent": 2,
+     "complexity_per_kloc": 224.4,
+     "bugfix_share": 0.056,
+     "in_cycle": true,
+     "instability": 0.615
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/tutorialgroup",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 60,
+     "nloc": 5088,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 204.2,
+     "bugfix_share": 0.019,
+     "in_cycle": true,
+     "instability": 0.778
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/java/de/tum/cit/aet/artemis/hyperion",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 45,
+     "nloc": 2373,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 146.6,
+     "bugfix_share": 0.092,
+     "in_cycle": true,
+     "instability": 0.833
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/atlas",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 80,
+     "nloc": 6292,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 194.2,
+     "bugfix_share": 0.02,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/buildagent",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 21,
+     "nloc": 2185,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 237.1,
+     "bugfix_share": 0.076,
+     "in_cycle": true,
+     "instability": 0.625
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/fileupload",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 15,
+     "nloc": 1715,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 226.8,
+     "bugfix_share": 0.039,
+     "in_cycle": true,
+     "instability": 0.636
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/modeling",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 24,
+     "nloc": 3354,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 247.5,
+     "bugfix_share": 0.048,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/plagiarism",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 32,
+     "nloc": 1985,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 187.9,
+     "bugfix_share": 0.016,
+     "in_cycle": true,
+     "instability": 0.462
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/text",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 40,
+     "nloc": 3736,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 218.1,
+     "bugfix_share": 0.034,
+     "in_cycle": true,
+     "instability": 0.6
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/openapi",
+    "status": "added",
+    "before": null,
+    "after": {
+     "files": 41,
+     "nloc": 1806,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 300.7,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 0.0
+    },
+    "verdict": "new",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/entities",
+    "status": "removed",
+    "before": {
+     "files": 189,
+     "nloc": 4402,
+     "findings": 12,
+     "urgent": 5,
+     "complexity_per_kloc": 95.0,
+     "bugfix_share": 0.034,
+     "in_cycle": true,
+     "instability": 0.241
+    },
+    "after": null,
+    "verdict": "removed",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/exercises",
+    "status": "removed",
+    "before": {
+     "files": 433,
+     "nloc": 44701,
+     "findings": 11,
+     "urgent": 9,
+     "complexity_per_kloc": 226.1,
+     "bugfix_share": 0.052,
+     "in_cycle": true,
+     "instability": 0.514
+    },
+    "after": null,
+    "verdict": "removed",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/overview",
+    "status": "removed",
+    "before": {
+     "files": 90,
+     "nloc": 10705,
+     "findings": 7,
+     "urgent": 5,
+     "complexity_per_kloc": 209.7,
+     "bugfix_share": 0.091,
+     "in_cycle": true,
+     "instability": 0.727
+    },
+    "after": null,
+    "verdict": "removed",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/course",
+    "status": "removed",
+    "before": {
+     "files": 155,
+     "nloc": 14248,
+     "findings": 5,
+     "urgent": 3,
+     "complexity_per_kloc": 194.4,
+     "bugfix_share": 0.037,
+     "in_cycle": true,
+     "instability": 0.545
+    },
+    "after": null,
+    "verdict": "removed",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/admin",
+    "status": "removed",
+    "before": {
+     "files": 67,
+     "nloc": 4462,
+     "findings": 3,
+     "urgent": 0,
+     "complexity_per_kloc": 182.9,
+     "bugfix_share": 0.028,
+     "in_cycle": true,
+     "instability": 0.714
+    },
+    "after": null,
+    "verdict": "removed",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/guided-tour",
+    "status": "removed",
+    "before": {
+     "files": 15,
+     "nloc": 2265,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 237.1,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.5
+    },
+    "after": null,
+    "verdict": "removed",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/localci",
+    "status": "removed",
+    "before": {
+     "files": 9,
+     "nloc": 1134,
+     "findings": 2,
+     "urgent": 0,
+     "complexity_per_kloc": 221.3,
+     "bugfix_share": 0.017,
+     "in_cycle": true,
+     "instability": 0.714
+    },
+    "after": null,
+    "verdict": "removed",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/complaints",
+    "status": "removed",
+    "before": {
+     "files": 9,
+     "nloc": 948,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 213.1,
+     "bugfix_share": 0.029,
+     "in_cycle": true,
+     "instability": 0.583
+    },
+    "after": null,
+    "verdict": "removed",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/faq",
+    "status": "removed",
+    "before": {
+     "files": 5,
+     "nloc": 531,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 241.1,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.75
+    },
+    "after": null,
+    "verdict": "removed",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/grading-system",
+    "status": "removed",
+    "before": {
+     "files": 13,
+     "nloc": 1809,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 225.5,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.583
+    },
+    "after": null,
+    "verdict": "removed",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/localvc",
+    "status": "removed",
+    "before": {
+     "files": 5,
+     "nloc": 587,
+     "findings": 1,
+     "urgent": 0,
+     "complexity_per_kloc": 207.8,
+     "bugfix_share": 0.0,
+     "in_cycle": true,
+     "instability": 0.833
+    },
+    "after": null,
+    "verdict": "removed",
+    "score": 0,
+    "signals": {}
+   },
+   {
+    "module": "src/main/webapp/app/account",
+    "status": "removed",
+    "before": {
+     "files": 13,
+     "nloc": 549,
+     "findings": 0,
+     "urgent": 0,
+     "complexity_per_kloc": 180.3,
+     "bugfix_share": 0.0,
+     "in_cycle": false,
+     "instability": 1.0
+    },
+    "after": null,
+    "verdict": "removed",
+    "score": 0,
+    "signals": {}
+   }
+  ]
  }
 }
