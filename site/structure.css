@@ -69,3 +69,9 @@ body.structure main { grid-template-rows: minmax(0, 1fr); }
 .s-mode button:hover { color: var(--ink); }
 .s-mode button.active { color: var(--ink); border-bottom-color: var(--ink); }
 .s-mode button:focus-visible { outline-offset: -2px; }
+
+/* layout selector of the module graph (layouts.js) */
+#graphbar #layoutpick { margin-left: 0; min-width: 0; overflow: hidden; } #layoutpick[hidden] { display: none; }
+#layoutpick select { padding: 3px 8px; font-size: 12px; } #layoutpick span { color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+#graphbar > * { flex: none; } #graphbar > #layoutpick { flex: 0 1 auto; }
+@media (max-width: 1100px) { #graphbar { flex-wrap: wrap; } #layoutpick span { display: none; } }
